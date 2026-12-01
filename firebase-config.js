@@ -1,5 +1,5 @@
-// firebase-config.js — v8 compatible
-// ✅ Values already bhari hui hain
+// firebase-config.js
+// Firebase 9.22.2 compat ke liye
 
 const firebaseConfig = {
   apiKey: "AIzaSyBDwfo7nn0YQq6Rg7WohvFBhaIFbtJ82Pk",
@@ -18,27 +18,31 @@ if (!firebase.apps.length) {
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-// ─── Login guard ───
+// ─── Login Guard ───
 function guardPage() {
+  // 1) localStorage se check
   const userData = localStorage.getItem('qadri_user');
-  if (!userData) {
-    window.location.href = 'index.html';
-    return null;
+  if (userData) {
+    try {
+      const u = JSON.parse(userData);
+      if (u && u.email) return u;
+    } catch (e) {
+      localStorage.removeItem('qadri_user');
+    }
   }
-  try {
-    return JSON.parse(userData);
-  } catch (e) {
-    localStorage.removeItem('qadri_user');
-    window.location.href = 'index.html';
-    return null;
+  // 2) Firebase auth session se check
+  const current = firebase.auth().currentUser;
+  if (current && current.email) {
+    return { email: current.email, uid: current.uid };
   }
+  // 3) Kuch nahi mila — login pe bhejo
+  window.location.href = 'index.html';
+  return null;
 }
 
 // ─── Logout ───
 function doLogout() {
   localStorage.removeItem('qadri_user');
-  if (typeof auth !== 'undefined') {
-    auth.signOut().catch(() => {});
-  }
+  try { firebase.auth().signOut(); } catch (e) {}
   window.location.href = 'index.html';
 }
