@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products & Sell — Qadri Iron Store</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#667eea">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  body{background:#0f172a;color:#e2e8f0;min-height:100vh}
+
+  header{display:flex;justify-content:space-between;align-items:center;
+    padding:12px 14px;background:#1e293b;position:sticky;top:0;
+    border-bottom:1px solid #334155;gap:8px;flex-wrap:wrap;z-index:10}
+  header h1{font-size:15px;color:#38bdf8;flex:1}
+  .back{background:#334155;color:#e2e8f0;border:none;padding:7px 12px;
+    border-radius:8px;font-size:12px;cursor:pointer;font-weight:600;text-decoration:none}
+  .logout{background:#ef4444;color:#fff;border:none;padding:7px 12px;
+    border-radius:8px;font-size:12px;cursor:pointer;font-weight:600}
+
+  .wrap{padding:14px;max-width:900px;margin:0 auto}
+
+  .net-badge{display:inline-block;padding:5px 12px;border-radius:20px;
+    font-size:11.5px;font-weight:600;margin-bottom:14px}
+  .net-badge.online{background:#064e3b;color:#4ade80}
+  .net-badge.offline{background:#78350f;color:#fbbf24}
+
+  .card{background:#1e293b;border:1px solid #334155;border-radius:14px;
+    padding:16px;margin-bottom:14px}
+  .card h3{font-size:15px;margin-bottom:12px;color:#38bdf8}
+
+  input,select{width:100%;padding:11px 12px;border-radius:10px;
+    border:1px solid #334155;background:#0f172a;color:#e2e8f0;
+    font-size:14px;margin-bottom:9px;outline:none}
+  input:focus,select:focus{border-color:#667eea}
+
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+
+  button.primary{width:100%;padding:12px;border:none;border-radius:10px;
+    background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;
+    font-size:15px;font-weight:700;cursor:pointer}
+  button.primary:disabled{opacity:.6;cursor:not-allowed}
+
+  .item{background:#0f172a;border:1px solid #334155;border-radius:12px;
+    padding:13px;margin-bottom:10px;display:flex;flex-wrap:wrap;
+    gap:10px;align-items:center;justify-content:space-between}
+  .item-info{flex:1;min-width:150px}
+  .item-name{font-size:15px;font-weight:700;color:#e2e8f0;margin-bottom:3px}
+  .item-meta{font-size:12px;color:#94a3b8;line-height:1.6}
+  .item-meta b{color:#4ade80}
+
+  .item-actions{display:flex;gap:6px;flex-wrap:wrap}
+  .item-actions button{padding:8px 12px;border:none;border-radius:8px;
+    font-size:12px;font-weight:700;cursor:pointer}
+  .btn-sell{background:#16a34a;color:#fff}
+  .btn-edit{background:#f59e0b;color:#fff}
+  .btn-del{background:#dc2626;color:#fff}
+
+  .sale-row{background:#0f172a;border-left:3px solid #16a34a;
+    border-radius:8px;padding:10px 12px;margin-bottom:8px;
+    font-size:13px;display:flex;justify-content:space-between;
+    flex-wrap:wrap;gap:6px}
+  .sale-row.pending{border-left-color:#f59e0b}
+  .sale-row .right{color:#4ade80;font-weight:700}
+
+  .empty{text-align:center;color:#64748b;padding:20px;font-size:13px}
+
+  .msg{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+    padding:11px 20px;border-radius:10px;font-size:13.5px;font-weight:600;
+    z-index:1000;display:none;max-width:90%;text-align:center}
+  .msg.show{display:block}
+  .msg.ok{background:#16a34a;color:#fff}
+  .msg.warn{background:#f59e0b;color:#fff}
+  .msg.err{background:#dc2626;color:#fff}
+
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);
+    z-index:500;align-items:center;justify-content:center;padding:20px}
+  .modal.open{display:flex}
+  .modal-box{background:#1e293b;border-radius:16px;padding:22px;
+    width:100%;max-width:400px;border:1px solid #334155}
+  .modal-box h3{color:#38bdf8;margin-bottom:14px;font-size:17px}
+  .modal-box .urdu{font-family:'Noto Nastaliq Urdu',serif;
+    font-size:14px;color:#94a3b8;margin-bottom:14px;line-height:2}
+  .total-line{font-size:16px;font-weight:700;color:#4ade80;
+    margin:6px 0 14px;text-align:center}
+  .modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}
+  .modal-btns button{padding:12px;border:none;border-radius:10px;
+    font-size:14px;font-weight:700;cursor:pointer}
+  .modal-btns .save{background:#16a34a;color:#fff}
+  .modal-btns .cancel{background:#475569;color:#fff}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="back" href="dashboard.html">← Back</a>
+  <h1>🛍️ Products & Sell</h1>
+  <button class="logout" id="logoutBtn">Logout</button>
+</header>
+
+<div class="wrap">
+  <div id="netStatus" class="net-badge"></div>
+
+  <!-- ➕ NAYA ITEM ADD -->
+  <div class="card">
+    <h3>➕ Naya Item Add (Offline bhi chalega)</h3>
+    <input id="pName" placeholder="Item ka naam (e.g. Iron Rod 10mm)">
+    <div class="row2">
+      <input id="pPurchase" type="number" placeholder="Purchase Price (Rs)">
+      <input id="pSale" type="number" placeholder="Sale Price (Rs)">
+    </div>
+    <div class="row3">
+      <input id="pStock" type="number" placeholder="Stock" value="0">
+      <select id="pUnit">
+        <option value="piece">Piece</option>
+        <option value="kg">Kg</option>
+        <option value="meter">Meter</option>
+        <option value="bundle">Bundle</option>
+      </select>
+      <input id="pCategory" placeholder="Category">
+    </div>
+    <button class="primary" id="addItemBtn">Item Add Karo</button>
+  </div>
+
+  <!-- 📦 ITEM LIST -->
+  <div class="card">
+    <h3>📦 Item List</h3>
+    <div id="productList"><p class="empty">Loading...</p></div>
+  </div>
+
+  <!-- 🧾 RECENT SALES -->
+  <div class="card">
+    <h3>🧾 Recent Sales (Last 10)</h3>
+    <div id="salesList"><p class="empty">Loading...</p></div>
+  </div>
+</div>
+
+<!-- 💰 SELL MODAL -->
+<div id="sellModal" class="modal">
+  <div class="modal-box">
+    <h3>💰 Sell — <span id="sellName" style="color:#4ade80"></span></h3>
+    <p class="urdu">مقدار اور قیمت ڈالیں</p>
+    <input id="sellQty" type="number" placeholder="Quantity" min="1">
+    <input id="sellPrice" type="number" placeholder="Unit Price (Rs)">
+    <div class="total-line">Total: Rs <span id="sellTotal">0</span></div>
+    <div class="modal-btns">
+      <button class="save" id="confirmSellBtn">Save Sale</button>
+      <button class="cancel" id="cancelSellBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ✏️ EDIT MODAL -->
+<div id="editModal" class="modal">
+  <div class="modal-box">
+    <h3>✏️ Edit Item</h3>
+    <input id="eName" placeholder="Item naam">
+    <div class="row2">
+      <input id="ePurchase" type="number" placeholder="Purchase Price">
+      <input id="eSale" type="number" placeholder="Sale Price">
+    </div>
+    <input id="eStock" type="number" placeholder="Stock">
+    <div class="modal-btns">
+      <button class="save" id="confirmEditBtn">Save</button>
+      <button class="cancel" id="cancelEditBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="msg"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+
+<script>
+  // ============ GUARD ============
+  const user = guardPage();
+  if (!user) throw new Error('redirect');
+
+  document.getElementById('logoutBtn').addEventListener('click', doLogout);
+
+  // ============ TOAST ============
+  function toast(text, type) {
+    const t = document.getElementById('toast');
+    t.textContent = text;
+    t.className = 'msg show ' + (type || 'ok');
+    setTimeout(() => { t.className = 'msg'; }, 3000);
+  }
+
+  // ============ LIVE PRODUCTS (OFFLINE CACHE BHII) ============
+  let products = [];
+  let productsSnap = null;
+
+  db.collection('products')
+    .where('userEmail', '==', user.email)
+    .onSnapshot(snap => {
+      products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      products.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+      renderProducts();
+    }, err => {
+      console.error('Products load:', err);
+      document.getElementById('productList').innerHTML =
+        '<p class="empty">⚠️ ' + err.message + '</p>';
+    });
+
+  // ============ RENDER PRODUCTS ============
+  function renderProducts() {
+    const el = document.getElementById('productList');
+    if (!products.length) {
+      el.innerHTML = '<p class="empty">Koi item nahi. Upar se add karo 👆</p>';
+      return;
+    }
+    el.innerHTML = products.map(p => {
+      const price = Number(p.salePrice || 0);
+      const stock = Number(p.stock || 0);
+      const unit  = p.unit || 'piece';
+      return `
+        <div class="item">
+          <div class="item-info">
+            <div class="item-name">${escapeHtml(p.name || '—')}</div>
+            <div class="item-meta">
+              Sale: <b>Rs ${price}</b> · Stock: <b>${stock} ${unit}</b>
+              ${p.category ? ' · ' + escapeHtml(p.category) : ''}
+            </div>
+          </div>
+          <div class="item-actions">
+            <button class="btn-sell" onclick="openSell('${p.id}')">💰 Sell</button>
+            <button class="btn-edit" onclick="openEdit('${p.id}')">✏️</button>
+            <button class="btn-del" onclick="deleteItem('${p.id}', '${escapeHtml(p.name || '')}')">🗑</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
+  }
+
+  // ============ ADD ITEM ============
+  document.getElementById('addItemBtn').addEventListener('click', async () => {
+    const name = document.getElementById('pName').value.trim();
+    const purchasePrice = Number(document.getElementById('pPurchase').value || 0);
+    const salePrice = Number(document.getElementById('pSale').value || 0);
+    const stock = Number(document.getElementById('pStock').value || 0);
+    const unit = document.getElementById('pUnit').value;
+    const category = document.getElementById('pCategory').value.trim();
+
+    if (!name) return toast('Item ka naam likho', 'err');
+    if (salePrice <= 0) return toast('Sale price likho (0 se zyada)', 'err');
+
+    const btn = document.getElementById('addItemBtn');
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+
+    try {
+      await db.collection('products').add({
+        name, purchasePrice, salePrice, stock, unit, category,
+        userEmail: user.email,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+        localTime: new Date().toISOString()
+      });
+
+      // Clear form
+      ['pName','pPurchase','pSale','pCategory'].forEach(id =>
+        document.getElementById(id).value = '');
+      document.getElementById('pStock').value = '0';
+
+      toast(navigator.onLine ? '✅ Item add ho gaya' : '📴 Item saved (offline) — sync hogi', 'ok');
+    } catch (err) {
+      toast('❌ ' + err.message, 'err');
+    }
+    btn.disabled = false;
+    btn.textContent = 'Item Add Karo';
+  });
+
+  // ============ SELL MODAL ============
+  let sellProductId = null;
+  let sellUnitPrice = 0;
+
+  window.openSell = function(id) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    sellProductId = id;
+    sellUnitPrice = Number(p.salePrice || 0);
+    document.getElementById('sellName').textContent = p.name || '—';
+    document.getElementById('sellQty').value = '1';
+    document.getElementById('sellPrice').value = sellUnitPrice;
+    document.getElementById('sellTotal').textContent = sellUnitPrice;
+    document.getElementById('sellModal').classList.add('open');
+  };
+
+  function closeSell() {
+    document.getElementById('sellModal').classList.remove('open');
+    sellProductId = null;
+  }
+  document.getElementById('cancelSellBtn').addEventListener('click', closeSell);
+
+  // Total live update
+  function updateTotal() {
+    const qty = Number(document.getElementById('sellQty').value || 0);
+    const price = Number(document.getElementById('sellPrice').value || 0);
+    document.getElementById('sellTotal').textContent = (qty * price).toFixed(0);
+  }
+  document.getElementById('sellQty').addEventListener('input', updateTotal);
+  document.getElementById('sellPrice').addEventListener('input', updateTotal);
+
+  // Confirm sale
+  document.getElementById('confirmSellBtn').addEventListener('click', async () => {
+    if (!sellProductId) return;
+    const p = products.find(x => x.id === sellProductId);
+    if (!p) return;
+
+    const qty = Number(document.getElementById('sellQty').value || 0);
+    const unitPrice = Number(document.getElementById('sellPrice').value || 0);
+
+    if (qty <= 0) return toast('Quantity likho', 'err');
+    if (unitPrice <= 0) return toast('Price likho', 'err');
+
+    const btn = document.getElementById('confirmSellBtn');
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+
+    try {
+      // 🔥 SALE SAVE — offline bhi queue hoti hai
+      await db.collection('sales').add({
+        productId: sellProductId,
+        productName: p.name || '',
+        qty,
+        unitPrice,
+        total: qty * unitPrice,
+        userEmail: user.email,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+        localTime: new Date().toISOString()
+      });
+
+      // 🔥 STOCK KAM KARO — offline bhi queue hota hai
+      await db.collection('products').doc(sellProductId).update({
+        stock: firebase.firestore.FieldValue.increment(-qty),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      closeSell();
+      toast(navigator.onLine
+        ? '✅ Sale saved — server par gayi'
+        : '📴 Sale saved (offline) — net aane par sync', 'ok');
+    } catch (err) {
+      toast('❌ ' + err.message, 'err');
+    }
+    btn.disabled = false;
+    btn.textContent = 'Save Sale';
+  });
+
+  // ============ EDIT ITEM ============
+  let editProductId = null;
+
+  window.openEdit = function(id) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    editProductId = id;
+    document.getElementById('eName').value = p.name || '';
+    document.getElementById('ePurchase').value = p.purchasePrice || 0;
+    document.getElementById('eSale').value = p.salePrice || 0;
+    document.getElementById('eStock').value = p.stock || 0;
+    document.getElementById('editModal').classList.add('open');
+  };
+
+  document.getElementById('cancelEditBtn').addEventListener('click', () => {
+    document.getElementById('editModal').classList.remove('open');
+    editProductId = null;
+  });
+
+  document.getElementById('confirmEditBtn').addEventListener('click', async () => {
+    if (!editProductId) return;
+    const name = document.getElementById('eName').value.trim();
+    if (!name) return toast('Naam likho', 'err');
+
+    try {
+      await db.collection('products').doc(editProductId).update({
+        name,
+        purchasePrice: Number(document.getElementById('ePurchase').value || 0),
+        salePrice: Number(document.getElementById('eSale').value || 0),
+        stock: Number(document.getElementById('eStock').value || 0),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      document.getElementById('editModal').classList.remove('open');
+      editProductId = null;
+      toast(navigator.onLine ? '✅ Updated' : '📴 Update saved (offline)', 'ok');
+    } catch (err) {
+      toast('❌ ' + err.message, 'err');
+    }
+  });
+
+  // ============ DELETE ITEM ============
+  window.deleteItem = async function(id, name) {
+    if (!confirm('Delete "' + name + '"? (offline bhi chalega)')) return;
+    try {
+      await db.collection('products').doc(id).delete();
+      toast(navigator.onLine ? '✅ Delete ho gaya' : '📴 Delete saved (offline)', 'ok');
+    } catch (err) {
+      toast('❌ ' + err.message, 'err');
+    }
+  };
+
+  // ============ RECENT SALES ============
+  db.collection('sales')
+    .where('userEmail', '==', user.email)
+    .onSnapshot(snap => {
+      let items = snap.docs.map(d => ({
+        id: d.id,
+        ...d.data(),
+        pending: d.metadata.hasPendingWrites
+      }));
+      // Latest first
+      items.sort((a, b) => {
+        const ta = a.createdAt?.seconds || 0;
+        const tb = b.createdAt?.seconds || 0;
+        if (ta !== tb) return tb - ta;
+        return (b.localTime || '').localeCompare(a.localTime || '');
+      });
+      items = items.slice(0, 10);
+
+      const el = document.getElementById('salesList');
+      if (!items.length) {
+        el.innerHTML = '<p class="empty">Abhi koi sale nahi. Item par 💰 Sell dabao.</p>';
+        return;
+      }
+      el.innerHTML = items.map(s => `
+        <div class="sale-row ${s.pending ? 'pending' : ''}">
+          <div>
+            <b>${escapeHtml(s.productName || '—')}</b> × ${s.qty}
+            ${s.pending ? ' · <span style="color:#fbbf24">⏳ pending</span>' : ' · <span style="color:#4ade80">✅ synced</span>'}
+          </div>
+          <div class="right">Rs ${s.total}</div>
+        </div>
+      `).join('');
+    }, err => {
+      console.error('Sales:', err);
+      document.getElementById('salesList').innerHTML =
+        '<p class="empty">⚠️ ' + err.message + '</p>';
+    });
+
+</script>
+
+</body>
+</html>
