@@ -325,4 +325,709 @@
               <th style="text-align:right;">Invoice Profit</th>
             </tr>
           </thead>
-         
+          <tbody id="invoiceWiseBody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-title" style="font-size:12px;">Daily / Date-Wise Profit</div>
+      <div class="grid-wrapper" style="max-height:180px;">
+        <table class="pos-grid">
+          <thead>
+            <tr>
+              <th>Date (Daily)</th>
+              <th style="text-align:right;">Bills</th>
+              <th style="text-align:right;">Daily Sale</th>
+              <th style="text-align:right;">Daily Cost</th>
+              <th style="text-align:right;">Daily Profit</th>
+            </tr>
+          </thead>
+          <tbody id="dailyWiseBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="status-bar">
+    <div>Company: Qadri Super Mart | User: admin</div>
+    <div id="statusInvoices">Saved Invoices: 0</div>
+  </div>
+
+  <div id="printArea" style="display:none;"></div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(regs) {
+        for (let reg of regs) { reg.unregister(); }
+      });
+    }
+
+    function safeRead(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeWrite(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    const STORAGE_ITEMS = 'qadri_v7_items';
+    const STORAGE_INVOICES = 'qadri_v7_invoices';
+    const STORAGE_SLOTS = 'qadri_v7_slots';
+
+    let items = safeRead(STORAGE_ITEMS, [
+      { barcode: '101', name: 'Cheeni / Sugar', mainUnit: 'KG', subUnit: 'GRAM', factor: 1000, stock: 50, purchasePrice: 135, avgPurchase: 135, salePrice: 150 },
+      { barcode: '102', name: 'Biscuit Dabba', mainUnit: 'DABBA', subUnit: 'PIECE', factor: 10, stock: 15, purchasePrice: 400, avgPurchase: 400, salePrice: 480 }
+    ]);
+
+    let invoices = safeRead(STORAGE_INVOICES, []);
+
+    function createEmptySlot() {
+      return {
+        customer: '1 * COUNTER SALE',
+        phone: '',
+        payMode: 'Cash',
+        date: new Date().toISOString().slice(0, 10),
+        store: 'Main Store',
+        lines: [],
+        discPct: 0,
+        discRs: 0,
+        cashRecv: 0,
+        viewingInvIndex: -1
+      };
+    }
+
+    let saleSlots = safeRead(STORAGE_SLOTS, null);
+    if (!Array.isArray(saleSlots) || saleSlots.length !== 5) {
+      saleSlots = [createEmptySlot(), createEmptySlot(), createEmptySlot(), createEmptySlot(), createEmptySlot()];
+    }
+
+    let activeSlot = 0;
+
+    function persistSlots() {
+      safeWrite(STORAGE_SLOTS, saleSlots);
+      updateTabBadges();
+    }
+
+    function updateTabBadges() {
+      for (let i = 0; i < 5; i++) {
+        const btn = document.getElementById('tab-sale-' + i);
+        if (!btn) continue;
+        const count = (saleSlots[i] && saleSlots[i].lines) ? saleSlots[i].lines.length : 0;
+        btn.innerText = count > 0 ? `Sale Invoice 0${i + 1} (${count})` : `Sale Invoice 0${i + 1}`;
+        if (count > 0) btn.classList.add('has-items');
+        else btn.classList.remove('has-items');
+      }
+    }
+
+    function openSaleSlot(slotIndex) {
+      activeSlot = slotIndex;
+      document.querySelectorAll('.doc-tab').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById('tab-sale-' + slotIndex);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('saleSection').classList.add('active');
+
+      loadSlotIntoUI();
+    }
+
+    function openAdminTab(tabId) {
+      document.querySelectorAll('.doc-tab').forEach(b => b.classList.remove('active'));
+      const btn = document.getElementById('tab-' + tabId);
+      if (btn) btn.classList.add('active');
+
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+
+      if (tabId === 'itemsTab') renderMasterItems();
+      if (tabId === 'khataTab') renderKhataAndCustomers();
+      if (tabId === 'profitTab') renderProfitDashboard();
+    }
+
+    function loadSlotIntoUI() {
+      const slot = saleSlots[activeSlot];
+      document.getElementById('statusInvoices').innerText = 'Saved Invoices: ' + invoices.length;
+
+      if (slot.viewingInvIndex >= 0 && invoices[slot.viewingInvIndex]) {
+        const saved = invoices[slot.viewingInvIndex];
+        document.getElementById('invNo').value = saved.invNo;
+        document.getElementById('custName').value = saved.customer;
+        document.getElementById('custPhone').value = saved.phone || '';
+        document.getElementById('payMode').value = saved.mode;
+        document.getElementById('invDate').value = saved.date;
+        document.getElementById('storeName').value = saved.store || 'Main Store';
+        document.getElementById('discPct').value = saved.discPct || 0;
+        document.getElementById('discRs').value = saved.discRs || 0;
+        document.getElementById('cashReceive').value = saved.paidAmt || 0;
+        document.getElementById('modeIndicator').innerText = `Saved Invoice #${saved.invNo}`;
+      } else {
+        slot.viewingInvIndex = -1;
+        document.getElementById('invNo').value = 72419 + invoices.length + activeSlot;
+        document.getElementById('custName').value = slot.customer;
+        document.getElementById('custPhone').value = slot.phone;
+        document.getElementById('payMode').value = slot.payMode;
+        document.getElementById('invDate').value = slot.date;
+        document.getElementById('storeName').value = slot.store;
+        document.getElementById('discPct').value = slot.discPct;
+        document.getElementById('discRs').value = slot.discRs;
+        document.getElementById('cashReceive').value = slot.cashRecv;
+        document.getElementById('modeIndicator').innerText = `Active Tab: Sale Invoice 0${activeSlot + 1}`;
+      }
+
+      updateTabBadges();
+      renderInvoiceGrid();
+    }
+
+    function syncCurrentSlotMeta() {
+      const slot = saleSlots[activeSlot];
+      if (slot.viewingInvIndex >= 0) return;
+      slot.customer = document.getElementById('custName').value;
+      slot.phone = document.getElementById('custPhone').value;
+      slot.payMode = document.getElementById('payMode').value;
+      slot.date = document.getElementById('invDate').value;
+      slot.store = document.getElementById('storeName').value;
+      persistSlots();
+    }
+
+    function navigateSavedInvoice(dir) {
+      if (invoices.length === 0) return alert('Abhi koi saved invoice nahi hai.');
+      const slot = saleSlots[activeSlot];
+      if (dir === -1) {
+        if (slot.viewingInvIndex === -1) slot.viewingInvIndex = 0;
+        else if (slot.viewingInvIndex < invoices.length - 1) slot.viewingInvIndex += 1;
+        else return alert('Yeh sab se pehla saved invoice hai.');
+      } else {
+        if (slot.viewingInvIndex > 0) slot.viewingInvIndex -= 1;
+        else if (slot.viewingInvIndex === 0) slot.viewingInvIndex = -1;
+      }
+      loadSlotIntoUI();
+    }
+
+    // Search opens on click/tap
+    function toggleOrOpenSearch(forceOpen) {
+      const panel = document.getElementById('searchResultsPanel');
+      if (forceOpen) {
+        panel.classList.add('open');
+      } else {
+        panel.classList.toggle('open');
+      }
+      renderSearchTable();
+    }
+
+    function closeSearchBox() {
+      document.getElementById('searchResultsPanel').classList.remove('open');
+    }
+
+    function renderSearchTable() {
+      const q = (document.getElementById('itemSearchBox').value || '').trim().toLowerCase();
+      const tbody = document.getElementById('searchResultsBody');
+
+      const matches = items.filter(i =>
+        !q || String(i.name).toLowerCase().includes(q) || String(i.barcode).toLowerCase().includes(q)
+      );
+
+      if (matches.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:8px; color:#666;">Koi item nahi mila.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = matches.map(m => {
+        const subStock = (Number(m.stock || 0) * Number(m.factor || 1)).toFixed(0);
+        return `
+          <tr onclick="addProductToActiveSlot('${m.barcode}')">
+            <td><strong>${m.barcode}</strong></td>
+            <td><strong>${m.name}</strong></td>
+            <td class="num">${m.stock} ${m.mainUnit} (${subStock} ${m.subUnit})</td>
+            <td class="num">${Number(m.purchasePrice || 0).toFixed(2)}</td>
+            <td class="num" style="color:#1d4ed8;">${Number(m.avgPurchase || 0).toFixed(2)}</td>
+            <td class="num" style="color:#15803d;">${Number(m.salePrice || 0).toFixed(2)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function addProductToActiveSlot(barcode) {
+      const slot = saleSlots[activeSlot];
+      if (slot.viewingInvIndex >= 0) {
+        slot.viewingInvIndex = -1;
+        loadSlotIntoUI();
+      }
+      const prod = items.find(i => String(i.barcode) === String(barcode));
+      if (!prod) return;
+
+      slot.lines.push({
+        barcode: prod.barcode,
+        name: prod.name,
+        mainUnit: prod.mainUnit,
+        subUnit: prod.subUnit,
+        factor: prod.factor,
+        stockMain: prod.stock,
+        avgPurchase: prod.avgPurchase,
+        mainQty: 1,
+        subQty: prod.factor,
+        sellPrice: prod.salePrice,
+        disc: 0,
+        totalPrice: prod.salePrice
+      });
+
+      document.getElementById('itemSearchBox').value = '';
+      closeSearchBox();
+      persistSlots();
+      renderInvoiceGrid();
+    }
+
+    function handleGridEdit(idx, field, rawVal) {
+      const slot = saleSlots[activeSlot];
+      if (slot.viewingInvIndex >= 0) return;
+      const val = parseFloat(rawVal);
+      if (isNaN(val) || val < 0) return;
+
+      const line = slot.lines[idx];
+      if (!line) return;
+
+      if (field === 'mainQty') {
+        line.mainQty = val;
+        line.subQty = parseFloat((val * line.factor).toFixed(2));
+        line.totalPrice = parseFloat(Math.max(0, (line.mainQty * line.sellPrice) - line.disc).toFixed(2));
+      } else if (field === 'subQty') {
+        line.subQty = val;
+        line.mainQty = line.factor > 0 ? parseFloat((val / line.factor).toFixed(4)) : val;
+        line.totalPrice = parseFloat(Math.max(0, (line.mainQty * line.sellPrice) - line.disc).toFixed(2));
+      } else if (field === 'sellPrice') {
+        line.sellPrice = val;
+        line.totalPrice = parseFloat(Math.max(0, (line.mainQty * line.sellPrice) - line.disc).toFixed(2));
+      } else if (field === 'disc') {
+        line.disc = val;
+        line.totalPrice = parseFloat(Math.max(0, (line.mainQty * line.sellPrice) - line.disc).toFixed(2));
+      } else if (field === 'totalPrice') {
+        line.totalPrice = val;
+        const grossNeeded = val + line.disc;
+        if (line.sellPrice > 0) {
+          line.mainQty = parseFloat((grossNeeded / line.sellPrice).toFixed(4));
+          line.subQty = parseFloat((line.mainQty * line.factor).toFixed(2));
+        }
+      }
+
+      persistSlots();
+      renderInvoiceGrid();
+    }
+
+    function deleteGridLine(idx) {
+      const slot = saleSlots[activeSlot];
+      if (slot.viewingInvIndex >= 0) return;
+      slot.lines.splice(idx, 1);
+      persistSlots();
+      renderInvoiceGrid();
+    }
+
+    function clearCurrentLines() {
+      const slot = saleSlots[activeSlot];
+      slot.viewingInvIndex = -1;
+      slot.lines = [];
+      persistSlots();
+      loadSlotIntoUI();
+    }
+
+    function renderInvoiceGrid() {
+      const slot = saleSlots[activeSlot];
+      const isSavedView = slot.viewingInvIndex >= 0 && invoices[slot.viewingInvIndex];
+      const lines = isSavedView ? (invoices[slot.viewingInvIndex].lines || []) : slot.lines;
+
+      const tbody = document.getElementById('invoiceGridBody');
+      tbody.innerHTML = '';
+
+      lines.forEach((l, i) => {
+        const subStock = ((l.stockMain || 0) * (l.factor || 1)).toFixed(0);
+        const ro = isSavedView ? 'readonly' : '';
+        tbody.innerHTML += `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${l.barcode}</td>
+            <td><strong>${l.name}</strong></td>
+            <td class="num">${l.stockMain || 0} ${l.mainUnit || ''}<br><small>(${subStock} ${l.subUnit || ''})</small></td>
+            <td class="num"><input class="grid-input" type="number" step="0.001" value="${l.mainQty}" ${ro} onchange="handleGridEdit(${i}, 'mainQty', this.value)" /> <small>${l.mainUnit || ''}</small></td>
+            <td class="num"><input class="grid-input" type="number" step="1" value="${l.subQty}" ${ro} onchange="handleGridEdit(${i}, 'subQty', this.value)" /> <small>${l.subUnit || ''}</small></td>
+            <td class="num"><input class="grid-input" type="number" step="0.01" value="${l.sellPrice}" ${ro} onchange="handleGridEdit(${i}, 'sellPrice', this.value)" /></td>
+            <td class="num"><input class="grid-input" type="number" step="0.01" value="${l.disc}" ${ro} onchange="handleGridEdit(${i}, 'disc', this.value)" /></td>
+            <td class="num"><input class="grid-input" style="background:#fefce8;" type="number" step="0.01" value="${l.totalPrice}" ${ro} onchange="handleGridEdit(${i}, 'totalPrice', this.value)" /></td>
+            <td style="text-align:center;">${isSavedView ? '-' : `<button type="button" style="background:#dc2626;color:#fff;border:none;padding:3px 7px;cursor:pointer;" onclick="deleteGridLine(${i})">X</button>`}</td>
+          </tr>
+        `;
+      });
+
+      recalcTotals(lines);
+    }
+
+    function syncDiscountAndTotals(source) {
+      const slot = saleSlots[activeSlot];
+      if (slot.viewingInvIndex >= 0) return;
+
+      let totalAmt = 0;
+      slot.lines.forEach(l => totalAmt += l.totalPrice);
+
+      if (source === 'pct') {
+        const pct = parseFloat(document.getElementById('discPct').value) || 0;
+        slot.discPct = pct;
+        slot.discRs = parseFloat(((totalAmt * pct) / 100).toFixed(2));
+        document.getElementById('discRs').value = slot.discRs;
+      } else if (source === 'rs') {
+        slot.discRs = parseFloat(document.getElementById('discRs').value) || 0;
+        slot.discPct = 0;
+        document.getElementById('discPct').value = 0;
+      } else if (source === 'cash') {
+        slot.cashRecv = parseFloat(document.getElementById('cashReceive').value) || 0;
+      }
+
+      persistSlots();
+      recalcTotals(slot.lines);
+    }
+
+    function recalcTotals(lines) {
+      let totalAmt = 0;
+      (lines || []).forEach(l => { totalAmt += l.totalPrice; });
+
+      const discRs = parseFloat(document.getElementById('discRs').value) || 0;
+      const grandTotal = Math.max(0, totalAmt - discRs);
+      const cashRecv = parseFloat(document.getElementById('cashReceive').value) || 0;
+      const balance = cashRecv - grandTotal;
+
+      document.getElementById('totAmount').value = totalAmt.toFixed(2);
+      document.getElementById('grandTotal').value = grandTotal.toFixed(2);
+      document.getElementById('balanceAmt').value = balance.toFixed(2);
+
+      document.getElementById('ledGrand').innerText = grandTotal.toFixed(2);
+      document.getElementById('ledRecv').innerText = cashRecv.toFixed(2);
+      document.getElementById('ledBal').innerText = balance.toFixed(2);
+    }
+
+    function saveCurrentInvoice() {
+      const slot = saleSlots[activeSlot];
+      if (slot.viewingInvIndex >= 0) return alert('Naya bill banane ke liye New Bill dabayein.');
+      if (slot.lines.length === 0) return alert('Pehle bill mein kam az kam 1 item add karein!');
+
+      const invNo = document.getElementById('invNo').value;
+      const date = document.getElementById('invDate').value || new Date().toISOString().slice(0, 10);
+      const customer = (document.getElementById('custName').value || '').trim() || '1 * COUNTER SALE';
+      const phone = (document.getElementById('custPhone').value || '').trim();
+      const mode = document.getElementById('payMode').value;
+      const store = document.getElementById('storeName').value;
+      const discPct = parseFloat(document.getElementById('discPct').value) || 0;
+      const discRs = parseFloat(document.getElementById('discRs').value) || 0;
+      const grandTotal = parseFloat(document.getElementById('grandTotal').value) || 0;
+      const cashRecv = parseFloat(document.getElementById('cashReceive').value) || 0;
+
+      if (mode === 'Udhaar' && customer === '1 * COUNTER SALE') {
+        return alert('Customer Khata ke liye Customer ka naam likhna zaroori hai!');
+      }
+
+      let totalCost = 0;
+      slot.lines.forEach(line => {
+        totalCost += line.mainQty * line.avgPurchase;
+        const prod = items.find(p => String(p.barcode) === String(line.barcode));
+        if (prod) {
+          prod.stock = Math.max(0, parseFloat((prod.stock - line.mainQty).toFixed(4)));
+        }
+      });
+
+      const profit = grandTotal - totalCost;
+      const paidAmt = mode === 'Cash' ? grandTotal : Math.min(grandTotal, cashRecv);
+      const udhaarAmt = mode === 'Udhaar' ? Math.max(0, grandTotal - paidAmt) : 0;
+
+      invoices.unshift({
+        invNo, date, year: date.slice(0, 4), customer, phone, mode, store,
+        discPct, discRs, lines: JSON.parse(JSON.stringify(slot.lines)),
+        grandTotal, totalCost, profit, paidAmt, udhaarAmt
+      });
+
+      safeWrite(STORAGE_ITEMS, items);
+      safeWrite(STORAGE_INVOICES, invoices);
+
+      alert(`Invoice #${invNo} Save Ho Gaya! Profit: Rs ${profit.toFixed(2)}`);
+
+      saleSlots[activeSlot] = createEmptySlot();
+      persistSlots();
+      loadSlotIntoUI();
+      renderSearchTable();
+      renderMasterItems();
+      renderKhataAndCustomers();
+      renderProfitDashboard();
+    }
+
+    function newBlankInSlot() {
+      saleSlots[activeSlot] = createEmptySlot();
+      persistSlots();
+      loadSlotIntoUI();
+    }
+
+    function autoSetFactor() {
+      const mu = document.getElementById('pMainUnit').value;
+      const su = document.getElementById('pSubUnit');
+      const fac = document.getElementById('pFactor');
+      if (mu === 'KG') { su.value = 'GRAM'; fac.value = 1000; }
+      else if (mu === 'LTR') { su.value = 'ML'; fac.value = 1000; }
+      else { su.value = 'PIECE'; fac.value = 10; }
+    }
+
+    function saveItemDoubleUnit() {
+      const barcode = (document.getElementById('pBarcode').value || '').trim();
+      const name = (document.getElementById('pName').value || '').trim();
+      const mainUnit = document.getElementById('pMainUnit').value;
+      const subUnit = document.getElementById('pSubUnit').value;
+      const factor = parseFloat(document.getElementById('pFactor').value) || 1;
+      const purchase = parseFloat(document.getElementById('pPurchase').value);
+      const sale = parseFloat(document.getElementById('pSale').value);
+      const stockQty = parseFloat(document.getElementById('pStock').value);
+
+      if (!barcode || !name || isNaN(purchase) || isNaN(sale) || isNaN(stockQty) || stockQty <= 0) {
+        return alert('Barcode, Name, Purchase Price, Sell Price aur Stock sahi darj karein!');
+      }
+
+      const existing = items.find(i => String(i.barcode) === barcode);
+      if (existing) {
+        const oldVal = existing.stock * existing.avgPurchase;
+        const newVal = stockQty * purchase;
+        const newStock = existing.stock + stockQty;
+        existing.avgPurchase = newStock > 0 ? (oldVal + newVal) / newStock : purchase;
+        existing.purchasePrice = purchase;
+        existing.salePrice = sale;
+        existing.mainUnit = mainUnit;
+        existing.subUnit = subUnit;
+        existing.factor = factor;
+        existing.name = name;
+        existing.stock = parseFloat(newStock.toFixed(4));
+      } else {
+        items.push({
+          barcode, name, mainUnit, subUnit, factor,
+          stock: stockQty, purchasePrice: purchase, avgPurchase: purchase, salePrice: sale
+        });
+      }
+
+      safeWrite(STORAGE_ITEMS, items);
+      document.getElementById('pBarcode').value = '';
+      document.getElementById('pName').value = '';
+      document.getElementById('pPurchase').value = '';
+      document.getElementById('pSale').value = '';
+      document.getElementById('pStock').value = '';
+      renderMasterItems();
+      renderSearchTable();
+      alert('Item Save Ho Gaya!');
+    }
+
+    function deleteMasterItem(barcode) {
+      if (!confirm('Is item ko delete karein?')) return;
+      items = items.filter(i => String(i.barcode) !== String(barcode));
+      safeWrite(STORAGE_ITEMS, items);
+      renderMasterItems();
+      renderSearchTable();
+    }
+
+    function renderMasterItems() {
+      const tbody = document.getElementById('masterItemsBody');
+      if (!tbody) return;
+      tbody.innerHTML = items.map(i => `
+        <tr>
+          <td>${i.barcode}</td>
+          <td><strong>${i.name}</strong></td>
+          <td>${i.mainUnit} / ${i.subUnit}</td>
+          <td class="num">1 ${i.mainUnit} = ${i.factor} ${i.subUnit}</td>
+          <td class="num">${i.stock} ${i.mainUnit} (${(i.stock * i.factor).toFixed(0)} ${i.subUnit})</td>
+          <td class="num">${Number(i.purchasePrice || 0).toFixed(2)}</td>
+          <td class="num" style="color:#1d4ed8;">${Number(i.avgPurchase || 0).toFixed(2)}</td>
+          <td class="num" style="color:#15803d;">${Number(i.salePrice || 0).toFixed(2)}</td>
+          <td style="text-align:center;"><button type="button" style="background:#dc2626;color:#fff;border:none;padding:3px 8px;cursor:pointer;" onclick="deleteMasterItem('${i.barcode}')">Delete</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderKhataAndCustomers() {
+      const custMap = {};
+      invoices.forEach(inv => {
+        if (inv.customer === '1 * COUNTER SALE') return;
+        if (!custMap[inv.customer]) {
+          custMap[inv.customer] = { name: inv.customer, phone: inv.phone || '-', totalBill: 0, totalPaid: 0, balance: 0 };
+        }
+        custMap[inv.customer].totalBill += inv.grandTotal;
+        custMap[inv.customer].totalPaid += inv.paidAmt;
+        custMap[inv.customer].balance += inv.udhaarAmt;
+        if (inv.phone) custMap[inv.customer].phone = inv.phone;
+      });
+
+      const dl = document.getElementById('customerDatalist');
+      if (dl) dl.innerHTML = Object.keys(custMap).map(c => `<option value="${c}"></option>`).join('');
+
+      const tbody = document.getElementById('khataSummaryBody');
+      if (!tbody) return;
+      tbody.innerHTML = Object.values(custMap).map((c, idx) => `
+        <tr>
+          <td><strong>${c.name}</strong></td>
+          <td>${c.phone}</td>
+          <td class="num">${c.totalBill.toFixed(2)}</td>
+          <td class="num">${c.totalPaid.toFixed(2)}</td>
+          <td class="num" style="color:${c.balance > 0 ? '#c81e1e' : '#15803d'};">${c.balance.toFixed(2)}</td>
+          <td class="num"><input id="wasoolInput_${idx}" type="number" step="0.01" placeholder="Amount" style="width:110px; text-align:right; padding:2px 5px;" /></td>
+          <td style="text-align:center;"><button type="button" style="background:#15803d;color:#fff;border:none;padding:3px 9px;cursor:pointer;" onclick="collectCustomerKhata('${c.name.replace(/'/g, "\\'")}', ${idx})">Wasool Karein</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function collectCustomerKhata(customerName, idx) {
+      const amt = parseFloat(document.getElementById('wasoolInput_' + idx).value);
+      if (isNaN(amt) || amt <= 0) return alert('Wasool ki raqam darj karein!');
+
+      let rem = amt;
+      for (let i = invoices.length - 1; i >= 0; i--) {
+        if (invoices[i].customer === customerName && invoices[i].udhaarAmt > 0 && rem > 0) {
+          const payHere = Math.min(invoices[i].udhaarAmt, rem);
+          invoices[i].udhaarAmt -= payHere;
+          invoices[i].paidAmt += payHere;
+          rem -= payHere;
+        }
+      }
+
+      safeWrite(STORAGE_INVOICES, invoices);
+      alert(`Rs ${amt.toFixed(2)} wasool ho gaya!`);
+      renderKhataAndCustomers();
+    }
+
+    function resetDateFilter() {
+      document.getElementById('fromDate').value = '';
+      document.getElementById('toDate').value = '';
+      renderProfitDashboard();
+    }
+
+    function renderProfitDashboard() {
+      const fromD = document.getElementById('fromDate').value;
+      const toD = document.getElementById('toDate').value;
+      const yr = String(document.getElementById('yearFilter').value || new Date().getFullYear());
+      document.getElementById('pYearLabel').innerText = yr;
+
+      let fSales = 0, fCost = 0, fProfit = 0, yearlyProfit = 0;
+      const invBody = document.getElementById('invoiceWiseBody');
+      const dailyBody = document.getElementById('dailyWiseBody');
+      invBody.innerHTML = '';
+      dailyBody.innerHTML = '';
+
+      const dailyMap = {};
+
+      invoices.forEach(inv => {
+        if (inv.year === yr) yearlyProfit += inv.profit;
+        const inRange = (!fromD || inv.date >= fromD) && (!toD || inv.date <= toD);
+        if (inRange) {
+          fSales += inv.grandTotal;
+          fCost += inv.totalCost;
+          fProfit += inv.profit;
+
+          invBody.innerHTML += `
+            <tr>
+              <td>${inv.invNo}</td>
+              <td>${inv.date}</td>
+              <td>${inv.customer}</td>
+              <td>${inv.mode}</td>
+              <td class="num">${inv.grandTotal.toFixed(2)}</td>
+              <td class="num">${inv.totalCost.toFixed(2)}</td>
+              <td class="num" style="color:${inv.profit >= 0 ? '#15803d' : '#c81e1e'};">${inv.profit.toFixed(2)}</td>
+            </tr>
+          `;
+
+          if (!dailyMap[inv.date]) dailyMap[inv.date] = { bills: 0, sale: 0, cost: 0, profit: 0 };
+          dailyMap[inv.date].bills += 1;
+          dailyMap[inv.date].sale += inv.grandTotal;
+          dailyMap[inv.date].cost += inv.totalCost;
+          dailyMap[inv.date].profit += inv.profit;
+        }
+      });
+
+      document.getElementById('pSales').innerText = fSales.toFixed(2);
+      document.getElementById('pCost').innerText = fCost.toFixed(2);
+      document.getElementById('pProfit').innerText = fProfit.toFixed(2);
+      document.getElementById('pYearlyProfit').innerText = yearlyProfit.toFixed(2);
+
+      dailyBody.innerHTML = Object.keys(dailyMap).sort().reverse().map(d => {
+        const r = dailyMap[d];
+        return `
+          <tr>
+            <td><strong>${d}</strong></td>
+            <td class="num">${r.bills}</td>
+            <td class="num">${r.sale.toFixed(2)}</td>
+            <td class="num">${r.cost.toFixed(2)}</td>
+            <td class="num" style="color:${r.profit >= 0 ? '#15803d' : '#c81e1e'};">${r.profit.toFixed(2)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function printReceipt() {
+      const slot = saleSlots[activeSlot];
+      const lines = (slot.viewingInvIndex >= 0 && invoices[slot.viewingInvIndex])
+        ? invoices[slot.viewingInvIndex].lines
+        : slot.lines;
+
+      if (!lines || lines.length === 0) return alert('Print ke liye bill mein items add karein.');
+      const invNo = document.getElementById('invNo').value;
+      const date = document.getElementById('invDate').value;
+      const customer = document.getElementById('custName').value;
+      const grandTotal = document.getElementById('grandTotal').value;
+      const cashRecv = document.getElementById('cashReceive').value;
+      const bal = document.getElementById('balanceAmt').value;
+
+      const rows = lines.map(l => `
+        <tr>
+          <td>${l.name}</td>
+          <td style="text-align:right;">${l.mainQty} ${l.mainUnit}</td>
+          <td style="text-align:right;">${l.sellPrice}</td>
+          <td style="text-align:right;">${l.totalPrice.toFixed(0)}</td>
+        </tr>
+      `).join('');
+
+      const pa = document.getElementById('printArea');
+      pa.style.display = 'block';
+      pa.innerHTML = `
+        <h3 style="text-align:center;">QADRI SUPER MART</h3>
+        <div style="font-size:11px;">Inv #: ${invNo} | Date: ${date}</div>
+        <div style="font-size:11px;">Customer: ${customer}</div>
+        <hr/>
+        <table style="width:100%;font-size:11px;">
+          <tr><th style="text-align:left;">Item</th><th>Qty</th><th>Rate</th><th>Total</th></tr>
+          ${rows}
+        </table>
+        <hr/>
+        <div style="text-align:right;"><strong>Grand Total: Rs ${grandTotal}</strong></div>
+        <div style="text-align:right;">Cash Recv: Rs ${cashRecv}</div>
+        <div style="text-align:right;">Balance: Rs ${bal}</div>
+      `;
+      window.print();
+      pa.style.display = 'none';
+    }
+
+    function init() {
+      try {
+        const today = new Date();
+        const isoToday = today.toISOString().slice(0, 10);
+        document.getElementById('fromDate').value = isoToday;
+        document.getElementById('toDate').value = isoToday;
+        document.getElementById('yearFilter').value = today.getFullYear();
+
+        openSaleSlot(0);
+        renderSearchTable();
+        renderMasterItems();
+        renderKhataAndCustomers();
+        renderProfitDashboard();
+        setInterval(() => {
+          const now = new Date();
+          const el = document.getElementById('clockDisplay');
+          if (el) el.innerText = now.toLocaleTimeString() + ' | ' + now.toLocaleDateString();
+        }, 1000);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
