@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qadri Karyana Store - POS & Khata</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f3f4f6; color: #111827; padding-bottom: 40px; }
+    header { background: #065f46; color: white; padding: 16px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
+    .tabs { display: flex; background: #fff; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 10; }
+    .tab { flex: 1; padding: 12px 6px; text-align: center; font-weight: 600; font-size: 14px; border: none; background: none; cursor: pointer; color: #4b5563; border-bottom: 3px solid transparent; }
+    .tab.active { color: #065f46; border-bottom-color: #065f46; background: #ecfdf5; }
+    .container { max-width: 800px; margin: 14px auto; padding: 0 12px; }
+    .card { background: #fff; border-radius: 10px; padding: 14px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .card h2 { margin: 0 0 12px; font-size: 16px; color: #065f46; border-bottom: 1px solid #f3f4f6; padding-bottom: 6px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    input, select { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; margin-bottom: 8px; }
+    button.btn { width: 100%; padding: 11px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; background: #059669; color: white; }
+    button.btn:hover { background: #047857; }
+    button.btn-danger { background: #dc2626; padding: 5px 9px; font-size: 12px; border-radius: 6px; width: auto; }
+    button.btn-sm { padding: 6px 10px; font-size: 13px; width: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e5e7eb; }
+    th { background: #f9fafb; color: #374151; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .stat-box { background: #fff; padding: 12px 8px; border-radius: 10px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .stat-box span { display: block; font-size: 12px; color: #6b7280; }
+    .stat-box strong { font-size: 16px; color: #065f46; margin-top: 4px; display: block; }
+    .hidden { display: none; }
+    .badge { padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+    .badge-cash { background: #d1fae5; color: #065f46; }
+    .badge-udhaar { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Qadri Karyana Store</h1>
+  <p>Billing • Stock Inventory • Udhaar Khata</p>
+</header>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('billing', this)">🧾 Bill Banayein</button>
+  <button class="tab" onclick="showTab('stock', this)">📦 Stock / Items</button>
+  <button class="tab" onclick="showTab('khata', this)">📒 Udhaar Khata</button>
+  <button class="tab" onclick="showTab('report', this)">📊 Hisab</button>
+</div>
+
+<div class="container">
+  <!-- Summary Stats -->
+  <div class="stats">
+    <div class="stat-box"><span>Total Sales</span><strong id="statSales">Rs 0</strong></div>
+    <div class="stat-box"><span>Total Udhaar</span><strong id="statUdhaar" style="color:#dc2626;">Rs 0</strong></div>
+    <div class="stat-box"><span>Total Items</span><strong id="statItems">0</strong></div>
+  </div>
+
+  <!-- TAB 1: BILLING -->
+  <div id="billing" class="tab-content">
+    <div class="card">
+      <h2>Naya Bill Banayein</h2>
+      <select id="billItemSelect" onchange="fillPrice()">
+        <option value="">-- Item Chunein --</option>
+      </select>
+      <div class="grid">
+        <input type="number" id="billQty" placeholder="Miqdar (Qty / Kg)" value="1" min="0.1" step="0.1" />
+        <input type="number" id="billPrice" placeholder="Rate (Rs)" />
+      </div>
+      <button class="btn" onclick="addToCart()">+ Bill Mein Shamil Karein</button>
+    </div>
+
+    <div class="card">
+      <h2>Current Bill List</h2>
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Qty</th><th>Rate</th><th>Total</th><th></th></tr>
+        </thead>
+        <tbody id="cartBody"></tbody>
+      </table>
+      <h3 style="text-align:right; margin:12px 0;">Grand Total: <span id="cartTotal">Rs 0</span></h3>
+      <input type="text" id="customerName" placeholder="Customer ka naam (Udhaar ke liye zaroori)" />
+      <div class="grid">
+        <button class="btn" onclick="completeSale('Cash')">💵 Cash Bill Save</button>
+        <button class="btn" style="background:#b91c1c;" onclick="completeSale('Udhaar')">📒 Udhaar Par Likhein</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: STOCK -->
+  <div id="stock" class="tab-content hidden">
+    <div class="card">
+      <h2>Naya Saman (Stock) Add Karein</h2>
+      <input type="text" id="itemName" placeholder="Item ka naam (maslan: Cheeni 1kg, Aata 10kg)" />
+      <div class="grid">
+        <input type="number" id="itemPrice" placeholder="Sale Price (Rs)" />
+        <input type="number" id="itemStock" placeholder="Stock Quantity" />
+      </div>
+      <button class="btn" onclick="addItem()">Save Item</button>
+    </div>
+
+    <div class="card">
+      <h2>Store Stock List</h2>
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Rate</th><th>Stock</th><th>Action</th></tr>
+        </thead>
+        <tbody id="stockBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 3: UDHAAR KHATA -->
+  <div id="khata" class="tab-content hidden">
+    <div class="card">
+      <h2>Udhaar Customers List</h2>
+      <table>
+        <thead>
+          <tr><th>Customer</th><th>Baqaya Udhaar</th><th>Action</th></tr>
+        </thead>
+        <tbody id="khataBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 4: REPORT -->
+  <div id="report" class="tab-content hidden">
+    <div class="card">
+      <h2>Recent Bills History</h2>
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Customer</th><th>Type</th><th>Amount</th></tr>
+        </thead>
+        <tbody id="salesBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  let items = JSON.parse(localStorage.getItem('qadri_items')) || [
+    { id: 1, name: 'Cheeni (1 Kg)', price: 150, stock: 50 },
+    { id: 2, name: 'Aata (10 Kg)', price: 950, stock: 30 },
+    { id: 3, name: 'Cooking Oil (1 Ltr)', price: 520, stock: 40 }
+  ];
+  let sales = JSON.parse(localStorage.getItem('qadri_sales')) || [];
+  let cart = [];
+
+  function saveData() {
+    localStorage.setItem('qadri_items', JSON.stringify(items));
+    localStorage.setItem('qadri_sales', JSON.stringify(sales));
+    renderAll();
+  }
+
+  function showTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+    document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.remove('hidden');
+    btn.classList.add('active');
+  }
+
+  function addItem() {
+    const name = document.getElementById('itemName').value.trim();
+    const price = parseFloat(document.getElementById('itemPrice').value);
+    const stock = parseFloat(document.getElementById('itemStock').value);
+    if (!name || isNaN(price) || isNaN(stock)) return alert('Tamam maloomat sahi darj karein!');
+    items.push({ id: Date.now(), name, price, stock });
+    document.getElementById('itemName').value = '';
+    document.getElementById('itemPrice').value = '';
+    document.getElementById('itemStock').value = '';
+    saveData();
+  }
+
+  function deleteItem(id) {
+    items = items.filter(i => i.id !== id);
+    saveData();
+  }
+
+  function fillPrice() {
+    const id = document.getElementById('billItemSelect').value;
+    const item = items.find(i => i.id == id);
+    document.getElementById('billPrice').value = item ? item.price : '';
+  }
+
+  function addToCart() {
+    const id = document.getElementById('billItemSelect').value;
+    const qty = parseFloat(document.getElementById('billQty').value);
+    const price = parseFloat(document.getElementById('billPrice').value);
+    const item = items.find(i => i.id == id);
+    if (!item || isNaN(qty) || qty <= 0 || isNaN(price)) return alert('Item aur miqdar chunein!');
+    cart.push({ id: item.id, name: item.name, qty, price, total: qty * price });
+    renderCart();
+  }
+
+  function removeCart(index) {
+    cart.splice(index, 1);
+    renderCart();
+  }
+
+  function renderCart() {
+    const tbody = document.getElementById('cartBody');
+    tbody.innerHTML = '';
+    let total = 0;
+    cart.forEach((c, idx) => {
+      total += c.total;
+      tbody.innerHTML += `<tr>
+        <td>${c.name}</td><td>${c.qty}</td><td>${c.price}</td><td>${c.total}</td>
+        <td><button class="btn btn-danger" onclick="removeCart(${idx})">X</button></td>
+      </tr>`;
+    });
+    document.getElementById('cartTotal').innerText = 'Rs ' + total;
+  }
+
+  function completeSale(type) {
+    if (cart.length === 0) return alert('Bill mein pehle item add karein!');
+    const customer = document.getElementById('customerName').value.trim() || 'Walk-in Customer';
+    if (type === 'Udhaar' && customer === 'Walk-in Customer') {
+      return alert('Udhaar ke liye customer ka naam likhna zaroori hai!');
+    }
+    const grandTotal = cart.reduce((sum, c) => sum + c.total, 0);
+    cart.forEach(c => {
+      const idx = items.findIndex(i => i.id === c.id);
+      if (idx > -1) items[idx].stock = Math.max(0, items[idx].stock - c.qty);
+    });
+    sales.unshift({
+      id: Date.now(),
+      date: new Date().toLocaleDateString(),
+      customer,
+      type,
+      amount: grandTotal,
+      paid: type === 'Cash'
+    });
+    cart = [];
+    document.getElementById('customerName').value = '';
+    renderCart();
+    saveData();
+    alert(type + ' Bill Save Ho Gaya!');
+  }
+
+  function markPaid(saleId) {
+    const s = sales.find(x => x.id === saleId);
+    if (s) { s.paid = true; s.type = 'Cash (Wasool)'; saveData(); }
+  }
+
+  function renderAll() {
+    const sel = document.getElementById('billItemSelect');
+    sel.innerHTML = '<option value="">-- Item Chunein --</option>';
+    const stockBody = document.getElementById('stockBody');
+    stockBody.innerHTML = '';
+    items.forEach(i => {
+      sel.innerHTML += `<option value="${i.id}">${i.name} (Rs ${i.price} | Stock: ${i.stock})</option>`;
+      stockBody.innerHTML += `<tr>
+        <td>${i.name}</td><td>Rs ${i.price}</td><td>${i.stock}</td>
+        <td><button class="btn btn-danger" onclick="deleteItem(${i.id})">Delete</button></td>
+      </tr>`;
+    });
+
+    const khataBody = document.getElementById('khataBody');
+    const salesBody = document.getElementById('salesBody');
+    khataBody.innerHTML = '';
+    salesBody.innerHTML = '';
+    let totalSales = 0, totalUdhaar = 0;
+
+    sales.forEach(s => {
+      totalSales += s.amount;
+      if (!s.paid) {
+        totalUdhaar += s.amount;
+        khataBody.innerHTML += `<tr>
+          <td>${s.customer}<br><small>${s.date}</small></td>
+          <td style="color:#dc2626;font-weight:bold;">Rs ${s.amount}</td>
+          <td><button class="btn btn-sm" onclick="markPaid(${s.id})">Wasool</button></td>
+        </tr>`;
+      }
+      salesBody.innerHTML += `<tr>
+        <td>${s.date}</td><td>${s.customer}</td>
+        <td><span class="badge ${s.paid ? 'badge-cash' : 'badge-udhaar'}">${s.type}</span></td>
+        <td>Rs ${s.amount}</td>
+      </tr>`;
+    });
+
+    document.getElementById('statSales').innerText = 'Rs ' + totalSales;
+    document.getElementById('statUdhaar').innerText = 'Rs ' + totalUdhaar;
+    document.getElementById('statItems').innerText = items.length;
+  }
+
+  renderAll();
+</script>
+</body>
+</html>
