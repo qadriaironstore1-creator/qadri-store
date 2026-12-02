@@ -3,96 +3,97 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Qadri Super Mart - 5-Tab Widescreen POS & ERP</title>
+  <title>Qadri Super Mart - 5-Counter Multi-Hold POS & ERP</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
-    body { background: #cfd4dc; color: #111; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    body { background: #cfd4dc; color: #111; min-height: 100vh; display: flex; flex-direction: column; }
 
     /* Top Title Bar */
-    .title-bar { background: #16324f; color: #fff; padding: 5px 12px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+    .title-bar { background: #16324f; color: #fff; padding: 6px 12px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
 
-    /* Navigation Tabs (5 Sale Tabs + Master + Khata + Profit) */
+    /* Navigation Tabs */
     .doc-tabs { background: #c8cfd8; padding: 5px 8px 0; display: flex; gap: 4px; border-bottom: 1px solid #9aa2ad; flex-wrap: wrap; }
-    .doc-tab { background: #dfe3e8; border: 1px solid #9aa2ad; border-bottom: none; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; border-radius: 4px 4px 0 0; color: #222; }
+    .doc-tab { background: #dfe3e8; border: 1px solid #9aa2ad; border-bottom: none; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; border-radius: 4px 4px 0 0; color: #222; }
     .doc-tab:hover { background: #edf0f5; }
     .doc-tab.active { background: #f3f5f8; color: #0f2942; border-bottom: 1px solid #f3f5f8; margin-bottom: -1px; }
     .doc-tab.has-items { border-top: 3px solid #15803d; }
     .doc-tab.admin-tab { background: #dbeafe; color: #1e3a8a; }
     .doc-tab.admin-tab.active { background: #f3f5f8; color: #0f2942; }
 
-    .workspace { flex: 1; background: #f3f5f8; display: flex; flex-direction: column; padding: 8px; overflow: hidden; }
-    .view-section { display: none; flex-direction: column; height: 100%; }
+    .workspace { flex: 1; background: #f3f5f8; display: flex; flex-direction: column; padding: 8px; }
+    .view-section { display: none; flex-direction: column; width: 100%; }
     .view-section.active { display: flex; }
 
-    .section-title { font-size: 13px; font-weight: 700; color: #16324f; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; }
+    .section-title { font-size: 13px; font-weight: 700; color: #16324f; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 
     /* 3 Columns x 2 Rows Header + Red Total Display */
-    .top-header-wrap { display: grid; grid-template-columns: 3.3fr 1fr; gap: 8px; background: #e8ecf1; border: 1px solid #b8c0ca; padding: 7px; border-radius: 3px; margin-bottom: 6px; }
-    .header-3x2 { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 6px 10px; align-content: center; }
+    .top-header-wrap { display: grid; grid-template-columns: 3.2fr 1fr; gap: 8px; background: #e8ecf1; border: 1px solid #b8c0ca; padding: 7px; border-radius: 3px; margin-bottom: 6px; }
+    .header-3x2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; align-content: center; }
     .field-row { display: flex; align-items: center; gap: 5px; font-size: 12px; }
-    .field-row label { width: 76px; font-weight: 600; text-align: right; flex-shrink: 0; }
-    .field-row input, .field-row select { flex: 1; height: 24px; padding: 2px 6px; border: 1px solid #9aa2ad; background: #fff; font-size: 12px; border-radius: 2px; min-width: 0; }
+    .field-row label { width: 72px; font-weight: 600; text-align: right; flex-shrink: 0; }
+    .field-row input, .field-row select { flex: 1; height: 26px; padding: 2px 6px; border: 1px solid #9aa2ad; background: #fff; font-size: 12px; border-radius: 2px; min-width: 0; }
 
-    /* Invoice Navigation Arrows */
-    .inv-nav-box { display: flex; flex: 1; gap: 2px; }
-    .inv-nav-btn { width: 26px; height: 24px; background: #16324f; color: #fff; border: none; font-weight: bold; cursor: pointer; border-radius: 2px; font-size: 12px; }
+    .inv-nav-box { display: flex; flex: 1; gap: 3px; align-items: center; }
+    .inv-nav-btn { width: 28px; height: 26px; background: #16324f; color: #fff; border: none; font-weight: bold; cursor: pointer; border-radius: 2px; font-size: 12px; }
     .inv-nav-btn:hover { background: #2563eb; }
 
     /* Red LED Display */
-    .led-panel { background: #e1e6ec; border: 1px solid #a8b0ba; padding: 4px 10px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 3px; }
+    .led-panel { background: #e1e6ec; border: 1px solid #a8b0ba; padding: 5px 10px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 3px; }
     .led-row { display: flex; justify-content: space-between; align-items: center; }
     .led-label { font-size: 11px; font-weight: 700; color: #374151; }
     .led-val { font-size: 18px; font-weight: 800; color: #c81e1e; font-family: 'Consolas', monospace; }
 
     /* Main Grid */
-    .grid-wrapper { flex: 1; background: #fff; border: 1px solid #9aa2ad; overflow-y: auto; min-height: 120px; }
-    table.pos-grid { width: 100%; border-collapse: collapse; font-size: 12px; }
-    table.pos-grid th { background: #d6dce4; color: #111; font-weight: 700; padding: 5px 6px; border: 1px solid #aeb5bf; position: sticky; top: 0; text-align: left; z-index: 5; }
+    .grid-wrapper { background: #fff; border: 1px solid #9aa2ad; overflow-x: auto; overflow-y: auto; max-height: 250px; }
+    table.pos-grid { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 780px; }
+    table.pos-grid th { background: #d6dce4; color: #111; font-weight: 700; padding: 6px 6px; border: 1px solid #aeb5bf; position: sticky; top: 0; text-align: left; z-index: 5; }
     table.pos-grid td { padding: 4px 6px; border: 1px solid #d8dde3; }
     table.pos-grid tr:nth-child(even) { background: #f9fafb; }
     table.pos-grid tr:hover { background: #e8f0fe; }
     .grid-input { width: 76px; padding: 3px 5px; border: 1px solid #8c95a0; text-align: right; font-size: 12px; font-weight: 600; background: #fff; border-radius: 2px; }
-    .grid-input:focus { outline: 2px solid #2563eb; background: #eff6ff; }
     .num { text-align: right; font-family: 'Consolas', monospace; font-weight: 600; }
 
-    /* Search Strip + Direct Visible Result Box Below Grid */
+    /* Direct Search Strip + Visible Table Right Below Grid */
     .search-container { background: #dde2e8; border: 1px solid #9aa2ad; border-top: none; padding: 6px; margin-bottom: 6px; }
-    .search-inputs-row { display: flex; gap: 8px; align-items: center; margin-bottom: 5px; }
-    .search-inputs-row input { height: 27px; padding: 2px 8px; border: 1px solid #7a828e; font-size: 12px; background: #fff; border-radius: 2px; }
-    .search-inputs-row button { height: 27px; padding: 0 12px; background: #16324f; color: #fff; border: none; font-weight: 600; font-size: 12px; cursor: pointer; border-radius: 2px; }
+    .search-inputs-row { display: flex; gap: 6px; align-items: center; margin-bottom: 5px; flex-wrap: wrap; }
+    .search-inputs-row input { height: 28px; padding: 2px 8px; border: 1px solid #7a828e; font-size: 12px; background: #fff; border-radius: 2px; }
+    .search-inputs-row button { height: 28px; padding: 0 12px; background: #16324f; color: #fff; border: none; font-weight: 600; font-size: 12px; cursor: pointer; border-radius: 2px; }
 
-    .search-results-panel { background: #fff; border: 1px solid #8c95a0; max-height: 115px; overflow-y: auto; }
-    .search-results-panel table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .search-results-panel { background: #fff; border: 1px solid #8c95a0; max-height: 135px; overflow-y: auto; overflow-x: auto; }
+    .search-results-panel table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 680px; }
     .search-results-panel th { background: #16324f; color: #fff; padding: 4px 7px; text-align: left; position: sticky; top: 0; }
-    .search-results-panel td { padding: 4px 7px; border-bottom: 1px solid #e5e7eb; cursor: pointer; }
+    .search-results-panel td { padding: 5px 7px; border-bottom: 1px solid #e5e7eb; cursor: pointer; }
     .search-results-panel tr:hover td { background: #dbeafe; }
 
     /* Footer */
-    .inv-footer { background: #e5e8ed; border: 1px solid #aeb5bf; padding: 7px; display: grid; grid-template-columns: 1.5fr 1fr 1.3fr; gap: 10px; align-items: center; }
+    .inv-footer { background: #e5e8ed; border: 1px solid #aeb5bf; padding: 8px; display: grid; grid-template-columns: 1.5fr 1fr 1.3fr; gap: 10px; align-items: center; }
     .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; }
     .calc-item { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; }
-    .calc-item input { width: 100px; height: 24px; text-align: right; font-weight: 700; font-family: 'Consolas', monospace; font-size: 13px; padding: 2px 6px; border: 1px solid #888; background: #fff; }
+    .calc-item input { width: 100px; height: 25px; text-align: right; font-weight: 700; font-family: 'Consolas', monospace; font-size: 13px; padding: 2px 6px; border: 1px solid #888; background: #fff; }
     .calc-item input[readonly] { background: #eef1f5; }
 
-    .action-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-    .pos-btn { padding: 7px 9px; font-size: 12px; font-weight: 700; border: 1px solid #7a828e; background: #f8f9fa; cursor: pointer; border-radius: 3px; }
+    .action-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .pos-btn { padding: 8px 10px; font-size: 12px; font-weight: 700; border: 1px solid #7a828e; background: #f8f9fa; cursor: pointer; border-radius: 3px; }
     .pos-btn:hover { background: #dde2e8; }
     .pos-btn.save { background: #15803d; color: #fff; border-color: #14532d; }
     .pos-btn.print { background: #1d4ed8; color: #fff; border-color: #1e3a8a; }
     .pos-btn.del { background: #b91c1c; color: #fff; border-color: #7f1d1d; }
 
-    /* Item Setup Bar */
     .setup-bar { display: flex; gap: 6px; background: #dde2e8; padding: 7px; border: 1px solid #b2b9c3; margin-bottom: 6px; align-items: center; flex-wrap: wrap; }
     .setup-bar input, .setup-bar select { height: 28px; padding: 2px 7px; border: 1px solid #8c95a0; font-size: 12px; background: #fff; border-radius: 2px; }
     .setup-bar button { height: 28px; padding: 0 14px; background: #15803d; color: #fff; border: none; font-weight: 700; font-size: 12px; cursor: pointer; border-radius: 2px; }
 
-    /* Profit Cards */
     .profit-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
     .p-card { background: #fff; border: 1px solid #b5bcc6; border-radius: 3px; padding: 8px 10px; }
     .p-card span { font-size: 11px; color: #4b5563; font-weight: 700; display: block; }
     .p-card strong { font-size: 17px; font-family: 'Consolas', monospace; color: #16324f; margin-top: 2px; display: block; }
 
-    .status-bar { background: #c8cfd8; border-top: 1px solid #9aa2ad; padding: 3px 12px; font-size: 12px; display: flex; justify-content: space-between; font-weight: 600; }
+    .status-bar { background: #c8cfd8; border-top: 1px solid #9aa2ad; padding: 4px 12px; font-size: 12px; display: flex; justify-content: space-between; font-weight: 600; }
+
+    @media (max-width: 820px) {
+      .top-header-wrap, .inv-footer, .profit-summary { grid-template-columns: 1fr; }
+      .header-3x2 { grid-template-columns: 1fr; }
+    }
 
     @media print {
       body * { visibility: hidden; }
@@ -108,7 +109,6 @@
     <div id="clockDisplay"></div>
   </div>
 
-  <!-- 5 Sale Tabs + Admin Tabs -->
   <div class="doc-tabs">
     <button type="button" class="doc-tab active" id="tab-sale-0" onclick="openSaleSlot(0)">Sale Invoice 01</button>
     <button type="button" class="doc-tab" id="tab-sale-1" onclick="openSaleSlot(1)">Sale Invoice 02</button>
@@ -122,23 +122,19 @@
 
   <div class="workspace">
 
-    <!-- SALE WORKSPACE (Shared by all 5 Sale Invoice Tabs) -->
+    <!-- SALE WORKSPACE -->
     <div id="saleSection" class="view-section active">
       <div class="top-header-wrap">
-        <!-- 3 Columns x 2 Rows (Invoice # with < > + Inv Date | Customer + Mobile | Sale Mode + Store) -->
         <div class="header-3x2">
-          <!-- Column 1 -->
           <div class="field-row">
             <label>Invoice #</label>
             <div class="inv-nav-box">
-              <button type="button" class="inv-nav-btn" title="Previous Saved Invoice" onclick="navigateSavedInvoice(-1)">◀</button>
+              <button type="button" class="inv-nav-btn" onclick="navigateSavedInvoice(-1)">◀</button>
               <input type="text" id="invNo" readonly style="font-weight:bold; background:#fffbe6; text-align:center;" />
-              <button type="button" class="inv-nav-btn" title="Next Invoice" onclick="navigateSavedInvoice(1)">▶</button>
+              <button type="button" class="inv-nav-btn" onclick="navigateSavedInvoice(1)">▶</button>
             </div>
           </div>
-          <!-- Column 2 -->
           <div class="field-row"><label>Customer</label><input type="text" id="custName" value="1 * COUNTER SALE" list="customerDatalist" oninput="syncCurrentSlotMeta()" /></div>
-          <!-- Column 3 -->
           <div class="field-row">
             <label>Sale Mode</label>
             <select id="payMode" onchange="syncCurrentSlotMeta()">
@@ -147,7 +143,6 @@
             </select>
           </div>
 
-          <!-- Row 2 -->
           <div class="field-row"><label>Inv Date</label><input type="date" id="invDate" onchange="syncCurrentSlotMeta()" /></div>
           <div class="field-row"><label>Mobile #</label><input type="text" id="custPhone" placeholder="03XX-XXXXXXX" oninput="syncCurrentSlotMeta()" /></div>
           <div class="field-row"><label>Store</label><input type="text" id="storeName" value="Main Store" oninput="syncCurrentSlotMeta()" /></div>
@@ -161,7 +156,7 @@
         </div>
       </div>
 
-      <!-- Main Invoice Table Grid -->
+      <!-- Main Grid -->
       <div class="grid-wrapper">
         <table class="pos-grid">
           <thead>
@@ -182,26 +177,27 @@
         </table>
       </div>
 
-      <!-- Direct Visible Search Bar + Matching Items List Right Below Grid -->
+      <!-- Search Strip + Direct Visible List Below Grid -->
       <div class="search-container">
         <div class="search-inputs-row">
           <strong style="font-size:12px;">Barcode:</strong>
-          <input type="text" id="barcodeSearch" placeholder="Scan / Type Barcode..." style="width:170px;" oninput="renderSearchTable()" onkeydown="handleBarcodeEnter(event)" />
+          <input type="text" id="barcodeSearch" placeholder="Scan / Type Barcode..." style="width:165px;" oninput="renderSearchTable()" onkeydown="handleBarcodeEnter(event)" />
 
           <strong style="font-size:12px;">Item Name:</strong>
-          <input type="text" id="itemNameSearch" placeholder="Type Item Name to filter below list..." style="flex:1;" oninput="renderSearchTable()" />
+          <input type="text" id="itemNameSearch" placeholder="Type Item Name to search..." style="flex:1; min-width:170px;" oninput="renderSearchTable()" />
 
-          <button type="button" onclick="clearSearchBoxes()">Reset Search</button>
+          <button type="button" onclick="renderSearchTable()">Search</button>
+          <button type="button" style="background:#4b5563;" onclick="clearSearchBoxes()">Reset</button>
         </div>
 
         <div class="search-results-panel">
           <table>
             <thead>
               <tr>
-                <th style="width:95px;">Barcode</th>
-                <th>Item Name (Click row to add in bill)</th>
+                <th style="width:90px;">Barcode</th>
+                <th>Item Name (Click row to add)</th>
                 <th style="text-align:right;">Stock</th>
-                <th style="text-align:right;">Purchase Price</th>
+                <th style="text-align:right;">Purchase</th>
                 <th style="text-align:right;">Avg Purchase</th>
                 <th style="text-align:right;">Sell Price</th>
                 <th style="text-align:right;">Unit Ratio</th>
@@ -212,7 +208,7 @@
         </div>
       </div>
 
-      <!-- Footer Totals & Action Buttons -->
+      <!-- Footer -->
       <div class="inv-footer">
         <div class="calc-grid">
           <div class="calc-item"><span>Total Amount</span><input type="text" id="totAmount" readonly value="0.00" /></div>
@@ -224,28 +220,25 @@
         </div>
 
         <div style="font-size:11px; background:#f8f9fa; padding:6px; border:1px solid #c5ccd4; border-radius:3px; line-height:1.45;">
-          <div id="modeIndicator" style="font-weight:700; color:#15803d;">Active Tab: Sale Invoice 01 (Hold Ready)</div>
-          <div><strong>Shortcuts:</strong> [F1] Save | [F2] Clear/New | [F4] Print</div>
+          <div id="modeIndicator" style="font-weight:700; color:#15803d;">Active Tab: Sale Invoice 01</div>
+          <div>Total Price likhne par Main Qty & 2nd Unit Qty khud update honge.</div>
         </div>
 
         <div class="action-btns">
-          <button type="button" class="pos-btn save" onclick="saveCurrentInvoice()">💾 Save Bill [F1]</button>
-          <button type="button" class="pos-btn" onclick="newBlankInSlot()">🔄 New Bill [F2]</button>
-          <button type="button" class="pos-btn print" onclick="printReceipt()">🖨️ Print [F4]</button>
+          <button type="button" class="pos-btn save" onclick="saveCurrentInvoice()">💾 Save Bill</button>
+          <button type="button" class="pos-btn" onclick="newBlankInSlot()">🔄 New Bill</button>
+          <button type="button" class="pos-btn print" onclick="printReceipt()">🖨️ Print</button>
           <button type="button" class="pos-btn del" onclick="clearCurrentLines()">🗑️ Clear Grid</button>
         </div>
       </div>
     </div>
 
-    <!-- TAB: ADD ITEM / DOUBLE UNIT & STOCK -->
+    <!-- TAB: ADD ITEM -->
     <div id="itemsTab" class="view-section">
-      <div class="section-title">
-        <span>Add New Item / Stock (Double Unit: e.g. 1 KG = 1000 GRAM, 1 DABBA = 10 PIECE)</span>
-      </div>
+      <div class="section-title"><span>Add New Item / Stock (Double Unit: e.g. 1 KG = 1000 GRAM, 1 DABBA = 10 PIECE)</span></div>
       <div class="setup-bar">
         <input type="text" id="pBarcode" placeholder="Barcode (e.g. 101)" style="width:110px;" />
         <input type="text" id="pName" placeholder="Item Name (e.g. Cheeni / Biscuit Dabba)" style="flex:1; min-width:170px;" />
-
         <select id="pMainUnit" style="width:88px;" onchange="autoSetFactor()">
           <option value="KG">KG</option>
           <option value="DABBA">DABBA</option>
@@ -253,13 +246,11 @@
           <option value="LTR">LTR</option>
           <option value="PACK">PACK</option>
         </select>
-
         <select id="pSubUnit" style="width:88px;">
           <option value="GRAM">GRAM</option>
           <option value="PIECE">PIECE</option>
           <option value="ML">ML</option>
         </select>
-
         <input type="number" id="pFactor" placeholder="1 Main = ? Sub" value="1000" step="0.01" style="width:105px;" />
         <input type="number" id="pPurchase" placeholder="Purchase Price" step="0.01" style="width:120px;" />
         <input type="number" id="pSale" placeholder="Sell Price" step="0.01" style="width:110px;" />
@@ -267,7 +258,7 @@
         <button type="button" onclick="saveItemDoubleUnit()">+ Save / Add Stock</button>
       </div>
 
-      <div class="grid-wrapper">
+      <div class="grid-wrapper" style="max-height:420px;">
         <table class="pos-grid">
           <thead>
             <tr>
@@ -289,10 +280,8 @@
 
     <!-- TAB: CUSTOMER KHATA -->
     <div id="khataTab" class="view-section">
-      <div class="section-title">
-        <span>Customer Khata (Udhaar Ledger & Recovery)</span>
-      </div>
-      <div class="grid-wrapper">
+      <div class="section-title"><span>Customer Khata (Udhaar Ledger & Recovery)</span></div>
+      <div class="grid-wrapper" style="max-height:420px;">
         <table class="pos-grid">
           <thead>
             <tr>
@@ -330,4 +319,12 @@
       </div>
 
       <div class="section-title" style="font-size:12px;">Invoice-Wise Profit</div>
-      <div class="gri
+      <div class="grid-wrapper" style="margin-bottom:8px; max-height:200px;">
+        <table class="pos-grid">
+          <thead>
+            <tr>
+              <th>Inv #</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Mode</th>
+              <th style=
