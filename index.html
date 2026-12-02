@@ -8,13 +8,10 @@
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
     body { background: #cfd4dc; color: #111; min-height: 100vh; display: flex; flex-direction: column; }
 
-    /* Top Title Bar */
     .title-bar { background: #16324f; color: #fff; padding: 6px 12px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
 
-    /* Navigation Tabs */
     .doc-tabs { background: #c8cfd8; padding: 5px 8px 0; display: flex; gap: 4px; border-bottom: 1px solid #9aa2ad; flex-wrap: wrap; }
     .doc-tab { background: #dfe3e8; border: 1px solid #9aa2ad; border-bottom: none; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; border-radius: 4px 4px 0 0; color: #222; }
-    .doc-tab:hover { background: #edf0f5; }
     .doc-tab.active { background: #f3f5f8; color: #0f2942; border-bottom: 1px solid #f3f5f8; margin-bottom: -1px; }
     .doc-tab.has-items { border-top: 3px solid #15803d; }
     .doc-tab.admin-tab { background: #dbeafe; color: #1e3a8a; }
@@ -26,7 +23,6 @@
 
     .section-title { font-size: 13px; font-weight: 700; color: #16324f; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 
-    /* 3 Columns x 2 Rows Header + Red Total Display */
     .top-header-wrap { display: grid; grid-template-columns: 3.2fr 1fr; gap: 8px; background: #e8ecf1; border: 1px solid #b8c0ca; padding: 7px; border-radius: 3px; margin-bottom: 6px; }
     .header-3x2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; align-content: center; }
     .field-row { display: flex; align-items: center; gap: 5px; font-size: 12px; }
@@ -37,14 +33,12 @@
     .inv-nav-btn { width: 28px; height: 26px; background: #16324f; color: #fff; border: none; font-weight: bold; cursor: pointer; border-radius: 2px; font-size: 12px; }
     .inv-nav-btn:hover { background: #2563eb; }
 
-    /* Red LED Display */
     .led-panel { background: #e1e6ec; border: 1px solid #a8b0ba; padding: 5px 10px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 3px; }
     .led-row { display: flex; justify-content: space-between; align-items: center; }
     .led-label { font-size: 11px; font-weight: 700; color: #374151; }
     .led-val { font-size: 18px; font-weight: 800; color: #c81e1e; font-family: 'Consolas', monospace; }
 
-    /* Main Grid */
-    .grid-wrapper { background: #fff; border: 1px solid #9aa2ad; overflow-x: auto; overflow-y: auto; max-height: 250px; }
+    .grid-wrapper { background: #fff; border: 1px solid #9aa2ad; overflow-x: auto; overflow-y: auto; max-height: 240px; }
     table.pos-grid { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 780px; }
     table.pos-grid th { background: #d6dce4; color: #111; font-weight: 700; padding: 6px 6px; border: 1px solid #aeb5bf; position: sticky; top: 0; text-align: left; z-index: 5; }
     table.pos-grid td { padding: 4px 6px; border: 1px solid #d8dde3; }
@@ -53,19 +47,19 @@
     .grid-input { width: 76px; padding: 3px 5px; border: 1px solid #8c95a0; text-align: right; font-size: 12px; font-weight: 600; background: #fff; border-radius: 2px; }
     .num { text-align: right; font-family: 'Consolas', monospace; font-weight: 600; }
 
-    /* Direct Search Strip + Visible Table Right Below Grid */
+    /* Single Search Bar (Opens on Click/Tap) + Compact Result Box */
     .search-container { background: #dde2e8; border: 1px solid #9aa2ad; border-top: none; padding: 6px; margin-bottom: 6px; }
-    .search-inputs-row { display: flex; gap: 6px; align-items: center; margin-bottom: 5px; flex-wrap: wrap; }
-    .search-inputs-row input { height: 28px; padding: 2px 8px; border: 1px solid #7a828e; font-size: 12px; background: #fff; border-radius: 2px; }
+    .search-inputs-row { display: flex; gap: 6px; align-items: center; margin-bottom: 5px; }
+    .search-inputs-row input { height: 28px; padding: 2px 8px; border: 1px solid #7a828e; font-size: 12px; background: #fff; border-radius: 2px; flex: 1; }
     .search-inputs-row button { height: 28px; padding: 0 12px; background: #16324f; color: #fff; border: none; font-weight: 600; font-size: 12px; cursor: pointer; border-radius: 2px; }
 
-    .search-results-panel { background: #fff; border: 1px solid #8c95a0; max-height: 135px; overflow-y: auto; overflow-x: auto; }
-    .search-results-panel table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 680px; }
+    .search-results-panel { display: none; background: #fff; border: 1px solid #8c95a0; max-height: 130px; overflow-y: auto; overflow-x: auto; }
+    .search-results-panel.open { display: block; }
+    .search-results-panel table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 560px; }
     .search-results-panel th { background: #16324f; color: #fff; padding: 4px 7px; text-align: left; position: sticky; top: 0; }
     .search-results-panel td { padding: 5px 7px; border-bottom: 1px solid #e5e7eb; cursor: pointer; }
     .search-results-panel tr:hover td { background: #dbeafe; }
 
-    /* Footer */
     .inv-footer { background: #e5e8ed; border: 1px solid #aeb5bf; padding: 8px; display: grid; grid-template-columns: 1.5fr 1fr 1.3fr; gap: 10px; align-items: center; }
     .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; }
     .calc-item { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; }
@@ -122,7 +116,6 @@
 
   <div class="workspace">
 
-    <!-- SALE WORKSPACE -->
     <div id="saleSection" class="view-section active">
       <div class="top-header-wrap">
         <div class="header-3x2">
@@ -134,7 +127,7 @@
               <button type="button" class="inv-nav-btn" onclick="navigateSavedInvoice(1)">▶</button>
             </div>
           </div>
-          <div class="field-row"><label>Customer</label><input type="text" id="custName" value="1 * COUNTER SALE" list="customerDatalist" oninput="syncCurrentSlotMeta()" /></div>
+          <div class="field-row"><label>Customer</label><input type="text" id="custName" value="1 * COUNTER SALE" list="customerDatalist" onchange="syncCurrentSlotMeta()" /></div>
           <div class="field-row">
             <label>Sale Mode</label>
             <select id="payMode" onchange="syncCurrentSlotMeta()">
@@ -144,8 +137,8 @@
           </div>
 
           <div class="field-row"><label>Inv Date</label><input type="date" id="invDate" onchange="syncCurrentSlotMeta()" /></div>
-          <div class="field-row"><label>Mobile #</label><input type="text" id="custPhone" placeholder="03XX-XXXXXXX" oninput="syncCurrentSlotMeta()" /></div>
-          <div class="field-row"><label>Store</label><input type="text" id="storeName" value="Main Store" oninput="syncCurrentSlotMeta()" /></div>
+          <div class="field-row"><label>Mobile #</label><input type="text" id="custPhone" placeholder="03XX-XXXXXXX" onchange="syncCurrentSlotMeta()" /></div>
+          <div class="field-row"><label>Store</label><input type="text" id="storeName" value="Main Store" onchange="syncCurrentSlotMeta()" /></div>
         </div>
         <datalist id="customerDatalist"></datalist>
 
@@ -177,30 +170,25 @@
         </table>
       </div>
 
-      <!-- Search Strip + Direct Visible List Below Grid -->
+      <!-- Single Search Input (Click/Tap to Open List) -->
       <div class="search-container">
         <div class="search-inputs-row">
-          <strong style="font-size:12px;">Barcode:</strong>
-          <input type="text" id="barcodeSearch" placeholder="Scan / Type Barcode..." style="width:165px;" oninput="renderSearchTable()" onkeydown="handleBarcodeEnter(event)" />
-
-          <strong style="font-size:12px;">Item Name:</strong>
-          <input type="text" id="itemNameSearch" placeholder="Type Item Name to search..." style="flex:1; min-width:170px;" oninput="renderSearchTable()" />
-
-          <button type="button" onclick="renderSearchTable()">Search</button>
-          <button type="button" style="background:#4b5563;" onclick="clearSearchBoxes()">Reset</button>
+          <strong style="font-size:12px;">Search Item / Barcode:</strong>
+          <input type="text" id="itemSearchBox" placeholder="Tap/Click here to search Item Name or Barcode..." onclick="toggleOrOpenSearch(true)" onchange="renderSearchTable()" />
+          <button type="button" onclick="renderSearchTable()">Find</button>
+          <button type="button" style="background:#4b5563;" onclick="closeSearchBox()">Close</button>
         </div>
 
-        <div class="search-results-panel">
+        <div id="searchResultsPanel" class="search-results-panel">
           <table>
             <thead>
               <tr>
                 <th style="width:90px;">Barcode</th>
-                <th>Item Name (Click row to add)</th>
+                <th>Item Name (Click to add)</th>
                 <th style="text-align:right;">Stock</th>
                 <th style="text-align:right;">Purchase</th>
                 <th style="text-align:right;">Avg Purchase</th>
                 <th style="text-align:right;">Sell Price</th>
-                <th style="text-align:right;">Unit Ratio</th>
               </tr>
             </thead>
             <tbody id="searchResultsBody"></tbody>
@@ -208,20 +196,25 @@
         </div>
       </div>
 
-      <!-- Footer -->
+      <!-- Footer: Grand Total moved UP, Total Amount moved DOWN -->
       <div class="inv-footer">
         <div class="calc-grid">
-          <div class="calc-item"><span>Total Amount</span><input type="text" id="totAmount" readonly value="0.00" /></div>
+          <!-- Row 1: Grand Total (UP) & Cash Receive -->
           <div class="calc-item"><span>Grand Total</span><input type="text" id="grandTotal" readonly value="0.00" style="color:#c81e1e;" /></div>
-          <div class="calc-item"><span>Discount (%)</span><input type="number" id="discPct" value="0" min="0" max="100" oninput="syncDiscountAndTotals('pct')" /></div>
-          <div class="calc-item"><span>Cash Receive</span><input type="number" id="cashReceive" value="0" min="0" oninput="syncDiscountAndTotals('cash')" style="background:#ecfdf5;" /></div>
-          <div class="calc-item"><span>Discount (Rs)</span><input type="number" id="discRs" value="0" min="0" oninput="syncDiscountAndTotals('rs')" /></div>
+          <div class="calc-item"><span>Cash Receive</span><input type="number" id="cashReceive" value="0" min="0" onchange="syncDiscountAndTotals('cash')" style="background:#ecfdf5;" /></div>
+
+          <!-- Row 2: Discount (%) & Balance -->
+          <div class="calc-item"><span>Discount (%)</span><input type="number" id="discPct" value="0" min="0" max="100" onchange="syncDiscountAndTotals('pct')" /></div>
           <div class="calc-item"><span>Balance</span><input type="text" id="balanceAmt" readonly value="0.00" /></div>
+
+          <!-- Row 3: Total Amount (DOWN) & Discount (Rs) -->
+          <div class="calc-item"><span>Total Amount</span><input type="text" id="totAmount" readonly value="0.00" /></div>
+          <div class="calc-item"><span>Discount (Rs)</span><input type="number" id="discRs" value="0" min="0" onchange="syncDiscountAndTotals('rs')" /></div>
         </div>
 
         <div style="font-size:11px; background:#f8f9fa; padding:6px; border:1px solid #c5ccd4; border-radius:3px; line-height:1.45;">
           <div id="modeIndicator" style="font-weight:700; color:#15803d;">Active Tab: Sale Invoice 01</div>
-          <div>Total Price likhne par Main Qty & 2nd Unit Qty khud update honge.</div>
+          <div>Total Price change karne par Main Qty & 2nd Unit Qty update honge.</div>
         </div>
 
         <div class="action-btns">
@@ -327,4 +320,9 @@
               <th>Date</th>
               <th>Customer</th>
               <th>Mode</th>
-              <th style=
+              <th style="text-align:right;">Sale Amt</th>
+              <th style="text-align:right;">Cost Amt</th>
+              <th style="text-align:right;">Invoice Profit</th>
+            </tr>
+          </thead>
+         
