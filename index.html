@@ -3,1031 +3,693 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Qadri Super Mart - 5-Counter Multi-Hold POS & ERP</title>
+  <title>Qadri POS</title>
   <style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
-    body { background: #cfd4dc; color: #111; min-height: 100vh; display: flex; flex-direction: column; }
+    * { box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    body { background: #d4d8df; color: #111; font-size: 12px; }
+    body.wide-mode .top-hdr, body.wide-mode .search-box { display: none; }
+    body.wide-mode .grid-wrap { max-height: 72vh; }
 
-    .title-bar { background: #16324f; color: #fff; padding: 6px 12px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+    .top-bar { background: #16324f; color: #fff; padding: 5px 10px; display: flex; justify-content: space-between; align-items: center; }
+    .tabs { background: #c5ccd6; padding: 4px 6px 0; display: flex; gap: 4px; border-bottom: 1px solid #8e96a2; }
+    .tab-btn { padding: 5px 11px; border: 1px solid #8e96a2; border-bottom: none; background: #e2e6ec; font-weight: bold; cursor: pointer; border-radius: 3px 3px 0 0; }
+    .tab-btn.active { background: #f4f6f9; }
 
-    .doc-tabs { background: #c8cfd8; padding: 5px 8px 0; display: flex; gap: 4px; border-bottom: 1px solid #9aa2ad; flex-wrap: wrap; }
-    .doc-tab { background: #dfe3e8; border: 1px solid #9aa2ad; border-bottom: none; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; border-radius: 4px 4px 0 0; color: #222; }
-    .doc-tab.active { background: #f3f5f8; color: #0f2942; border-bottom: 1px solid #f3f5f8; margin-bottom: -1px; }
-    .doc-tab.has-items { border-top: 3px solid #15803d; }
-    .doc-tab.admin-tab { background: #dbeafe; color: #1e3a8a; }
-    .doc-tab.admin-tab.active { background: #f3f5f8; color: #0f2942; }
+    .page { display: none; padding: 6px; }
+    .page.active { display: block; }
 
-    .workspace { flex: 1; background: #f3f5f8; display: flex; flex-direction: column; padding: 8px; }
-    .view-section { display: none; flex-direction: column; width: 100%; }
-    .view-section.active { display: flex; }
+    .top-hdr { display: grid; grid-template-columns: 1fr 1fr 1fr 140px; gap: 6px; background: #e7ebf0; border: 1px solid #b0b7c2; padding: 6px; margin-bottom: 6px; }
+    .row-f { display: flex; align-items: center; gap: 4px; margin-bottom: 4px; }
+    .row-f label { width: 68px; text-align: right; font-weight: bold; }
+    .row-f input, .row-f select { flex: 1; height: 22px; padding: 1px 4px; border: 1px solid #8e96a2; background: #fff; font-size: 12px; }
+    .mini-btn { height: 22px; padding: 0 6px; background: #16324f; color: #fff; border: none; cursor: pointer; font-weight: bold; }
 
-    .section-title { font-size: 13px; font-weight: 700; color: #16324f; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .led { background: #dfe4ec; border: 1px solid #9ea6b2; padding: 4px 8px; display: flex; flex-direction: column; justify-content: space-around; text-align: right; }
+    .led div { font-size: 11px; font-weight: bold; color: #333; }
+    .led span { font-size: 16px; font-weight: bold; color: #c81e1e; font-family: monospace; display: block; }
 
-    .top-header-wrap { display: grid; grid-template-columns: 3.2fr 1fr; gap: 8px; background: #e8ecf1; border: 1px solid #b8c0ca; padding: 7px; border-radius: 3px; margin-bottom: 6px; }
-    .header-3x2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; align-content: center; }
-    .field-row { display: flex; align-items: center; gap: 5px; font-size: 12px; }
-    .field-row label { width: 72px; font-weight: 600; text-align: right; flex-shrink: 0; }
-    .field-row input, .field-row select { flex: 1; height: 26px; padding: 2px 6px; border: 1px solid #9aa2ad; background: #fff; font-size: 12px; border-radius: 2px; min-width: 0; }
+    .slot-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; gap: 6px; flex-wrap: wrap; }
+    .slot-btns { display: flex; gap: 4px; align-items: center; }
+    .num-btn { padding: 3px 9px; border: 1px solid #16324f; background: #fff; color: #16324f; font-weight: bold; cursor: pointer; border-radius: 2px; }
+    .num-btn.active { background: #16324f; color: #fff; }
 
-    .inv-nav-box { display: flex; flex: 1; gap: 3px; align-items: center; }
-    .inv-nav-btn { width: 28px; height: 26px; background: #16324f; color: #fff; border: none; font-weight: bold; cursor: pointer; border-radius: 2px; font-size: 12px; }
-    .inv-nav-btn:hover { background: #2563eb; }
+    .grid-wrap { background: #fff; border: 1px solid #8e96a2; max-height: 220px; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th { background: #d5dbe3; border: 1px solid #a8b0bc; padding: 4px 6px; text-align: left; position: sticky; top: 0; }
+    td { border: 1px solid #dce1e7; padding: 3px 6px; }
+    tr:hover td { background: #e8f1ff; }
+    .r { text-align: right; font-family: monospace; }
+    .g-in { width: 72px; text-align: right; padding: 2px 4px; border: 1px solid #8e96a2; font-family: monospace; }
 
-    .led-panel { background: #e1e6ec; border: 1px solid #a8b0ba; padding: 5px 10px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 3px; }
-    .led-row { display: flex; justify-content: space-between; align-items: center; }
-    .led-label { font-size: 11px; font-weight: 700; color: #374151; }
-    .led-val { font-size: 18px; font-weight: 800; color: #c81e1e; font-family: 'Consolas', monospace; }
+    .search-box { background: #dde2ea; border: 1px solid #8e96a2; border-top: none; padding: 5px; margin-bottom: 6px; }
+    .s-bar { display: flex; gap: 5px; align-items: center; margin-bottom: 4px; }
+    .s-bar input { flex: 1; height: 24px; padding: 2px 6px; border: 1px solid #7e8692; }
+    .s-list { max-height: 115px; overflow: auto; background: #fff; border: 1px solid #9ea6b2; }
+    .s-list td { cursor: pointer; }
 
-    .grid-wrapper { background: #fff; border: 1px solid #9aa2ad; overflow-x: auto; overflow-y: auto; max-height: 240px; }
-    table.pos-grid { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 780px; }
-    table.pos-grid th { background: #d6dce4; color: #111; font-weight: 700; padding: 6px 6px; border: 1px solid #aeb5bf; position: sticky; top: 0; text-align: left; z-index: 5; }
-    table.pos-grid td { padding: 4px 6px; border: 1px solid #d8dde3; }
-    table.pos-grid tr:nth-child(even) { background: #f9fafb; }
-    table.pos-grid tr:hover { background: #e8f0fe; }
-    .grid-input { width: 76px; padding: 3px 5px; border: 1px solid #8c95a0; text-align: right; font-size: 12px; font-weight: 600; background: #fff; border-radius: 2px; }
-    .num { text-align: right; font-family: 'Consolas', monospace; font-weight: 600; }
+    .foot-box { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; background: #e7ebf0; border: 1px solid #b0b7c2; padding: 6px; }
+    .tot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+    .tot-row { display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
+    .tot-row input { width: 95px; height: 22px; text-align: right; padding: 1px 5px; border: 1px solid #8e96a2; font-family: monospace; font-weight: bold; }
 
-    /* Single Search Bar (Opens on Click/Tap) + Compact Result Box */
-    .search-container { background: #dde2e8; border: 1px solid #9aa2ad; border-top: none; padding: 6px; margin-bottom: 6px; }
-    .search-inputs-row { display: flex; gap: 6px; align-items: center; margin-bottom: 5px; }
-    .search-inputs-row input { height: 28px; padding: 2px 8px; border: 1px solid #7a828e; font-size: 12px; background: #fff; border-radius: 2px; flex: 1; }
-    .search-inputs-row button { height: 28px; padding: 0 12px; background: #16324f; color: #fff; border: none; font-weight: 600; font-size: 12px; cursor: pointer; border-radius: 2px; }
+    .act-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .btn { padding: 6px 8px; border: 1px solid #666; background: #fff; font-weight: bold; cursor: pointer; border-radius: 2px; }
+    .btn-save { background: #15803d; color: #fff; border-color: #14532d; }
+    .btn-del { background: #b91c1c; color: #fff; border-color: #7f1d1d; }
 
-    .search-results-panel { display: none; background: #fff; border: 1px solid #8c95a0; max-height: 130px; overflow-y: auto; overflow-x: auto; }
-    .search-results-panel.open { display: block; }
-    .search-results-panel table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 560px; }
-    .search-results-panel th { background: #16324f; color: #fff; padding: 4px 7px; text-align: left; position: sticky; top: 0; }
-    .search-results-panel td { padding: 5px 7px; border-bottom: 1px solid #e5e7eb; cursor: pointer; }
-    .search-results-panel tr:hover td { background: #dbeafe; }
-
-    .inv-footer { background: #e5e8ed; border: 1px solid #aeb5bf; padding: 8px; display: grid; grid-template-columns: 1.5fr 1fr 1.3fr; gap: 10px; align-items: center; }
-    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; }
-    .calc-item { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; }
-    .calc-item input { width: 100px; height: 25px; text-align: right; font-weight: 700; font-family: 'Consolas', monospace; font-size: 13px; padding: 2px 6px; border: 1px solid #888; background: #fff; }
-    .calc-item input[readonly] { background: #eef1f5; }
-
-    .action-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .pos-btn { padding: 8px 10px; font-size: 12px; font-weight: 700; border: 1px solid #7a828e; background: #f8f9fa; cursor: pointer; border-radius: 3px; }
-    .pos-btn:hover { background: #dde2e8; }
-    .pos-btn.save { background: #15803d; color: #fff; border-color: #14532d; }
-    .pos-btn.print { background: #1d4ed8; color: #fff; border-color: #1e3a8a; }
-    .pos-btn.del { background: #b91c1c; color: #fff; border-color: #7f1d1d; }
-
-    .setup-bar { display: flex; gap: 6px; background: #dde2e8; padding: 7px; border: 1px solid #b2b9c3; margin-bottom: 6px; align-items: center; flex-wrap: wrap; }
-    .setup-bar input, .setup-bar select { height: 28px; padding: 2px 7px; border: 1px solid #8c95a0; font-size: 12px; background: #fff; border-radius: 2px; }
-    .setup-bar button { height: 28px; padding: 0 14px; background: #15803d; color: #fff; border: none; font-weight: 700; font-size: 12px; cursor: pointer; border-radius: 2px; }
-
-    .profit-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
-    .p-card { background: #fff; border: 1px solid #b5bcc6; border-radius: 3px; padding: 8px 10px; }
-    .p-card span { font-size: 11px; color: #4b5563; font-weight: 700; display: block; }
-    .p-card strong { font-size: 17px; font-family: 'Consolas', monospace; color: #16324f; margin-top: 2px; display: block; }
-
-    .status-bar { background: #c8cfd8; border-top: 1px solid #9aa2ad; padding: 4px 12px; font-size: 12px; display: flex; justify-content: space-between; font-weight: 600; }
-
-    @media (max-width: 820px) {
-      .top-header-wrap, .inv-footer, .profit-summary { grid-template-columns: 1fr; }
-      .header-3x2 { grid-template-columns: 1fr; }
-    }
-
-    @media print {
-      body * { visibility: hidden; }
-      #printArea, #printArea * { visibility: visible; }
-      #printArea { position: absolute; left: 0; top: 0; width: 80mm; font-family: monospace; font-size: 12px; padding: 8px; }
-    }
+    .set-form { display: flex; flex-wrap: wrap; gap: 5px; background: #dde2ea; border: 1px solid #8e96a2; padding: 6px; margin-bottom: 6px; }
+    .set-form input, .set-form select { height: 24px; padding: 2px 5px; border: 1px solid #7e8692; }
   </style>
 </head>
 <body>
 
-  <div class="title-bar">
-    <div><strong>Qadri Super Mart — 5-Counter Multi-Hold POS & Inventory ERP</strong></div>
-    <div id="clockDisplay"></div>
+  <div class="top-bar">
+    <strong>Qadri POS</strong>
+    <span id="clockTxt"></span>
   </div>
 
-  <div class="doc-tabs">
-    <button type="button" class="doc-tab active" id="tab-sale-0" onclick="openSaleSlot(0)">Sale Invoice 01</button>
-    <button type="button" class="doc-tab" id="tab-sale-1" onclick="openSaleSlot(1)">Sale Invoice 02</button>
-    <button type="button" class="doc-tab" id="tab-sale-2" onclick="openSaleSlot(2)">Sale Invoice 03</button>
-    <button type="button" class="doc-tab" id="tab-sale-3" onclick="openSaleSlot(3)">Sale Invoice 04</button>
-    <button type="button" class="doc-tab" id="tab-sale-4" onclick="openSaleSlot(4)">Sale Invoice 05</button>
-    <button type="button" class="doc-tab admin-tab" id="tab-itemsTab" onclick="openAdminTab('itemsTab')">Add Item / Stock</button>
-    <button type="button" class="doc-tab admin-tab" id="tab-khataTab" onclick="openAdminTab('khataTab')">Customer Khata</button>
-    <button type="button" class="doc-tab admin-tab" id="tab-profitTab" onclick="openAdminTab('profitTab')">Profit Reports</button>
+  <div class="tabs">
+    <button type="button" class="tab-btn active" id="tSale" onclick="showPage('salePage')">Sale Invoice</button>
+    <button type="button" class="tab-btn" id="tSet" onclick="showPage('setPage')">Setting</button>
+    <button type="button" class="tab-btn" id="tKhata" onclick="showPage('khataPage')">Khata</button>
+    <button type="button" class="tab-btn" id="tProfit" onclick="showPage('profitPage')">Profit</button>
   </div>
 
-  <div class="workspace">
-
-    <div id="saleSection" class="view-section active">
-      <div class="top-header-wrap">
-        <div class="header-3x2">
-          <div class="field-row">
-            <label>Invoice #</label>
-            <div class="inv-nav-box">
-              <button type="button" class="inv-nav-btn" onclick="navigateSavedInvoice(-1)">◀</button>
-              <input type="text" id="invNo" readonly style="font-weight:bold; background:#fffbe6; text-align:center;" />
-              <button type="button" class="inv-nav-btn" onclick="navigateSavedInvoice(1)">▶</button>
-            </div>
-          </div>
-          <div class="field-row"><label>Customer</label><input type="text" id="custName" value="1 * COUNTER SALE" list="customerDatalist" onchange="syncCurrentSlotMeta()" /></div>
-          <div class="field-row">
-            <label>Sale Mode</label>
-            <select id="payMode" onchange="syncCurrentSlotMeta()">
-              <option value="Cash">CASH SALE</option>
-              <option value="Udhaar">CUSTOMER KHATA</option>
-            </select>
-          </div>
-
-          <div class="field-row"><label>Inv Date</label><input type="date" id="invDate" onchange="syncCurrentSlotMeta()" /></div>
-          <div class="field-row"><label>Mobile #</label><input type="text" id="custPhone" placeholder="03XX-XXXXXXX" onchange="syncCurrentSlotMeta()" /></div>
-          <div class="field-row"><label>Store</label><input type="text" id="storeName" value="Main Store" onchange="syncCurrentSlotMeta()" /></div>
+  <!-- SALE PAGE -->
+  <div id="salePage" class="page active">
+    <div class="top-hdr">
+      <div>
+        <div class="row-f">
+          <label>Invoice #</label>
+          <button type="button" class="mini-btn" onclick="moveInv(-1)">◀</button>
+          <input type="text" id="invNo" readonly style="text-align:center;font-weight:bold;background:#fffbe6;" />
+          <button type="button" class="mini-btn" onclick="moveInv(1)">▶</button>
         </div>
-        <datalist id="customerDatalist"></datalist>
-
-        <div class="led-panel">
-          <div class="led-row"><span class="led-label">NET BILL</span><span class="led-val" id="ledGrand">0.00</span></div>
-          <div class="led-row"><span class="led-label">CASH RECV</span><span class="led-val" id="ledRecv" style="color:#15803d;">0.00</span></div>
-          <div class="led-row"><span class="led-label">BALANCE</span><span class="led-val" id="ledBal">0.00</span></div>
+        <div class="row-f">
+          <label>Customer</label>
+          <input type="text" id="custName" value="1 * COUNTER SALE" list="custList" onchange="saveSlotMeta()" />
         </div>
       </div>
 
-      <!-- Main Grid -->
-      <div class="grid-wrapper">
-        <table class="pos-grid">
-          <thead>
-            <tr>
-              <th style="width:35px;">#</th>
-              <th style="width:95px;">Barcode</th>
-              <th>Item Name</th>
-              <th style="width:115px; text-align:right;">Stock</th>
-              <th style="width:105px; text-align:right;">Main Qty</th>
-              <th style="width:110px; text-align:right;">2nd Unit Qty</th>
-              <th style="width:90px; text-align:right;">Sell Price</th>
-              <th style="width:80px; text-align:right;">Discount</th>
-              <th style="width:105px; text-align:right;">Total Price</th>
-              <th style="width:45px; text-align:center;">Del</th>
-            </tr>
-          </thead>
-          <tbody id="invoiceGridBody"></tbody>
-        </table>
-      </div>
-
-      <!-- Single Search Input (Click/Tap to Open List) -->
-      <div class="search-container">
-        <div class="search-inputs-row">
-          <strong style="font-size:12px;">Search Item / Barcode:</strong>
-          <input type="text" id="itemSearchBox" placeholder="Tap/Click here to search Item Name or Barcode..." onclick="toggleOrOpenSearch(true)" onchange="renderSearchTable()" />
-          <button type="button" onclick="renderSearchTable()">Find</button>
-          <button type="button" style="background:#4b5563;" onclick="closeSearchBox()">Close</button>
+      <div>
+        <div class="row-f">
+          <label>Inv Date</label>
+          <input type="date" id="invDate" onchange="saveSlotMeta()" />
         </div>
-
-        <div id="searchResultsPanel" class="search-results-panel">
-          <table>
-            <thead>
-              <tr>
-                <th style="width:90px;">Barcode</th>
-                <th>Item Name (Click to add)</th>
-                <th style="text-align:right;">Stock</th>
-                <th style="text-align:right;">Purchase</th>
-                <th style="text-align:right;">Avg Purchase</th>
-                <th style="text-align:right;">Sell Price</th>
-              </tr>
-            </thead>
-            <tbody id="searchResultsBody"></tbody>
-          </table>
+        <div class="row-f">
+          <label>Mobile</label>
+          <input type="text" id="custPhone" onchange="saveSlotMeta()" />
         </div>
       </div>
 
-      <!-- Footer: Grand Total moved UP, Total Amount moved DOWN -->
-      <div class="inv-footer">
-        <div class="calc-grid">
-          <!-- Row 1: Grand Total (UP) & Cash Receive -->
-          <div class="calc-item"><span>Grand Total</span><input type="text" id="grandTotal" readonly value="0.00" style="color:#c81e1e;" /></div>
-          <div class="calc-item"><span>Cash Receive</span><input type="number" id="cashReceive" value="0" min="0" onchange="syncDiscountAndTotals('cash')" style="background:#ecfdf5;" /></div>
-
-          <!-- Row 2: Discount (%) & Balance -->
-          <div class="calc-item"><span>Discount (%)</span><input type="number" id="discPct" value="0" min="0" max="100" onchange="syncDiscountAndTotals('pct')" /></div>
-          <div class="calc-item"><span>Balance</span><input type="text" id="balanceAmt" readonly value="0.00" /></div>
-
-          <!-- Row 3: Total Amount (DOWN) & Discount (Rs) -->
-          <div class="calc-item"><span>Total Amount</span><input type="text" id="totAmount" readonly value="0.00" /></div>
-          <div class="calc-item"><span>Discount (Rs)</span><input type="number" id="discRs" value="0" min="0" onchange="syncDiscountAndTotals('rs')" /></div>
+      <div>
+        <div class="row-f">
+          <label>Mode</label>
+          <select id="payMode" onchange="saveSlotMeta()">
+            <option value="Cash">CASH</option>
+            <option value="Udhaar">KHATA</option>
+          </select>
         </div>
-
-        <div style="font-size:11px; background:#f8f9fa; padding:6px; border:1px solid #c5ccd4; border-radius:3px; line-height:1.45;">
-          <div id="modeIndicator" style="font-weight:700; color:#15803d;">Active Tab: Sale Invoice 01</div>
-          <div>Total Price change karne par Main Qty & 2nd Unit Qty update honge.</div>
+        <div class="row-f">
+          <label>Store</label>
+          <input type="text" id="storeName" value="Main" onchange="saveSlotMeta()" />
         </div>
+      </div>
 
-        <div class="action-btns">
-          <button type="button" class="pos-btn save" onclick="saveCurrentInvoice()">💾 Save Bill</button>
-          <button type="button" class="pos-btn" onclick="newBlankInSlot()">🔄 New Bill</button>
-          <button type="button" class="pos-btn print" onclick="printReceipt()">🖨️ Print</button>
-          <button type="button" class="pos-btn del" onclick="clearCurrentLines()">🗑️ Clear Grid</button>
-        </div>
+      <div class="led">
+        <div>NET <span id="ledNet">0.00</span></div>
+        <div>BAL <span id="ledBal" style="color:#15803d;">0.00</span></div>
       </div>
     </div>
 
-    <!-- TAB: ADD ITEM -->
-    <div id="itemsTab" class="view-section">
-      <div class="section-title"><span>Add New Item / Stock (Double Unit: e.g. 1 KG = 1000 GRAM, 1 DABBA = 10 PIECE)</span></div>
-      <div class="setup-bar">
-        <input type="text" id="pBarcode" placeholder="Barcode (e.g. 101)" style="width:110px;" />
-        <input type="text" id="pName" placeholder="Item Name (e.g. Cheeni / Biscuit Dabba)" style="flex:1; min-width:170px;" />
-        <select id="pMainUnit" style="width:88px;" onchange="autoSetFactor()">
-          <option value="KG">KG</option>
-          <option value="DABBA">DABBA</option>
-          <option value="BOX">BOX</option>
-          <option value="LTR">LTR</option>
-          <option value="PACK">PACK</option>
-        </select>
-        <select id="pSubUnit" style="width:88px;">
-          <option value="GRAM">GRAM</option>
-          <option value="PIECE">PIECE</option>
-          <option value="ML">ML</option>
-        </select>
-        <input type="number" id="pFactor" placeholder="1 Main = ? Sub" value="1000" step="0.01" style="width:105px;" />
-        <input type="number" id="pPurchase" placeholder="Purchase Price" step="0.01" style="width:120px;" />
-        <input type="number" id="pSale" placeholder="Sell Price" step="0.01" style="width:110px;" />
-        <input type="number" id="pStock" placeholder="Stock (Main)" step="0.001" style="width:105px;" />
-        <button type="button" onclick="saveItemDoubleUnit()">+ Save / Add Stock</button>
+    <div class="slot-controls">
+      <strong id="slotLabel">Bill Slot 1</strong>
+      <div class="slot-btns">
+        <span>Views / Hold:</span>
+        <button type="button" class="num-btn active" id="b1" onclick="pressNumBtn(1)">1 (Bada)</button>
+        <button type="button" class="num-btn" id="b2" onclick="pressNumBtn(2)">2</button>
+        <button type="button" class="num-btn" id="b3" onclick="pressNumBtn(3)">3</button>
       </div>
+    </div>
 
-      <div class="grid-wrapper" style="max-height:420px;">
-        <table class="pos-grid">
+    <div class="grid-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Serial #</th>
+            <th>Barcode</th>
+            <th>Item Name</th>
+            <th class="r">Stock</th>
+            <th class="r">Main Qty</th>
+            <th class="r">2nd Qty</th>
+            <th class="r">Sell Price</th>
+            <th class="r">Disc</th>
+            <th class="r">Total Price</th>
+            <th>Del</th>
+          </tr>
+        </thead>
+        <tbody id="gridBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Search right below grid -->
+    <div class="search-box">
+      <div class="s-bar">
+        <strong>Serial Search (Barcode / Item Name):</strong>
+        <input type="text" id="sInput" placeholder="Barcode ya Item Name likhein..." onclick="drawSearch()" onchange="drawSearch()" />
+        <button type="button" class="mini-btn" onclick="drawSearch()">Search</button>
+        <button type="button" class="mini-btn" style="background:#555;" onclick="clearSearch()">Clear</button>
+      </div>
+      <div class="s-list">
+        <table>
           <thead>
             <tr>
               <th>Barcode</th>
               <th>Item Name</th>
-              <th>Units</th>
-              <th style="text-align:right;">Conversion</th>
-              <th style="text-align:right;">Stock</th>
-              <th style="text-align:right;">Purchase Price</th>
-              <th style="text-align:right;">Avg Purchase</th>
-              <th style="text-align:right;">Sell Price</th>
-              <th style="text-align:center;">Action</th>
+              <th class="r">Stock</th>
+              <th class="r">Purchase</th>
+              <th class="r">Avg Purchase</th>
+              <th class="r">Sell Price</th>
             </tr>
           </thead>
-          <tbody id="masterItemsBody"></tbody>
+          <tbody id="sBody"></tbody>
         </table>
       </div>
     </div>
 
-    <!-- TAB: CUSTOMER KHATA -->
-    <div id="khataTab" class="view-section">
-      <div class="section-title"><span>Customer Khata (Udhaar Ledger & Recovery)</span></div>
-      <div class="grid-wrapper" style="max-height:420px;">
-        <table class="pos-grid">
-          <thead>
-            <tr>
-              <th>Customer Name</th>
-              <th>Mobile</th>
-              <th style="text-align:right;">Total Bill</th>
-              <th style="text-align:right;">Total Paid</th>
-              <th style="text-align:right;">Baqaya Khata</th>
-              <th style="width:140px; text-align:right;">Wasool Amount</th>
-              <th style="text-align:center;">Action</th>
-            </tr>
-          </thead>
-          <tbody id="khataSummaryBody"></tbody>
-        </table>
+    <div class="foot-box">
+      <div class="tot-grid">
+        <div class="tot-row"><span>Grand Total</span><input type="text" id="grandTot" readonly value="0.00" style="color:#c81e1e;" /></div>
+        <div class="tot-row"><span>Cash Recv</span><input type="number" id="cashRecv" value="0" onchange="calcFoot()" /></div>
+        <div class="tot-row"><span>Disc (%)</span><input type="number" id="discPct" value="0" onchange="calcFoot('pct')" /></div>
+        <div class="tot-row"><span>Balance</span><input type="text" id="balTxt" readonly value="0.00" /></div>
+        <div class="tot-row"><span>Total Amount</span><input type="text" id="totAmt" readonly value="0.00" /></div>
+        <div class="tot-row"><span>Disc (Rs)</span><input type="number" id="discRs" value="0" onchange="calcFoot('rs')" /></div>
+      </div>
+
+      <div class="act-grid">
+        <button type="button" class="btn btn-save" onclick="saveBill()">Save Bill</button>
+        <button type="button" class="btn" onclick="newBill()">New Bill</button>
+        <button type="button" class="btn" onclick="window.print()">Print</button>
+        <button type="button" class="btn btn-del" onclick="clearLines()">Clear Grid</button>
       </div>
     </div>
-
-    <!-- TAB: PROFIT REPORTS -->
-    <div id="profitTab" class="view-section">
-      <div class="section-title">
-        <span>Profit & Sales Report (Daily / Date-Wise / Invoice-Wise / Yearly)</span>
-        <div style="display:flex; gap:8px; align-items:center; font-size:12px;">
-          <label>From:</label><input type="date" id="fromDate" onchange="renderProfitDashboard()" />
-          <label>To:</label><input type="date" id="toDate" onchange="renderProfitDashboard()" />
-          <label>Year:</label><input type="number" id="yearFilter" min="2020" max="2099" style="width:72px;" onchange="renderProfitDashboard()" />
-          <button type="button" onclick="resetDateFilter()" style="padding:3px 8px; cursor:pointer;">Show All</button>
-        </div>
-      </div>
-
-      <div class="profit-summary">
-        <div class="p-card"><span>Filtered Sales</span><strong id="pSales">0.00</strong></div>
-        <div class="p-card"><span>Filtered Cost (Avg)</span><strong id="pCost">0.00</strong></div>
-        <div class="p-card"><span>Filtered Profit</span><strong id="pProfit" style="color:#15803d;">0.00</strong></div>
-        <div class="p-card"><span>Yearly Profit (<span id="pYearLabel"></span>)</span><strong id="pYearlyProfit" style="color:#1d4ed8;">0.00</strong></div>
-      </div>
-
-      <div class="section-title" style="font-size:12px;">Invoice-Wise Profit</div>
-      <div class="grid-wrapper" style="margin-bottom:8px; max-height:200px;">
-        <table class="pos-grid">
-          <thead>
-            <tr>
-              <th>Inv #</th>
-              <th>Date</th>
-              <th>Customer</th>
-              <th>Mode</th>
-              <th style="text-align:right;">Sale Amt</th>
-              <th style="text-align:right;">Cost Amt</th>
-              <th style="text-align:right;">Invoice Profit</th>
-            </tr>
-          </thead>
-          <tbody id="invoiceWiseBody"></tbody>
-        </table>
-      </div>
-
-      <div class="section-title" style="font-size:12px;">Daily / Date-Wise Profit</div>
-      <div class="grid-wrapper" style="max-height:180px;">
-        <table class="pos-grid">
-          <thead>
-            <tr>
-              <th>Date (Daily)</th>
-              <th style="text-align:right;">Bills</th>
-              <th style="text-align:right;">Daily Sale</th>
-              <th style="text-align:right;">Daily Cost</th>
-              <th style="text-align:right;">Daily Profit</th>
-            </tr>
-          </thead>
-          <tbody id="dailyWiseBody"></tbody>
-        </table>
-      </div>
-    </div>
-
   </div>
 
-  <div class="status-bar">
-    <div>Company: Qadri Super Mart | User: admin</div>
-    <div id="statusInvoices">Saved Invoices: 0</div>
+  <!-- SETTING PAGE (Item Add / Edit / Double Unit / Avg Purchase) -->
+  <div id="setPage" class="page">
+    <div class="set-form">
+      <input type="text" id="mBar" placeholder="Barcode" style="width:90px;" />
+      <input type="text" id="mName" placeholder="Item Name" style="width:160px;" />
+      <select id="mUnit1" onchange="setRatio()">
+        <option value="KG">KG</option>
+        <option value="DABBA">DABBA</option>
+        <option value="BOX">BOX</option>
+        <option value="LTR">LTR</option>
+      </select>
+      <select id="mUnit2">
+        <option value="GRAM">GRAM</option>
+        <option value="PIECE">PIECE</option>
+        <option value="ML">ML</option>
+      </select>
+      <input type="number" id="mFact" value="1000" step="0.01" placeholder="Factor" style="width:75px;" />
+      <input type="number" id="mPur" step="0.01" placeholder="Purchase" style="width:85px;" />
+      <input type="number" id="mSell" step="0.01" placeholder="Sell Price" style="width:85px;" />
+      <input type="number" id="mStk" step="0.001" placeholder="Stock" style="width:75px;" />
+      <button type="button" class="btn btn-save" onclick="saveItem()">Save Item</button>
+    </div>
+
+    <div class="grid-wrap" style="max-height:70vh;">
+      <table>
+        <thead>
+          <tr>
+            <th>Barcode</th>
+            <th>Item Name</th>
+            <th>Unit 1 / 2</th>
+            <th class="r">Factor</th>
+            <th class="r">Stock</th>
+            <th class="r">Purchase</th>
+            <th class="r">Avg Purchase</th>
+            <th class="r">Sell Price</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="mBody"></tbody>
+      </table>
+    </div>
   </div>
 
-  <div id="printArea" style="display:none;"></div>
+  <!-- KHATA PAGE -->
+  <div id="khataPage" class="page">
+    <div class="grid-wrap" style="max-height:75vh;">
+      <table>
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Mobile</th>
+            <th class="r">Total Bill</th>
+            <th class="r">Paid</th>
+            <th class="r">Baqaya</th>
+            <th class="r">Wasool</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="kBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PROFIT PAGE -->
+  <div id="profitPage" class="page">
+    <div style="margin-bottom:6px;display:flex;gap:8px;align-items:center;">
+      <label>Date:</label><input type="date" id="pDate" onchange="drawProfit()" />
+      <button type="button" class="mini-btn" onclick="document.getElementById('pDate').value='';drawProfit();">All</button>
+      <strong>Sale: <span id="pSale">0.00</span> | Cost: <span id="pCost">0.00</span> | Profit: <span id="pProf" style="color:#15803d;">0.00</span></strong>
+    </div>
+    <div class="grid-wrap" style="max-height:72vh;">
+      <table>
+        <thead>
+          <tr>
+            <th>Inv #</th>
+            <th>Date</th>
+            <th>Customer</th>
+            <th>Mode</th>
+            <th class="r">Sale</th>
+            <th class="r">Cost</th>
+            <th class="r">Profit</th>
+          </tr>
+        </thead>
+        <tbody id="pBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <datalist id="custList"></datalist>
 
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(function(regs) {
-        for (let reg of regs) { reg.unregister(); }
+    const K_ITEMS = 'qp_items_1', K_INVS = 'qp_invs_1', K_SLOTS = 'qp_slots_1';
+    let items = JSON.parse(localStorage.getItem(K_ITEMS) || 'null') || [
+      { barcode: '101', name: 'Cheeni', u1: 'KG', u2: 'GRAM', fact: 1000, stk: 50, pur: 135, avg: 135, sell: 150 },
+      { barcode: '102', name: 'Biscuit Dabba', u1: 'DABBA', u2: 'PIECE', fact: 10, stk: 10, pur: 400, avg: 400, sell: 480 }
+    ];
+    let invs = JSON.parse(localStorage.getItem(K_INVS) || '[]');
+
+    function blankSlot() {
+      return { cust: '1 * COUNTER SALE', phone: '', mode: 'Cash', date: new Date().toISOString().slice(0,10), store: 'Main', lines: [], dPct: 0, dRs: 0, recv: 0, viewIdx: -1 };
+    }
+    let slots = JSON.parse(localStorage.getItem(K_SLOTS) || 'null') || [blankSlot(), blankSlot(), blankSlot()];
+    let curSlot = 0;
+
+    function saveAll() {
+      localStorage.setItem(K_ITEMS, JSON.stringify(items));
+      localStorage.setItem(K_INVS, JSON.stringify(invs));
+      localStorage.setItem(K_SLOTS, JSON.stringify(slots));
+    }
+
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (id === 'salePage') document.getElementById('tSale').classList.add('active');
+      if (id === 'setPage') { document.getElementById('tSet').classList.add('active'); drawMaster(); }
+      if (id === 'khataPage') { document.getElementById('tKhata').classList.add('active'); drawKhata(); }
+      if (id === 'profitPage') { document.getElementById('tProfit').classList.add('active'); drawProfit(); }
+    }
+
+    // Buttons 1, 2, 3: 1 toggles wide/full view + switches to slot 1, 2 & 3 switch to slots 2 & 3
+    function pressNumBtn(n) {
+      if (n === 1) {
+        document.body.classList.toggle('wide-mode');
+        curSlot = 0;
+      } else {
+        document.body.classList.remove('wide-mode');
+        curSlot = n - 1;
+      }
+      document.querySelectorAll('.num-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('b' + n).classList.add('active');
+      loadSlot();
+    }
+
+    function loadSlot() {
+      const s = slots[curSlot];
+      document.getElementById('slotLabel').innerText = 'Bill Slot ' + (curSlot + 1);
+      if (s.viewIdx >= 0 && invs[s.viewIdx]) {
+        const iv = invs[s.viewIdx];
+        document.getElementById('invNo').value = iv.invNo;
+        document.getElementById('custName').value = iv.cust;
+        document.getElementById('custPhone').value = iv.phone || '';
+        document.getElementById('payMode').value = iv.mode;
+        document.getElementById('invDate').value = iv.date;
+        document.getElementById('storeName').value = iv.store || 'Main';
+        document.getElementById('discPct').value = iv.dPct || 0;
+        document.getElementById('discRs').value = iv.dRs || 0;
+        document.getElementById('cashRecv').value = iv.paid || 0;
+      } else {
+        s.viewIdx = -1;
+        document.getElementById('invNo').value = 1001 + invs.length + curSlot;
+        document.getElementById('custName').value = s.cust;
+        document.getElementById('custPhone').value = s.phone;
+        document.getElementById('payMode').value = s.mode;
+        document.getElementById('invDate').value = s.date;
+        document.getElementById('storeName').value = s.store;
+        document.getElementById('discPct').value = s.dPct;
+        document.getElementById('discRs').value = s.dRs;
+        document.getElementById('cashRecv').value = s.recv;
+      }
+      drawGrid();
+    }
+
+    function saveSlotMeta() {
+      const s = slots[curSlot];
+      if (s.viewIdx >= 0) return;
+      s.cust = document.getElementById('custName').value;
+      s.phone = document.getElementById('custPhone').value;
+      s.mode = document.getElementById('payMode').value;
+      s.date = document.getElementById('invDate').value;
+      s.store = document.getElementById('storeName').value;
+      saveAll();
+    }
+
+    function moveInv(d) {
+      if (!invs.length) return alert('Koi saved bill nahi hai.');
+      const s = slots[curSlot];
+      if (d === -1) s.viewIdx = s.viewIdx < 0 ? 0 : Math.min(invs.length - 1, s.viewIdx + 1);
+      else s.viewIdx = s.viewIdx <= 0 ? -1 : s.viewIdx - 1;
+      loadSlot();
+    }
+
+    function drawSearch() {
+      const q = document.getElementById('sInput').value.trim().toLowerCase();
+      const list = items.filter(i => !q || i.name.toLowerCase().includes(q) || i.barcode.toLowerCase().includes(q));
+      document.getElementById('sBody').innerHTML = list.map(i => `
+        <tr onclick="addLine('${i.barcode}')">
+          <td><strong>${i.barcode}</strong></td>
+          <td><strong>${i.name}</strong></td>
+          <td class="r">${i.stk} ${i.u1} (${(i.stk * i.fact).toFixed(0)} ${i.u2})</td>
+          <td class="r">${Number(i.pur).toFixed(2)}</td>
+          <td class="r" style="color:#1d4ed8;">${Number(i.avg).toFixed(2)}</td>
+          <td class="r" style="color:#15803d;">${Number(i.sell).toFixed(2)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function clearSearch() {
+      document.getElementById('sInput').value = '';
+      drawSearch();
+    }
+
+    function addLine(bar) {
+      const s = slots[curSlot];
+      if (s.viewIdx >= 0) { s.viewIdx = -1; loadSlot(); }
+      const p = items.find(x => x.barcode === bar);
+      if (!p) return;
+      s.lines.push({
+        bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact,
+        stk: p.stk, avg: p.avg, q1: 1, q2: p.fact, sell: p.sell, disc: 0, tot: p.sell
       });
+      saveAll();
+      drawGrid();
     }
 
-    function safeRead(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
-      }
-    }
+    function editLine(idx, f, val) {
+      const s = slots[curSlot];
+      if (s.viewIdx >= 0) return;
+      const v = parseFloat(val);
+      if (isNaN(v) || v < 0) return;
+      const l = s.lines[idx];
+      if (!l) return;
 
-    function safeWrite(key, val) {
-      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
-    }
-
-    const STORAGE_ITEMS = 'qadri_v7_items';
-    const STORAGE_INVOICES = 'qadri_v7_invoices';
-    const STORAGE_SLOTS = 'qadri_v7_slots';
-
-    let items = safeRead(STORAGE_ITEMS, [
-      { barcode: '101', name: 'Cheeni / Sugar', mainUnit: 'KG', subUnit: 'GRAM', factor: 1000, stock: 50, purchasePrice: 135, avgPurchase: 135, salePrice: 150 },
-      { barcode: '102', name: 'Biscuit Dabba', mainUnit: 'DABBA', subUnit: 'PIECE', factor: 10, stock: 15, purchasePrice: 400, avgPurchase: 400, salePrice: 480 }
-    ]);
-
-    let invoices = safeRead(STORAGE_INVOICES, []);
-
-    function createEmptySlot() {
-      return {
-        customer: '1 * COUNTER SALE',
-        phone: '',
-        payMode: 'Cash',
-        date: new Date().toISOString().slice(0, 10),
-        store: 'Main Store',
-        lines: [],
-        discPct: 0,
-        discRs: 0,
-        cashRecv: 0,
-        viewingInvIndex: -1
-      };
-    }
-
-    let saleSlots = safeRead(STORAGE_SLOTS, null);
-    if (!Array.isArray(saleSlots) || saleSlots.length !== 5) {
-      saleSlots = [createEmptySlot(), createEmptySlot(), createEmptySlot(), createEmptySlot(), createEmptySlot()];
-    }
-
-    let activeSlot = 0;
-
-    function persistSlots() {
-      safeWrite(STORAGE_SLOTS, saleSlots);
-      updateTabBadges();
-    }
-
-    function updateTabBadges() {
-      for (let i = 0; i < 5; i++) {
-        const btn = document.getElementById('tab-sale-' + i);
-        if (!btn) continue;
-        const count = (saleSlots[i] && saleSlots[i].lines) ? saleSlots[i].lines.length : 0;
-        btn.innerText = count > 0 ? `Sale Invoice 0${i + 1} (${count})` : `Sale Invoice 0${i + 1}`;
-        if (count > 0) btn.classList.add('has-items');
-        else btn.classList.remove('has-items');
-      }
-    }
-
-    function openSaleSlot(slotIndex) {
-      activeSlot = slotIndex;
-      document.querySelectorAll('.doc-tab').forEach(b => b.classList.remove('active'));
-      const activeBtn = document.getElementById('tab-sale-' + slotIndex);
-      if (activeBtn) activeBtn.classList.add('active');
-
-      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
-      document.getElementById('saleSection').classList.add('active');
-
-      loadSlotIntoUI();
-    }
-
-    function openAdminTab(tabId) {
-      document.querySelectorAll('.doc-tab').forEach(b => b.classList.remove('active'));
-      const btn = document.getElementById('tab-' + tabId);
-      if (btn) btn.classList.add('active');
-
-      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-
-      if (tabId === 'itemsTab') renderMasterItems();
-      if (tabId === 'khataTab') renderKhataAndCustomers();
-      if (tabId === 'profitTab') renderProfitDashboard();
-    }
-
-    function loadSlotIntoUI() {
-      const slot = saleSlots[activeSlot];
-      document.getElementById('statusInvoices').innerText = 'Saved Invoices: ' + invoices.length;
-
-      if (slot.viewingInvIndex >= 0 && invoices[slot.viewingInvIndex]) {
-        const saved = invoices[slot.viewingInvIndex];
-        document.getElementById('invNo').value = saved.invNo;
-        document.getElementById('custName').value = saved.customer;
-        document.getElementById('custPhone').value = saved.phone || '';
-        document.getElementById('payMode').value = saved.mode;
-        document.getElementById('invDate').value = saved.date;
-        document.getElementById('storeName').value = saved.store || 'Main Store';
-        document.getElementById('discPct').value = saved.discPct || 0;
-        document.getElementById('discRs').value = saved.discRs || 0;
-        document.getElementById('cashReceive').value = saved.paidAmt || 0;
-        document.getElementById('modeIndicator').innerText = `Saved Invoice #${saved.invNo}`;
-      } else {
-        slot.viewingInvIndex = -1;
-        document.getElementById('invNo').value = 72419 + invoices.length + activeSlot;
-        document.getElementById('custName').value = slot.customer;
-        document.getElementById('custPhone').value = slot.phone;
-        document.getElementById('payMode').value = slot.payMode;
-        document.getElementById('invDate').value = slot.date;
-        document.getElementById('storeName').value = slot.store;
-        document.getElementById('discPct').value = slot.discPct;
-        document.getElementById('discRs').value = slot.discRs;
-        document.getElementById('cashReceive').value = slot.cashRecv;
-        document.getElementById('modeIndicator').innerText = `Active Tab: Sale Invoice 0${activeSlot + 1}`;
-      }
-
-      updateTabBadges();
-      renderInvoiceGrid();
-    }
-
-    function syncCurrentSlotMeta() {
-      const slot = saleSlots[activeSlot];
-      if (slot.viewingInvIndex >= 0) return;
-      slot.customer = document.getElementById('custName').value;
-      slot.phone = document.getElementById('custPhone').value;
-      slot.payMode = document.getElementById('payMode').value;
-      slot.date = document.getElementById('invDate').value;
-      slot.store = document.getElementById('storeName').value;
-      persistSlots();
-    }
-
-    function navigateSavedInvoice(dir) {
-      if (invoices.length === 0) return alert('Abhi koi saved invoice nahi hai.');
-      const slot = saleSlots[activeSlot];
-      if (dir === -1) {
-        if (slot.viewingInvIndex === -1) slot.viewingInvIndex = 0;
-        else if (slot.viewingInvIndex < invoices.length - 1) slot.viewingInvIndex += 1;
-        else return alert('Yeh sab se pehla saved invoice hai.');
-      } else {
-        if (slot.viewingInvIndex > 0) slot.viewingInvIndex -= 1;
-        else if (slot.viewingInvIndex === 0) slot.viewingInvIndex = -1;
-      }
-      loadSlotIntoUI();
-    }
-
-    // Search opens on click/tap
-    function toggleOrOpenSearch(forceOpen) {
-      const panel = document.getElementById('searchResultsPanel');
-      if (forceOpen) {
-        panel.classList.add('open');
-      } else {
-        panel.classList.toggle('open');
-      }
-      renderSearchTable();
-    }
-
-    function closeSearchBox() {
-      document.getElementById('searchResultsPanel').classList.remove('open');
-    }
-
-    function renderSearchTable() {
-      const q = (document.getElementById('itemSearchBox').value || '').trim().toLowerCase();
-      const tbody = document.getElementById('searchResultsBody');
-
-      const matches = items.filter(i =>
-        !q || String(i.name).toLowerCase().includes(q) || String(i.barcode).toLowerCase().includes(q)
-      );
-
-      if (matches.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:8px; color:#666;">Koi item nahi mila.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = matches.map(m => {
-        const subStock = (Number(m.stock || 0) * Number(m.factor || 1)).toFixed(0);
-        return `
-          <tr onclick="addProductToActiveSlot('${m.barcode}')">
-            <td><strong>${m.barcode}</strong></td>
-            <td><strong>${m.name}</strong></td>
-            <td class="num">${m.stock} ${m.mainUnit} (${subStock} ${m.subUnit})</td>
-            <td class="num">${Number(m.purchasePrice || 0).toFixed(2)}</td>
-            <td class="num" style="color:#1d4ed8;">${Number(m.avgPurchase || 0).toFixed(2)}</td>
-            <td class="num" style="color:#15803d;">${Number(m.salePrice || 0).toFixed(2)}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function addProductToActiveSlot(barcode) {
-      const slot = saleSlots[activeSlot];
-      if (slot.viewingInvIndex >= 0) {
-        slot.viewingInvIndex = -1;
-        loadSlotIntoUI();
-      }
-      const prod = items.find(i => String(i.barcode) === String(barcode));
-      if (!prod) return;
-
-      slot.lines.push({
-        barcode: prod.barcode,
-        name: prod.name,
-        mainUnit: prod.mainUnit,
-        subUnit: prod.subUnit,
-        factor: prod.factor,
-        stockMain: prod.stock,
-        avgPurchase: prod.avgPurchase,
-        mainQty: 1,
-        subQty: prod.factor,
-        sellPrice: prod.salePrice,
-        disc: 0,
-        totalPrice: prod.salePrice
-      });
-
-      document.getElementById('itemSearchBox').value = '';
-      closeSearchBox();
-      persistSlots();
-      renderInvoiceGrid();
-    }
-
-    function handleGridEdit(idx, field, rawVal) {
-      const slot = saleSlots[activeSlot];
-      if (slot.viewingInvIndex >= 0) return;
-      const val = parseFloat(rawVal);
-      if (isNaN(val) || val < 0) return;
-
-      const line = slot.lines[idx];
-      if (!line) return;
-
-      if (field === 'mainQty') {
-        line.mainQty = val;
-        line.subQty = parseFloat((val * line.factor).toFixed(2));
-        line.totalPrice = parseFloat(Math.max(0, (line.mainQty * line.sellPrice) - line.disc).toFixed(2));
-      } else if (field === 'subQty') {
-        line.subQty = val;
-        line.mainQty = line.factor > 0 ? parseFloat((val / line.factor).toFixed(4)) : val;
-        line.totalPrice = parseFloat(Math.max(0, (line.mainQty * line.sellPrice) - line.disc).toFixed(2));
-      } else if (field === 'sellPrice') {
-        line.sellPrice = val;
-        line.totalPrice = parseFloat(Math.max(0, (line.mainQty * line.sellPrice) - line.disc).toFixed(2));
-      } else if (field === 'disc') {
-        line.disc = val;
-        line.totalPrice = parseFloat(Math.max(0, (line.mainQty * line.sellPrice) - line.disc).toFixed(2));
-      } else if (field === 'totalPrice') {
-        line.totalPrice = val;
-        const grossNeeded = val + line.disc;
-        if (line.sellPrice > 0) {
-          line.mainQty = parseFloat((grossNeeded / line.sellPrice).toFixed(4));
-          line.subQty = parseFloat((line.mainQty * line.factor).toFixed(2));
+      if (f === 'q1') {
+        l.q1 = v;
+        l.q2 = parseFloat((v * l.fact).toFixed(2));
+        l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - l.disc).toFixed(2));
+      } else if (f === 'q2') {
+        l.q2 = v;
+        l.q1 = l.fact > 0 ? parseFloat((v / l.fact).toFixed(4)) : v;
+        l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - l.disc).toFixed(2));
+      } else if (f === 'sell') {
+        l.sell = v;
+        l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - l.disc).toFixed(2));
+      } else if (f === 'disc') {
+        l.disc = v;
+        l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - l.disc).toFixed(2));
+      } else if (f === 'tot') {
+        l.tot = v;
+        const need = v + l.disc;
+        if (l.sell > 0) {
+          l.q1 = parseFloat((need / l.sell).toFixed(4));
+          l.q2 = parseFloat((l.q1 * l.fact).toFixed(2));
         }
       }
-
-      persistSlots();
-      renderInvoiceGrid();
+      saveAll();
+      drawGrid();
     }
 
-    function deleteGridLine(idx) {
-      const slot = saleSlots[activeSlot];
-      if (slot.viewingInvIndex >= 0) return;
-      slot.lines.splice(idx, 1);
-      persistSlots();
-      renderInvoiceGrid();
+    function delLine(idx) {
+      const s = slots[curSlot];
+      if (s.viewIdx >= 0) return;
+      s.lines.splice(idx, 1);
+      saveAll();
+      drawGrid();
     }
 
-    function clearCurrentLines() {
-      const slot = saleSlots[activeSlot];
-      slot.viewingInvIndex = -1;
-      slot.lines = [];
-      persistSlots();
-      loadSlotIntoUI();
+    function clearLines() {
+      slots[curSlot].lines = [];
+      slots[curSlot].viewIdx = -1;
+      saveAll();
+      loadSlot();
     }
 
-    function renderInvoiceGrid() {
-      const slot = saleSlots[activeSlot];
-      const isSavedView = slot.viewingInvIndex >= 0 && invoices[slot.viewingInvIndex];
-      const lines = isSavedView ? (invoices[slot.viewingInvIndex].lines || []) : slot.lines;
-
-      const tbody = document.getElementById('invoiceGridBody');
-      tbody.innerHTML = '';
-
-      lines.forEach((l, i) => {
-        const subStock = ((l.stockMain || 0) * (l.factor || 1)).toFixed(0);
-        const ro = isSavedView ? 'readonly' : '';
-        tbody.innerHTML += `
-          <tr>
-            <td>${i + 1}</td>
-            <td>${l.barcode}</td>
-            <td><strong>${l.name}</strong></td>
-            <td class="num">${l.stockMain || 0} ${l.mainUnit || ''}<br><small>(${subStock} ${l.subUnit || ''})</small></td>
-            <td class="num"><input class="grid-input" type="number" step="0.001" value="${l.mainQty}" ${ro} onchange="handleGridEdit(${i}, 'mainQty', this.value)" /> <small>${l.mainUnit || ''}</small></td>
-            <td class="num"><input class="grid-input" type="number" step="1" value="${l.subQty}" ${ro} onchange="handleGridEdit(${i}, 'subQty', this.value)" /> <small>${l.subUnit || ''}</small></td>
-            <td class="num"><input class="grid-input" type="number" step="0.01" value="${l.sellPrice}" ${ro} onchange="handleGridEdit(${i}, 'sellPrice', this.value)" /></td>
-            <td class="num"><input class="grid-input" type="number" step="0.01" value="${l.disc}" ${ro} onchange="handleGridEdit(${i}, 'disc', this.value)" /></td>
-            <td class="num"><input class="grid-input" style="background:#fefce8;" type="number" step="0.01" value="${l.totalPrice}" ${ro} onchange="handleGridEdit(${i}, 'totalPrice', this.value)" /></td>
-            <td style="text-align:center;">${isSavedView ? '-' : `<button type="button" style="background:#dc2626;color:#fff;border:none;padding:3px 7px;cursor:pointer;" onclick="deleteGridLine(${i})">X</button>`}</td>
-          </tr>
-        `;
-      });
-
-      recalcTotals(lines);
+    function newBill() {
+      slots[curSlot] = blankSlot();
+      saveAll();
+      loadSlot();
     }
 
-    function syncDiscountAndTotals(source) {
-      const slot = saleSlots[activeSlot];
-      if (slot.viewingInvIndex >= 0) return;
+    function drawGrid() {
+      const s = slots[curSlot];
+      const lines = (s.viewIdx >= 0 && invs[s.viewIdx]) ? invs[s.viewIdx].lines : s.lines;
+      const ro = s.viewIdx >= 0 ? 'readonly' : '';
+      document.getElementById('gridBody').innerHTML = lines.map((l, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${l.bar}</td>
+          <td><strong>${l.name}</strong></td>
+          <td class="r">${l.stk} ${l.u1} (${(l.stk * l.fact).toFixed(0)} ${l.u2})</td>
+          <td class="r"><input class="g-in" type="number" step="0.001" value="${l.q1}" ${ro} onchange="editLine(${i},'q1',this.value)" /> ${l.u1}</td>
+          <td class="r"><input class="g-in" type="number" step="1" value="${l.q2}" ${ro} onchange="editLine(${i},'q2',this.value)" /> ${l.u2}</td>
+          <td class="r"><input class="g-in" type="number" step="0.01" value="${l.sell}" ${ro} onchange="editLine(${i},'sell',this.value)" /></td>
+          <td class="r"><input class="g-in" type="number" step="0.01" value="${l.disc}" ${ro} onchange="editLine(${i},'disc',this.value)" /></td>
+          <td class="r"><input class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" ${ro} onchange="editLine(${i},'tot',this.value)" /></td>
+          <td>${s.viewIdx >= 0 ? '-' : `<button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delLine(${i})">X</button>`}</td>
+        </tr>
+      `).join('');
+      calcFoot(null, lines);
+    }
 
-      let totalAmt = 0;
-      slot.lines.forEach(l => totalAmt += l.totalPrice);
+    function calcFoot(src, customLines) {
+      const s = slots[curSlot];
+      const lines = customLines || ((s.viewIdx >= 0 && invs[s.viewIdx]) ? invs[s.viewIdx].lines : s.lines);
+      const sum = lines.reduce((a, b) => a + Number(b.tot || 0), 0);
 
-      if (source === 'pct') {
-        const pct = parseFloat(document.getElementById('discPct').value) || 0;
-        slot.discPct = pct;
-        slot.discRs = parseFloat(((totalAmt * pct) / 100).toFixed(2));
-        document.getElementById('discRs').value = slot.discRs;
-      } else if (source === 'rs') {
-        slot.discRs = parseFloat(document.getElementById('discRs').value) || 0;
-        slot.discPct = 0;
+      let dPct = parseFloat(document.getElementById('discPct').value) || 0;
+      let dRs = parseFloat(document.getElementById('discRs').value) || 0;
+      if (src === 'pct') {
+        dRs = parseFloat(((sum * dPct) / 100).toFixed(2));
+        document.getElementById('discRs').value = dRs;
+      } else if (src === 'rs') {
+        dPct = 0;
         document.getElementById('discPct').value = 0;
-      } else if (source === 'cash') {
-        slot.cashRecv = parseFloat(document.getElementById('cashReceive').value) || 0;
       }
 
-      persistSlots();
-      recalcTotals(slot.lines);
+      const grand = Math.max(0, sum - dRs);
+      const recv = parseFloat(document.getElementById('cashRecv').value) || 0;
+      const bal = recv - grand;
+
+      if (s.viewIdx < 0) {
+        s.dPct = dPct; s.dRs = dRs; s.recv = recv;
+        saveAll();
+      }
+
+      document.getElementById('totAmt').value = sum.toFixed(2);
+      document.getElementById('grandTot').value = grand.toFixed(2);
+      document.getElementById('balTxt').value = bal.toFixed(2);
+      document.getElementById('ledNet').innerText = grand.toFixed(2);
+      document.getElementById('ledBal').innerText = bal.toFixed(2);
     }
 
-    function recalcTotals(lines) {
-      let totalAmt = 0;
-      (lines || []).forEach(l => { totalAmt += l.totalPrice; });
+    function saveBill() {
+      const s = slots[curSlot];
+      if (s.viewIdx >= 0) return alert('New Bill dabayein.');
+      if (!s.lines.length) return alert('Item add karein.');
 
-      const discRs = parseFloat(document.getElementById('discRs').value) || 0;
-      const grandTotal = Math.max(0, totalAmt - discRs);
-      const cashRecv = parseFloat(document.getElementById('cashReceive').value) || 0;
-      const balance = cashRecv - grandTotal;
-
-      document.getElementById('totAmount').value = totalAmt.toFixed(2);
-      document.getElementById('grandTotal').value = grandTotal.toFixed(2);
-      document.getElementById('balanceAmt').value = balance.toFixed(2);
-
-      document.getElementById('ledGrand').innerText = grandTotal.toFixed(2);
-      document.getElementById('ledRecv').innerText = cashRecv.toFixed(2);
-      document.getElementById('ledBal').innerText = balance.toFixed(2);
-    }
-
-    function saveCurrentInvoice() {
-      const slot = saleSlots[activeSlot];
-      if (slot.viewingInvIndex >= 0) return alert('Naya bill banane ke liye New Bill dabayein.');
-      if (slot.lines.length === 0) return alert('Pehle bill mein kam az kam 1 item add karein!');
-
-      const invNo = document.getElementById('invNo').value;
-      const date = document.getElementById('invDate').value || new Date().toISOString().slice(0, 10);
-      const customer = (document.getElementById('custName').value || '').trim() || '1 * COUNTER SALE';
-      const phone = (document.getElementById('custPhone').value || '').trim();
+      const cust = document.getElementById('custName').value.trim() || '1 * COUNTER SALE';
       const mode = document.getElementById('payMode').value;
-      const store = document.getElementById('storeName').value;
-      const discPct = parseFloat(document.getElementById('discPct').value) || 0;
-      const discRs = parseFloat(document.getElementById('discRs').value) || 0;
-      const grandTotal = parseFloat(document.getElementById('grandTotal').value) || 0;
-      const cashRecv = parseFloat(document.getElementById('cashReceive').value) || 0;
+      if (mode === 'Udhaar' && cust === '1 * COUNTER SALE') return alert('Customer ka naam likhein.');
 
-      if (mode === 'Udhaar' && customer === '1 * COUNTER SALE') {
-        return alert('Customer Khata ke liye Customer ka naam likhna zaroori hai!');
-      }
+      const grand = parseFloat(document.getElementById('grandTot').value) || 0;
+      const recv = parseFloat(document.getElementById('cashRecv').value) || 0;
+      let cost = 0;
 
-      let totalCost = 0;
-      slot.lines.forEach(line => {
-        totalCost += line.mainQty * line.avgPurchase;
-        const prod = items.find(p => String(p.barcode) === String(line.barcode));
-        if (prod) {
-          prod.stock = Math.max(0, parseFloat((prod.stock - line.mainQty).toFixed(4)));
-        }
+      s.lines.forEach(l => {
+        cost += l.q1 * l.avg;
+        const p = items.find(x => x.barcode === l.bar);
+        if (p) p.stk = Math.max(0, parseFloat((p.stk - l.q1).toFixed(4)));
       });
 
-      const profit = grandTotal - totalCost;
-      const paidAmt = mode === 'Cash' ? grandTotal : Math.min(grandTotal, cashRecv);
-      const udhaarAmt = mode === 'Udhaar' ? Math.max(0, grandTotal - paidAmt) : 0;
+      const paid = mode === 'Cash' ? grand : Math.min(grand, recv);
+      const udhaar = mode === 'Udhaar' ? Math.max(0, grand - paid) : 0;
 
-      invoices.unshift({
-        invNo, date, year: date.slice(0, 4), customer, phone, mode, store,
-        discPct, discRs, lines: JSON.parse(JSON.stringify(slot.lines)),
-        grandTotal, totalCost, profit, paidAmt, udhaarAmt
+      invs.unshift({
+        invNo: document.getElementById('invNo').value,
+        date: document.getElementById('invDate').value,
+        cust, phone: document.getElementById('custPhone').value,
+        mode, store: document.getElementById('storeName').value,
+        dPct: s.dPct, dRs: s.dRs,
+        lines: JSON.parse(JSON.stringify(s.lines)),
+        grand, cost, profit: grand - cost, paid, udhaar
       });
 
-      safeWrite(STORAGE_ITEMS, items);
-      safeWrite(STORAGE_INVOICES, invoices);
-
-      alert(`Invoice #${invNo} Save Ho Gaya! Profit: Rs ${profit.toFixed(2)}`);
-
-      saleSlots[activeSlot] = createEmptySlot();
-      persistSlots();
-      loadSlotIntoUI();
-      renderSearchTable();
-      renderMasterItems();
-      renderKhataAndCustomers();
-      renderProfitDashboard();
+      slots[curSlot] = blankSlot();
+      saveAll();
+      loadSlot();
+      drawSearch();
+      alert('Bill Save Ho Gaya!');
     }
 
-    function newBlankInSlot() {
-      saleSlots[activeSlot] = createEmptySlot();
-      persistSlots();
-      loadSlotIntoUI();
+    // Setting Tab Functions
+    function setRatio() {
+      const u1 = document.getElementById('mUnit1').value;
+      const u2 = document.getElementById('mUnit2');
+      const f = document.getElementById('mFact');
+      if (u1 === 'KG' || u1 === 'LTR') { u2.value = u1 === 'KG' ? 'GRAM' : 'ML'; f.value = 1000; }
+      else { u2.value = 'PIECE'; f.value = 10; }
     }
 
-    function autoSetFactor() {
-      const mu = document.getElementById('pMainUnit').value;
-      const su = document.getElementById('pSubUnit');
-      const fac = document.getElementById('pFactor');
-      if (mu === 'KG') { su.value = 'GRAM'; fac.value = 1000; }
-      else if (mu === 'LTR') { su.value = 'ML'; fac.value = 1000; }
-      else { su.value = 'PIECE'; fac.value = 10; }
-    }
+    function saveItem() {
+      const barcode = document.getElementById('mBar').value.trim();
+      const name = document.getElementById('mName').value.trim();
+      const u1 = document.getElementById('mUnit1').value;
+      const u2 = document.getElementById('mUnit2').value;
+      const fact = parseFloat(document.getElementById('mFact').value) || 1;
+      const pur = parseFloat(document.getElementById('mPur').value);
+      const sell = parseFloat(document.getElementById('mSell').value);
+      const stk = parseFloat(document.getElementById('mStk').value);
 
-    function saveItemDoubleUnit() {
-      const barcode = (document.getElementById('pBarcode').value || '').trim();
-      const name = (document.getElementById('pName').value || '').trim();
-      const mainUnit = document.getElementById('pMainUnit').value;
-      const subUnit = document.getElementById('pSubUnit').value;
-      const factor = parseFloat(document.getElementById('pFactor').value) || 1;
-      const purchase = parseFloat(document.getElementById('pPurchase').value);
-      const sale = parseFloat(document.getElementById('pSale').value);
-      const stockQty = parseFloat(document.getElementById('pStock').value);
-
-      if (!barcode || !name || isNaN(purchase) || isNaN(sale) || isNaN(stockQty) || stockQty <= 0) {
-        return alert('Barcode, Name, Purchase Price, Sell Price aur Stock sahi darj karein!');
-      }
-
-      const existing = items.find(i => String(i.barcode) === barcode);
-      if (existing) {
-        const oldVal = existing.stock * existing.avgPurchase;
-        const newVal = stockQty * purchase;
-        const newStock = existing.stock + stockQty;
-        existing.avgPurchase = newStock > 0 ? (oldVal + newVal) / newStock : purchase;
-        existing.purchasePrice = purchase;
-        existing.salePrice = sale;
-        existing.mainUnit = mainUnit;
-        existing.subUnit = subUnit;
-        existing.factor = factor;
-        existing.name = name;
-        existing.stock = parseFloat(newStock.toFixed(4));
+      if (!barcode || !name || isNaN(pur) || isNaN(sell) || isNaN(stk)) return alert('Sari fields bharein.');
+      const ex = items.find(i => i.barcode === barcode);
+      if (ex) {
+        const totVal = (ex.stk * ex.avg) + (stk * pur);
+        const totStk = ex.stk + stk;
+        ex.avg = totStk > 0 ? totVal / totStk : pur;
+        ex.pur = pur; ex.sell = sell; ex.u1 = u1; ex.u2 = u2; ex.fact = fact; ex.name = name;
+        ex.stk = parseFloat(totStk.toFixed(4));
       } else {
-        items.push({
-          barcode, name, mainUnit, subUnit, factor,
-          stock: stockQty, purchasePrice: purchase, avgPurchase: purchase, salePrice: sale
-        });
+        items.push({ barcode, name, u1, u2, fact, stk, pur, avg: pur, sell });
       }
-
-      safeWrite(STORAGE_ITEMS, items);
-      document.getElementById('pBarcode').value = '';
-      document.getElementById('pName').value = '';
-      document.getElementById('pPurchase').value = '';
-      document.getElementById('pSale').value = '';
-      document.getElementById('pStock').value = '';
-      renderMasterItems();
-      renderSearchTable();
+      saveAll();
+      drawMaster();
+      drawSearch();
       alert('Item Save Ho Gaya!');
     }
 
-    function deleteMasterItem(barcode) {
-      if (!confirm('Is item ko delete karein?')) return;
-      items = items.filter(i => String(i.barcode) !== String(barcode));
-      safeWrite(STORAGE_ITEMS, items);
-      renderMasterItems();
-      renderSearchTable();
+    function editMasterRow(bar) {
+      const it = items.find(i => i.barcode === bar);
+      if (!it) return;
+      document.getElementById('mBar').value = it.barcode;
+      document.getElementById('mName').value = it.name;
+      document.getElementById('mUnit1').value = it.u1;
+      document.getElementById('mUnit2').value = it.u2;
+      document.getElementById('mFact').value = it.fact;
+      document.getElementById('mPur').value = it.pur;
+      document.getElementById('mSell').value = it.sell;
+      document.getElementById('mStk').value = it.stk;
     }
 
-    function renderMasterItems() {
-      const tbody = document.getElementById('masterItemsBody');
-      if (!tbody) return;
-      tbody.innerHTML = items.map(i => `
+    function delMasterRow(bar) {
+      if (!confirm('Delete karein?')) return;
+      items = items.filter(i => i.barcode !== bar);
+      saveAll();
+      drawMaster();
+      drawSearch();
+    }
+
+    function drawMaster() {
+      document.getElementById('mBody').innerHTML = items.map(i => `
         <tr>
           <td>${i.barcode}</td>
           <td><strong>${i.name}</strong></td>
-          <td>${i.mainUnit} / ${i.subUnit}</td>
-          <td class="num">1 ${i.mainUnit} = ${i.factor} ${i.subUnit}</td>
-          <td class="num">${i.stock} ${i.mainUnit} (${(i.stock * i.factor).toFixed(0)} ${i.subUnit})</td>
-          <td class="num">${Number(i.purchasePrice || 0).toFixed(2)}</td>
-          <td class="num" style="color:#1d4ed8;">${Number(i.avgPurchase || 0).toFixed(2)}</td>
-          <td class="num" style="color:#15803d;">${Number(i.salePrice || 0).toFixed(2)}</td>
-          <td style="text-align:center;"><button type="button" style="background:#dc2626;color:#fff;border:none;padding:3px 8px;cursor:pointer;" onclick="deleteMasterItem('${i.barcode}')">Delete</button></td>
+          <td>${i.u1} / ${i.u2}</td>
+          <td class="r">${i.fact}</td>
+          <td class="r">${i.stk} ${i.u1}</td>
+          <td class="r">${Number(i.pur).toFixed(2)}</td>
+          <td class="r">${Number(i.avg).toFixed(2)}</td>
+          <td class="r">${Number(i.sell).toFixed(2)}</td>
+          <td>
+            <button type="button" class="mini-btn" onclick="editMasterRow('${i.barcode}')">Edit</button>
+            <button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delMasterRow('${i.barcode}')">X</button>
+          </td>
         </tr>
       `).join('');
     }
 
-    function renderKhataAndCustomers() {
-      const custMap = {};
-      invoices.forEach(inv => {
-        if (inv.customer === '1 * COUNTER SALE') return;
-        if (!custMap[inv.customer]) {
-          custMap[inv.customer] = { name: inv.customer, phone: inv.phone || '-', totalBill: 0, totalPaid: 0, balance: 0 };
-        }
-        custMap[inv.customer].totalBill += inv.grandTotal;
-        custMap[inv.customer].totalPaid += inv.paidAmt;
-        custMap[inv.customer].balance += inv.udhaarAmt;
-        if (inv.phone) custMap[inv.customer].phone = inv.phone;
+    function drawKhata() {
+      const map = {};
+      invs.forEach(iv => {
+        if (iv.cust === '1 * COUNTER SALE') return;
+        if (!map[iv.cust]) map[iv.cust] = { cust: iv.cust, phone: iv.phone || '-', bill: 0, paid: 0, bal: 0 };
+        map[iv.cust].bill += iv.grand;
+        map[iv.cust].paid += iv.paid;
+        map[iv.cust].bal += iv.udhaar;
       });
-
-      const dl = document.getElementById('customerDatalist');
-      if (dl) dl.innerHTML = Object.keys(custMap).map(c => `<option value="${c}"></option>`).join('');
-
-      const tbody = document.getElementById('khataSummaryBody');
-      if (!tbody) return;
-      tbody.innerHTML = Object.values(custMap).map((c, idx) => `
+      document.getElementById('custList').innerHTML = Object.keys(map).map(c => `<option value="${c}"></option>`).join('');
+      document.getElementById('kBody').innerHTML = Object.values(map).map((c, i) => `
         <tr>
-          <td><strong>${c.name}</strong></td>
+          <td><strong>${c.cust}</strong></td>
           <td>${c.phone}</td>
-          <td class="num">${c.totalBill.toFixed(2)}</td>
-          <td class="num">${c.totalPaid.toFixed(2)}</td>
-          <td class="num" style="color:${c.balance > 0 ? '#c81e1e' : '#15803d'};">${c.balance.toFixed(2)}</td>
-          <td class="num"><input id="wasoolInput_${idx}" type="number" step="0.01" placeholder="Amount" style="width:110px; text-align:right; padding:2px 5px;" /></td>
-          <td style="text-align:center;"><button type="button" style="background:#15803d;color:#fff;border:none;padding:3px 9px;cursor:pointer;" onclick="collectCustomerKhata('${c.name.replace(/'/g, "\\'")}', ${idx})">Wasool Karein</button></td>
+          <td class="r">${c.bill.toFixed(2)}</td>
+          <td class="r">${c.paid.toFixed(2)}</td>
+          <td class="r" style="color:#c81e1e;">${c.bal.toFixed(2)}</td>
+          <td class="r"><input id="w_${i}" type="number" step="0.01" style="width:85px;" /></td>
+          <td><button type="button" class="mini-btn" style="background:#15803d;" onclick="payKhata('${c.cust.replace(/'/g,"\\'")}',${i})">Wasool</button></td>
         </tr>
       `).join('');
     }
 
-    function collectCustomerKhata(customerName, idx) {
-      const amt = parseFloat(document.getElementById('wasoolInput_' + idx).value);
-      if (isNaN(amt) || amt <= 0) return alert('Wasool ki raqam darj karein!');
-
-      let rem = amt;
-      for (let i = invoices.length - 1; i >= 0; i--) {
-        if (invoices[i].customer === customerName && invoices[i].udhaarAmt > 0 && rem > 0) {
-          const payHere = Math.min(invoices[i].udhaarAmt, rem);
-          invoices[i].udhaarAmt -= payHere;
-          invoices[i].paidAmt += payHere;
-          rem -= payHere;
+    function payKhata(cust, i) {
+      let amt = parseFloat(document.getElementById('w_' + i).value);
+      if (isNaN(amt) || amt <= 0) return alert('Amount likhein.');
+      for (let k = invs.length - 1; k >= 0 && amt > 0; k--) {
+        if (invs[k].cust === cust && invs[k].udhaar > 0) {
+          const take = Math.min(invs[k].udhaar, amt);
+          invs[k].udhaar -= take; invs[k].paid += take; amt -= take;
         }
       }
-
-      safeWrite(STORAGE_INVOICES, invoices);
-      alert(`Rs ${amt.toFixed(2)} wasool ho gaya!`);
-      renderKhataAndCustomers();
+      saveAll();
+      drawKhata();
+      alert('Wasool ho gaya.');
     }
 
-    function resetDateFilter() {
-      document.getElementById('fromDate').value = '';
-      document.getElementById('toDate').value = '';
-      renderProfitDashboard();
-    }
-
-    function renderProfitDashboard() {
-      const fromD = document.getElementById('fromDate').value;
-      const toD = document.getElementById('toDate').value;
-      const yr = String(document.getElementById('yearFilter').value || new Date().getFullYear());
-      document.getElementById('pYearLabel').innerText = yr;
-
-      let fSales = 0, fCost = 0, fProfit = 0, yearlyProfit = 0;
-      const invBody = document.getElementById('invoiceWiseBody');
-      const dailyBody = document.getElementById('dailyWiseBody');
-      invBody.innerHTML = '';
-      dailyBody.innerHTML = '';
-
-      const dailyMap = {};
-
-      invoices.forEach(inv => {
-        if (inv.year === yr) yearlyProfit += inv.profit;
-        const inRange = (!fromD || inv.date >= fromD) && (!toD || inv.date <= toD);
-        if (inRange) {
-          fSales += inv.grandTotal;
-          fCost += inv.totalCost;
-          fProfit += inv.profit;
-
-          invBody.innerHTML += `
-            <tr>
-              <td>${inv.invNo}</td>
-              <td>${inv.date}</td>
-              <td>${inv.customer}</td>
-              <td>${inv.mode}</td>
-              <td class="num">${inv.grandTotal.toFixed(2)}</td>
-              <td class="num">${inv.totalCost.toFixed(2)}</td>
-              <td class="num" style="color:${inv.profit >= 0 ? '#15803d' : '#c81e1e'};">${inv.profit.toFixed(2)}</td>
-            </tr>
-          `;
-
-          if (!dailyMap[inv.date]) dailyMap[inv.date] = { bills: 0, sale: 0, cost: 0, profit: 0 };
-          dailyMap[inv.date].bills += 1;
-          dailyMap[inv.date].sale += inv.grandTotal;
-          dailyMap[inv.date].cost += inv.totalCost;
-          dailyMap[inv.date].profit += inv.profit;
-        }
-      });
-
-      document.getElementById('pSales').innerText = fSales.toFixed(2);
-      document.getElementById('pCost').innerText = fCost.toFixed(2);
-      document.getElementById('pProfit').innerText = fProfit.toFixed(2);
-      document.getElementById('pYearlyProfit').innerText = yearlyProfit.toFixed(2);
-
-      dailyBody.innerHTML = Object.keys(dailyMap).sort().reverse().map(d => {
-        const r = dailyMap[d];
-        return `
-          <tr>
-            <td><strong>${d}</strong></td>
-            <td class="num">${r.bills}</td>
-            <td class="num">${r.sale.toFixed(2)}</td>
-            <td class="num">${r.cost.toFixed(2)}</td>
-            <td class="num" style="color:${r.profit >= 0 ? '#15803d' : '#c81e1e'};">${r.profit.toFixed(2)}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function printReceipt() {
-      const slot = saleSlots[activeSlot];
-      const lines = (slot.viewingInvIndex >= 0 && invoices[slot.viewingInvIndex])
-        ? invoices[slot.viewingInvIndex].lines
-        : slot.lines;
-
-      if (!lines || lines.length === 0) return alert('Print ke liye bill mein items add karein.');
-      const invNo = document.getElementById('invNo').value;
-      const date = document.getElementById('invDate').value;
-      const customer = document.getElementById('custName').value;
-      const grandTotal = document.getElementById('grandTotal').value;
-      const cashRecv = document.getElementById('cashReceive').value;
-      const bal = document.getElementById('balanceAmt').value;
-
-      const rows = lines.map(l => `
+    function drawProfit() {
+      const df = document.getElementById('pDate').value;
+      let sSum = 0, cSum = 0, pSum = 0;
+      const rows = invs.filter(iv => !df || iv.date === df);
+      rows.forEach(iv => { sSum += iv.grand; cSum += iv.cost; pSum += iv.profit; });
+      document.getElementById('pSale').innerText = sSum.toFixed(2);
+      document.getElementById('pCost').innerText = cSum.toFixed(2);
+      document.getElementById('pProf').innerText = pSum.toFixed(2);
+      document.getElementById('pBody').innerHTML = rows.map(iv => `
         <tr>
-          <td>${l.name}</td>
-          <td style="text-align:right;">${l.mainQty} ${l.mainUnit}</td>
-          <td style="text-align:right;">${l.sellPrice}</td>
-          <td style="text-align:right;">${l.totalPrice.toFixed(0)}</td>
+          <td>${iv.invNo}</td><td>${iv.date}</td><td>${iv.cust}</td><td>${iv.mode}</td>
+          <td class="r">${iv.grand.toFixed(2)}</td><td class="r">${iv.cost.toFixed(2)}</td>
+          <td class="r" style="color:#15803d;">${iv.profit.toFixed(2)}</td>
         </tr>
       `).join('');
-
-      const pa = document.getElementById('printArea');
-      pa.style.display = 'block';
-      pa.innerHTML = `
-        <h3 style="text-align:center;">QADRI SUPER MART</h3>
-        <div style="font-size:11px;">Inv #: ${invNo} | Date: ${date}</div>
-        <div style="font-size:11px;">Customer: ${customer}</div>
-        <hr/>
-        <table style="width:100%;font-size:11px;">
-          <tr><th style="text-align:left;">Item</th><th>Qty</th><th>Rate</th><th>Total</th></tr>
-          ${rows}
-        </table>
-        <hr/>
-        <div style="text-align:right;"><strong>Grand Total: Rs ${grandTotal}</strong></div>
-        <div style="text-align:right;">Cash Recv: Rs ${cashRecv}</div>
-        <div style="text-align:right;">Balance: Rs ${bal}</div>
-      `;
-      window.print();
-      pa.style.display = 'none';
     }
 
-    function init() {
-      try {
-        const today = new Date();
-        const isoToday = today.toISOString().slice(0, 10);
-        document.getElementById('fromDate').value = isoToday;
-        document.getElementById('toDate').value = isoToday;
-        document.getElementById('yearFilter').value = today.getFullYear();
-
-        openSaleSlot(0);
-        renderSearchTable();
-        renderMasterItems();
-        renderKhataAndCustomers();
-        renderProfitDashboard();
-        setInterval(() => {
-          const now = new Date();
-          const el = document.getElementById('clockDisplay');
-          if (el) el.innerText = now.toLocaleTimeString() + ' | ' + now.toLocaleDateString();
-        }, 1000);
-      } catch (err) {
-        console.error(err);
-      }
-    }
-
-    init();
+    loadSlot();
+    drawSearch();
+    setInterval(() => { document.getElementById('clockTxt').innerText = new Date().toLocaleTimeString(); }, 1000);
   </script>
 </body>
 </html>
