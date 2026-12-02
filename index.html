@@ -3,272 +3,236 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Qadri Super Mart - Desktop POS & Inventory ERP</title>
+  <title>Qadri Super Mart - Widescreen POS, Stock & Profit ERP</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
-    body { background: #d4d7dc; color: #111; height: 100vh; display: flex; flex-direction: column; overflow: hidden; user-select: none; }
+    body { background: #cfd4dc; color: #111; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
 
-    /* Top Title & Menu Bar */
-    .title-bar { background: #1e3a5f; color: #fff; padding: 5px 12px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
-    .menu-bar { background: #e8eaed; border-bottom: 1px solid #b0b5bd; padding: 4px 10px; display: flex; gap: 18px; font-size: 13px; font-weight: 600; color: #222; }
-    .menu-bar span { cursor: pointer; padding: 2px 6px; border-radius: 3px; }
-    .menu-bar span:hover { background: #cfd4dc; }
+    /* Top Bars */
+    .title-bar { background: #16324f; color: #fff; padding: 5px 12px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+    .menu-bar { background: #e5e8ed; border-bottom: 1px solid #aeb5bf; padding: 4px 10px; display: flex; gap: 16px; font-size: 13px; font-weight: 600; }
+    .menu-bar span { cursor: pointer; padding: 2px 7px; border-radius: 3px; }
+    .menu-bar span:hover { background: #cbd2dc; }
 
-    /* Document Tabs */
-    .doc-tabs { background: #cfd4dc; padding: 4px 8px 0; display: flex; gap: 4px; border-bottom: 1px solid #9aa0a6; }
-    .doc-tab { background: #e1e4e8; border: 1px solid #9aa0a6; border-bottom: none; padding: 5px 14px; font-size: 12px; font-weight: 600; cursor: pointer; border-radius: 4px 4px 0 0; color: #333; }
-    .doc-tab.active { background: #f4f5f7; color: #000; border-bottom: 1px solid #f4f5f7; margin-bottom: -1px; }
+    .doc-tabs { background: #c8cfd8; padding: 4px 8px 0; display: flex; gap: 4px; border-bottom: 1px solid #9aa2ad; }
+    .doc-tab { background: #dfe3e8; border: 1px solid #9aa2ad; border-bottom: none; padding: 5px 14px; font-size: 12px; font-weight: 700; cursor: pointer; border-radius: 4px 4px 0 0; color: #2b2f36; }
+    .doc-tab.active { background: #f3f5f8; color: #0f2942; border-bottom: 1px solid #f3f5f8; margin-bottom: -1px; }
 
-    /* Main Workspace */
-    .workspace { flex: 1; background: #f4f5f7; display: flex; flex-direction: column; padding: 8px; overflow: hidden; }
+    .workspace { flex: 1; background: #f3f5f8; display: flex; flex-direction: column; padding: 8px; overflow: hidden; }
     .view-section { display: none; flex-direction: column; height: 100%; }
     .view-section.active { display: flex; }
 
-    .section-title { font-size: 15px; font-weight: 700; color: #1e3a5f; margin-bottom: 6px; border-bottom: 1px solid #ccc; padding-bottom: 3px; }
+    .section-title { font-size: 14px; font-weight: 700; color: #16324f; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
 
-    /* Invoice Top Header Form */
-    .inv-header { display: grid; grid-template-columns: 1.2fr 1.2fr 1.3fr 0.9fr; gap: 8px; background: #eceef1; border: 1px solid #bfc4cc; padding: 8px; border-radius: 3px; margin-bottom: 8px; }
-    .form-col { display: flex; flex-direction: column; gap: 5px; }
+    /* Header Grid */
+    .inv-header { display: grid; grid-template-columns: 1.15fr 1.15fr 1.25fr 0.95fr; gap: 8px; background: #e8ecf1; border: 1px solid #b8c0ca; padding: 7px; border-radius: 3px; margin-bottom: 6px; }
+    .form-col { display: flex; flex-direction: column; gap: 4px; }
     .field-row { display: flex; align-items: center; gap: 6px; font-size: 12px; }
-    .field-row label { width: 88px; font-weight: 600; color: #222; text-align: right; flex-shrink: 0; }
-    .field-row input, .field-row select { flex: 1; height: 24px; padding: 2px 6px; border: 1px solid #9aa0a6; background: #fff; font-size: 12px; border-radius: 2px; }
-    .field-row input:focus, .field-row select:focus { outline: 2px solid #2563eb; border-color: #2563eb; }
+    .field-row label { width: 86px; font-weight: 600; text-align: right; flex-shrink: 0; }
+    .field-row input, .field-row select { flex: 1; height: 23px; padding: 2px 6px; border: 1px solid #9aa2ad; background: #fff; font-size: 12px; border-radius: 2px; }
 
-    /* Right Red Big Display */
-    .led-panel { background: #e2e5ea; border: 1px solid #adb3bc; padding: 6px 10px; display: flex; flex-direction: column; justify-content: space-between; text-align: right; border-radius: 3px; }
+    /* Red LED Panel */
+    .led-panel { background: #e1e6ec; border: 1px solid #a8b0ba; padding: 5px 10px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 3px; }
     .led-row { display: flex; justify-content: space-between; align-items: center; }
-    .led-label { font-size: 11px; font-weight: 700; color: #444; }
-    .led-val { font-size: 22px; font-weight: 800; color: #c81e1e; font-family: 'Consolas', monospace; }
+    .led-label { font-size: 11px; font-weight: 700; color: #374151; }
+    .led-val { font-size: 20px; font-weight: 800; color: #c81e1e; font-family: 'Consolas', monospace; }
 
-    /* Barcode Entry Bar */
-    .scan-bar { display: flex; gap: 8px; background: #dfe3e8; padding: 6px; border: 1px solid #b5bac2; margin-bottom: 6px; align-items: center; }
-    .scan-bar input, .scan-bar select { height: 28px; padding: 2px 8px; border: 1px solid #8c929ac; font-size: 13px; background: #fff; }
-    .scan-bar button { height: 28px; padding: 0 14px; background: #1e3a5f; color: #fff; border: none; font-weight: 600; cursor: pointer; border-radius: 2px; }
+    /* Search & Barcode Strip */
+    .search-strip { position: relative; display: flex; gap: 8px; background: #dde2e8; padding: 6px; border: 1px solid #b2b9c3; margin-bottom: 6px; align-items: center; flex-wrap: wrap; }
+    .search-strip input, .search-strip select { height: 27px; padding: 2px 8px; border: 1px solid #8c95a0; font-size: 12px; background: #fff; border-radius: 2px; }
+    .search-strip button { height: 27px; padding: 0 12px; background: #16324f; color: #fff; border: none; font-weight: 600; font-size: 12px; cursor: pointer; border-radius: 2px; }
 
-    /* Main Data Grid */
-    .grid-wrapper { flex: 1; background: #fff; border: 1px solid #9aa0a6; overflow-y: auto; }
-    table.pos-grid { width: 100%; border-collapse: collapse; font-size: 13px; }
-    table.pos-grid th { background: #d9dde3; color: #111; font-weight: 700; padding: 6px 8px; border: 1px solid #b0b5bd; position: sticky; top: 0; text-align: left; }
-    table.pos-grid td { padding: 5px 8px; border: 1px solid #d5d9df; }
+    /* Live Search Dropdown Results */
+    .search-dropdown { position: absolute; top: 39px; left: 6px; right: 6px; background: #fff; border: 2px solid #16324f; max-height: 210px; overflow-y: auto; z-index: 50; box-shadow: 0 6px 16px rgba(0,0,0,0.2); display: none; }
+    .search-item-row { display: grid; grid-template-columns: 110px 2fr 95px 105px 85px 95px; padding: 6px 10px; border-bottom: 1px solid #e5e7eb; font-size: 12px; cursor: pointer; align-items: center; }
+    .search-item-row:hover { background: #dbeafe; }
+    .search-item-header { background: #16324f; color: #fff; font-weight: 700; position: sticky; top: 0; cursor: default; }
+    .search-item-header:hover { background: #16324f; }
+
+    /* Main Grid */
+    .grid-wrapper { flex: 1; background: #fff; border: 1px solid #9aa2ad; overflow-y: auto; }
+    table.pos-grid { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.pos-grid th { background: #d6dce4; color: #111; font-weight: 700; padding: 5px 7px; border: 1px solid #aeb5bf; position: sticky; top: 0; text-align: left; }
+    table.pos-grid td { padding: 4px 7px; border: 1px solid #d8dde3; }
     table.pos-grid tr:nth-child(even) { background: #f9fafb; }
     table.pos-grid tr:hover { background: #e8f0fe; }
-    .grid-input { width: 70px; padding: 2px 4px; border: 1px solid #bbb; text-align: right; font-size: 13px; }
+    .grid-input { width: 72px; padding: 2px 4px; border: 1px solid #9aa2ad; text-align: right; font-size: 12px; background: #fff; }
     .num { text-align: right; font-family: 'Consolas', monospace; font-weight: 600; }
 
-    /* Footer Calculations & Buttons */
-    .inv-footer { background: #e8eaed; border: 1px solid #b0b5bd; padding: 8px; margin-top: 6px; display: grid; grid-template-columns: 1.4fr 1fr 1.3fr; gap: 12px; align-items: center; }
-    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+    /* Footer */
+    .inv-footer { background: #e5e8ed; border: 1px solid #aeb5bf; padding: 7px; margin-top: 6px; display: grid; grid-template-columns: 1.45fr 1fr 1.25fr; gap: 10px; align-items: center; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; }
     .calc-item { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; }
-    .calc-item input { width: 105px; height: 25px; text-align: right; font-weight: 700; font-family: 'Consolas', monospace; font-size: 14px; padding: 2px 6px; border: 1px solid #888; background: #fff; }
-    .calc-item input[readonly] { background: #f1f3f5; color: #111; }
+    .calc-item input { width: 100px; height: 24px; text-align: right; font-weight: 700; font-family: 'Consolas', monospace; font-size: 13px; padding: 2px 6px; border: 1px solid #888; background: #fff; }
+    .calc-item input[readonly] { background: #eef1f5; }
 
-    .action-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .pos-btn { padding: 8px 10px; font-size: 12px; font-weight: 700; border: 1px solid #7a828e; background: #f8f9fa; cursor: pointer; border-radius: 3px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .action-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .pos-btn { padding: 7px 9px; font-size: 12px; font-weight: 700; border: 1px solid #7a828e; background: #f8f9fa; cursor: pointer; border-radius: 3px; }
     .pos-btn:hover { background: #dde2e8; }
-    .pos-btn.save { background: #166534; color: #fff; border-color: #14532d; }
-    .pos-btn.save:hover { background: #15803d; }
-    .pos-btn.print { background: #1e40af; color: #fff; border-color: #1e3a8a; }
-    .pos-btn.del { background: #991b1b; color: #fff; border-color: #7f1d1d; }
+    .pos-btn.save { background: #15803d; color: #fff; border-color: #14532d; }
+    .pos-btn.print { background: #1d4ed8; color: #fff; border-color: #1e3a8a; }
+    .pos-btn.del { background: #b91c1c; color: #fff; border-color: #7f1d1d; }
 
-    /* Status Bar */
-    .status-bar { background: #cfd4dc; border-top: 1px solid #9aa0a6; padding: 3px 12px; font-size: 12px; display: flex; justify-content: space-between; color: #222; font-weight: 600; }
+    /* Profit Cards */
+    .profit-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
+    .p-card { background: #fff; border: 1px solid #b5bcc6; border-radius: 3px; padding: 8px 10px; }
+    .p-card span { font-size: 11px; color: #4b5563; font-weight: 700; display: block; }
+    .p-card strong { font-size: 17px; font-family: 'Consolas', monospace; color: #16324f; margin-top: 2px; display: block; }
 
-    /* Print Receipt Style */
+    .status-bar { background: #c8cfd8; border-top: 1px solid #9aa2ad; padding: 3px 12px; font-size: 12px; display: flex; justify-content: space-between; font-weight: 600; }
+
     @media print {
       body * { visibility: hidden; }
       #printArea, #printArea * { visibility: visible; }
-      #printArea { position: absolute; left: 0; top: 0; width: 80mm; font-family: monospace; font-size: 12px; padding: 10px; }
+      #printArea { position: absolute; left: 0; top: 0; width: 80mm; font-family: monospace; font-size: 12px; padding: 8px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Title Bar -->
   <div class="title-bar">
-    <div><strong>Sale Invoice - Qadri Super Mart (POS Universal)</strong></div>
+    <div><strong>Sale Invoice & Inventory ERP - Qadri Super Mart</strong></div>
     <div id="clockDisplay"></div>
   </div>
 
-  <!-- Top Menu -->
   <div class="menu-bar">
-    <span onclick="switchTab('saleTab')">Inventory</span>
-    <span onclick="switchTab('khataTab')">Financial Account</span>
-    <span onclick="switchTab('reportsTab')">Reports</span>
-    <span onclick="switchTab('itemsTab')">Item Master / Stock</span>
+    <span onclick="switchTab('saleTab')">Sale Invoice</span>
+    <span onclick="switchTab('itemsTab')">Item Master & Stock</span>
+    <span onclick="switchTab('khataTab')">Customer Khata</span>
+    <span onclick="switchTab('profitTab')">Profit & Reports</span>
   </div>
 
-  <!-- Document Tabs -->
   <div class="doc-tabs">
     <div class="doc-tab active" id="btn-saleTab" onclick="switchTab('saleTab')">Sale Invoice 01</div>
-    <div class="doc-tab" id="btn-itemsTab" onclick="switchTab('itemsTab')">Stock & Barcode Setup</div>
-    <div class="doc-tab" id="btn-khataTab" onclick="switchTab('khataTab')">Customer Udhaar / Ledger</div>
-    <div class="doc-tab" id="btn-reportsTab" onclick="switchTab('reportsTab')">Daily Sales Report</div>
+    <div class="doc-tab" id="btn-itemsTab" onclick="switchTab('itemsTab')">Add Item / Stock & Avg Rate</div>
+    <div class="doc-tab" id="btn-khataTab" onclick="switchTab('khataTab')">Customer Khata (Udhaar)</div>
+    <div class="doc-tab" id="btn-profitTab" onclick="switchTab('profitTab')">Invoice & Monthly Profit</div>
   </div>
 
-  <!-- MAIN WORKSPACE -->
   <div class="workspace">
 
-    <!-- TAB 1: SALE INVOICE 01 -->
+    <!-- TAB 1: SALE INVOICE -->
     <div id="saleTab" class="view-section active">
-      <div class="section-title">Sale Invoice 01</div>
+      <div class="section-title">
+        <span>Sale Invoice 01 (Supports KG / Grams like 0.250, 0.5, 1.5)</span>
+        <span style="font-size:11px; color:#374151;">Tip: Item naam likhne par neeche list aayegi — click kar ke bill mein add karein</span>
+      </div>
 
-      <!-- Invoice Header -->
       <div class="inv-header">
         <div class="form-col">
+          <div class="field-row"><label>Invoice #</label><input type="text" id="invNo" readonly style="font-weight:bold; background:#fffbe6;" /></div>
+          <div class="field-row"><label>Invoice Date</label><input type="date" id="invDate" /></div>
+          <div class="field-row"><label>Customer</label><input type="text" id="custName" value="1 * COUNTER SALE" /></div>
           <div class="field-row">
-            <label>Invoice #</label>
-            <input type="text" id="invNo" readonly style="font-weight:bold; background:#fffbe6;" />
-          </div>
-          <div class="field-row">
-            <label>Invoice Date</label>
-            <input type="date" id="invDate" />
-          </div>
-          <div class="field-row">
-            <label>Customer</label>
-            <input type="text" id="custName" value="1 * COUNTER SALE" />
-          </div>
-          <div class="field-row">
-            <label>Salesman</label>
-            <select id="salesman">
-              <option>NONE</option>
-              <option>Admin</option>
-              <option>Counter 1</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-col">
-          <div class="field-row">
-            <label>Ref Inv #</label>
-            <input type="text" id="refInv" placeholder="Optional" />
-          </div>
-          <div class="field-row">
-            <label>Payment Mode</label>
+            <label>Sale Type</label>
             <select id="payMode">
               <option value="Cash">CASH SALE</option>
-              <option value="Udhaar">CREDIT / UDHAAR</option>
+              <option value="Udhaar">CUSTOMER KHATA (UDHAAR)</option>
             </select>
-          </div>
-          <div class="field-row">
-            <label>Store</label>
-            <select id="storeName">
-              <option>Main Store</option>
-              <option>Godown</option>
-            </select>
-          </div>
-          <div class="field-row">
-            <label>Mobile #</label>
-            <input type="text" id="custPhone" placeholder="03XX-XXXXXXX" />
           </div>
         </div>
 
         <div class="form-col">
-          <div class="field-row">
-            <label>Address</label>
-            <input type="text" id="custAddress" placeholder="Customer Address / Remarks" />
-          </div>
-          <div class="field-row">
-            <label>Remarks</label>
-            <input type="text" id="invRemarks" placeholder="Bill Note..." />
-          </div>
-          <div class="field-row">
-            <label>Last Inv Date</label>
-            <input type="text" id="lastInvDate" readonly value="--" />
-          </div>
+          <div class="field-row"><label>Ref Inv #</label><input type="text" id="refInv" placeholder="Optional" /></div>
+          <div class="field-row"><label>Salesman</label><select id="salesman"><option>NONE</option><option>Admin</option><option>Counter 1</option></select></div>
+          <div class="field-row"><label>Store</label><select id="storeName"><option>Main Store</option><option>Godown</option></select></div>
+          <div class="field-row"><label>Mobile #</label><input type="text" id="custPhone" placeholder="03XX-XXXXXXX" /></div>
         </div>
 
-        <!-- Red LED Total Panel -->
+        <div class="form-col">
+          <div class="field-row"><label>Address</label><input type="text" id="custAddress" placeholder="Customer Address" /></div>
+          <div class="field-row"><label>Remarks</label><input type="text" id="invRemarks" placeholder="Bill Note..." /></div>
+          <div class="field-row"><label>Last Inv Date</label><input type="text" id="lastInvDate" readonly value="--" /></div>
+        </div>
+
         <div class="led-panel">
-          <div class="led-row">
-            <span class="led-label">NET BILL</span>
-            <span class="led-val" id="ledGrand">0.00</span>
-          </div>
-          <div class="led-row">
-            <span class="led-label">RECEIVED</span>
-            <span class="led-val" id="ledRecv" style="color:#166534;">0.00</span>
-          </div>
-          <div class="led-row">
-            <span class="led-label">BALANCE</span>
-            <span class="led-val" id="ledBal">0.00</span>
-          </div>
+          <div class="led-row"><span class="led-label">NET BILL</span><span class="led-val" id="ledGrand">0.00</span></div>
+          <div class="led-row"><span class="led-label">CASH RECV</span><span class="led-val" id="ledRecv" style="color:#15803d;">0.00</span></div>
+          <div class="led-row"><span class="led-label">BALANCE</span><span class="led-val" id="ledBal">0.00</span></div>
         </div>
       </div>
 
-      <!-- Barcode & Quick Item Selector -->
-      <div class="scan-bar">
-        <strong style="font-size:12px;">Scan Barcode:</strong>
-        <input type="text" id="barcodeInput" placeholder="Scan or Enter Barcode + Enter" style="width:210px;" onkeydown="handleBarcode(event)" autofocus />
-        <strong style="font-size:12px;">Select Item:</strong>
-        <select id="quickItemSelect" style="flex:1;" onchange="addSelectedItem()">
-          <option value="">-- Choose Item from List --</option>
-        </select>
-        <button onclick="addSelectedItem()">+ Add Line</button>
+      <!-- Barcode Search & Item Search -->
+      <div class="search-strip">
+        <strong style="font-size:12px;">Barcode:</strong>
+        <input type="text" id="barcodeSearch" placeholder="Scan / Type Barcode + Enter" style="width:170px;" onkeydown="handleBarcodeEnter(event)" />
+
+        <strong style="font-size:12px;">Search Item:</strong>
+        <input type="text" id="itemSearchInput" placeholder="Type item name (e.g. Cheeni, Sugar, Oil)..." style="flex:1; min-width:220px;" oninput="filterItemDropdown()" onfocus="filterItemDropdown()" />
+
+        <strong style="font-size:12px;">Qty (KG/Grams):</strong>
+        <input type="number" id="quickQty" value="1" step="0.05" min="0.01" style="width:80px; text-align:right;" />
+
+        <button onclick="closeSearchDropdown()">Hide List</button>
+
+        <!-- Dropdown showing Purchase Price, Avg Purchase Price, Stock, Sale Price -->
+        <div id="searchDropdown" class="search-dropdown"></div>
       </div>
 
-      <!-- Main Items Table Grid -->
       <div class="grid-wrapper">
         <table class="pos-grid">
           <thead>
             <tr>
-              <th style="width:40px;">#</th>
-              <th style="width:130px;">Barcode</th>
+              <th style="width:38px;">#</th>
+              <th style="width:110px;">Barcode</th>
               <th>Item Name</th>
-              <th style="width:80px; text-align:right;">Stock</th>
-              <th style="width:70px;">Unit</th>
+              <th style="width:75px; text-align:right;">Stock</th>
+              <th style="width:60px;">Unit</th>
+              <th style="width:95px; text-align:right;">Avg Cost</th>
               <th style="width:95px; text-align:right;">Sale Rate</th>
-              <th style="width:80px; text-align:right;">Qty</th>
-              <th style="width:85px; text-align:right;">Extra Disc</th>
-              <th style="width:110px; text-align:right;">Net Amt</th>
-              <th style="width:50px; text-align:center;">Del</th>
+              <th style="width:85px; text-align:right;">Qty</th>
+              <th style="width:85px; text-align:right;">Disc (Rs)</th>
+              <th style="width:105px; text-align:right;">Total Price</th>
+              <th style="width:45px; text-align:center;">Del</th>
             </tr>
           </thead>
           <tbody id="invoiceGridBody"></tbody>
         </table>
       </div>
 
-      <!-- Bottom Calculation & Function Keys -->
       <div class="inv-footer">
         <div class="calc-grid">
           <div class="calc-item"><span>Total Amount</span><input type="text" id="totAmount" readonly value="0.00" /></div>
           <div class="calc-item"><span>Grand Total</span><input type="text" id="grandTotal" readonly value="0.00" style="color:#c81e1e;" /></div>
           <div class="calc-item"><span>Discount (%)</span><input type="number" id="discPct" value="0" min="0" max="100" oninput="recalcTotals()" /></div>
           <div class="calc-item"><span>Cash Receive</span><input type="number" id="cashReceive" value="0" min="0" oninput="recalcTotals()" style="background:#ecfdf5;" /></div>
-          <div class="calc-item"><span>Discount (Rs.)</span><input type="number" id="discRs" value="0" min="0" oninput="recalcTotals()" /></div>
+          <div class="calc-item"><span>Discount (Rs)</span><input type="number" id="discRs" value="0" min="0" oninput="recalcTotals()" /></div>
           <div class="calc-item"><span>Balance</span><input type="text" id="balanceAmt" readonly value="0.00" /></div>
         </div>
 
-        <div style="font-size:12px; color:#333; background:#f8f9fa; padding:6px; border:1px solid #ccc; border-radius:3px;">
-          <div><strong>Shortcuts:</strong></div>
-          <div>[F1] Save Invoice | [F2] New Bill</div>
-          <div>[F4] Print Receipt | [Enter] Scan Barcode</div>
+        <div style="font-size:11px; background:#f8f9fa; padding:6px; border:1px solid #c5ccd4; border-radius:3px; line-height:1.5;">
+          <div><strong>KG / Grams Example:</strong> 500g = <code>0.5</code> | 250g = <code>0.25</code> | 1.5kg = <code>1.5</code></div>
+          <div><strong>Shortcuts:</strong> [F1] Save Bill | [F2] New Bill | [F4] Print</div>
         </div>
 
         <div class="action-btns">
-          <button class="pos-btn save" onclick="saveInvoice()">💾 Save [F1]</button>
-          <button class="pos-btn" onclick="resetInvoice()">🔄 Refresh [F2]</button>
+          <button class="pos-btn save" onclick="saveInvoice()">💾 Save Bill [F1]</button>
+          <button class="pos-btn" onclick="resetInvoice()">🔄 New Bill [F2]</button>
           <button class="pos-btn print" onclick="printReceipt()">🖨️ Print [F4]</button>
-          <button class="pos-btn del" onclick="clearGrid()">🗑️ Clear [F5]</button>
+          <button class="pos-btn del" onclick="clearGrid()">🗑️ Clear Lines</button>
         </div>
       </div>
     </div>
 
-    <!-- TAB 2: STOCK & BARCODE SETUP -->
+    <!-- TAB 2: ADD ITEM / STOCK & AVERAGE PURCHASE PRICE -->
     <div id="itemsTab" class="view-section">
-      <div class="section-title">Item Master & Barcode Entry</div>
-      <div class="scan-bar" style="flex-wrap:wrap;">
-        <input type="text" id="newBarcode" placeholder="Barcode (e.g. 1001)" style="width:140px;" />
-        <input type="text" id="newItemName" placeholder="Item Name (e.g. Sugar 1Kg)" style="flex:1; min-width:200px;" />
-        <select id="newUnit" style="width:90px;">
-          <option>PCS</option>
-          <option>KG</option>
-          <option>LTR</option>
-          <option>PKT</option>
-          <option>BAG</option>
+      <div class="section-title">New Item / Add Stock (Automatic Average Purchase Price Calculation)</div>
+      <div class="search-strip" style="position:static;">
+        <input type="text" id="pBarcode" placeholder="Barcode (e.g. 2001)" style="width:130px;" />
+        <input type="text" id="pName" placeholder="Item Name (e.g. Cheeni / Sugar)" style="flex:1; min-width:190px;" />
+        <select id="pUnit" style="width:80px;">
+          <option value="KG">KG</option>
+          <option value="PCS">PCS</option>
+          <option value="LTR">LTR</option>
+          <option value="PKT">PKT</option>
+          <option value="BAG">BAG</option>
         </select>
-        <input type="number" id="newRate" placeholder="Sale Rate" style="width:110px;" />
-        <input type="number" id="newStock" placeholder="Opening Stock" style="width:110px;" />
-        <button onclick="saveNewProduct()">+ Save Item</button>
+        <input type="number" id="pPurchase" placeholder="Purchase Price" step="0.01" style="width:125px;" />
+        <input type="number" id="pSale" placeholder="Sell Price" step="0.01" style="width:120px;" />
+        <input type="number" id="pStock" placeholder="Qty / Stock" step="0.01" style="width:110px;" />
+        <button onclick="saveOrAddStock()">+ Save / Add Stock</button>
       </div>
+
       <div class="grid-wrapper">
         <table class="pos-grid">
           <thead>
@@ -276,19 +240,21 @@
               <th>Barcode</th>
               <th>Item Name</th>
               <th>Unit</th>
-              <th style="text-align:right;">Sale Rate</th>
-              <th style="text-align:right;">Available Stock</th>
+              <th style="text-align:right;">Stock</th>
+              <th style="text-align:right;">Last Purchase Price</th>
+              <th style="text-align:right;">Avg Purchase Price</th>
+              <th style="text-align:right;">Sell Price</th>
               <th style="text-align:center;">Action</th>
             </tr>
           </thead>
-          <tbody id="masterStockBody"></tbody>
+          <tbody id="masterItemsBody"></tbody>
         </table>
       </div>
     </div>
 
-    <!-- TAB 3: CUSTOMER UDHAAR / LEDGER -->
+    <!-- TAB 3: CUSTOMER KHATA -->
     <div id="khataTab" class="view-section">
-      <div class="section-title">Customer Udhaar & Credit Ledger</div>
+      <div class="section-title">Customer Khata (Udhaar Ledger & Recovery)</div>
       <div class="grid-wrapper">
         <table class="pos-grid">
           <thead>
@@ -298,20 +264,34 @@
               <th>Customer Name</th>
               <th>Mobile</th>
               <th style="text-align:right;">Bill Total</th>
-              <th style="text-align:right;">Paid</th>
-              <th style="text-align:right;">Pending Udhaar</th>
+              <th style="text-align:right;">Cash Paid</th>
+              <th style="text-align:right;">Baqaya Udhaar</th>
               <th style="text-align:center;">Action</th>
             </tr>
           </thead>
-          <tbody id="ledgerBody"></tbody>
+          <tbody id="khataBody"></tbody>
         </table>
       </div>
     </div>
 
-    <!-- TAB 4: DAILY SALES REPORT -->
-    <div id="reportsTab" class="view-section">
-      <div class="section-title">Saved Invoices & Daily Sales History</div>
-      <div class="grid-wrapper">
+    <!-- TAB 4: INVOICE-WISE & MONTHLY PROFIT -->
+    <div id="profitTab" class="view-section">
+      <div class="section-title">
+        <span>Invoice-Wise & Monthly Profit Report</span>
+        <div>
+          <label style="font-size:12px;">Month Filter: </label>
+          <input type="month" id="monthFilter" onchange="renderProfitReports()" style="padding:2px 6px; font-size:12px;" />
+        </div>
+      </div>
+
+      <div class="profit-summary">
+        <div class="p-card"><span>Selected Period Sales</span><strong id="sumSales">0.00</strong></div>
+        <div class="p-card"><span>Selected Period Cost (Avg)</span><strong id="sumCost">0.00</strong></div>
+        <div class="p-card"><span>Selected Period Net Profit</span><strong id="sumProfit" style="color:#15803d;">0.00</strong></div>
+        <div class="p-card"><span>Total Pending Udhaar</span><strong id="sumUdhaar" style="color:#c81e1e;">0.00</strong></div>
+      </div>
+
+      <div class="grid-wrapper" style="margin-bottom:8px; max-height:48%;">
         <table class="pos-grid">
           <thead>
             <tr>
@@ -319,46 +299,58 @@
               <th>Date</th>
               <th>Customer</th>
               <th>Mode</th>
-              <th style="text-align:right;">Items</th>
-              <th style="text-align:right;">Grand Total</th>
-              <th style="text-align:right;">Cash Received</th>
+              <th style="text-align:right;">Sale Amt</th>
+              <th style="text-align:right;">Cost Amt</th>
+              <th style="text-align:right;">Invoice Profit</th>
             </tr>
           </thead>
-          <tbody id="reportBody"></tbody>
+          <tbody id="invoiceProfitBody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-title">Monthly Profit Summary</div>
+      <div class="grid-wrapper" style="max-height:38%;">
+        <table class="pos-grid">
+          <thead>
+            <tr>
+              <th>Month (YYYY-MM)</th>
+              <th style="text-align:right;">Invoices</th>
+              <th style="text-align:right;">Total Sale</th>
+              <th style="text-align:right;">Total Cost</th>
+              <th style="text-align:right;">Monthly Profit</th>
+            </tr>
+          </thead>
+          <tbody id="monthlyProfitBody"></tbody>
         </table>
       </div>
     </div>
 
   </div>
 
-  <!-- Bottom Status Bar -->
   <div class="status-bar">
-    <div>Company: Qadri Super Mart (CZ_POS_Universal) &nbsp;|&nbsp; User: admin</div>
-    <div id="recordCount">Record 0 of 0</div>
+    <div>Company: Qadri Super Mart | User: admin</div>
+    <div id="statusInvoices">Invoices: 0</div>
   </div>
 
-  <!-- Hidden Print Area -->
   <div id="printArea" style="display:none;"></div>
 
   <script>
-    // Default Products
-    let products = JSON.parse(localStorage.getItem('qadri_pos_products')) || [
-      { barcode: '1001', name: 'Cheeni / Sugar (1 Kg)', unit: 'KG', rate: 150, stock: 120 },
-      { barcode: '1002', name: 'Fine Aata (10 Kg Bag)', unit: 'BAG', rate: 980, stock: 45 },
-      { barcode: '1003', name: 'Dalda Cooking Oil (1 Ltr)', unit: 'LTR', rate: 530, stock: 60 },
-      { barcode: '1004', name: 'Tapal Danedar Tea (950g)', unit: 'PKT', rate: 1450, stock: 25 },
-      { barcode: '1005', name: 'Super Kernel Basmati Rice', unit: 'KG', rate: 320, stock: 80 }
+    let items = JSON.parse(localStorage.getItem('qadri_erp_items')) || [
+      { barcode: '2001', name: 'Cheeni / Sugar', unit: 'KG', stock: 100, lastPurchase: 135, avgPurchase: 135, salePrice: 150 },
+      { barcode: '2002', name: 'Cooking Oil', unit: 'LTR', stock: 50, lastPurchase: 480, avgPurchase: 480, salePrice: 520 },
+      { barcode: '2003', name: 'Chawal / Rice Basmati', unit: 'KG', stock: 80, lastPurchase: 270, avgPurchase: 270, salePrice: 310 }
     ];
 
-    let invoices = JSON.parse(localStorage.getItem('qadri_pos_invoices')) || [];
+    let invoices = JSON.parse(localStorage.getItem('qadri_erp_invoices')) || [];
     let currentLines = [];
 
     function init() {
-      document.getElementById('invDate').valueAsDate = new Date();
-      updateInvNumber();
-      refreshProductDropdowns();
-      renderMasterStock();
-      renderReportsAndLedger();
+      const today = new Date();
+      document.getElementById('invDate').valueAsDate = today;
+      document.getElementById('monthFilter').value = today.toISOString().slice(0, 7);
+      updateHeaderInfo();
+      renderMasterItems();
+      renderProfitReports();
       updateClock();
       setInterval(updateClock, 1000);
     }
@@ -368,99 +360,145 @@
       document.getElementById('clockDisplay').innerText = now.toLocaleTimeString() + ' | ' + now.toLocaleDateString();
     }
 
-    function updateInvNumber() {
-      const nextNum = 72419 + invoices.length;
-      document.getElementById('invNo').value = nextNum;
-      if (invoices.length > 0) {
-        document.getElementById('lastInvDate').value = invoices[0].date;
+    function updateHeaderInfo() {
+      document.getElementById('invNo').value = 72419 + invoices.length;
+      if (invoices.length > 0) document.getElementById('lastInvDate').value = invoices[0].date;
+      document.getElementById('statusInvoices').innerText = `Saved Invoices: ${invoices.length}`;
+    }
+
+    function switchTab(id) {
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.doc-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.getElementById('btn-' + id).classList.add('active');
+      if (id === 'profitTab' || id === 'khataTab') renderProfitReports();
+      if (id === 'itemsTab') renderMasterItems();
+    }
+
+    // Search & Barcode
+    function filterItemDropdown() {
+      const q = document.getElementById('itemSearchInput').value.trim().toLowerCase();
+      const dd = document.getElementById('searchDropdown');
+      const matches = items.filter(i =>
+        i.name.toLowerCase().includes(q) || i.barcode.toLowerCase().includes(q)
+      );
+
+      if (!q && document.activeElement !== document.getElementById('itemSearchInput')) {
+        dd.style.display = 'none';
+        return;
       }
-      document.getElementById('recordCount').innerText = `Total Saved Invoices: ${invoices.length}`;
+
+      let html = `
+        <div class="search-item-row search-item-header">
+          <span>Barcode</span>
+          <span>Item Name</span>
+          <span style="text-align:right;">Purchase Price</span>
+          <span style="text-align:right;">Avg Purchase</span>
+          <span style="text-align:right;">Stock</span>
+          <span style="text-align:right;">Sale Price</span>
+        </div>
+      `;
+
+      if (matches.length === 0) {
+        html += `<div style="padding:10px; font-size:12px;">Koi item nahi mila.</div>`;
+      } else {
+        matches.forEach(m => {
+          html += `
+            <div class="search-item-row" onclick="selectItemFromDropdown('${m.barcode}')">
+              <span>${m.barcode}</span>
+              <span><strong>${m.name}</strong> (${m.unit})</span>
+              <span style="text-align:right;">${m.lastPurchase.toFixed(2)}</span>
+              <span style="text-align:right; color:#1d4ed8; font-weight:700;">${m.avgPurchase.toFixed(2)}</span>
+              <span style="text-align:right;">${m.stock}</span>
+              <span style="text-align:right; color:#15803d; font-weight:700;">${m.salePrice.toFixed(2)}</span>
+            </div>
+          `;
+        });
+      }
+      dd.innerHTML = html;
+      dd.style.display = 'block';
     }
 
-    function switchTab(tabId) {
-      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.doc-tab').forEach(el => el.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      document.getElementById('btn-' + tabId).classList.add('active');
+    function closeSearchDropdown() {
+      document.getElementById('searchDropdown').style.display = 'none';
     }
 
-    function refreshProductDropdowns() {
-      const sel = document.getElementById('quickItemSelect');
-      sel.innerHTML = '<option value="">-- Choose Item from List --</option>';
-      products.forEach(p => {
-        sel.innerHTML += `<option value="${p.barcode}">[${p.barcode}] ${p.name} — Rs.${p.rate} (Stock: ${p.stock})</option>`;
-      });
+    function selectItemFromDropdown(barcode) {
+      const prod = items.find(i => i.barcode === barcode);
+      if (!prod) return;
+      const qty = parseFloat(document.getElementById('quickQty').value) || 1;
+      addItemToGrid(prod, qty);
+      document.getElementById('itemSearchInput').value = '';
+      document.getElementById('quickQty').value = 1;
+      closeSearchDropdown();
     }
 
-    function handleBarcode(e) {
+    function handleBarcodeEnter(e) {
       if (e.key === 'Enter') {
         e.preventDefault();
         const code = e.target.value.trim();
         if (!code) return;
-        const prod = products.find(p => p.barcode === code);
-        if (prod) {
-          addLineItem(prod);
-          e.target.value = '';
-        } else {
-          alert('Barcode nahi mila! Pehle Stock & Barcode Setup mein item add karein.');
-        }
+        const prod = items.find(i => i.barcode === code);
+        if (!prod) return alert('Is barcode ka item stock mein nahi hai!');
+        const qty = parseFloat(document.getElementById('quickQty').value) || 1;
+        addItemToGrid(prod, qty);
+        e.target.value = '';
+        document.getElementById('quickQty').value = 1;
       }
     }
 
-    function addSelectedItem() {
-      const code = document.getElementById('quickItemSelect').value;
-      if (!code) return;
-      const prod = products.find(p => p.barcode === code);
-      if (prod) addLineItem(prod);
-      document.getElementById('quickItemSelect').value = '';
-    }
-
-    function addLineItem(prod) {
+    function addItemToGrid(prod, qty) {
       const existing = currentLines.find(l => l.barcode === prod.barcode);
       if (existing) {
-        existing.qty += 1;
+        existing.qty = parseFloat((existing.qty + qty).toFixed(3));
       } else {
         currentLines.push({
           barcode: prod.barcode,
           name: prod.name,
           stock: prod.stock,
           unit: prod.unit,
-          rate: prod.rate,
-          qty: 1,
+          avgCost: prod.avgPurchase,
+          rate: prod.salePrice,
+          qty: qty,
           disc: 0
         });
       }
-      renderInvoiceGrid();
+      renderGrid();
     }
 
-    function updateLine(idx, field, val) {
-      const num = parseFloat(val) || 0;
-      currentLines[idx][field] = num;
-      renderInvoiceGrid();
+    function editGridLine(idx, field, val) {
+      currentLines[idx][field] = parseFloat(val) || 0;
+      renderGrid();
     }
 
-    function removeLine(idx) {
+    function deleteGridLine(idx) {
       currentLines.splice(idx, 1);
-      renderInvoiceGrid();
+      renderGrid();
     }
 
-    function renderInvoiceGrid() {
+    function clearGrid() {
+      currentLines = [];
+      renderGrid();
+    }
+
+    function renderGrid() {
       const tbody = document.getElementById('invoiceGridBody');
       tbody.innerHTML = '';
-      currentLines.forEach((line, idx) => {
-        const net = (line.rate * line.qty) - line.disc;
+      currentLines.forEach((l, i) => {
+        const lineTotal = Math.max(0, (l.rate * l.qty) - l.disc);
         tbody.innerHTML += `
           <tr>
-            <td>${idx + 1}</td>
-            <td>${line.barcode}</td>
-            <td><strong>${line.name}</strong></td>
-            <td class="num">${line.stock}</td>
-            <td>${line.unit}</td>
-            <td class="num"><input class="grid-input" type="number" value="${line.rate}" onchange="updateLine(${idx}, 'rate', this.value)" /></td>
-            <td class="num"><input class="grid-input" type="number" value="${line.qty}" step="0.1" onchange="updateLine(${idx}, 'qty', this.value)" /></td>
-            <td class="num"><input class="grid-input" type="number" value="${line.disc}" onchange="updateLine(${idx}, 'disc', this.value)" /></td>
-            <td class="num">${net.toFixed(2)}</td>
-            <td style="text-align:center;"><button style="background:#dc2626;color:#fff;border:none;padding:2px 6px;cursor:pointer;" onclick="removeLine(${idx})">X</button></td>
+            <td>${i + 1}</td>
+            <td>${l.barcode}</td>
+            <td><strong>${l.name}</strong></td>
+            <td class="num">${l.stock}</td>
+            <td>${l.unit}</td>
+            <td class="num">${l.avgCost.toFixed(2)}</td>
+            <td class="num"><input class="grid-input" type="number" step="0.01" value="${l.rate}" onchange="editGridLine(${i}, 'rate', this.value)" /></td>
+            <td class="num"><input class="grid-input" type="number" step="0.01" value="${l.qty}" onchange="editGridLine(${i}, 'qty', this.value)" /></td>
+            <td class="num"><input class="grid-input" type="number" step="0.01" value="${l.disc}" onchange="editGridLine(${i}, 'disc', this.value)" /></td>
+            <td class="num">${lineTotal.toFixed(2)}</td>
+            <td style="text-align:center;"><button style="background:#dc2626;color:#fff;border:none;padding:2px 6px;cursor:pointer;" onclick="deleteGridLine(${i})">X</button></td>
           </tr>
         `;
       });
@@ -470,7 +508,7 @@
     function recalcTotals() {
       let totalAmt = 0;
       currentLines.forEach(l => {
-        totalAmt += (l.rate * l.qty) - l.disc;
+        totalAmt += Math.max(0, (l.rate * l.qty) - l.disc);
       });
       const discPct = parseFloat(document.getElementById('discPct').value) || 0;
       let discRs = parseFloat(document.getElementById('discRs').value) || 0;
@@ -492,7 +530,7 @@
     }
 
     function saveInvoice() {
-      if (currentLines.length === 0) return alert('Bill khali hai! Pehle items add karein.');
+      if (currentLines.length === 0) return alert('Pehle bill mein kam az kam 1 item add karein.');
       const invNo = document.getElementById('invNo').value;
       const date = document.getElementById('invDate').value;
       const customer = document.getElementById('custName').value.trim() || '1 * COUNTER SALE';
@@ -502,39 +540,43 @@
       const cashRecv = parseFloat(document.getElementById('cashReceive').value) || 0;
 
       if (mode === 'Udhaar' && customer === '1 * COUNTER SALE') {
-        return alert('Udhaar bill ke liye Customer ka naam likhna zaroori hai!');
+        return alert('Customer Khata (Udhaar) ke liye Customer ka naam likhna zaroori hai!');
       }
 
-      // Deduct Stock
+      let totalCost = 0;
       currentLines.forEach(line => {
-        const p = products.find(x => x.barcode === line.barcode);
-        if (p) p.stock = Math.max(0, p.stock - line.qty);
+        totalCost += line.avgCost * line.qty;
+        const p = items.find(x => x.barcode === line.barcode);
+        if (p) {
+          p.stock = Math.max(0, parseFloat((p.stock - line.qty).toFixed(3)));
+        }
       });
 
+      const profit = grandTotal - totalCost;
       const paidAmt = mode === 'Cash' ? grandTotal : cashRecv;
       const pendingUdhaar = Math.max(0, grandTotal - paidAmt);
 
       invoices.unshift({
         invNo,
         date,
+        month: date.slice(0, 7),
         customer,
         phone,
         mode,
-        itemsCount: currentLines.length,
-        lines: [...currentLines],
         grandTotal,
+        totalCost,
+        profit,
         paidAmt,
         pendingUdhaar
       });
 
-      localStorage.setItem('qadri_pos_products', JSON.stringify(products));
-      localStorage.setItem('qadri_pos_invoices', JSON.stringify(invoices));
+      localStorage.setItem('qadri_erp_items', JSON.stringify(items));
+      localStorage.setItem('qadri_erp_invoices', JSON.stringify(invoices));
 
-      alert(`Invoice #${invNo} Save Ho Gaya!`);
+      alert(`Invoice #${invNo} Save Ho Gaya! Profit: Rs ${profit.toFixed(2)}`);
       resetInvoice();
-      refreshProductDropdowns();
-      renderMasterStock();
-      renderReportsAndLedger();
+      renderMasterItems();
+      renderProfitReports();
     }
 
     function resetInvoice() {
@@ -547,127 +589,113 @@
       document.getElementById('discRs').value = 0;
       document.getElementById('cashReceive').value = 0;
       document.getElementById('payMode').value = 'Cash';
-      updateInvNumber();
-      renderInvoiceGrid();
-      document.getElementById('barcodeInput').focus();
+      updateHeaderInfo();
+      renderGrid();
     }
 
-    function clearGrid() {
-      if (confirm('Kya aap current bill ki tamam lines clear karna chahte hain?')) {
-        currentLines = [];
-        renderInvoiceGrid();
+    // Add Item / Stock + Average Purchase Price
+    function saveOrAddStock() {
+      const barcode = document.getElementById('pBarcode').value.trim();
+      const name = document.getElementById('pName').value.trim();
+      const unit = document.getElementById('pUnit').value;
+      const purchase = parseFloat(document.getElementById('pPurchase').value);
+      const sale = parseFloat(document.getElementById('pSale').value);
+      const qty = parseFloat(document.getElementById('pStock').value);
+
+      if (!barcode || !name || isNaN(purchase) || isNaN(sale) || isNaN(qty) || qty <= 0) {
+        return alert('Barcode, Name, Purchase Price, Sell Price aur Qty sahi bharein!');
       }
-    }
 
-    function printReceipt() {
-      if (currentLines.length === 0) return alert('Print ke liye bill mein kam az kam 1 item hona chahiye.');
-      const invNo = document.getElementById('invNo').value;
-      const date = document.getElementById('invDate').value;
-      const customer = document.getElementById('custName').value;
-      const grandTotal = document.getElementById('grandTotal').value;
-      const cashRecv = document.getElementById('cashReceive').value;
-      const bal = document.getElementById('balanceAmt').value;
-
-      let rows = currentLines.map(l => `
-        <tr>
-          <td>${l.name}</td>
-          <td style="text-align:right;">${l.qty}</td>
-          <td style="text-align:right;">${l.rate}</td>
-          <td style="text-align:right;">${((l.rate * l.qty) - l.disc).toFixed(0)}</td>
-        </tr>
-      `).join('');
-
-      const printDiv = document.getElementById('printArea');
-      printDiv.style.display = 'block';
-      printDiv.innerHTML = `
-        <h3 style="text-align:center;margin-bottom:2px;">QADRI SUPER MART</h3>
-        <p style="text-align:center;font-size:11px;margin-bottom:8px;">Sale Receipt</p>
-        <div>Inv #: ${invNo} | Date: ${date}</div>
-        <div>Cust: ${customer}</div>
-        <hr/>
-        <table style="width:100%;font-size:11px;">
-          <tr><th style="text-align:left;">Item</th><th>Qty</th><th>Rate</th><th>Amt</th></tr>
-          ${rows}
-        </table>
-        <hr/>
-        <div style="text-align:right;"><strong>Grand Total: Rs ${grandTotal}</strong></div>
-        <div style="text-align:right;">Cash Received: Rs ${cashRecv}</div>
-        <div style="text-align:right;">Balance: Rs ${bal}</div>
-        <p style="text-align:center;margin-top:10px;">Thank You For Shopping!</p>
-      `;
-      window.print();
-      printDiv.style.display = 'none';
-    }
-
-    // Master Stock Management
-    function saveNewProduct() {
-      const barcode = document.getElementById('newBarcode').value.trim();
-      const name = document.getElementById('newItemName').value.trim();
-      const unit = document.getElementById('newUnit').value;
-      const rate = parseFloat(document.getElementById('newRate').value);
-      const stock = parseFloat(document.getElementById('newStock').value);
-
-      if (!barcode || !name || isNaN(rate) || isNaN(stock)) return alert('Tamam fields sahi bharein!');
-      const existing = products.find(p => p.barcode === barcode);
+      const existing = items.find(i => i.barcode === barcode);
       if (existing) {
-        existing.name = name;
+        const oldTotalValue = existing.stock * existing.avgPurchase;
+        const newTotalValue = qty * purchase;
+        const newStock = existing.stock + qty;
+        existing.avgPurchase = newStock > 0 ? (oldTotalValue + newTotalValue) / newStock : purchase;
+        existing.lastPurchase = purchase;
+        existing.salePrice = sale;
         existing.unit = unit;
-        existing.rate = rate;
-        existing.stock += stock;
+        existing.name = name;
+        existing.stock = parseFloat(newStock.toFixed(3));
       } else {
-        products.push({ barcode, name, unit, rate, stock });
+        items.push({
+          barcode,
+          name,
+          unit,
+          stock: qty,
+          lastPurchase: purchase,
+          avgPurchase: purchase,
+          salePrice: sale
+        });
       }
-      localStorage.setItem('qadri_pos_products', JSON.stringify(products));
-      document.getElementById('newBarcode').value = '';
-      document.getElementById('newItemName').value = '';
-      document.getElementById('newRate').value = '';
-      document.getElementById('newStock').value = '';
-      refreshProductDropdowns();
-      renderMasterStock();
-      alert('Item Stock Mein Save Ho Gaya!');
+
+      localStorage.setItem('qadri_erp_items', JSON.stringify(items));
+      document.getElementById('pBarcode').value = '';
+      document.getElementById('pName').value = '';
+      document.getElementById('pPurchase').value = '';
+      document.getElementById('pSale').value = '';
+      document.getElementById('pStock').value = '';
+      renderMasterItems();
+      alert('Item / Stock Save Ho Gaya Aur Average Purchase Rate Update Ho Gaya!');
     }
 
-    function deleteProduct(barcode) {
-      if (!confirm('Is item ko delete karein?')) return;
-      products = products.filter(p => p.barcode !== barcode);
-      localStorage.setItem('qadri_pos_products', JSON.stringify(products));
-      refreshProductDropdowns();
-      renderMasterStock();
+    function deleteMasterItem(barcode) {
+      if (!confirm('Kya aap is item ko delete karna chahte hain?')) return;
+      items = items.filter(i => i.barcode !== barcode);
+      localStorage.setItem('qadri_erp_items', JSON.stringify(items));
+      renderMasterItems();
     }
 
-    function renderMasterStock() {
-      const tbody = document.getElementById('masterStockBody');
-      tbody.innerHTML = products.map(p => `
+    function renderMasterItems() {
+      const tbody = document.getElementById('masterItemsBody');
+      tbody.innerHTML = items.map(i => `
         <tr>
-          <td>${p.barcode}</td>
-          <td><strong>${p.name}</strong></td>
-          <td>${p.unit}</td>
-          <td class="num">${p.rate.toFixed(2)}</td>
-          <td class="num">${p.stock}</td>
-          <td style="text-align:center;"><button style="background:#dc2626;color:#fff;border:none;padding:2px 8px;cursor:pointer;" onclick="deleteProduct('${p.barcode}')">Delete</button></td>
+          <td>${i.barcode}</td>
+          <td><strong>${i.name}</strong></td>
+          <td>${i.unit}</td>
+          <td class="num">${i.stock}</td>
+          <td class="num">${i.lastPurchase.toFixed(2)}</td>
+          <td class="num" style="color:#1d4ed8;">${i.avgPurchase.toFixed(2)}</td>
+          <td class="num" style="color:#15803d;">${i.salePrice.toFixed(2)}</td>
+          <td style="text-align:center;"><button style="background:#dc2626;color:#fff;border:none;padding:2px 7px;cursor:pointer;" onclick="deleteMasterItem('${i.barcode}')">Delete</button></td>
         </tr>
       `).join('');
     }
 
-    function receiveUdhaar(invNo) {
-      const inv = invoices.find(i => i.invNo === invNo);
+    function recoverUdhaar(invNo) {
+      const inv = invoices.find(x => x.invNo === invNo);
       if (!inv) return;
       inv.paidAmt = inv.grandTotal;
       inv.pendingUdhaar = 0;
       inv.mode = 'Cash (Recovered)';
-      localStorage.setItem('qadri_pos_invoices', JSON.stringify(invoices));
-      renderReportsAndLedger();
+      localStorage.setItem('qadri_erp_invoices', JSON.stringify(invoices));
+      renderProfitReports();
     }
 
-    function renderReportsAndLedger() {
-      const ledgerBody = document.getElementById('ledgerBody');
-      const reportBody = document.getElementById('reportBody');
-      ledgerBody.innerHTML = '';
-      reportBody.innerHTML = '';
+    function renderProfitReports() {
+      const selectedMonth = document.getElementById('monthFilter').value;
+      const invBody = document.getElementById('invoiceProfitBody');
+      const monthBody = document.getElementById('monthlyProfitBody');
+      const khataBody = document.getElementById('khataBody');
+
+      invBody.innerHTML = '';
+      khataBody.innerHTML = '';
+
+      let periodSales = 0, periodCost = 0, periodProfit = 0, totalUdhaar = 0;
+      const monthMap = {};
 
       invoices.forEach(inv => {
+        if (!monthMap[inv.month]) {
+          monthMap[inv.month] = { count: 0, sale: 0, cost: 0, profit: 0 };
+        }
+        monthMap[inv.month].count += 1;
+        monthMap[inv.month].sale += inv.grandTotal;
+        monthMap[inv.month].cost += inv.totalCost;
+        monthMap[inv.month].profit += inv.profit;
+
         if (inv.pendingUdhaar > 0) {
-          ledgerBody.innerHTML += `
+          totalUdhaar += inv.pendingUdhaar;
+          khataBody.innerHTML += `
             <tr>
               <td>${inv.invNo}</td>
               <td>${inv.date}</td>
@@ -676,30 +704,91 @@
               <td class="num">${inv.grandTotal.toFixed(2)}</td>
               <td class="num">${inv.paidAmt.toFixed(2)}</td>
               <td class="num" style="color:#c81e1e;">${inv.pendingUdhaar.toFixed(2)}</td>
-              <td style="text-align:center;"><button style="background:#166534;color:#fff;border:none;padding:3px 8px;cursor:pointer;" onclick="receiveUdhaar('${inv.invNo}')">Wasool Karein</button></td>
+              <td style="text-align:center;"><button style="background:#15803d;color:#fff;border:none;padding:2px 8px;cursor:pointer;" onclick="recoverUdhaar('${inv.invNo}')">Wasool</button></td>
             </tr>
           `;
         }
-        reportBody.innerHTML += `
+
+        if (!selectedMonth || inv.month === selectedMonth) {
+          periodSales += inv.grandTotal;
+          periodCost += inv.totalCost;
+          periodProfit += inv.profit;
+
+          invBody.innerHTML += `
+            <tr>
+              <td>${inv.invNo}</td>
+              <td>${inv.date}</td>
+              <td>${inv.customer}</td>
+              <td>${inv.mode}</td>
+              <td class="num">${inv.grandTotal.toFixed(2)}</td>
+              <td class="num">${inv.totalCost.toFixed(2)}</td>
+              <td class="num" style="color:${inv.profit >= 0 ? '#15803d' : '#c81e1e'};">${inv.profit.toFixed(2)}</td>
+            </tr>
+          `;
+        }
+      });
+
+      document.getElementById('sumSales').innerText = periodSales.toFixed(2);
+      document.getElementById('sumCost').innerText = periodCost.toFixed(2);
+      document.getElementById('sumProfit').innerText = periodProfit.toFixed(2);
+      document.getElementById('sumUdhaar').innerText = totalUdhaar.toFixed(2);
+
+      monthBody.innerHTML = Object.keys(monthMap).sort().reverse().map(m => {
+        const d = monthMap[m];
+        return `
           <tr>
-            <td>${inv.invNo}</td>
-            <td>${inv.date}</td>
-            <td>${inv.customer}</td>
-            <td>${inv.mode}</td>
-            <td class="num">${inv.itemsCount}</td>
-            <td class="num">${inv.grandTotal.toFixed(2)}</td>
-            <td class="num">${inv.paidAmt.toFixed(2)}</td>
+            <td><strong>${m}</strong></td>
+            <td class="num">${d.count}</td>
+            <td class="num">${d.sale.toFixed(2)}</td>
+            <td class="num">${d.cost.toFixed(2)}</td>
+            <td class="num" style="color:${d.profit >= 0 ? '#15803d' : '#c81e1e'};">${d.profit.toFixed(2)}</td>
           </tr>
         `;
-      });
+      }).join('');
     }
 
-    // Keyboard Shortcuts (F1, F2, F4, F5)
+    function printReceipt() {
+      if (currentLines.length === 0) return alert('Print ke liye bill mein items add karein.');
+      const invNo = document.getElementById('invNo').value;
+      const date = document.getElementById('invDate').value;
+      const customer = document.getElementById('custName').value;
+      const grandTotal = document.getElementById('grandTotal').value;
+      const cashRecv = document.getElementById('cashReceive').value;
+      const bal = document.getElementById('balanceAmt').value;
+
+      const rows = currentLines.map(l => `
+        <tr>
+          <td>${l.name}</td>
+          <td style="text-align:right;">${l.qty} ${l.unit}</td>
+          <td style="text-align:right;">${l.rate}</td>
+          <td style="text-align:right;">${Math.max(0, (l.rate * l.qty) - l.disc).toFixed(0)}</td>
+        </tr>
+      `).join('');
+
+      const pa = document.getElementById('printArea');
+      pa.style.display = 'block';
+      pa.innerHTML = `
+        <h3 style="text-align:center;">QADRI SUPER MART</h3>
+        <div style="font-size:11px;">Inv #: ${invNo} | Date: ${date}</div>
+        <div style="font-size:11px;">Customer: ${customer}</div>
+        <hr/>
+        <table style="width:100%;font-size:11px;">
+          <tr><th style="text-align:left;">Item</th><th>Qty</th><th>Rate</th><th>Total</th></tr>
+          ${rows}
+        </table>
+        <hr/>
+        <div style="text-align:right;"><strong>Grand Total: Rs ${grandTotal}</strong></div>
+        <div style="text-align:right;">Cash Recv: Rs ${cashRecv}</div>
+        <div style="text-align:right;">Balance: Rs ${bal}</div>
+      `;
+      window.print();
+      pa.style.display = 'none';
+    }
+
     document.addEventListener('keydown', function(e) {
       if (e.key === 'F1') { e.preventDefault(); saveInvoice(); }
       if (e.key === 'F2') { e.preventDefault(); resetInvoice(); }
       if (e.key === 'F4') { e.preventDefault(); printReceipt(); }
-      if (e.key === 'F5') { e.preventDefault(); clearGrid(); }
     });
 
     init();
