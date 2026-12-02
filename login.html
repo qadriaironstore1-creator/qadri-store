@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qadri Iron Store — Login</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--txt:#e2e8f0;--muted:#94a3b8;--acc:#3b82f6;--green:#22c55e;--red:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--txt);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px}
+.box{background:var(--card);border-radius:12px;padding:24px;width:100%;max-width:400px;border:1px solid #334155}
+h1{font-size:22px;text-align:center;margin-bottom:6px}
+.sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:20px}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+input{width:100%;padding:12px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:var(--txt);font-size:15px}
+button{cursor:pointer;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:600;width:100%}
+.btn-main{background:var(--acc);color:#fff;margin-top:20px}
+.btn-switch{background:transparent;color:var(--acc);font-size:13px;margin-top:12px;padding:8px}
+#msg{padding:10px;border-radius:8px;font-size:13px;margin-top:14px;text-align:center;display:none}
+.ok{background:#166534;display:block}
+.err{background:#7f1d1d;display:block}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>🔐 Qadri Iron Store</h1>
+  <div class="sub" id="subtitle">Login karo</div>
+
+  <label>Email</label>
+  <input id="email" type="email" placeholder="tumhara@email.com">
+
+  <label>Password</label>
+  <input id="password" type="password" placeholder="••••••••">
+
+  <button class="btn-main" id="mainBtn">Login</button>
+  <button class="btn-switch" id="switchBtn">Naya account banao →</button>
+
+  <div id="msg"></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBDwfo7nn0YQq6Rg7WohvFBhaIFbtJ82Pk",
+  authDomain: "qadri-iron-store.firebaseapp.com",
+  projectId: "qadri-iron-store",
+  storageBucket: "qadri-iron-store.firebasestorage.app",
+  messagingSenderId: "947011353171",
+  appId: "1:947011353171:web:513477c2fe1e569cb264a6",
+  measurementId: "G-6MB7H92EKM"
+};
+
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const $ = id => document.getElementById(id);
+
+let isSignup = false;
+
+// Agar pehle se login hai → seedha products page
+onAuthStateChanged(auth, user => {
+  if (user) location.href = "products.html";
+});
+
+function show(t, ok = true) {
+  const m = $("msg");
+  m.textContent = t;
+  m.className = ok ? "ok" : "err";
+}
+
+function errText(code) {
+  const map = {
+    "auth/invalid-email": "Email galat hai",
+    "auth/user-not-found": "Ye account nahi hai — pehle account banao",
+    "auth/wrong-password": "Password galat hai",
+    "auth/invalid-credential": "Email ya password galat hai",
+    "auth/email-already-in-use": "Ye email pehle se registered hai — login karo",
+    "auth/weak-password": "Password kam se kam 6 digit ka rakho",
+    "auth/network-request-failed": "Internet check karo",
+    "auth/operation-not-allowed": "Firebase mein Email/Password login ON karo"
+  };
+  return map[code] || ("Error: " + code);
+}
+
+$("switchBtn").onclick = () => {
+  isSignup = !isSignup;
+  $("subtitle").textContent = isSignup ? "Naya account banao" : "Login karo";
+  $("mainBtn").textContent = isSignup ? "Signup" : "Login";
+  $("switchBtn").textContent = isSignup ? "← Pehle se account hai? Login" : "Naya account banao →";
+  $("msg").className = "";
+};
+
+$("mainBtn").onclick = async () => {
+  const email = $("email").value.trim();
+  const pass  = $("password").value;
+
+  if (!email || !pass) return show("Email aur password dono bharao", false);
+
+  $("mainBtn").disabled = true;
+  $("mainBtn").textContent = "Ruko...";
+
+  try {
+    if (isSignup) {
+      await createUserWithEmailAndPassword(auth, email, pass);
+      show("✅ Account ban gaya! Ab login ho raha hai...");
+    } else {
+      await signInWithEmailAndPassword(auth, email, pass);
+      show("✅ Login ho gaya!");
+    }
+    setTimeout(() => location.href = "products.html", 800);
+  } catch (e) {
+    show(errText(e.code), false);
+  } finally {
+    $("mainBtn").disabled = false;
+    $("mainBtn").textContent = isSignup ? "Signup" : "Login";
+  }
+};
+</script>
+</body>
+</html>
