@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qadri Iron Store</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f172a;color:#e2e8f0;font-family:sans-serif;padding:16px;font-size:16px}
+h1{font-size:22px;color:#38bdf8;margin-bottom:16px;text-align:center}
+h2{font-size:16px;color:#94a3b8;margin:16px 0 8px}
+input,select{width:100%;padding:13px;font-size:16px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#fff;margin-bottom:10px}
+button{width:100%;padding:14px;font-size:16px;font-weight:bold;background:#3b82f6;color:#fff;border:none;border-radius:10px;margin-bottom:10px}
+button:active{opacity:.7}
+.btn-red{background:#ef4444}
+.btn-green{background:#22c55e}
+.card{background:#1e293b;padding:14px;border-radius:10px;margin-bottom:10px;border-left:4px solid #3b82f6}
+.card b{color:#38bdf8;font-size:16px}
+.small{color:#94a3b8;font-size:13px;margin-top:4px}
+.hide{display:none}
+.msg{padding:12px;border-radius:10px;margin-bottom:12px;font-size:14px}
+.msg.ok{background:#14532d;color:#86efac}
+.msg.err{background:#7f1d1d;color:#fca5a5}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.top span{font-size:13px;color:#94a3b8}
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen">
+  <h1>🔐 Login Karo</h1>
+  <div id="loginMsg"></div>
+  <input id="email" type="email" placeholder="Email" autocomplete="email">
+  <input id="pass" type="password" placeholder="Password" autocomplete="current-password">
+  <button onclick="doLogin()">Login</button>
+  <button onclick="doSignup()" style="background:#475569">Naya Account Banao</button>
+  <p class="small" style="text-align:center;margin-top:16px">Pehli baar ho? "Naya Account Banao" dabao</p>
+</div>
+
+<!-- APP SCREEN -->
+<div id="appScreen" class="hide">
+  <div class="top">
+    <div>
+      <b style="color:#38bdf8">📦 Qadri Iron Store</b><br>
+      <span id="userEmail"></span>
+    </div>
+    <button onclick="doLogout()" style="width:auto;padding:8px 14px;font-size:13px;margin:0;background:#ef4444">Logout</button>
+  </div>
+
+  <div id="appMsg"></div>
+
+  <h2>➕ Naya Item Add Karo</h2>
+  <input id="pName" placeholder="Item ka naam (jaise: Lohe ki rod 12mm)">
+  <input id="pPurchase" type="number" placeholder="Kharid rate (₹)">
+  <input id="pSale" type="number" placeholder="Bikri rate (₹)">
+  <input id="pStock" type="number" placeholder="Stock kitna hai">
+  <select id="pUnit">
+    <option value="Piece">Piece</option>
+    <option value="Kg">Kg</option>
+    <option value="Meter">Meter</option>
+    <option value="Bundle">Bundle</option>
+  </select>
+  <input id="pCategory" placeholder="Category (jaise: Rod, Angle, Pipe)">
+  <button class="btn-green" onclick="saveProduct()">💾 Save Karo</button>
+
+  <h2 style="margin-top:24px">📋 Tumhare Items</h2>
+  <button onclick="loadProducts()" style="background:#475569">🔄 Refresh</button>
+  <div id="productList"></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const cfg = {
+  apiKey: "AIzaSyBDwfo7nn0YQq6Rg7WohvFBhaIFbtJ82Pk",
+  authDomain: "qadri-iron-store.firebaseapp.com",
+  projectId: "qadri-iron-store",
+  storageBucket: "qadri-iron-store.firebasestorage.app",
+  messagingSenderId: "947011353171",
+  appId: "1:947011353171:web:513477c2fe1e569cb264a6"
+};
+
+const app = initializeApp(cfg);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.showMsg = function(id, ok, text) {
+  const el = document.getElementById(id);
+  el.innerHTML = '<div class="msg ' + (ok ? 'ok' : 'err') + '">' + text + '</div>';
+  if (ok) setTimeout(function() { el.innerHTML = ''; }, 4000);
+};
+
+window.doLogin = async function() {
+  const em = document.getElementById('email').value.trim();
+  const pw = document.getElementById('pass').value;
+  if (!em || !pw) { showMsg('loginMsg', false, '❌ Email aur password daalo'); return; }
+  showMsg('loginMsg', true, '⏳ Login ho raha hai...');
+  try {
+    await signInWithEmailAndPassword(auth, em, pw);
+    showMsg('loginMsg', true, '✅ Login ho gaya!');
+  } catch (e) {
+    showMsg('loginMsg', false, '❌ ' + friendlyErr(e.code));
+  }
+};
+
+window.doSignup = async function() {
+  const em = document.getElementById('email').value.trim();
+  const pw = document.getElementById('pass').value;
+  if (!em || !pw) { showMsg('loginMsg', false, '❌ Email aur password daalo'); return; }
+  if (pw.length < 6) { showMsg('loginMsg', false, '❌ Password kam se kam 6 character ka ho'); return; }
+  showMsg('loginMsg', true, '⏳ Account ban raha hai...');
+  try {
+    await createUserWithEmailAndPassword(auth, em, pw);
+    showMsg('loginMsg', true, '✅ Account ban gaya! Login ho gaya.');
+  } catch (e) {
+    showMsg('loginMsg', false, '❌ ' + friendlyErr(e.code));
+  }
+};
+
+window.doLogout = async function() {
+  await signOut(auth);
+};
+
+function friendlyErr(code) {
+  if (code === 'auth/invalid-email') return 'Email galat hai';
+  if (code === 'auth/user-not-found') return 'Yeh account nahi hai — pehle signup karo';
+  if (code === 'auth/wrong-password' || code === 'auth/invalid-credential') return 'Password galat hai';
+  if (code === 'auth/email-already-in-use') return 'Yeh email pehle se registered hai — Login karo';
+  if (code === 'auth/weak-password') return 'Password kam se kam 6 character';
+  if (code === 'auth/operation-not-allowed') return 'Firebase console mein Email/Password enable karo';
+  if (code === 'permission-denied') return 'Firestore rules allow nahi kar rahe';
+  return code + ' — ' + code;
+}
+
+onAuthStateChanged(auth, function(u) {
+  if (u) {
+    document.getElementById('loginScreen').classList.add('hide');
+    document.getElementById('appScreen').classList.remove('hide');
+    document.getElementById('userEmail').textContent = u.email;
+    loadProducts();
+  } else {
+    document.getElementById('loginScreen').classList.remove('hide');
+    document.getElementById('appScreen').classList.add('hide');
+  }
+});
+
+window.saveProduct = async function() {
+  const name = document.getElementById('pName').value.trim();
+  if (!name) { showMsg('appMsg', false, '❌ Item ka naam likho'); return; }
+  const u = auth.currentUser;
+  if (!u) { showMsg('appMsg', false, '❌ Login karo pehle'); return; }
+  try {
+    await addDoc(collection(db, 'products'), {
+      name: name,
+      purchase: Number(document.getElementById('pPurchase').value) || 0,
+      sale: Number(document.getElementById('pSale').value) || 0,
+      stock: Number(document.getElementById('pStock').value) || 0,
+      unit: document.getElementById('pUnit').value,
+      category: document.getElementById('pCategory').value.trim() || 'General',
+      owner: u.uid,
+      createdAt: Date.now()
+    });
+    showMsg('appMsg', true, '✅ "' + name + '" save ho gaya');
+    document.getElementById('pName').value = '';
+    document.getElementById('pPurchase').value = '';
+    document.getElementById('pSale').value = '';
+    document.getElementById('pStock').value = '';
+    document.getElementById('pCategory').value = '';
+    loadProducts();
+  } catch (e) {
+    showMsg('appMsg', false, '❌ Save fail: ' + e.code);
+  }
+};
+
+window.loadProducts = async function() {
+  const list = document.getElementById('productList');
+  list.innerHTML = '<p class="small">⏳ Load ho raha...</p>';
+  try {
+    const q = query(collection(db, 'products'), orderBy('createdAt', 'desc'));
+    const snap = await getDocs(q);
+    if (snap.empty) {
+      list.innerHTML = '<p class="small">Abhi koi item nahi. Upar se add karo.</p>';
+      return;
+    }
+    let html = '';
+    snap.forEach(function(d) {
+      const p = d.data();
+      html += '<div class="card">' +
+        '<b>' + p.name + '</b>' +
+        '<div class="small">Kharid: ₹' + p.purchase + ' • Bikri: ₹' + p.sale + '</div>' +
+        '<div class="small">Stock: ' + p.stock + ' ' + p.unit + ' • ' + p.category + '</div>' +
+        '<button class="btn-red" style="margin-top:8px;padding:8px;font-size:13px" onclick="delProduct(\'' + d.id + '\',\'' + p.name.replace(/'/g, '') + '\')">🗑️ Delete</button>' +
+      '</div>';
+    });
+    list.innerHTML = html;
+  } catch (e) {
+    list.innerHTML = '<p class="small" style="color:#fca5a5">❌ Load fail: ' + e.code + '</p>';
+  }
+};
+
+window.delProduct = async function(id, name) {
+  if (!confirm('Delete "' + name + '"?')) return;
+  try {
+    await deleteDoc(doc(db, 'products', id));
+    loadProducts();
+  } catch (e) {
+    alert('Delete fail: ' + e.code);
+  }
+};
+</script>
+</body>
+</html>
