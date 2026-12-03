@@ -116,8 +116,8 @@
     .cfg-row { margin-bottom: 10px; }
     .cfg-row label { display: block; font-weight: bold; font-size: 12px; margin-bottom: 4px; }
     .cfg-row input { width: 100%; height: 28px; padding: 3px 8px; border: 1px solid #8e96a2; background: #fff; }
-    .logo-box { border: 1px dashed #94a3b8; background: #fff; padding: 8px; text-align: center; margin-top: 6px; }
-    .logo-box img { max-width: 100%; max-height: 85px; object-fit: contain; }
+    .logo-box { border: 1px dashed #94a3b8; background: #fff; padding: 4px; text-align: center; margin-top: 6px; }
+    .logo-box img { width: 100%; max-width: 100%; height: auto; max-height: 150px; object-fit: contain; display: block; }
 
     #thermalReceipt { display: none; }
 
@@ -361,15 +361,20 @@
       body > *:not(#thermalReceipt) { display: none !important; }
       #thermalReceipt {
         display: block !important; position: static !important; width: 80mm; max-width: 80mm;
-        margin: 0; padding: 1mm 0.5mm 2mm 0.5mm; color: #000000; background: #ffffff;
+        margin: 0; padding: 1mm 0mm 2mm 0mm; color: #000000; background: #ffffff;
         font-family: "Courier New", Courier, monospace; font-size: 11.5px; line-height: 1.32;
         page-break-after: avoid; break-after: avoid;
       }
       .tr-center { text-align: center; }
-      .tr-logo-landscape { width: 100%; max-height: 32mm; object-fit: contain; display: block; margin: 0 auto 3px auto; }
+      .tr-logo-landscape {
+        width: 100% !important; max-width: 100% !important; height: auto !important;
+        max-height: 60mm !important; object-fit: fill !important; display: block !important;
+        margin: 0 0 4px 0 !important; padding: 0 !important;
+      }
       .tr-shop-name-wide {
-        display: block; width: 100%; text-align: center; font-size: 21px; font-weight: 900;
-        letter-spacing: 0.4px; line-height: 1.05; text-transform: uppercase; padding: 2px 0;
+        display: block; width: 100%; text-align: center; font-size: 38px; font-weight: 900;
+        letter-spacing: -0.5px; line-height: 0.95; text-transform: uppercase; padding: 3px 0;
+        word-spacing: 2px;
       }
       .tr-shop-sub { font-size: 10px; font-weight: 700; text-align: center; }
       .tr-badge {
@@ -917,13 +922,13 @@
       reader.onload = () => {
         const img = new Image();
         img.onload = () => {
+          const targetW = 600;
+          const targetH = Math.max(120, Math.round((img.height / img.width) * targetW));
           const canvas = document.createElement('canvas');
-          canvas.width = 480; canvas.height = 140;
+          canvas.width = targetW; canvas.height = targetH;
           const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 480, 140);
-          const scale = Math.min(480 / img.width, 140 / img.height);
-          const w = img.width * scale; const h = img.height * scale;
-          ctx.drawImage(img, (480 - w) / 2, (140 - h) / 2, w, h);
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, targetW, targetH);
+          ctx.drawImage(img, 0, 0, targetW, targetH);
           const cur = getShopCfg();
           cur.logoSrc = canvas.toDataURL('image/png');
           localStorage.setItem(K_CFG, JSON.stringify(cur));
