@@ -17,7 +17,7 @@
     .page { display: none; padding: 6px 8px; flex: 1; min-height: 0; flex-direction: column; position: relative; background: #ffffff; overflow: hidden; }
     .page.active { display: flex; }
 
-    .top-hdr { display: grid; grid-template-columns: 1.3fr 1fr 1fr 290px; gap: 8px; background: #e7ebf0; border: 1px solid #b0b7c2; padding: 6px 8px; margin-bottom: 5px; align-items: stretch; flex-shrink: 0; }
+    .top-hdr { display: grid; grid-template-columns: 1.25fr 1fr 1fr 330px; gap: 8px; background: #e7ebf0; border: 1px solid #b0b7c2; padding: 6px 8px; margin-bottom: 5px; align-items: stretch; flex-shrink: 0; }
     .row-f { display: flex; align-items: center; gap: 5px; margin-bottom: 4px; position: relative; }
     .row-f:last-child { margin-bottom: 0; }
     .row-f label { width: 72px; text-align: right; font-weight: bold; flex-shrink: 0; font-size: 13px; }
@@ -28,10 +28,10 @@
     .cust-bal-strip { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px solid #cbd5e1; padding: 3px 7px; font-size: 12px; border-radius: 2px; }
     .cust-bal-strip strong.bal-val { color: #c81e1e; font-family: monospace; font-size: 14px; }
 
-    /* Landscape-wide LED numbers without increasing box height */
+    /* Larger NET AMOUNT & BALANCE numbers */
     .led { background: #dfe4ec; border: 1px solid #9ea6b2; padding: 4px 12px; display: flex; flex-direction: column; justify-content: space-around; text-align: right; height: 100%; border-radius: 2px; }
     .led-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: bold; color: #1e293b; }
-    .led span.led-num { font-size: 27px; font-weight: bold; color: #c81e1e; font-family: monospace; line-height: 1; letter-spacing: 0.5px; }
+    .led span.led-num { font-size: 38px; font-weight: bold; color: #c81e1e; font-family: monospace; line-height: 1; letter-spacing: 0.5px; }
 
     .cust-popup {
       display: none;
@@ -81,7 +81,6 @@
     .stk-green { background: #dcfce7; color: #14532d; font-weight: bold; }
     .stk-white { background: #ffffff; color: #111111; }
 
-    /* Search popup reaching up to Disc column */
     .search-popup {
       display: none;
       position: fixed;
@@ -103,11 +102,10 @@
     .s-list tr { cursor: pointer; }
     .s-list tr:hover td, .s-list tr.active-row td { background: #1d4ed8 !important; color: #fff !important; }
 
-    .foot-box { display: grid; grid-template-columns: 1.55fr 1fr; gap: 9px; background: #e7ebf0; border: 1px solid #9ea6b2; padding: 6px 9px; margin-top: 5px; flex-shrink: 0; }
-    .tot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 6px; }
+    .foot-box { display: grid; grid-template-columns: 1.65fr 1fr; gap: 9px; background: #e7ebf0; border: 1px solid #9ea6b2; padding: 6px 9px; margin-top: 5px; flex-shrink: 0; }
+    .tot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 8px; }
     .tot-row { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-weight: bold; font-size: 13px; }
-    .tot-row input { width: 126px; height: 26px; text-align: right; padding: 2px 6px; border: 1px solid #8e96a2; font-family: monospace; font-weight: bold; font-size: 14px; }
-    .tot-row input.big-num { font-size: 19px; height: 28px; width: 134px; }
+    .tot-row input.big-num { font-size: 19px; height: 29px; width: 138px; text-align: right; padding: 2px 6px; border: 1px solid #8e96a2; font-family: monospace; font-weight: bold; }
 
     .act-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
     .btn { padding: 6px 9px; border: 1px solid #666; background: #fff; font-weight: bold; cursor: pointer; border-radius: 2px; font-size: 13px; }
@@ -240,11 +238,11 @@
     <div class="foot-box">
       <div class="tot-grid">
         <div class="tot-row"><span>Grand Total</span><input type="text" id="grandTot" class="big-num" readonly value="0.00" style="color:#c81e1e;" /></div>
-        <div class="tot-row"><span>Cash Receive</span><input type="number" id="cashRecv" value="0" onchange="calcFoot()" /></div>
-        <div class="tot-row"><span>Discount (%)</span><input type="number" id="discPct" value="0" onchange="calcFoot('pct')" /></div>
+        <div class="tot-row"><span>Cash Receive</span><input type="number" id="cashRecv" class="big-num" value="0" onchange="calcFoot()" /></div>
+        <div class="tot-row"><span>Discount (Rs)</span><input type="number" id="discRs" class="big-num" value="0" onchange="calcFoot('rs')" /></div>
         <div class="tot-row"><span>Balance</span><input type="text" id="balTxt" class="big-num" readonly value="0.00" /></div>
-        <div class="tot-row"><span>Total Amount</span><input type="text" id="totAmt" readonly value="0.00" /></div>
-        <div class="tot-row"><span>Discount (Rs)</span><input type="number" id="discRs" value="0" onchange="calcFoot('rs')" /></div>
+        <div class="tot-row"><span>Total Amount</span><input type="text" id="totAmt" class="big-num" readonly value="0.00" /></div>
+        <div></div>
       </div>
 
       <div class="act-grid">
@@ -258,7 +256,7 @@
 
   <!-- PURCHASE INVOICE PAGE -->
   <div id="purPage" class="page">
-    <div class="top-hdr" style="grid-template-columns:1.25fr 1fr 1fr 290px;">
+    <div class="top-hdr" style="grid-template-columns:1.25fr 1fr 1fr 330px;">
       <div>
         <div class="row-f"><label>Pur Inv #</label><input type="text" id="purNo" readonly style="font-weight:bold;background:#fffbe6;" /></div>
         <div class="row-f"><label>Supplier</label><input type="text" id="purSupp" list="partyDatalist" placeholder="Supplier Name" /></div>
@@ -329,8 +327,8 @@
     <div class="foot-box">
       <div class="tot-grid">
         <div class="tot-row"><span>Grand Total</span><input type="text" id="purGrand" class="big-num" readonly value="0.00" style="color:#c81e1e;" /></div>
-        <div class="tot-row"><span>Cash Paid</span><input type="number" id="purPaid" value="0" onchange="calcPurFoot()" /></div>
-        <div class="tot-row"><span>Total Amount</span><input type="text" id="purTotAmt" readonly value="0.00" /></div>
+        <div class="tot-row"><span>Cash Paid</span><input type="number" id="purPaid" class="big-num" value="0" onchange="calcPurFoot()" /></div>
+        <div class="tot-row"><span>Total Amount</span><input type="text" id="purTotAmt" class="big-num" readonly value="0.00" /></div>
         <div class="tot-row"><span>Balance</span><input type="text" id="purBal" class="big-num" readonly value="0.00" /></div>
       </div>
       <div class="act-grid">
@@ -531,7 +529,7 @@
 
   <script>
     const LOCK_PIN = '7890';
-    const K_ITEMS = 'qsm_items_12', K_INVS = 'qsm_invs_12', K_PURS = 'qsm_purs_12', K_SLOTS = 'qsm_slots_12', K_PARTIES = 'qsm_parties_12', K_KTXNS = 'qsm_ktxns_12', K_EXPS = 'qsm_exps_12';
+    const K_ITEMS = 'qsm_items_13', K_INVS = 'qsm_invs_13', K_PURS = 'qsm_purs_13', K_SLOTS = 'qsm_slots_13', K_PARTIES = 'qsm_parties_13', K_KTXNS = 'qsm_ktxns_13', K_EXPS = 'qsm_exps_13';
 
     const defaultItems = [
       { barcode: '614514060209', name: 'SECRET BODY SPRAY 200 ML', company: 'RASASI', group: 'NONE', category: 'BODY SPRAY', exp: 0, pur: 590.00, avg: 590.00, trade: 700.00, sell: 780.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
@@ -566,7 +564,7 @@
     let exps = safeLoad(K_EXPS, []);
 
     function blankSlot() {
-      return { cust: '1 * COUNTER SALE', phone: '', mode: 'Cash', date: new Date().toISOString().slice(0,10), store: 'Main', lines: [], dPct: 0, dRs: 0, recv: 0, viewIdx: -1 };
+      return { cust: '1 * COUNTER SALE', phone: '', mode: 'Cash', date: new Date().toISOString().slice(0,10), store: 'Main', lines: [], dRs: 0, recv: 0, viewIdx: -1 };
     }
     let slots = safeLoad(K_SLOTS, [blankSlot(), blankSlot(), blankSlot()]);
     if (!Array.isArray(slots) || slots.length < 3) slots = [blankSlot(), blankSlot(), blankSlot()];
@@ -841,7 +839,6 @@
         document.getElementById('payMode').value = iv.mode;
         document.getElementById('invDate').value = iv.date;
         document.getElementById('storeName').value = iv.store || 'Main';
-        document.getElementById('discPct').value = iv.dPct || 0;
         document.getElementById('discRs').value = iv.dRs || 0;
         document.getElementById('cashRecv').value = iv.paid || 0;
       } else {
@@ -852,7 +849,6 @@
         document.getElementById('payMode').value = s.mode;
         document.getElementById('invDate').value = s.date;
         document.getElementById('storeName').value = s.store;
-        document.getElementById('discPct').value = s.dPct;
         document.getElementById('discRs').value = s.dRs;
         document.getElementById('cashRecv').value = s.recv;
       }
@@ -1167,22 +1163,13 @@
       const lines = customLines || ((s.viewIdx >= 0 && invs[s.viewIdx]) ? invs[s.viewIdx].lines : s.lines);
       const sum = lines.reduce((a, b) => a + Number(b.tot || 0), 0);
 
-      let dPct = parseFloat(document.getElementById('discPct').value) || 0;
-      let dRs = parseFloat(document.getElementById('discRs').value) || 0;
-      if (src === 'pct') {
-        dRs = parseFloat(((sum * dPct) / 100).toFixed(2));
-        document.getElementById('discRs').value = dRs;
-      } else if (src === 'rs') {
-        dPct = 0;
-        document.getElementById('discPct').value = 0;
-      }
-
+      const dRs = parseFloat(document.getElementById('discRs').value) || 0;
       const grand = Math.max(0, sum - dRs);
       const recv = parseFloat(document.getElementById('cashRecv').value) || 0;
       const bal = recv - grand;
 
       if (s.viewIdx < 0) {
-        s.dPct = dPct; s.dRs = dRs; s.recv = recv;
+        s.dRs = dRs; s.recv = recv;
         saveAll();
       }
 
@@ -1222,7 +1209,7 @@
         invNo: document.getElementById('invNo').value,
         date: document.getElementById('invDate').value,
         cust, phone, mode, store: document.getElementById('storeName').value,
-        dPct: s.dPct, dRs: s.dRs,
+        dRs: s.dRs,
         lines: JSON.parse(JSON.stringify(s.lines)),
         grand, cost, profit: grand - cost, paid, udhaar
       });
