@@ -426,15 +426,22 @@
 
   <!-- SEPARATE PROFIT PAGE -->
   <div id="profitPage" class="page">
-    <div class="stmt-box" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="stmt-box" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="s-card"><span>Daily Profit (<span id="dProfLabel"></span>)</span><strong id="stDailyProf" style="color:#0f766e;">0.00</strong></div>
       <div class="s-card"><span>Monthly Profit (<span id="mProfLabel"></span>)</span><strong id="stMonthProf" style="color:#1d4ed8;">0.00</strong></div>
-      <div class="s-card"><span>Gross Profit</span><strong id="stGrossProf" style="color:#15803d;">0.00</strong></div>
-      <div class="s-card"><span>Total Sale Amount</span><strong id="stTotalSale" style="color:#16324f;">0.00</strong></div>
+      <div class="s-card"><span>Yearly Profit (<span id="yProfLabel"></span>)</span><strong id="stYearProf" style="color:#7c3aed;">0.00</strong></div>
+      <div class="s-card"><span>Date Range Profit (Total)</span><strong id="stRangeProf" style="color:#15803d;">0.00</strong></div>
     </div>
 
     <div class="set-form">
-      <label>Month:</label>
-      <input type="month" id="pMonth" onchange="drawProfit()" />
+      <label><strong>From Date:</strong></label>
+      <input type="date" id="pFromDate" onchange="drawProfit()" onkeydown="if(event.key==='Enter'){event.preventDefault();drawProfit();}" />
+      <label><strong>To Date:</strong></label>
+      <input type="date" id="pToDate" onchange="drawProfit()" onkeydown="if(event.key==='Enter'){event.preventDefault();drawProfit();}" />
+      <button type="button" class="mini-btn" onclick="drawProfit()">Show Profit</button>
+      <span style="margin-left:auto;font-weight:bold;font-size:12px;color:#1e293b;">
+        Range Sale: <span id="pRangeSale">0.00</span> &nbsp;|&nbsp; Range Cost: <span id="pRangeCost">0.00</span>
+      </span>
     </div>
 
     <div class="grid-wrap">
@@ -457,15 +464,21 @@
   <!-- SEPARATE INCOME STATEMENT & EXPENSE PAGE -->
   <div id="incomeExpPage" class="page">
     <div class="stmt-box" style="grid-template-columns: repeat(3, 1fr);">
-      <div class="s-card"><span>Gross Profit</span><strong id="ieGrossProf" style="color:#15803d;">0.00</strong></div>
+      <div class="s-card"><span>Total Income (Gross Profit)</span><strong id="ieGrossProf" style="color:#15803d;">0.00</strong></div>
       <div class="s-card"><span>Total Expense</span><strong id="ieTotalExp" style="color:#b91c1c;">0.00</strong></div>
-      <div class="s-card"><span>Income Statement (Net Income)</span><strong id="ieNetInc" style="color:#16324f;">0.00</strong></div>
+      <div class="s-card"><span>Total Profit (Net Income)</span><strong id="ieNetInc" style="color:#16324f;">0.00</strong></div>
     </div>
 
     <div class="set-form">
+      <label><strong>From Date:</strong></label>
+      <input type="date" id="ieFromDate" onchange="drawIncomeExp()" onkeydown="if(event.key==='Enter'){event.preventDefault();drawIncomeExp();}" />
+      <label><strong>To Date:</strong></label>
+      <input type="date" id="ieToDate" onchange="drawIncomeExp()" onkeydown="if(event.key==='Enter'){event.preventDefault();drawIncomeExp();}" />
+      <button type="button" class="mini-btn" onclick="drawIncomeExp()">Apply Dates</button>
+      <span style="border-left:1px solid #94a3b8;height:20px;margin:0 4px;"></span>
       <input type="date" id="expDate" />
-      <input type="text" id="expTitle" placeholder="Expense (e.g. Kiraya, Bijli)" style="width:200px;" />
-      <input type="number" id="expAmt" placeholder="Amount" step="0.01" style="width:120px;" />
+      <input type="text" id="expTitle" placeholder="Expense (e.g. Kiraya, Bijli)" style="width:185px;" />
+      <input type="number" id="expAmt" placeholder="Amount" step="0.01" style="width:110px;" />
       <button type="button" class="btn btn-save" onclick="addExpense()">+ Add Expense</button>
     </div>
 
@@ -579,7 +592,7 @@
 
   <script>
     const LOCK_PIN = '7890';
-    const K_ITEMS = 'qsm_items_19', K_INVS = 'qsm_invs_19', K_PURS = 'qsm_purs_19', K_SLOTS = 'qsm_slots_19', K_PARTIES = 'qsm_parties_19', K_KTXNS = 'qsm_ktxns_19', K_EXPS = 'qsm_exps_19';
+    const K_ITEMS = 'qsm_items_20', K_INVS = 'qsm_invs_20', K_PURS = 'qsm_purs_20', K_SLOTS = 'qsm_slots_20', K_PARTIES = 'qsm_parties_20', K_KTXNS = 'qsm_ktxns_20', K_EXPS = 'qsm_exps_20';
 
     const defaultItems = [
       { barcode: '614514060209', name: 'SECRET BODY SPRAY 200 ML', company: 'RASASI', group: 'NONE', category: 'BODY SPRAY', exp: 0, pur: 590.00, avg: 590.00, sell: 780.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
@@ -592,6 +605,14 @@
       { barcode: '107', name: 'SENSITIVE BABY WIPES', company: 'LOCAL', group: 'NONE', category: 'WIPES', exp: 0, pur: 80.00, avg: 80.00, sell: 140.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
       { barcode: '108', name: 'SENSODYNE C PROTECTION 30G', company: 'SENSODYNE', group: 'NONE', category: 'PASTE', exp: 0, pur: 143.00, avg: 143.00, sell: 165.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 4 }
     ];
+
+    function getLocalTodayIso() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
 
     function safeLoad(key, fallback) {
       try {
@@ -616,7 +637,7 @@
     function blankSlot() {
       return {
         cust: '1 * COUNTER SALE', phone: '', mode: 'Cash',
-        date: new Date().toISOString().slice(0,10), store: 'Main',
+        date: getLocalTodayIso(), store: 'Main',
         lines: [], dRs: 0, recv: 0, manualCash: false,
         viewIdx: -1, editLines: [], editManualCash: false
       };
@@ -678,8 +699,8 @@
       if (id === 'purPage') { document.getElementById('tPur').classList.add('active'); initPurPage(); }
       if (id === 'khataPage') { document.getElementById('tKhata').classList.add('active'); drawKhata(); }
       if (id === 'ledgerPage') { document.getElementById('tLedger').classList.add('active'); drawLedger(); }
-      if (id === 'profitPage') { document.getElementById('tProfit').classList.add('active'); drawProfit(); }
-      if (id === 'incomeExpPage') { document.getElementById('tIncomeExp').classList.add('active'); drawIncomeExp(); }
+      if (id === 'profitPage') { document.getElementById('tProfit').classList.add('active'); initProfitDates(); drawProfit(); }
+      if (id === 'incomeExpPage') { document.getElementById('tIncomeExp').classList.add('active'); initIncomeExpDates(); drawIncomeExp(); }
       if (id === 'setPage') { document.getElementById('tSet').classList.add('active'); drawMaster(); }
     }
 
@@ -1020,7 +1041,6 @@
     }
 
     function getRowFields(mode, rowIdx, totalSavedLines) {
-      const prefix = mode === 'sale' ? 'sale' : 'pur';
       const baseFields = mode === 'sale'
         ? ['bar', 'name', 'q1', 'q2', 'sell', 'disc', 'tot', 'del']
         : ['bar', 'name', 'q1', 'q2', 'purRate', 'tot', 'del'];
@@ -1059,7 +1079,7 @@
 
     function moveGridFocus(mode, rowIdx, currentField, dir) {
       const totalSaved = mode === 'sale' ? getActiveSaleLines(slots[curSlot]).length : purLines.length;
-      const maxRow = totalSaved; // includes entry row at index = totalSaved
+      const maxRow = totalSaved;
 
       if (dir === 'left' || dir === 'right') {
         const fields = getRowFields(mode, rowIdx, totalSaved);
@@ -1558,7 +1578,7 @@
 
     function initPurPage() {
       document.getElementById('purNo').value = 5001 + purs.length;
-      if (!document.getElementById('purDate').value) document.getElementById('purDate').value = new Date().toISOString().slice(0,10);
+      if (!document.getElementById('purDate').value) document.getElementById('purDate').value = getLocalTodayIso();
       drawPurGrid();
     }
 
@@ -1759,7 +1779,7 @@
     function khataCashAction(type, name, idx, actionLabel) {
       const amt = parseFloat(document.getElementById('ka_' + idx).value);
       if (isNaN(amt) || amt <= 0) return alert('Amount likhein.');
-      const date = document.getElementById('kTxnDate').value || new Date().toISOString().slice(0,10);
+      const date = document.getElementById('kTxnDate').value || getLocalTodayIso();
       kTxns.unshift({ date, type, name, action: actionLabel, amt });
       saveAll();
       drawKhata();
@@ -1813,8 +1833,28 @@
       }).join('') : '<tr><td colspan="7" style="text-align:center;">Koi ledger entry nahi</td></tr>';
     }
 
+    function initProfitDates() {
+      const today = getLocalTodayIso();
+      if (!document.getElementById('pFromDate').value) document.getElementById('pFromDate').value = today;
+      if (!document.getElementById('pToDate').value) document.getElementById('pToDate').value = today;
+    }
+
+    function initIncomeExpDates() {
+      const today = getLocalTodayIso();
+      if (!document.getElementById('ieFromDate').value) document.getElementById('ieFromDate').value = today;
+      if (!document.getElementById('ieToDate').value) document.getElementById('ieToDate').value = today;
+      if (!document.getElementById('expDate').value) document.getElementById('expDate').value = today;
+    }
+
+    function isDateInRange(d, fromD, toD) {
+      if (!d) return false;
+      if (fromD && d < fromD) return false;
+      if (toD && d > toD) return false;
+      return true;
+    }
+
     function addExpense() {
-      const date = document.getElementById('expDate').value || new Date().toISOString().slice(0,10);
+      const date = document.getElementById('expDate').value || getLocalTodayIso();
       const title = document.getElementById('expTitle').value.trim();
       const amt = parseFloat(document.getElementById('expAmt').value);
       if (!title || isNaN(amt) || amt <= 0) return alert('Expense aur amount likhein.');
@@ -1833,38 +1873,69 @@
     }
 
     function drawProfit() {
-      const nowIso = new Date().toISOString().slice(0,10);
-      if (!document.getElementById('pMonth').value) document.getElementById('pMonth').value = nowIso.slice(0,7);
+      initProfitDates();
+      const today = getLocalTodayIso();
+      const curMonth = today.slice(0, 7);
+      const curYear = today.slice(0, 4);
 
-      const mSel = document.getElementById('pMonth').value;
-      document.getElementById('mProfLabel').innerText = mSel || 'All';
+      let fromD = document.getElementById('pFromDate').value;
+      let toD = document.getElementById('pToDate').value;
+      if (fromD && toD && fromD > toD) {
+        const tmp = fromD; fromD = toD; toD = tmp;
+      }
 
-      const grossProf = invs.reduce((a, b) => a + Number(b.profit || 0), 0);
-      const totalSale = invs.reduce((a, b) => a + Number(b.grand || 0), 0);
-      const monthProf = invs
-        .filter(iv => !mSel || String(iv.date || '').startsWith(mSel))
+      document.getElementById('dProfLabel').innerText = today;
+      document.getElementById('mProfLabel').innerText = curMonth;
+      document.getElementById('yProfLabel').innerText = curYear;
+
+      const dailyProf = invs
+        .filter(iv => iv.date === today)
         .reduce((a, b) => a + Number(b.profit || 0), 0);
 
-      document.getElementById('stMonthProf').innerText = monthProf.toFixed(2);
-      document.getElementById('stGrossProf').innerText = grossProf.toFixed(2);
-      document.getElementById('stTotalSale').innerText = totalSale.toFixed(2);
+      const monthProf = invs
+        .filter(iv => String(iv.date || '').startsWith(curMonth))
+        .reduce((a, b) => a + Number(b.profit || 0), 0);
 
-      document.getElementById('pBody').innerHTML = invs.length ? invs.map(iv => `
+      const yearProf = invs
+        .filter(iv => String(iv.date || '').startsWith(curYear))
+        .reduce((a, b) => a + Number(b.profit || 0), 0);
+
+      const filteredInvs = invs.filter(iv => isDateInRange(iv.date, fromD, toD));
+      const rangeProf = filteredInvs.reduce((a, b) => a + Number(b.profit || 0), 0);
+      const rangeSale = filteredInvs.reduce((a, b) => a + Number(b.grand || 0), 0);
+      const rangeCost = filteredInvs.reduce((a, b) => a + Number(b.cost || 0), 0);
+
+      document.getElementById('stDailyProf').innerText = dailyProf.toFixed(2);
+      document.getElementById('stMonthProf').innerText = monthProf.toFixed(2);
+      document.getElementById('stYearProf').innerText = yearProf.toFixed(2);
+      document.getElementById('stRangeProf').innerText = rangeProf.toFixed(2);
+      document.getElementById('pRangeSale').innerText = rangeSale.toFixed(2);
+      document.getElementById('pRangeCost').innerText = rangeCost.toFixed(2);
+
+      document.getElementById('pBody').innerHTML = filteredInvs.length ? filteredInvs.map(iv => `
         <tr>
           <td>${iv.invNo}</td><td>${iv.date}</td><td>${iv.cust}</td>
           <td class="r">${Number(iv.grand).toFixed(2)}</td>
           <td class="r">${Number(iv.cost || 0).toFixed(2)}</td>
           <td class="r" style="color:#15803d;font-weight:bold;">${Number(iv.profit).toFixed(2)}</td>
         </tr>
-      `).join('') : '<tr><td colspan="6" style="text-align:center;">Koi sale profit record nahi</td></tr>';
+      `).join('') : '<tr><td colspan="6" style="text-align:center;">Is date range mein koi sale profit record nahi</td></tr>';
     }
 
     function drawIncomeExp() {
-      const nowIso = new Date().toISOString().slice(0,10);
-      if (!document.getElementById('expDate').value) document.getElementById('expDate').value = nowIso;
+      initIncomeExpDates();
+      let fromD = document.getElementById('ieFromDate').value;
+      let toD = document.getElementById('ieToDate').value;
+      if (fromD && toD && fromD > toD) {
+        const tmp = fromD; fromD = toD; toD = tmp;
+      }
 
-      const grossProf = invs.reduce((a, b) => a + Number(b.profit || 0), 0);
-      const expSum = exps.reduce((a, b) => a + Number(b.amt || 0), 0);
+      const grossProf = invs
+        .filter(iv => isDateInRange(iv.date, fromD, toD))
+        .reduce((a, b) => a + Number(b.profit || 0), 0);
+
+      const filteredExps = exps.filter(e => isDateInRange(e.date, fromD, toD));
+      const expSum = filteredExps.reduce((a, b) => a + Number(b.amt || 0), 0);
       const netInc = grossProf - expSum;
 
       document.getElementById('ieGrossProf').innerText = grossProf.toFixed(2);
@@ -1873,13 +1944,13 @@
       netEl.innerText = netInc.toFixed(2);
       netEl.style.color = netInc >= 0 ? '#15803d' : '#c81e1e';
 
-      document.getElementById('expBody').innerHTML = exps.length ? exps.map(e => `
+      document.getElementById('expBody').innerHTML = filteredExps.length ? filteredExps.map(e => `
         <tr>
           <td>${e.date}</td><td>${e.title}</td>
           <td class="r" style="color:#b91c1c;">${Number(e.amt).toFixed(2)}</td>
           <td><button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delExpense(${e.id})">X</button></td>
         </tr>
-      `).join('') : '<tr><td colspan="4" style="text-align:center;">Koi expense record nahi</td></tr>';
+      `).join('') : '<tr><td colspan="4" style="text-align:center;">Is date range mein koi expense record nahi</td></tr>';
     }
 
     function setRatio() {
