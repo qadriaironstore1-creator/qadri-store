@@ -116,8 +116,8 @@
     .cfg-row { margin-bottom: 10px; }
     .cfg-row label { display: block; font-weight: bold; font-size: 12px; margin-bottom: 4px; }
     .cfg-row input { width: 100%; height: 28px; padding: 3px 8px; border: 1px solid #8e96a2; background: #fff; }
-    .logo-box { border: 1px dashed #94a3b8; background: #fff; padding: 4px; text-align: center; margin-top: 6px; }
-    .logo-box img { width: 100%; max-width: 100%; height: auto; max-height: 150px; object-fit: contain; display: block; }
+    .logo-box { border: 1px dashed #94a3b8; background: #fff; padding: 0; text-align: center; margin-top: 6px; overflow: hidden; }
+    .logo-box img { width: 100%; max-width: 100%; height: 110px; object-fit: fill; display: block; }
 
     #thermalReceipt { display: none; }
 
@@ -367,14 +367,15 @@
       }
       .tr-center { text-align: center; }
       .tr-logo-landscape {
-        width: 100% !important; max-width: 100% !important; height: auto !important;
-        max-height: 60mm !important; object-fit: fill !important; display: block !important;
+        width: 80mm !important; max-width: 80mm !important; min-width: 80mm !important;
+        height: 28mm !important; max-height: 36mm !important;
+        object-fit: fill !important; display: block !important;
         margin: 0 0 4px 0 !important; padding: 0 !important;
       }
       .tr-shop-name-wide {
-        display: block; width: 100%; text-align: center; font-size: 38px; font-weight: 900;
-        letter-spacing: -0.5px; line-height: 0.95; text-transform: uppercase; padding: 3px 0;
-        word-spacing: 2px;
+        display: block; width: 100%; text-align: center; font-size: 24px; font-weight: 900;
+        letter-spacing: 0.2px; line-height: 1.05; text-transform: uppercase; padding: 3px 0;
+        white-space: nowrap; overflow: hidden;
       }
       .tr-shop-sub { font-size: 10px; font-weight: 700; text-align: center; }
       .tr-badge {
@@ -863,7 +864,7 @@
     const DEFAULT_CFG = {
       name: 'QADRI SUPER MART',
       addr: 'Bahadarpur / Shahbazpur Road',
-      phone: '0305-6953093 | 0304-7860392',
+      phone: '0305-6953093 (JazzCash) | 0304-7860392',
       thanks: 'Thank You For Shopping!',
       logoSrc: '242629_2.png'
     };
@@ -922,8 +923,8 @@
       reader.onload = () => {
         const img = new Image();
         img.onload = () => {
-          const targetW = 600;
-          const targetH = Math.max(120, Math.round((img.height / img.width) * targetW));
+          const targetW = 800;
+          const targetH = 260;
           const canvas = document.createElement('canvas');
           canvas.width = targetW; canvas.height = targetH;
           const ctx = canvas.getContext('2d');
@@ -1019,6 +1020,7 @@
           <div class="tr-shop-name-wide">${cfg.name}</div>
           <div class="tr-shop-sub">${cfg.addr}</div>
           <div class="tr-shop-sub">${cfg.phone}</div>
+          <div class="tr-shop-sub">JazzCash: 0305-6953093</div>
           <div class="tr-badge">${badgeText}</div>
         </div>
       `;
@@ -1060,7 +1062,8 @@
           <div class="tr-line"></div>
           <div class="tr-meta-group">
             <div class="tr-meta-row"><span><strong>Bill #:</strong> ${billNo}</span><span><strong>Date:</strong> ${dateVal}</span></div>
-            <div class="tr-meta-row"><span><strong>Customer:</strong> ${custLabel}</span><span><strong>Time:</strong> ${nowTime}</span></div>
+            <div class="tr-meta-row"><span><strong>Customer:</strong> ${custLabel}</span><span><strong>Name:</strong> Hafiz Ahsan</span></div>
+            <div class="tr-meta-row"><span><strong>Time:</strong> ${nowTime}</span><span></span></div>
           </div>
           <table class="tr-table">
             <thead>
@@ -1109,7 +1112,8 @@
           <div class="tr-line"></div>
           <div class="tr-meta-group">
             <div class="tr-meta-row"><span><strong>Bill #:</strong> ${billNo}</span><span><strong>Date:</strong> ${dateVal}</span></div>
-            <div class="tr-meta-row"><span><strong>Supplier:</strong> ${supp}</span><span><strong>Time:</strong> ${nowTime}</span></div>
+            <div class="tr-meta-row"><span><strong>Supplier:</strong> ${supp}</span><span><strong>Name:</strong> Hafiz Ahsan</span></div>
+            <div class="tr-meta-row"><span><strong>Time:</strong> ${nowTime}</span><span></span></div>
           </div>
           <table class="tr-table">
             <thead><tr><th class="tr-c" style="width:10%;">QTY</th><th style="width:41%;">ITEM NAME</th><th class="tr-r" style="width:16%;">PRICE</th><th class="tr-r" style="width:12%;">DIS</th><th class="tr-r" style="width:21%;">AMOUNT</th></tr></thead>
@@ -1142,7 +1146,8 @@
           <div class="tr-line"></div>
           <div class="tr-meta-group">
             <div class="tr-meta-row"><span><strong>Ret #:</strong> ${billNo}</span><span><strong>Date:</strong> ${dateVal}</span></div>
-            <div class="tr-meta-row"><span><strong>Customer:</strong> ${custLabel}</span><span><strong>Time:</strong> ${nowTime}</span></div>
+            <div class="tr-meta-row"><span><strong>Customer:</strong> ${custLabel}</span><span><strong>Name:</strong> Hafiz Ahsan</span></div>
+            <div class="tr-meta-row"><span><strong>Time:</strong> ${nowTime}</span><span></span></div>
           </div>
           <table class="tr-table">
             <thead><tr><th class="tr-c" style="width:10%;">QTY</th><th style="width:41%;">ITEM NAME</th><th class="tr-r" style="width:16%;">PRICE</th><th class="tr-r" style="width:12%;">DIS</th><th class="tr-r" style="width:21%;">AMOUNT</th></tr></thead>
