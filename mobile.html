@@ -3,331 +3,468 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Qadri POS - Mobile</title>
+  <title>Qadri POS - Mobile Light</title>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
     * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; margin: 0; padding: 0; }
-    body { background: #f1f5f9; color: #0f172a; font-size: 15px; padding-bottom: 24px; }
+    body { background: #eef2f6; color: #0f172a; font-size: 15px; padding-bottom: 28px; }
 
-    .m-hdr {
-      background: #16324f; color: #fff; padding: 10px 12px;
+    .top-bar {
+      background: #16324f; color: #fff; padding: 11px 14px;
       display: flex; justify-content: space-between; align-items: center;
-      position: sticky; top: 0; z-index: 20;
+      position: sticky; top: 0; z-index: 30;
     }
-    .m-hdr h1 { font-size: 16px; }
-    .m-hdr a { color: #fde68a; text-decoration: none; font-size: 13px; font-weight: bold; }
+    .top-bar h1 { font-size: 16px; }
+    .top-link {
+      background: rgba(255,255,255,0.16); color: #fff; text-decoration: none;
+      padding: 5px 10px; border-radius: 6px; font-size: 13px; font-weight: bold;
+    }
 
-    .m-nav {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-      padding: 8px; background: #cbd5e1; position: sticky; top: 40px; z-index: 19;
-    }
-    .m-tab {
-      padding: 9px 6px; border: 1px solid #64748b; background: #fff; color: #0f172a;
-      font-weight: bold; font-size: 13px; border-radius: 6px; text-align: center; text-decoration: none;
-    }
-    .m-tab.active { background: #16324f; color: #fff; border-color: #16324f; }
+    .wrap { padding: 12px; max-width: 640px; margin: 0 auto; }
 
-    .m-section { display: none; padding: 10px; }
-    .m-section.active { display: block; }
+    /* Home Menu Big Boxes */
+    .menu-box {
+      display: flex; justify-content: space-between; align-items: center;
+      width: 100%; background: #ffffff; border: 2px solid #cbd5e1;
+      border-left: 7px solid #16324f; border-radius: 10px;
+      padding: 16px 16px; margin-bottom: 11px; text-align: left;
+      font-size: 17px; font-weight: bold; color: #0f172a; cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+    .menu-box:active { background: #e2e8f0; transform: scale(0.99); }
+    .menu-box.sale-box { border-left-color: #15803d; }
+    .menu-box.pur-box { border-left-color: #1d4ed8; }
+    .menu-box.khata-box { border-left-color: #b45309; }
+    .menu-box.ledger-box { border-left-color: #6d28d9; }
+    .menu-box.profit-box { border-left-color: #0f766e; }
+    .menu-box.item-box { border-left-color: #be123c; }
+    .menu-arrow { font-size: 18px; color: #475569; }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .back-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .back-btn {
+      background: #16324f; color: #fff; border: none; border-radius: 8px;
+      padding: 9px 14px; font-size: 14px; font-weight: bold; cursor: pointer;
+    }
+    .scr-title { font-size: 17px; font-weight: bold; color: #16324f; }
 
     .card {
-      background: #fff; border: 1px solid #cbd5e1; border-radius: 8px;
-      padding: 10px; margin-bottom: 10px;
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px;
+      padding: 12px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.05);
     }
-    .row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
-    .row:last-child { margin-bottom: 0; }
-    .row label { font-size: 13px; font-weight: bold; color: #334155; }
-    .row input, .row select {
-      width: 100%; height: 40px; padding: 6px 10px;
-      border: 1px solid #94a3b8; border-radius: 6px; font-size: 15px; background: #fff;
+    .lbl { display: block; font-size: 13px; font-weight: bold; color: #334155; margin-bottom: 5px; }
+    .inp, .sel {
+      width: 100%; height: 42px; padding: 6px 10px; border: 1px solid #94a3b8;
+      border-radius: 8px; font-size: 15px; background: #fff; color: #0f172a;
+    }
+    .inp:focus, .sel:focus { outline: 2px solid #1d4ed8; border-color: #1d4ed8; }
+
+    .bar-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .bar-row .inp { flex: 1; }
+    .scan-btn {
+      height: 42px; padding: 0 12px; border: none; border-radius: 8px;
+      background: #0f766e; color: #fff; font-weight: bold; font-size: 13px;
+      cursor: pointer; white-space: nowrap;
+    }
+    .stop-btn {
+      background: #b91c1c; color: #fff; border: none; border-radius: 7px;
+      padding: 7px 12px; font-weight: bold; font-size: 13px; margin-top: 8px; cursor: pointer;
     }
 
-    .search-box { position: relative; }
-    .search-results {
-      position: absolute; left: 0; right: 0; top: 42px; z-index: 30;
-      background: #fff; border: 2px solid #16324f; border-radius: 6px;
-      max-height: 220px; overflow-y: auto; display: none; box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    #scannerPanel {
+      display: none; background: #0f172a; color: #fff; border-radius: 10px;
+      padding: 10px; margin-bottom: 10px; text-align: center;
     }
-    .search-results.open { display: block; }
-    .s-item {
-      padding: 10px; border-bottom: 1px solid #e2e8f0; cursor: pointer;
+    #scannerPanel.open { display: block; }
+    #qrReader { width: 100%; max-height: 250px; overflow: hidden; border-radius: 8px; }
+
+    .search-wrap { position: relative; }
+    .search-drop {
+      display: none; position: absolute; left: 0; right: 0; top: 44px; z-index: 25;
+      background: #fff; border: 2px solid #16324f; border-radius: 8px;
+      max-height: 220px; overflow-y: auto; box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    }
+    .search-drop.open { display: block; }
+    .s-row {
+      padding: 10px 12px; border-bottom: 1px solid #e2e8f0; cursor: pointer;
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    .s-item:hover { background: #eff6ff; }
-    .s-item strong { font-size: 15px; display: block; }
-    .s-item small { color: #475569; font-size: 12px; }
-    .s-price { font-weight: bold; color: #15803d; white-space: nowrap; }
+    .s-row:last-child { border-bottom: none; }
+    .s-row:hover { background: #eff6ff; }
+    .s-row strong { display: block; font-size: 15px; }
+    .s-row small { font-size: 12px; color: #475569; }
+    .s-amt { font-weight: bold; color: #15803d; white-space: nowrap; }
 
-    .bill-item {
-      border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px;
-      margin-bottom: 8px; background: #f8fafc;
+    .line-card {
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 10px;
+      padding: 10px; margin-bottom: 9px;
     }
-    .bill-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
-    .bill-item-title { font-size: 16px; font-weight: bold; color: #0f172a; }
-    .del-btn {
+    .line-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .line-name { font-size: 16px; font-weight: bold; color: #0f172a; }
+    .x-btn {
       background: #dc2626; color: #fff; border: none; border-radius: 6px;
-      padding: 6px 11px; font-weight: bold; font-size: 13px;
+      padding: 5px 10px; font-weight: bold; font-size: 13px; cursor: pointer;
     }
-    .bill-item-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .mini-col label { display: block; font-size: 12px; color: #475569; margin-bottom: 2px; font-weight: bold; }
-    .mini-col input {
-      width: 100%; height: 36px; padding: 4px 6px; border: 1px solid #94a3b8;
-      border-radius: 5px; font-size: 15px; font-weight: bold; text-align: right; background: #fff;
+    .line-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .f-box label { display: block; font-size: 12px; font-weight: bold; color: #475569; margin-bottom: 3px; }
+    .f-box input {
+      width: 100%; height: 38px; padding: 4px 6px; border: 1px solid #94a3b8;
+      border-radius: 6px; font-size: 15px; font-weight: bold; text-align: right;
     }
-    .bill-item-sub { margin-top: 8px; text-align: right; font-weight: bold; font-size: 15px; color: #16324f; }
+    .line-foot { margin-top: 8px; text-align: right; font-weight: bold; font-size: 15px; color: #16324f; }
 
-    .tot-line {
+    .sum-row {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 6px 0; border-bottom: 1px dashed #cbd5e1; font-size: 15px; font-weight: bold;
+      padding: 8px 0; border-bottom: 1px dashed #cbd5e1; font-size: 16px; font-weight: bold;
     }
-    .tot-line:last-child { border-bottom: none; }
-    .tot-line input {
-      width: 150px; height: 38px; text-align: right; font-size: 17px; font-weight: bold;
-      border: 1px solid #94a3b8; border-radius: 6px; padding: 4px 8px; background: #fff;
+    .sum-row:last-child { border-bottom: none; }
+    .sum-row input {
+      width: 145px; height: 38px; text-align: right; font-size: 17px; font-weight: bold;
+      border: 1px solid #94a3b8; border-radius: 7px; padding: 4px 8px;
     }
-    .grand-val { color: #b91c1c; font-size: 20px; }
+    .grand-box {
+      background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px;
+      padding: 10px; margin-top: 6px; display: flex; justify-content: space-between;
+      align-items: center; font-size: 18px; font-weight: bold; color: #b91c1c;
+    }
 
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .act-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
     .btn {
-      height: 44px; border: none; border-radius: 7px; font-size: 15px;
+      height: 44px; border: none; border-radius: 8px; font-size: 15px;
       font-weight: bold; cursor: pointer;
     }
-    .btn-green { background: #15803d; color: #fff; }
-    .btn-navy { background: #16324f; color: #fff; }
-    .btn-light { background: #e2e8f0; color: #0f172a; border: 1px solid #94a3b8; }
+    .btn-save { background: #15803d; color: #fff; }
+    .btn-clear { background: #e2e8f0; color: #0f172a; border: 1px solid #94a3b8; }
 
-    .khata-card {
-      border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px;
-      margin-bottom: 8px; background: #fff;
+    .info-item {
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 8px;
+      padding: 10px; margin-bottom: 8px;
     }
-    .khata-top { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 6px; }
-    .khata-bal { color: #b91c1c; font-size: 16px; }
-    .khata-act { display: flex; gap: 8px; margin-top: 8px; }
-    .khata-act input {
-      flex: 1; height: 38px; border: 1px solid #94a3b8; border-radius: 6px;
-      padding: 4px 8px; font-size: 15px; text-align: right;
-    }
-    .khata-act button {
-      height: 38px; padding: 0 12px; border: none; border-radius: 6px;
-      background: #15803d; color: #fff; font-weight: bold; font-size: 13px;
-    }
+    .info-flex { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 4px; }
+    .mb-8 { margin-bottom: 8px; }
   </style>
 </head>
 <body>
 
-  <div class="m-hdr">
-    <h1 id="mShopTitle">Qadri POS Mobile</h1>
-    <a href="index.html">PC View</a>
+  <div class="top-bar">
+    <h1 id="shopHdr">Qadri POS Mobile</h1>
+    <a href="index.html" class="top-link">PC View</a>
   </div>
 
-  <div class="m-nav">
-    <button type="button" class="m-tab active" id="tabSale" onclick="openTab('secSale')">Sale Bill</button>
-    <button type="button" class="m-tab" id="tabKhata" onclick="openTab('secKhata')">Khata</button>
-    <button type="button" class="m-tab" id="tabItem" onclick="openTab('secItem')">Item Add</button>
-    <a href="qadri-backup.html" class="m-tab">Backup</a>
-  </div>
+  <div class="wrap">
 
-  <!-- SALE BILL SECTION -->
-  <div id="secSale" class="m-section active">
-    <div class="card">
-      <div class="row">
-        <label>Customer</label>
-        <input type="text" id="mCust" list="mCustList" value="1 * COUNTER SALE" onchange="updateSaleTotals()" />
-        <datalist id="mCustList"></datalist>
+    <!-- 1. HOME MENU BOXES -->
+    <div id="scrHome" class="screen active">
+      <button type="button" class="menu-box sale-box" onclick="openScreen('scrSale')">
+        <span>Sale Invoice</span>
+        <span class="menu-arrow">▶</span>
+      </button>
+      <button type="button" class="menu-box pur-box" onclick="openScreen('scrPur')">
+        <span>Purchase Invoice</span>
+        <span class="menu-arrow">▶</span>
+      </button>
+      <button type="button" class="menu-box khata-box" onclick="openScreen('scrKhata')">
+        <span>Khata</span>
+        <span class="menu-arrow">▶</span>
+      </button>
+      <button type="button" class="menu-box ledger-box" onclick="openScreen('scrLedger')">
+        <span>Ledger</span>
+        <span class="menu-arrow">▶</span>
+      </button>
+      <button type="button" class="menu-box profit-box" onclick="openScreen('scrProfit')">
+        <span>Profit</span>
+        <span class="menu-arrow">▶</span>
+      </button>
+      <button type="button" class="menu-box item-box" onclick="openScreen('scrItem')">
+        <span>Add Item</span>
+        <span class="menu-arrow">▶</span>
+      </button>
+    </div>
+
+    <!-- 2. SALE INVOICE SCREEN -->
+    <div id="scrSale" class="screen">
+      <div class="back-bar">
+        <button type="button" class="back-btn" onclick="goHome()">◀ Menu</button>
+        <span class="scr-title">Sale Invoice</span>
       </div>
-      <div class="row search-box">
-        <label>Search Item / Barcode</label>
-        <input type="text" id="mItemSearch" placeholder="Item naam ya barcode likhein..."
-          oninput="renderItemSearch()" onfocus="renderItemSearch()" />
-        <div class="search-results" id="mSearchPop"></div>
+
+      <div class="card">
+        <div class="mb-8">
+          <label class="lbl">Customer</label>
+          <input type="text" id="sCust" class="inp" list="mCustDatalist" value="1 * COUNTER SALE" />
+          <datalist id="mCustDatalist"></datalist>
+        </div>
+
+        <label class="lbl">Barcode + Camera Scan</label>
+        <div class="bar-row">
+          <input type="text" id="sBarcode" class="inp" placeholder="Barcode likhein ya scan karein"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();addByBarcode(this.value);this.value='';}" />
+          <button type="button" class="scan-btn" onclick="startBarcodeScan()">📷 Scan</button>
+        </div>
+
+        <div id="scannerPanel">
+          <div style="font-size:13px;font-weight:bold;margin-bottom:6px;">Camera Barcode Scanner</div>
+          <div id="qrReader"></div>
+          <button type="button" class="stop-btn" onclick="stopBarcodeScan()">Close Camera</button>
+        </div>
+
+        <div class="search-wrap">
+          <label class="lbl">Search Item</label>
+          <input type="text" id="sSearch" class="inp" placeholder="Item ka naam likh kar search karein..."
+            oninput="renderSaleSearch()" onfocus="renderSaleSearch()" />
+          <div class="search-drop" id="sSearchDrop"></div>
+        </div>
+      </div>
+
+      <div id="sLinesBox"></div>
+
+      <div class="card">
+        <div class="sum-row">
+          <span>Total Bill</span>
+          <span id="sTotalBill">0.00</span>
+        </div>
+        <div class="sum-row">
+          <span>Discount</span>
+          <input type="number" id="sDisc" value="0" min="0" step="0.01" oninput="calcSaleSummary()" />
+        </div>
+        <div class="sum-row">
+          <span>Cash Receive</span>
+          <input type="number" id="sCash" value="0" min="0" step="0.01" oninput="markSaleCashManual()" />
+        </div>
+        <div class="grand-box">
+          <span>Grand Total</span>
+          <span id="sGrandTotal">0.00</span>
+        </div>
+
+        <div class="act-btns">
+          <button type="button" class="btn btn-save" onclick="saveSaleInvoice()">Save Bill</button>
+          <button type="button" class="btn btn-clear" onclick="clearSaleInvoice()">Clear Bill</button>
+        </div>
       </div>
     </div>
 
-    <div id="mBillItems"></div>
-
-    <div class="card">
-      <div class="tot-line">
-        <span>Sub Total</span>
-        <span id="mSubTot">0.00</span>
+    <!-- 3. PURCHASE INVOICE SCREEN -->
+    <div id="scrPur" class="screen">
+      <div class="back-bar">
+        <button type="button" class="back-btn" onclick="goHome()">◀ Menu</button>
+        <span class="scr-title">Purchase Invoice</span>
       </div>
-      <div class="tot-line">
-        <span>Discount (Rs)</span>
-        <input type="number" id="mDisc" value="0" min="0" step="0.01" oninput="updateSaleTotals()" />
-      </div>
-      <div class="tot-line">
-        <span>Grand Total</span>
-        <span class="grand-val" id="mGrandTot">0.00</span>
-      </div>
-      <div class="tot-line">
-        <span>Cash Receive</span>
-        <input type="number" id="mCash" value="0" min="0" step="0.01" oninput="markCashManual()" />
-      </div>
-      <div class="tot-line">
-        <span>Balance</span>
-        <span id="mBal">0.00</span>
-      </div>
-
-      <div class="btn-row">
-        <button type="button" class="btn btn-green" onclick="saveMobileBill()">Save Bill</button>
-        <button type="button" class="btn btn-light" onclick="clearMobileBill()">New / Clear</button>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-navy" onclick="window.print()">Print Bill</button>
-        <a href="qadri-backup.html" class="btn btn-light" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">Backup File</a>
+      <div class="card">
+        <div class="mb-8"><label class="lbl">Supplier</label><input type="text" id="pSupp" class="inp" placeholder="Supplier Name" /></div>
+        <div class="mb-8"><label class="lbl">Item Barcode / Name</label><input type="text" id="pItemQuery" class="inp" list="mItemDatalist" placeholder="Item chunein ya naam likhein" /></div>
+        <div class="mb-8"><label class="lbl">Qty</label><input type="number" id="pQty" class="inp" value="1" step="0.01" /></div>
+        <div class="mb-8"><label class="lbl">Purchase Rate</label><input type="number" id="pRate" class="inp" value="0" step="0.01" /></div>
+        <button type="button" class="btn btn-save" style="width:100%;" onclick="saveQuickPurchase()">Save Purchase</button>
       </div>
     </div>
+
+    <!-- 4. KHATA SCREEN -->
+    <div id="scrKhata" class="screen">
+      <div class="back-bar">
+        <button type="button" class="back-btn" onclick="goHome()">◀ Menu</button>
+        <span class="scr-title">Khata</span>
+      </div>
+      <div class="card">
+        <div class="mb-8"><label class="lbl">Customer Name</label><input type="text" id="kPartyName" class="inp" placeholder="Naam likhein" /></div>
+        <div class="mb-8"><label class="lbl">Opening Balance</label><input type="number" id="kOpenBal" class="inp" value="0" step="0.01" /></div>
+        <button type="button" class="btn btn-save" style="width:100%;" onclick="addKhataAccount()">+ Add Khata</button>
+      </div>
+      <div id="kListBox"></div>
+    </div>
+
+    <!-- 5. LEDGER SCREEN -->
+    <div id="scrLedger" class="screen">
+      <div class="back-bar">
+        <button type="button" class="back-btn" onclick="goHome()">◀ Menu</button>
+        <span class="scr-title">Ledger</span>
+      </div>
+      <div id="lListBox"></div>
+    </div>
+
+    <!-- 6. PROFIT SCREEN -->
+    <div id="scrProfit" class="screen">
+      <div class="back-bar">
+        <button type="button" class="back-btn" onclick="goHome()">◀ Menu</button>
+        <span class="scr-title">Profit</span>
+      </div>
+      <div class="card">
+        <div class="sum-row"><span>Today Profit</span><strong id="prToday" style="color:#15803d;">0.00</strong></div>
+        <div class="sum-row"><span>All Bills Profit</span><strong id="prAll" style="color:#16324f;">0.00</strong></div>
+      </div>
+    </div>
+
+    <!-- 7. ADD ITEM SCREEN -->
+    <div id="scrItem" class="screen">
+      <div class="back-bar">
+        <button type="button" class="back-btn" onclick="goHome()">◀ Menu</button>
+        <span class="scr-title">Add Item</span>
+      </div>
+      <div class="card">
+        <div class="mb-8"><label class="lbl">Barcode</label><input type="text" id="iBar" class="inp" placeholder="Barcode" /></div>
+        <div class="mb-8"><label class="lbl">Item Name</label><input type="text" id="iName" class="inp" placeholder="Item Name" /></div>
+        <div class="mb-8"><label class="lbl">Purchase Price</label><input type="number" id="iPur" class="inp" value="0" step="0.01" /></div>
+        <div class="mb-8"><label class="lbl">Sale Price</label><input type="number" id="iSell" class="inp" value="0" step="0.01" /></div>
+        <div class="mb-8"><label class="lbl">Stock</label><input type="number" id="iStk" class="inp" value="0" step="0.01" /></div>
+        <button type="button" class="btn btn-save" style="width:100%;" onclick="saveNewItem()">Save Item</button>
+      </div>
+    </div>
+
   </div>
 
-  <!-- KHATA SECTION -->
-  <div id="secKhata" class="m-section">
-    <div class="card">
-      <div class="row">
-        <label>Customer Name</label>
-        <input type="text" id="mkName" placeholder="Customer ka naam" />
-      </div>
-      <div class="row">
-        <label>Mobile #</label>
-        <input type="text" id="mkPhone" placeholder="0300-0000000" />
-      </div>
-      <div class="row">
-        <label>Opening Balance</label>
-        <input type="number" id="mkOpen" placeholder="0" step="0.01" />
-      </div>
-      <button type="button" class="btn btn-green" style="width:100%;" onclick="addMobileKhata()">+ Add Customer Khata</button>
-    </div>
-    <div id="mKhataList"></div>
-  </div>
-
-  <!-- ITEM ADD SECTION -->
-  <div id="secItem" class="m-section">
-    <div class="card">
-      <div class="row">
-        <label>Barcode</label>
-        <input type="text" id="miBar" placeholder="Barcode" />
-      </div>
-      <div class="row">
-        <label>Item Name</label>
-        <input type="text" id="miName" placeholder="Item ka naam" />
-      </div>
-      <div class="row">
-        <label>Purchase Price</label>
-        <input type="number" id="miPur" placeholder="0" step="0.01" />
-      </div>
-      <div class="row">
-        <label>Sale Price</label>
-        <input type="number" id="miSell" placeholder="0" step="0.01" />
-      </div>
-      <div class="row">
-        <label>Stock Qty</label>
-        <input type="number" id="miStk" placeholder="0" step="0.01" />
-      </div>
-      <button type="button" class="btn btn-green" style="width:100%;" onclick="addMobileItem()">Save Item</button>
-    </div>
-  </div>
+  <datalist id="mItemDatalist"></datalist>
 
   <script>
     const K_ITEMS   = 'qsm_data_items_fixed';
     const K_INVS    = 'qsm_data_invs_fixed';
+    const K_PURS    = 'qsm_data_purs_fixed';
     const K_PARTIES = 'qsm_data_parties_fixed';
     const K_KTXNS   = 'qsm_data_ktxns_fixed';
     const K_CFG     = 'qsm_config_fixed';
 
-    function loadJson(key, fb) {
+    function loadData(key, fb) {
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fb;
       } catch (e) { return fb; }
     }
 
-    function saveJson(key, val) {
+    function saveData(key, val) {
       try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
     }
 
-    function todayIso() {
+    function todayStr() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    let items = loadJson(K_ITEMS, []);
-    let invs = loadJson(K_INVS, []);
-    let parties = loadJson(K_PARTIES, [{ type: 'Customer', name: '1 * COUNTER SALE', phone: '', addr: 'Counter', openBal: 0, settled: 0 }]);
-    let kTxns = loadJson(K_KTXNS, []);
-    const cfg = loadJson(K_CFG, { name: 'QADRI SUPER MART' });
-    document.getElementById('mShopTitle').innerText = (cfg.name || 'QADRI SUPER MART') + ' (Mobile)';
+    let items = loadData(K_ITEMS, []);
+    let invs = loadData(K_INVS, []);
+    let purs = loadData(K_PURS, []);
+    let parties = loadData(K_PARTIES, [{ type: 'Customer', name: '1 * COUNTER SALE', phone: '', addr: 'Counter', openBal: 0, settled: 0 }]);
+    let kTxns = loadData(K_KTXNS, []);
+    const cfg = loadData(K_CFG, { name: 'QADRI SUPER MART' });
+    document.getElementById('shopHdr').innerText = (cfg.name || 'QADRI SUPER MART') + ' — Mobile';
 
-    let billLines = [];
-    let manualCash = false;
+    let saleLines = [];
+    let saleCashManual = false;
+    let qrScanner = null;
+    let scannerRunning = false;
 
-    function openTab(id) {
-      document.querySelectorAll('.m-section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.m-tab').forEach(t => t.classList.remove('active'));
+    function refreshDatalists() {
+      document.getElementById('mCustDatalist').innerHTML = parties
+        .filter(p => p.type === 'Customer')
+        .map(c => `<option value="${c.name}"></option>`).join('');
+      document.getElementById('mItemDatalist').innerHTML = items
+        .map(i => `<option value="${i.name}"></option>`).join('');
+    }
+
+    function openScreen(id) {
+      if (id !== 'scrSale') stopBarcodeScan();
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById(id).classList.add('active');
-      if (id === 'secSale') { document.getElementById('tabSale').classList.add('active'); syncCustomers(); }
-      if (id === 'secKhata') { document.getElementById('tabKhata').classList.add('active'); renderKhata(); }
-      if (id === 'secItem') { document.getElementById('tabItem').classList.add('active'); }
+      refreshDatalists();
+      if (id === 'scrSale') { renderSaleLines(); calcSaleSummary(); }
+      if (id === 'scrKhata') renderKhataScreen();
+      if (id === 'scrLedger') renderLedgerScreen();
+      if (id === 'scrProfit') renderProfitScreen();
     }
 
-    function syncCustomers() {
-      const custs = parties.filter(p => p.type === 'Customer');
-      document.getElementById('mCustList').innerHTML = custs.map(c => `<option value="${c.name}"></option>`).join('');
+    function goHome() {
+      stopBarcodeScan();
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('scrHome').classList.add('active');
     }
 
-    function isCounter(name) {
-      const n = String(name || '').trim().toLowerCase();
-      return !n || n === '1 * counter sale' || n === 'counter sale' || n === 'cash';
+    /* BARCODE CAMERA SCANNER */
+    async function startBarcodeScan() {
+      const panel = document.getElementById('scannerPanel');
+      panel.classList.add('open');
+      if (typeof Html5Qrcode === 'undefined') {
+        alert('Scanner library load nahi ho saki. Internet check karein ya barcode likhein.');
+        return;
+      }
+      if (scannerRunning) return;
+      try {
+        qrScanner = new Html5Qrcode('qrReader');
+        scannerRunning = true;
+        await qrScanner.start(
+          { facingMode: 'environment' },
+          { fps: 10, qrbox: { width: 240, height: 140 } },
+          (decodedText) => {
+            const code = String(decodedText || '').trim();
+            if (code) {
+              document.getElementById('sBarcode').value = code;
+              stopBarcodeScan();
+              addByBarcode(code);
+            }
+          },
+          () => {}
+        );
+      } catch (err) {
+        scannerRunning = false;
+        panel.classList.remove('open');
+        alert('Camera open nahi ho saka. Camera permission check karein.');
+      }
     }
 
-    function getCustBal(name) {
-      const p = parties.find(x => x.type === 'Customer' && x.name.toLowerCase() === String(name || '').toLowerCase());
-      let bill = p ? Number(p.openBal || 0) : 0;
-      let paid = 0;
-      invs.forEach(iv => {
-        if (String(iv.cust || '').toLowerCase() === String(name || '').toLowerCase()) {
-          bill += Number(iv.grand || 0);
-          paid += Number(iv.paid || 0);
-        }
-      });
-      kTxns.forEach(t => {
-        if (t.type === 'Customer' && String(t.name || '').toLowerCase() === String(name || '').toLowerCase() && t.action === 'Cash Wasool') {
-          paid += Number(t.amt || 0);
-        }
-      });
-      return Math.max(0, bill - paid);
+    async function stopBarcodeScan() {
+      const panel = document.getElementById('scannerPanel');
+      panel.classList.remove('open');
+      if (qrScanner && scannerRunning) {
+        try { await qrScanner.stop(); await qrScanner.clear(); } catch (e) {}
+      }
+      scannerRunning = false;
     }
 
-    function renderItemSearch() {
-      const q = (document.getElementById('mItemSearch').value || '').trim().toLowerCase();
-      const pop = document.getElementById('mSearchPop');
-      if (!q) { pop.classList.remove('open'); return; }
-      const matches = items.filter(i =>
+    function addByBarcode(code) {
+      const clean = String(code || '').trim().toLowerCase();
+      if (!clean) return;
+      const found = items.find(i => String(i.barcode || '').trim().toLowerCase() === clean);
+      if (!found) {
+        alert(`Barcode "${code}" kisi item mein nahi mila.`);
+        return;
+      }
+      addItemToSale(found.barcode);
+    }
+
+    function renderSaleSearch() {
+      const q = (document.getElementById('sSearch').value || '').trim().toLowerCase();
+      const drop = document.getElementById('sSearchDrop');
+      if (!q) { drop.classList.remove('open'); return; }
+      const list = items.filter(i =>
         String(i.name || '').toLowerCase().includes(q) ||
         String(i.barcode || '').toLowerCase().includes(q)
       ).slice(0, 12);
-
-      if (!matches.length) { pop.classList.remove('open'); return; }
-      pop.innerHTML = matches.map(i => `
-        <div class="s-item" onclick="addLineFromItem('${String(i.barcode).replace(/'/g, "\\'")}')">
+      if (!list.length) { drop.classList.remove('open'); return; }
+      drop.innerHTML = list.map(i => `
+        <div class="s-row" onclick="addItemToSale('${String(i.barcode).replace(/'/g, "\\'")}')">
           <div>
             <strong>${i.name}</strong>
             <small>Code: ${i.barcode} | Stock: ${i.stk ?? 0}</small>
           </div>
-          <span class="s-price">Rs ${Number(i.sell || 0).toFixed(2)}</span>
+          <span class="s-amt">Rs ${Number(i.sell || 0).toFixed(2)}</span>
         </div>
       `).join('');
-      pop.classList.add('open');
+      drop.classList.add('open');
     }
 
-    function addLineFromItem(barcode) {
+    function addItemToSale(barcode) {
       const p = items.find(x => x.barcode === barcode);
       if (!p) return;
-      document.getElementById('mItemSearch').value = '';
-      document.getElementById('mSearchPop').classList.remove('open');
+      document.getElementById('sSearch').value = '';
+      document.getElementById('sSearchDrop').classList.remove('open');
 
-      const ex = billLines.find(l => l.bar === p.barcode);
+      const ex = saleLines.find(l => l.bar === p.barcode);
       if (ex) {
         ex.q1 = Number(ex.q1 || 0) + 1;
         ex.tot = Number(Math.max(0, (ex.q1 * ex.sell) - ex.disc).toFixed(2));
       } else {
-        billLines.push({
+        saleLines.push({
           bar: p.barcode,
           name: p.name,
           avg: Number(p.avg ?? p.pur ?? 0),
@@ -337,110 +474,97 @@
           tot: Number(p.sell || 0)
         });
       }
-      renderBillLines();
+      renderSaleLines();
     }
 
-    function updateLine(idx, field, val) {
+    function updateSaleLine(idx, field, val) {
       const v = parseFloat(val);
       if (isNaN(v) || v < 0) return;
-      const l = billLines[idx];
+      const l = saleLines[idx];
       if (!l) return;
       l[field] = v;
       l.tot = Number(Math.max(0, (Number(l.q1) * Number(l.sell)) - Number(l.disc)).toFixed(2));
-      renderBillLines();
+      renderSaleLines();
     }
 
-    function removeLine(idx) {
-      billLines.splice(idx, 1);
-      renderBillLines();
+    function removeSaleLine(idx) {
+      saleLines.splice(idx, 1);
+      renderSaleLines();
     }
 
-    function renderBillLines() {
-      const box = document.getElementById('mBillItems');
-      if (!billLines.length) {
-        box.innerHTML = '<div class="card" style="text-align:center;color:#64748b;">Upar se item search kar ke bill mein shamil karein</div>';
-        updateSaleTotals();
+    function renderSaleLines() {
+      const box = document.getElementById('sLinesBox');
+      if (!saleLines.length) {
+        box.innerHTML = '<div class="card" style="text-align:center;color:#64748b;">Barcode scan/likh kar ya Search se item shamil karein</div>';
+        calcSaleSummary();
         return;
       }
-      box.innerHTML = billLines.map((l, i) => `
-        <div class="bill-item">
-          <div class="bill-item-top">
-            <div class="bill-item-title">${i + 1}. ${l.name}</div>
-            <button type="button" class="del-btn" onclick="removeLine(${i})">X</button>
+      box.innerHTML = saleLines.map((l, idx) => `
+        <div class="line-card">
+          <div class="line-top">
+            <div class="line-name">${idx + 1}. ${l.name}</div>
+            <button type="button" class="x-btn" onclick="removeSaleLine(${idx})">X</button>
           </div>
-          <div class="bill-item-grid">
-            <div class="mini-col">
+          <div class="line-grid">
+            <div class="f-box">
               <label>Qty</label>
-              <input type="number" step="0.01" value="${l.q1}" onchange="updateLine(${i}, 'q1', this.value)" />
+              <input type="number" step="0.01" value="${l.q1}" onchange="updateSaleLine(${idx},'q1',this.value)" />
             </div>
-            <div class="mini-col">
+            <div class="f-box">
               <label>Rate</label>
-              <input type="number" step="0.01" value="${l.sell}" onchange="updateLine(${i}, 'sell', this.value)" />
+              <input type="number" step="0.01" value="${l.sell}" onchange="updateSaleLine(${idx},'sell',this.value)" />
             </div>
-            <div class="mini-col">
-              <label>Disc</label>
-              <input type="number" step="0.01" value="${l.disc}" onchange="updateLine(${i}, 'disc', this.value)" />
+            <div class="f-box">
+              <label>Discount</label>
+              <input type="number" step="0.01" value="${l.disc}" onchange="updateSaleLine(${idx},'disc',this.value)" />
             </div>
           </div>
-          <div class="bill-item-sub">Amount: Rs ${Number(l.tot || 0).toFixed(2)}</div>
+          <div class="line-foot">Item Total: Rs ${Number(l.tot || 0).toFixed(2)}</div>
         </div>
       `).join('');
-      updateSaleTotals();
+      calcSaleSummary();
     }
 
-    function markCashManual() {
-      manualCash = true;
-      updateSaleTotals();
+    function markSaleCashManual() {
+      saleCashManual = true;
+      calcSaleSummary();
     }
 
-    function updateSaleTotals() {
-      const sub = billLines.reduce((a, b) => a + Number(b.tot || 0), 0);
-      const disc = parseFloat(document.getElementById('mDisc').value) || 0;
-      const grand = Math.max(0, sub - disc);
-      const cust = document.getElementById('mCust').value.trim();
-      const counter = isCounter(cust);
-      const cashInp = document.getElementById('mCash');
-
-      if (!manualCash) {
-        cashInp.value = counter ? grand.toFixed(2) : '0';
+    function calcSaleSummary() {
+      const totalBill = saleLines.reduce((a, b) => a + Number(b.tot || 0), 0);
+      const disc = parseFloat(document.getElementById('sDisc').value) || 0;
+      const grandTotal = Math.max(0, totalBill - disc);
+      const cashInp = document.getElementById('sCash');
+      if (!saleCashManual) {
+        cashInp.value = grandTotal.toFixed(2);
       }
-      const cash = parseFloat(cashInp.value) || 0;
-      const prev = counter ? 0 : getCustBal(cust);
-      const bal = counter ? Math.max(0, grand - cash) : Math.max(0, (prev + grand) - cash);
-
-      document.getElementById('mSubTot').innerText = sub.toFixed(2);
-      document.getElementById('mGrandTot').innerText = grand.toFixed(2);
-      document.getElementById('mBal').innerText = bal.toFixed(2);
+      document.getElementById('sTotalBill').innerText = totalBill.toFixed(2);
+      document.getElementById('sGrandTotal').innerText = grandTotal.toFixed(2);
     }
 
-    function saveMobileBill() {
-      if (!billLines.length) return alert('Pehle koi item shamil karein.');
-      const cust = document.getElementById('mCust').value.trim() || '1 * COUNTER SALE';
-      const counter = isCounter(cust);
-      const sub = billLines.reduce((a, b) => a + Number(b.tot || 0), 0);
-      const disc = parseFloat(document.getElementById('mDisc').value) || 0;
-      const grand = Math.max(0, sub - disc);
-      const paid = parseFloat(document.getElementById('mCash').value) || 0;
-      const cost = billLines.reduce((a, b) => a + (Number(b.q1 || 0) * Number(b.avg || 0)), 0);
+    function saveSaleInvoice() {
+      if (!saleLines.length) return alert('Pehle koi item shamil karein.');
+      const cust = document.getElementById('sCust').value.trim() || '1 * COUNTER SALE';
+      const totalBill = saleLines.reduce((a, b) => a + Number(b.tot || 0), 0);
+      const disc = parseFloat(document.getElementById('sDisc').value) || 0;
+      const grand = Math.max(0, totalBill - disc);
+      const paid = parseFloat(document.getElementById('sCash').value) || 0;
+      const cost = saleLines.reduce((a, b) => a + (Number(b.q1 || 0) * Number(b.avg || 0)), 0);
 
-      billLines.forEach(l => {
+      saleLines.forEach(l => {
         const p = items.find(x => x.barcode === l.bar);
-        if (p) p.stk = Math.max(0, Number(((Number(p.stk || 0) - Number(l.q1 || 0))).toFixed(4)));
+        if (p) p.stk = Math.max(0, Number((Number(p.stk || 0) - Number(l.q1 || 0)).toFixed(4)));
       });
-
-      if (!counter && !parties.some(p => p.type === 'Customer' && p.name.toLowerCase() === cust.toLowerCase())) {
-        parties.push({ type: 'Customer', name: cust, phone: '', addr: '', openBal: 0, settled: 0 });
-      }
 
       invs.unshift({
         invNo: 72419 + invs.length,
-        date: todayIso(),
+        date: todayStr(),
         cust,
         phone: '',
-        mode: counter ? 'Cash' : 'Udhaar',
+        mode: cust.toLowerCase().includes('counter') ? 'Cash' : 'Udhaar',
         store: 'Main',
         dRs: disc,
-        lines: billLines.map(l => ({ ...l, q2: l.q1, u1: 'PIECE', u2: 'PIECE', fact: 1 })),
+        lines: saleLines.map(l => ({ ...l, q2: l.q1, u1: 'PIECE', u2: 'PIECE', fact: 1 })),
         grand,
         cost,
         profit: grand - cost,
@@ -448,86 +572,114 @@
         udhaar: Math.max(0, grand - paid)
       });
 
-      saveJson(K_ITEMS, items);
-      saveJson(K_INVS, invs);
-      saveJson(K_PARTIES, parties);
-      clearMobileBill();
-      alert('Bill save ho gaya!');
+      saveData(K_ITEMS, items);
+      saveData(K_INVS, invs);
+      clearSaleInvoice();
+      alert('Sale Invoice save ho gaya!');
     }
 
-    function clearMobileBill() {
-      billLines = [];
-      manualCash = false;
-      document.getElementById('mDisc').value = 0;
-      document.getElementById('mCash').value = 0;
-      renderBillLines();
+    function clearSaleInvoice() {
+      saleLines = [];
+      saleCashManual = false;
+      document.getElementById('sDisc').value = 0;
+      document.getElementById('sCash').value = 0;
+      renderSaleLines();
     }
 
-    function addMobileKhata() {
-      const name = document.getElementById('mkName').value.trim();
-      if (!name) return alert('Customer ka naam likhein.');
-      const phone = document.getElementById('mkPhone').value.trim();
-      const openBal = parseFloat(document.getElementById('mkOpen').value) || 0;
-      if (!parties.some(p => p.type === 'Customer' && p.name.toLowerCase() === name.toLowerCase())) {
-        parties.push({ type: 'Customer', name, phone, addr: '', openBal, settled: 0 });
-        saveJson(K_PARTIES, parties);
+    function saveQuickPurchase() {
+      const supp = document.getElementById('pSupp').value.trim() || 'General Supplier';
+      const qText = document.getElementById('pItemQuery').value.trim().toLowerCase();
+      const qty = parseFloat(document.getElementById('pQty').value) || 0;
+      const rate = parseFloat(document.getElementById('pRate').value) || 0;
+      if (!qText || qty <= 0) return alert('Item aur Qty likhein.');
+      const p = items.find(x => String(x.name || '').toLowerCase() === qText || String(x.barcode || '').toLowerCase() === qText);
+      if (p) {
+        const oldVal = Number(p.stk || 0) * Number(p.avg || 0);
+        const newVal = qty * rate;
+        const newStk = Number(p.stk || 0) + qty;
+        p.avg = newStk > 0 ? (oldVal + newVal) / newStk : rate;
+        p.pur = rate;
+        p.stk = Number(newStk.toFixed(4));
+        saveData(K_ITEMS, items);
       }
-      document.getElementById('mkName').value = '';
-      document.getElementById('mkPhone').value = '';
-      document.getElementById('mkOpen').value = '';
-      renderKhata();
+      const grand = qty * rate;
+      purs.unshift({ purNo: 5001 + purs.length, date: todayStr(), supp, phone: '', mode: 'Cash', grand, paid: grand, udhaar: 0 });
+      saveData(K_PURS, purs);
+      alert('Purchase save ho gaya!');
+    }
+
+    function addKhataAccount() {
+      const name = document.getElementById('kPartyName').value.trim();
+      if (!name) return alert('Naam likhein.');
+      const openBal = parseFloat(document.getElementById('kOpenBal').value) || 0;
+      if (!parties.some(p => p.type === 'Customer' && p.name.toLowerCase() === name.toLowerCase())) {
+        parties.push({ type: 'Customer', name, phone: '', addr: '', openBal, settled: 0 });
+        saveData(K_PARTIES, parties);
+      }
+      document.getElementById('kPartyName').value = '';
+      document.getElementById('kOpenBal').value = 0;
+      renderKhataScreen();
       alert('Khata add ho gaya!');
     }
 
-    function renderKhata() {
+    function renderKhataScreen() {
       const custs = parties.filter(p => p.type === 'Customer');
-      document.getElementById('mKhataList').innerHTML = custs.map((c, idx) => {
-        const bal = getCustBal(c.name);
-        return `
-          <div class="khata-card">
-            <div class="khata-top">
-              <span>${c.name}</span>
-              <span class="khata-bal">Baqaya: ${bal.toFixed(2)}</span>
-            </div>
-            <div style="font-size:13px;color:#475569;">Mobile: ${c.phone || '-'}</div>
-            <div class="khata-act">
-              <input type="number" id="mkAmt_${idx}" placeholder="Wasool amount" step="0.01" />
-              <button type="button" onclick="wasoolMobile(${idx}, '${String(c.name).replace(/'/g, "\\'")}')">Cash Wasool</button>
-            </div>
-          </div>
-        `;
+      document.getElementById('kListBox').innerHTML = custs.map(c => {
+        let bill = Number(c.openBal || 0);
+        let paid = 0;
+        invs.forEach(iv => {
+          if (String(iv.cust || '').toLowerCase() === c.name.toLowerCase()) {
+            bill += Number(iv.grand || 0);
+            paid += Number(iv.paid || 0);
+          }
+        });
+        kTxns.forEach(t => {
+          if (t.type === 'Customer' && String(t.name || '').toLowerCase() === c.name.toLowerCase() && t.action === 'Cash Wasool') {
+            paid += Number(t.amt || 0);
+          }
+        });
+        const bal = Math.max(0, bill - paid);
+        return `<div class="info-item"><div class="info-flex"><span>${c.name}</span><span style="color:#b91c1c;">Baqaya: ${bal.toFixed(2)}</span></div></div>`;
       }).join('');
     }
 
-    function wasoolMobile(idx, name) {
-      const amt = parseFloat(document.getElementById('mkAmt_' + idx).value);
-      if (isNaN(amt) || amt <= 0) return alert('Amount likhein.');
-      kTxns.unshift({ date: todayIso(), type: 'Customer', name, action: 'Cash Wasool', amt });
-      saveJson(K_KTXNS, kTxns);
-      renderKhata();
-      alert('Cash Wasool darj ho gaya!');
+    function renderLedgerScreen() {
+      const rows = invs.slice(0, 25).map(iv => `
+        <div class="info-item">
+          <div class="info-flex"><span>Inv #${iv.invNo} — ${iv.cust}</span><span>Rs ${Number(iv.grand || 0).toFixed(2)}</span></div>
+          <div style="font-size:12px;color:#475569;">Date: ${iv.date} | Paid: ${Number(iv.paid || 0).toFixed(2)}</div>
+        </div>
+      `).join('');
+      document.getElementById('lListBox').innerHTML = rows || '<div class="card">Koi ledger entry nahi</div>';
     }
 
-    function addMobileItem() {
-      const barcode = document.getElementById('miBar').value.trim();
-      const name = document.getElementById('miName').value.trim();
-      const pur = parseFloat(document.getElementById('miPur').value) || 0;
-      const sell = parseFloat(document.getElementById('miSell').value);
-      const stk = parseFloat(document.getElementById('miStk').value) || 0;
-      if (!barcode || !name || isNaN(sell)) return alert('Barcode, Item Name aur Sale Price lazmi likhein.');
+    function renderProfitScreen() {
+      const today = todayStr();
+      const tProf = invs.filter(x => x.date === today).reduce((a, b) => a + Number(b.profit || 0), 0);
+      const allProf = invs.reduce((a, b) => a + Number(b.profit || 0), 0);
+      document.getElementById('prToday').innerText = tProf.toFixed(2);
+      document.getElementById('prAll').innerText = allProf.toFixed(2);
+    }
+
+    function saveNewItem() {
+      const barcode = document.getElementById('iBar').value.trim();
+      const name = document.getElementById('iName').value.trim();
+      const pur = parseFloat(document.getElementById('iPur').value) || 0;
+      const sell = parseFloat(document.getElementById('iSell').value) || 0;
+      const stk = parseFloat(document.getElementById('iStk').value) || 0;
+      if (!barcode || !name) return alert('Barcode aur Item Name likhein.');
       const ex = items.find(i => i.barcode === barcode);
       if (ex) {
         ex.name = name; ex.pur = pur; ex.avg = pur; ex.sell = sell; ex.stk = Number(ex.stk || 0) + stk;
       } else {
         items.push({ barcode, name, company: 'LOCAL', group: 'NONE', category: 'GENERAL', exp: 0, pur, avg: pur, sell, u1: 'PIECE', u2: 'PIECE', fact: 1, stk });
       }
-      saveJson(K_ITEMS, items);
-      ['miBar', 'miName', 'miPur', 'miSell', 'miStk'].forEach(id => document.getElementById(id).value = '');
+      saveData(K_ITEMS, items);
+      ['iBar', 'iName', 'iPur', 'iSell', 'iStk'].forEach(id => document.getElementById(id).value = '');
       alert('Item save ho gaya!');
     }
 
-    syncCustomers();
-    renderBillLines();
+    refreshDatalists();
   </script>
 </body>
 </html>
