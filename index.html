@@ -6,30 +6,31 @@
   <title>Qadri Super Mart - POS & ERP</title>
   <style>
     * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; margin: 0; padding: 0; }
-    body { background: #ffffff; color: #111; font-size: 14px; min-height: 100vh; display: flex; flex-direction: column; zoom: 1.12; }
+    html, body { height: 100vh; overflow: hidden; background: #ffffff; color: #111; font-size: 12px; display: flex; flex-direction: column; }
     body.wide-mode .top-hdr, body.wide-mode .search-popup, body.wide-mode .cust-popup { display: none; }
 
-    .top-bar { background: #16324f; color: #fff; padding: 7px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
-    .tabs { background: #c5ccd6; padding: 5px 8px 0; display: flex; gap: 6px; border-bottom: 1px solid #8e96a2; flex-wrap: wrap; }
-    .tab-btn { padding: 7px 14px; border: 1px solid #8e96a2; border-bottom: none; background: #e2e6ec; font-weight: bold; cursor: pointer; border-radius: 4px 4px 0 0; font-size: 13px; }
+    .top-bar { background: #16324f; color: #fff; padding: 4px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; flex-shrink: 0; }
+    .tabs { background: #c5ccd6; padding: 3px 6px 0; display: flex; gap: 4px; border-bottom: 1px solid #8e96a2; flex-wrap: wrap; flex-shrink: 0; }
+    .tab-btn { padding: 4px 11px; border: 1px solid #8e96a2; border-bottom: none; background: #e2e6ec; font-weight: bold; cursor: pointer; border-radius: 3px 3px 0 0; font-size: 12px; }
     .tab-btn.active { background: #f4f6f9; }
 
-    .page { display: none; padding: 8px; flex: 1; flex-direction: column; position: relative; background: #ffffff; }
+    .page { display: none; padding: 5px 6px; flex: 1; min-height: 0; flex-direction: column; position: relative; background: #ffffff; overflow: hidden; }
     .page.active { display: flex; }
 
-    .top-hdr { display: grid; grid-template-columns: 1.35fr 1fr 1fr 270px; gap: 10px; background: #e7ebf0; border: 1px solid #b0b7c2; padding: 8px 10px; margin-bottom: 8px; align-items: stretch; }
-    .row-f { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; position: relative; }
-    .row-f label { width: 78px; text-align: right; font-weight: bold; flex-shrink: 0; font-size: 13px; }
-    .row-f input, .row-f select { flex: 1; height: 28px; padding: 2px 7px; border: 1px solid #8e96a2; background: #fff; font-size: 14px; min-width: 0; }
-    .mini-btn { height: 28px; padding: 0 10px; background: #16324f; color: #fff; border: none; cursor: pointer; font-weight: bold; border-radius: 3px; flex-shrink: 0; font-size: 13px; }
-    .plus-btn { height: 28px; width: 30px; background: #15803d; color: #fff; border: 1px solid #14532d; cursor: pointer; font-weight: bold; border-radius: 3px; flex-shrink: 0; font-size: 15px; }
+    .top-hdr { display: grid; grid-template-columns: 1.35fr 1fr 1fr 250px; gap: 7px; background: #e7ebf0; border: 1px solid #b0b7c2; padding: 5px 7px; margin-bottom: 4px; align-items: stretch; flex-shrink: 0; }
+    .row-f { display: flex; align-items: center; gap: 4px; margin-bottom: 3px; position: relative; }
+    .row-f:last-child { margin-bottom: 0; }
+    .row-f label { width: 66px; text-align: right; font-weight: bold; flex-shrink: 0; font-size: 12px; }
+    .row-f input, .row-f select { flex: 1; height: 23px; padding: 1px 5px; border: 1px solid #8e96a2; background: #fff; font-size: 12px; min-width: 0; }
+    .mini-btn { height: 23px; padding: 0 8px; background: #16324f; color: #fff; border: none; cursor: pointer; font-weight: bold; border-radius: 2px; flex-shrink: 0; font-size: 11px; }
+    .plus-btn { height: 23px; width: 25px; background: #15803d; color: #fff; border: 1px solid #14532d; cursor: pointer; font-weight: bold; border-radius: 2px; flex-shrink: 0; font-size: 13px; }
 
-    .cust-bal-strip { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px solid #cbd5e1; padding: 4px 8px; font-size: 13px; border-radius: 3px; }
-    .cust-bal-strip strong.bal-val { color: #c81e1e; font-family: monospace; font-size: 15px; }
+    .cust-bal-strip { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px solid #cbd5e1; padding: 2px 6px; font-size: 11px; border-radius: 2px; }
+    .cust-bal-strip strong.bal-val { color: #c81e1e; font-family: monospace; font-size: 13px; }
 
-    .led { background: #dfe4ec; border: 1px solid #9ea6b2; padding: 8px 12px; display: flex; flex-direction: column; justify-content: space-around; text-align: right; height: 100%; border-radius: 3px; gap: 4px; }
-    .led-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; font-weight: bold; color: #1e293b; }
-    .led span.led-num { font-size: 24px; font-weight: bold; color: #c81e1e; font-family: monospace; line-height: 1.1; }
+    .led { background: #dfe4ec; border: 1px solid #9ea6b2; padding: 4px 10px; display: flex; flex-direction: column; justify-content: space-around; text-align: right; height: 100%; border-radius: 2px; }
+    .led-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; font-weight: bold; color: #1e293b; }
+    .led span.led-num { font-size: 22px; font-weight: bold; color: #c81e1e; font-family: monospace; line-height: 1.05; }
 
     .cust-popup {
       display: none;
@@ -38,78 +39,84 @@
       background: #fff;
       border: 1px solid #16324f;
       box-shadow: 0 6px 16px rgba(0,0,0,0.25);
-      min-width: 480px;
+      min-width: 460px;
       max-width: 680px;
     }
     .cust-popup.open { display: block; }
-    .cust-pop-hdr { background: #16324f; color: #fff; padding: 5px 9px; font-size: 12px; font-weight: bold; display: flex; justify-content: space-between; }
-    .cust-pop-list { max-height: 200px; overflow: auto; }
-    .cust-pop-list td { font-size: 13px; padding: 5px 8px; cursor: pointer; }
+    .cust-pop-hdr { background: #16324f; color: #fff; padding: 4px 8px; font-size: 11px; font-weight: bold; display: flex; justify-content: space-between; }
+    .cust-pop-list { max-height: 190px; overflow: auto; }
+    .cust-pop-list td { font-size: 12px; padding: 4px 7px; cursor: pointer; }
     .cust-pop-list tr:hover td, .cust-pop-list tr.c-active td { background: #1d4ed8 !important; color: #fff !important; }
 
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 2000; align-items: center; justify-content: center; padding: 12px; }
     .modal-backdrop.open { display: flex; }
     .modal-box { background: #f1f5f9; border: 2px solid #16324f; width: 100%; max-width: 780px; max-height: 85vh; display: flex; flex-direction: column; border-radius: 3px; overflow: hidden; }
-    .modal-hdr { background: #16324f; color: #fff; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 14px; }
+    .modal-hdr { background: #16324f; color: #fff; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 13px; }
     .modal-body { padding: 10px; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
     .k-summary-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .k-stat { background: #fff; border: 1px solid #cbd5e1; padding: 8px; border-radius: 3px; }
+    .k-stat { background: #fff; border: 1px solid #cbd5e1; padding: 7px; border-radius: 3px; }
     .k-stat span { display: block; font-size: 11px; color: #475569; font-weight: bold; }
-    .k-stat strong { font-size: 16px; font-family: monospace; margin-top: 2px; display: block; }
+    .k-stat strong { font-size: 15px; font-family: monospace; margin-top: 2px; display: block; }
 
-    .slot-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; flex-wrap: wrap; font-size: 13px; }
-    .slot-btns { display: flex; gap: 5px; align-items: center; }
-    .num-btn { padding: 4px 10px; border: 1px solid #16324f; background: #fff; color: #16324f; font-weight: bold; cursor: pointer; border-radius: 3px; font-size: 12px; }
+    .slot-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; gap: 6px; flex-wrap: wrap; font-size: 11px; flex-shrink: 0; }
+    .slot-btns { display: flex; gap: 4px; align-items: center; }
+    .num-btn { padding: 2px 8px; border: 1px solid #16324f; background: #fff; color: #16324f; font-weight: bold; cursor: pointer; border-radius: 2px; font-size: 11px; }
     .num-btn.active { background: #16324f; color: #fff; }
 
     .grid-wrap { background: #ffffff; border: 1px solid #8e96a2; flex: 1; min-height: 0; overflow: auto; position: relative; }
     table { width: 100%; border-collapse: collapse; }
-    th { background: #d5dbe3; border: 1px solid #a8b0bc; padding: 6px 8px; text-align: left; position: sticky; top: 0; z-index: 2; white-space: nowrap; font-size: 13px; }
-    td { border: 1px solid #dce1e7; padding: 5px 8px; white-space: nowrap; font-size: 13px; }
+    th { background: #d5dbe3; border: 1px solid #a8b0bc; padding: 4px 5px; text-align: left; position: sticky; top: 0; z-index: 2; white-space: nowrap; font-size: 12px; }
+    td { border: 1px solid #dce1e7; padding: 3px 5px; white-space: nowrap; font-size: 12px; }
+    .col-sr { width: 34px; max-width: 34px; text-align: center; padding-left: 2px !important; padding-right: 2px !important; font-size: 11px; }
+    .col-del { width: 36px; max-width: 36px; text-align: center; padding-left: 2px !important; padding-right: 2px !important; }
     .r { text-align: right; font-family: monospace; }
-    .g-in { width: 88px; height: 26px; text-align: right; padding: 2px 6px; border: 1px solid #8e96a2; font-family: monospace; background: #fff; font-size: 14px; }
+    .g-in { width: 76px; height: 22px; text-align: right; padding: 1px 4px; border: 1px solid #8e96a2; font-family: monospace; background: #fff; font-size: 12px; }
     .g-in:focus, .cell-in:focus { outline: 2px solid #1d4ed8; background: #eff6ff; }
-    .cell-in { width: 100%; height: 28px; padding: 2px 7px; border: 1px solid #2563eb; background: #fff; font-size: 14px; font-weight: bold; }
-    .item-name-in { font-size: 15px !important; font-weight: bold !important; }
+    .cell-in { width: 100%; height: 23px; padding: 1px 6px; border: 1px solid #2563eb; background: #fff; font-size: 12px; font-weight: bold; }
+    .item-name-in { font-size: 14px !important; font-weight: bold !important; }
 
     .stk-green { background: #dcfce7; color: #14532d; font-weight: bold; }
     .stk-white { background: #ffffff; color: #111111; }
 
+    /* Full-width detailed item search popup across screen */
     .search-popup {
       display: none;
       position: fixed;
       z-index: 999;
+      left: 6px;
+      right: 6px;
+      width: auto;
+      min-width: 0;
+      max-width: none;
       background: #cfd6e0;
-      border: 1px solid #16324f;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.22);
-      min-width: 620px;
-      max-width: 860px;
+      border: 2px solid #16324f;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
     }
     .search-popup.open { display: block; }
-    .search-bar-info { display: flex; justify-content: space-between; align-items: center; padding: 5px 8px; background: #16324f; color: #fff; font-size: 12px; font-weight: bold; }
-    .s-list { max-height: 200px; overflow: auto; background: #fff; }
-    .s-list th { background: #c7d0dc; color: #111; font-size: 12px; padding: 5px 6px; }
-    .s-list td { font-size: 13px; padding: 5px 6px; }
+    .search-bar-info { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; background: #16324f; color: #fff; font-size: 12px; font-weight: bold; }
+    .s-list { max-height: 240px; overflow: auto; background: #fff; }
+    .s-list th { background: #c7d0dc; color: #111; font-size: 12px; padding: 4px 6px; }
+    .s-list td { font-size: 12px; padding: 4px 6px; }
     .s-list tr { cursor: pointer; }
     .s-list tr:hover td, .s-list tr.active-row td { background: #1d4ed8 !important; color: #fff !important; }
 
-    .foot-box { display: grid; grid-template-columns: 1.45fr 1fr; gap: 10px; background: #e7ebf0; border: 1px solid #9ea6b2; padding: 8px 10px; margin-top: 6px; }
-    .tot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
-    .tot-row { display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 14px; }
-    .tot-row input { width: 120px; height: 28px; text-align: right; padding: 2px 7px; border: 1px solid #8e96a2; font-family: monospace; font-weight: bold; font-size: 15px; }
+    .foot-box { display: grid; grid-template-columns: 1.45fr 1fr; gap: 8px; background: #e7ebf0; border: 1px solid #9ea6b2; padding: 5px 8px; margin-top: 4px; flex-shrink: 0; }
+    .tot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; }
+    .tot-row { display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 12px; }
+    .tot-row input { width: 105px; height: 22px; text-align: right; padding: 1px 5px; border: 1px solid #8e96a2; font-family: monospace; font-weight: bold; font-size: 13px; }
 
-    .act-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .btn { padding: 8px 10px; border: 1px solid #666; background: #fff; font-weight: bold; cursor: pointer; border-radius: 3px; font-size: 14px; }
+    .act-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .btn { padding: 5px 8px; border: 1px solid #666; background: #fff; font-weight: bold; cursor: pointer; border-radius: 2px; font-size: 12px; }
     .btn-save { background: #15803d; color: #fff; border-color: #14532d; }
     .btn-del { background: #b91c1c; color: #fff; border-color: #7f1d1d; }
 
-    .set-form { display: flex; flex-wrap: wrap; gap: 6px; background: #dde2ea; border: 1px solid #8e96a2; padding: 8px; margin-bottom: 8px; align-items: center; }
-    .set-form input, .set-form select { height: 28px; padding: 2px 7px; border: 1px solid #7e8692; font-size: 13px; }
+    .set-form { display: flex; flex-wrap: wrap; gap: 5px; background: #dde2ea; border: 1px solid #8e96a2; padding: 6px; margin-bottom: 6px; align-items: center; flex-shrink: 0; }
+    .set-form input, .set-form select { height: 24px; padding: 2px 6px; border: 1px solid #7e8692; font-size: 12px; }
 
-    .stmt-box { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
-    .s-card { background: #fff; border: 1px solid #9ea6b2; padding: 9px; border-radius: 3px; }
-    .s-card span { display: block; font-size: 12px; color: #444; font-weight: bold; }
-    .s-card strong { font-size: 19px; font-family: monospace; margin-top: 3px; display: block; }
+    .stmt-box { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; flex-shrink: 0; }
+    .s-card { background: #fff; border: 1px solid #9ea6b2; padding: 6px 8px; border-radius: 2px; }
+    .s-card span { display: block; font-size: 11px; color: #444; font-weight: bold; }
+    .s-card strong { font-size: 16px; font-family: monospace; margin-top: 2px; display: block; }
   </style>
 </head>
 <body>
@@ -186,16 +193,16 @@
       <table>
         <thead>
           <tr>
-            <th>Serial #</th>
-            <th style="width:155px;">Barcode</th>
-            <th style="width:320px;">Item Name</th>
+            <th class="col-sr">Sr</th>
+            <th style="width:130px;">Barcode</th>
+            <th style="min-width:340px;">Item Name</th>
             <th class="r">Stock</th>
             <th class="r">Main Qty</th>
             <th class="r">2nd Qty</th>
             <th class="r">Sale Price</th>
             <th class="r">Disc</th>
             <th class="r">Net Amt</th>
-            <th>Del</th>
+            <th class="col-del">Del</th>
           </tr>
         </thead>
         <tbody id="gridBody"></tbody>
@@ -204,7 +211,7 @@
 
     <div class="search-popup" id="saleSearchPopup">
       <div class="search-bar-info">
-        <span>ITEM SEARCH LIST (Click or Enter to Save in Box)</span>
+        <span>FULL ITEM SEARCH LIST — BARCODE & COMPLETE DETAILS (Click or Enter to Select)</span>
         <span id="saleSearchCount">0 items</span>
       </div>
       <div class="s-list">
@@ -230,10 +237,10 @@
 
     <div class="foot-box">
       <div class="tot-grid">
-        <div class="tot-row"><span>Grand Total</span><input type="text" id="grandTot" readonly value="0.00" style="color:#c81e1e;font-size:17px;" /></div>
+        <div class="tot-row"><span>Grand Total</span><input type="text" id="grandTot" readonly value="0.00" style="color:#c81e1e;font-size:15px;" /></div>
         <div class="tot-row"><span>Cash Receive</span><input type="number" id="cashRecv" value="0" onchange="calcFoot()" /></div>
         <div class="tot-row"><span>Discount (%)</span><input type="number" id="discPct" value="0" onchange="calcFoot('pct')" /></div>
-        <div class="tot-row"><span>Balance</span><input type="text" id="balTxt" readonly value="0.00" style="font-size:17px;" /></div>
+        <div class="tot-row"><span>Balance</span><input type="text" id="balTxt" readonly value="0.00" style="font-size:15px;" /></div>
         <div class="tot-row"><span>Total Amount</span><input type="text" id="totAmt" readonly value="0.00" /></div>
         <div class="tot-row"><span>Discount (Rs)</span><input type="number" id="discRs" value="0" onchange="calcFoot('rs')" /></div>
       </div>
@@ -249,7 +256,7 @@
 
   <!-- PURCHASE INVOICE PAGE -->
   <div id="purPage" class="page">
-    <div class="top-hdr" style="grid-template-columns:1.25fr 1fr 1fr 270px;">
+    <div class="top-hdr" style="grid-template-columns:1.25fr 1fr 1fr 250px;">
       <div>
         <div class="row-f"><label>Pur Inv #</label><input type="text" id="purNo" readonly style="font-weight:bold;background:#fffbe6;" /></div>
         <div class="row-f"><label>Supplier</label><input type="text" id="purSupp" list="partyDatalist" placeholder="Supplier Name" /></div>
@@ -278,15 +285,15 @@
       <table>
         <thead>
           <tr>
-            <th>Serial #</th>
-            <th style="width:155px;">Barcode</th>
-            <th style="width:320px;">Item Name</th>
+            <th class="col-sr">Sr</th>
+            <th style="width:130px;">Barcode</th>
+            <th style="min-width:340px;">Item Name</th>
             <th class="r">Stock</th>
             <th class="r">Main Qty</th>
             <th class="r">2nd Qty</th>
             <th class="r">Purchase Price</th>
             <th class="r">Total Cost</th>
-            <th>Del</th>
+            <th class="col-del">Del</th>
           </tr>
         </thead>
         <tbody id="purGridBody"></tbody>
@@ -295,7 +302,7 @@
 
     <div class="search-popup" id="purSearchPopup">
       <div class="search-bar-info">
-        <span>PURCHASE ITEM SEARCH LIST (Click or Enter to Save in Box)</span>
+        <span>FULL PURCHASE ITEM SEARCH LIST — BARCODE & COMPLETE DETAILS (Click or Enter to Select)</span>
         <span id="purSearchCount">0 items</span>
       </div>
       <div class="s-list">
@@ -321,10 +328,10 @@
 
     <div class="foot-box">
       <div class="tot-grid">
-        <div class="tot-row"><span>Grand Total</span><input type="text" id="purGrand" readonly value="0.00" style="color:#c81e1e;font-size:17px;" /></div>
+        <div class="tot-row"><span>Grand Total</span><input type="text" id="purGrand" readonly value="0.00" style="color:#c81e1e;font-size:15px;" /></div>
         <div class="tot-row"><span>Cash Paid</span><input type="number" id="purPaid" value="0" onchange="calcPurFoot()" /></div>
         <div class="tot-row"><span>Total Amount</span><input type="text" id="purTotAmt" readonly value="0.00" /></div>
-        <div class="tot-row"><span>Balance</span><input type="text" id="purBal" readonly value="0.00" style="font-size:17px;" /></div>
+        <div class="tot-row"><span>Balance</span><input type="text" id="purBal" readonly value="0.00" style="font-size:15px;" /></div>
       </div>
       <div class="act-grid">
         <button type="button" class="btn btn-save" onclick="savePurchase()">Save Purchase</button>
@@ -340,10 +347,10 @@
         <option value="Customer">CUSTOMER</option>
         <option value="Supplier">SUPPLIER</option>
       </select>
-      <input type="text" id="kName" placeholder="Name" style="width:155px;" />
-      <input type="text" id="kPhone" placeholder="Mobile Number" style="width:130px;" />
-      <input type="text" id="kAddr" placeholder="Address" style="width:180px;" />
-      <input type="number" id="kOpen" placeholder="Opening Bal" step="0.01" style="width:115px;" />
+      <input type="text" id="kName" placeholder="Name" style="width:145px;" />
+      <input type="text" id="kPhone" placeholder="Mobile Number" style="width:120px;" />
+      <input type="text" id="kAddr" placeholder="Address" style="width:165px;" />
+      <input type="number" id="kOpen" placeholder="Opening Bal" step="0.01" style="width:105px;" />
       <button type="button" class="btn btn-save" onclick="addKhataParty()">+ Add Khata</button>
       <label style="margin-left:8px;">Date:</label>
       <input type="date" id="kTxnDate" />
@@ -400,12 +407,12 @@
       <label>Month:</label>
       <input type="month" id="pMonth" onchange="drawProfit()" />
       <input type="date" id="expDate" />
-      <input type="text" id="expTitle" placeholder="Expense (e.g. Kiraya, Bijli)" style="width:200px;" />
-      <input type="number" id="expAmt" placeholder="Amount" step="0.01" style="width:120px;" />
+      <input type="text" id="expTitle" placeholder="Expense (e.g. Kiraya, Bijli)" style="width:185px;" />
+      <input type="number" id="expAmt" placeholder="Amount" step="0.01" style="width:110px;" />
       <button type="button" class="btn btn-save" onclick="addExpense()">+ Add Expense</button>
     </div>
 
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; flex:1;">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; flex:1; min-height:0;">
       <div class="grid-wrap">
         <table>
           <thead>
@@ -439,11 +446,11 @@
   <!-- SETTING PAGE -->
   <div id="setPage" class="page">
     <div class="set-form">
-      <input type="text" id="mBar" placeholder="Barcode" style="width:105px;" />
-      <input type="text" id="mName" placeholder="Item Name" style="width:180px;" />
-      <input type="text" id="mComp" placeholder="Company" style="width:110px;" />
-      <input type="text" id="mGrp" placeholder="Group" style="width:95px;" />
-      <input type="text" id="mCat" placeholder="Category" style="width:105px;" />
+      <input type="text" id="mBar" placeholder="Barcode" style="width:95px;" />
+      <input type="text" id="mName" placeholder="Item Name" style="width:160px;" />
+      <input type="text" id="mComp" placeholder="Company" style="width:100px;" />
+      <input type="text" id="mGrp" placeholder="Group" style="width:85px;" />
+      <input type="text" id="mCat" placeholder="Category" style="width:95px;" />
       <select id="mUnit1" onchange="setRatio()">
         <option value="KG">KG</option>
         <option value="DABBA">DABBA</option>
@@ -456,12 +463,12 @@
         <option value="PIECE">PIECE</option>
         <option value="ML">ML</option>
       </select>
-      <input type="number" id="mFact" value="1000" step="0.01" placeholder="Factor" style="width:80px;" />
-      <input type="number" id="mExp" value="0" step="0.01" placeholder="Expenses" style="width:85px;" />
-      <input type="number" id="mPur" step="0.01" placeholder="Purchase" style="width:90px;" />
-      <input type="number" id="mTrade" step="0.01" placeholder="Trade" style="width:90px;" />
-      <input type="number" id="mSell" step="0.01" placeholder="Sale Price" style="width:90px;" />
-      <input type="number" id="mStk" step="0.001" placeholder="Stock Qty" style="width:85px;" />
+      <input type="number" id="mFact" value="1000" step="0.01" placeholder="Factor" style="width:70px;" />
+      <input type="number" id="mExp" value="0" step="0.01" placeholder="Expenses" style="width:75px;" />
+      <input type="number" id="mPur" step="0.01" placeholder="Purchase" style="width:80px;" />
+      <input type="number" id="mTrade" step="0.01" placeholder="Trade" style="width:80px;" />
+      <input type="number" id="mSell" step="0.01" placeholder="Sale Price" style="width:80px;" />
+      <input type="number" id="mStk" step="0.001" placeholder="Stock Qty" style="width:75px;" />
       <button type="button" class="btn btn-save" onclick="saveItem()">Save Item</button>
     </div>
 
@@ -524,7 +531,7 @@
 
   <script>
     const LOCK_PIN = '7890';
-    const K_ITEMS = 'qsm_items_8', K_INVS = 'qsm_invs_8', K_PURS = 'qsm_purs_8', K_SLOTS = 'qsm_slots_8', K_PARTIES = 'qsm_parties_8', K_KTXNS = 'qsm_ktxns_8', K_EXPS = 'qsm_exps_8';
+    const K_ITEMS = 'qsm_items_9', K_INVS = 'qsm_invs_9', K_PURS = 'qsm_purs_9', K_SLOTS = 'qsm_slots_9', K_PARTIES = 'qsm_parties_9', K_KTXNS = 'qsm_ktxns_9', K_EXPS = 'qsm_exps_9';
 
     const defaultItems = [
       { barcode: '614514060209', name: 'SECRET BODY SPRAY 200 ML', company: 'RASASI', group: 'NONE', category: 'BODY SPRAY', exp: 0, pur: 590.00, avg: 590.00, trade: 700.00, sell: 780.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
@@ -880,7 +887,6 @@
       if (!anchor) return;
       const rect = anchor.getBoundingClientRect();
       popup.style.top = (rect.bottom + 1) + 'px';
-      popup.style.left = rect.left + 'px';
     }
 
     function focusNextInRow(mode, rowIdx, currentField) {
@@ -1108,7 +1114,7 @@
         const cls = Number(l.stk || 0) > 0 ? 'stk-green' : 'stk-white';
         return `
           <tr>
-            <td>${i + 1}</td>
+            <td class="col-sr">${i + 1}</td>
             <td><input id="sale_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${l.bar}" ${ro} onkeydown="handleCellKey(event,'sale','bar',${i})" /></td>
             <td><input id="sale_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${l.name}" ${ro} onkeydown="handleCellKey(event,'sale','name',${i})" /></td>
             <td class="r ${cls}">${l.stk} ${l.u1}</td>
@@ -1117,7 +1123,7 @@
             <td class="r"><input id="sale_sell_${i}" class="g-in" type="number" step="0.01" value="${l.sell}" ${ro} onchange="editLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'sale','sell',${i})" /></td>
             <td class="r"><input id="sale_disc_${i}" class="g-in" type="number" step="0.01" value="${l.disc}" ${ro} onchange="editLine(${i},'disc',this.value)" onkeydown="handleCellKey(event,'sale','disc',${i})" /></td>
             <td class="r"><input id="sale_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" ${ro} onchange="editLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'sale','tot',${i})" /></td>
-            <td><button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delLine(${i})">X</button></td>
+            <td class="col-del"><button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delLine(${i})">X</button></td>
           </tr>
         `;
       }).join('');
@@ -1126,7 +1132,7 @@
       if (!isViewing) {
         html += `
           <tr style="background:#f8fbff;">
-            <td>►</td>
+            <td class="col-sr">►</td>
             <td>
               <input id="sale_bar_${entryIdx}" type="text" class="cell-in" placeholder="Barcode..." value="${draftSearch.sale.bar}"
                 onfocus="openAndFilter('sale','bar',this.value, document.getElementById('sale_name_${entryIdx}'))"
@@ -1139,7 +1145,7 @@
                 oninput="openAndFilter('sale','name',this.value, this)"
                 onkeydown="handleCellKey(event,'sale','name',${entryIdx})" />
             </td>
-            <td colspan="7" style="font-size:12px;color:#475569;">Item Name mein likhein - Enter se yahin save - Enter se agle khanay mein</td>
+            <td colspan="7" style="font-size:11px;color:#475569;">Item Name mein likhein - Enter se yahin save - Enter se agle khanay mein</td>
           </tr>
         `;
       }
@@ -1270,7 +1276,7 @@
         const cls = Number(l.stk || 0) > 0 ? 'stk-green' : 'stk-white';
         return `
           <tr>
-            <td>${i + 1}</td>
+            <td class="col-sr">${i + 1}</td>
             <td><input id="pur_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${l.bar}" onkeydown="handleCellKey(event,'pur','bar',${i})" /></td>
             <td><input id="pur_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${l.name}" onkeydown="handleCellKey(event,'pur','name',${i})" /></td>
             <td class="r ${cls}">${l.stk} ${l.u1}</td>
@@ -1278,7 +1284,7 @@
             <td class="r"><input id="pur_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onchange="editPurLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'pur','q2',${i})" /> ${l.u2}</td>
             <td class="r"><input id="pur_purRate_${i}" class="g-in" type="number" step="0.01" value="${l.purRate}" onchange="editPurLine(${i},'purRate',this.value)" onkeydown="handleCellKey(event,'pur','purRate',${i})" /></td>
             <td class="r"><input id="pur_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editPurLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'pur','tot',${i})" /></td>
-            <td><button type="button" class="mini-btn" style="background:#b91c1c;" onclick="purLines.splice(${i},1);drawPurGrid();">X</button></td>
+            <td class="col-del"><button type="button" class="mini-btn" style="background:#b91c1c;" onclick="purLines.splice(${i},1);drawPurGrid();">X</button></td>
           </tr>
         `;
       }).join('');
@@ -1286,7 +1292,7 @@
       const entryIdx = purLines.length;
       html += `
         <tr style="background:#f8fbff;">
-          <td>►</td>
+          <td class="col-sr">►</td>
           <td>
             <input id="pur_bar_${entryIdx}" type="text" class="cell-in" placeholder="Barcode..." value="${draftSearch.pur.bar}"
               onfocus="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'))"
@@ -1299,7 +1305,7 @@
               oninput="openAndFilter('pur','name',this.value, this)"
               onkeydown="handleCellKey(event,'pur','name',${entryIdx})" />
           </td>
-          <td colspan="6" style="font-size:12px;color:#475569;">Item Name mein likhein - Enter se yahin save - Enter se agle khanay mein</td>
+          <td colspan="6" style="font-size:11px;color:#475569;">Item Name mein likhein - Enter se yahin save - Enter se agle khanay mein</td>
         </tr>
       `;
 
@@ -1402,7 +1408,7 @@
             <td class="r">${st.bill.toFixed(2)}</td>
             <td class="r">${st.cashDone.toFixed(2)}</td>
             <td class="r" style="color:#c81e1e;">${st.baqaya.toFixed(2)}</td>
-            <td class="r"><input id="ka_${idx}" type="number" step="0.01" style="width:90px;" /></td>
+            <td class="r"><input id="ka_${idx}" type="number" step="0.01" style="width:85px;" /></td>
             <td>${actionBtn}</td>
           </tr>
         `;
