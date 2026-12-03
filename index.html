@@ -353,7 +353,7 @@
     @media print {
       @page { size: 80mm auto; margin: 0mm; }
       html, body {
-        width: 100% !important; max-width: 80mm !important; height: auto !important;
+        width: 80mm !important; max-width: 80mm !important; height: auto !important;
         min-height: 0 !important; max-height: none !important;
         overflow: visible !important; background: #ffffff !important; display: block !important;
         margin: 0 !important; padding: 0 !important;
@@ -362,8 +362,8 @@
       body > *:not(#thermalReceipt) { display: none !important; }
       #thermalReceipt {
         display: block !important; position: static !important;
-        width: 100% !important; max-width: 78mm !important;
-        margin: 0 !important; padding: 1mm 1mm 2mm 0mm !important;
+        width: 74mm !important; max-width: 74mm !important;
+        margin: 0 auto !important; padding: 1.5mm 1.5mm 2mm 2mm !important;
         box-sizing: border-box !important;
         color: #000000; background: #ffffff;
         font-family: Arial, Helvetica, sans-serif; font-size: 10px; line-height: 1.25;
@@ -372,38 +372,42 @@
       .tr-center { text-align: center; width: 100%; }
       .tr-logo-landscape {
         width: 100% !important; max-width: 100% !important;
-        height: 26mm !important; max-height: 34mm !important;
+        height: 24mm !important; max-height: 30mm !important;
         object-fit: fill !important; display: block !important;
         margin: 0 0 3px 0 !important; padding: 0 !important;
       }
       .tr-shop-name-wide {
         display: block; width: 100%; text-align: center;
         font-family: Impact, "Arial Narrow", Arial, Helvetica, sans-serif;
-        font-size: 30px; font-weight: 900;
-        letter-spacing: 0.4px; line-height: 1.05; text-transform: uppercase;
-        padding: 2px 0 3px 0; white-space: nowrap; overflow: hidden;
+        font-size: 23px; font-weight: 900;
+        letter-spacing: 0.1px; line-height: 1.05; text-transform: uppercase;
+        padding: 2px 0 3px 0; white-space: nowrap;
+      }
+      .tr-owners-line {
+        font-size: 11px; font-weight: 900; text-align: center;
+        line-height: 1.25; white-space: nowrap; margin-bottom: 1px;
       }
       .tr-shop-sub { font-size: 9.5px; font-weight: 700; text-align: center; line-height: 1.25; }
       .tr-badge {
         display: inline-block; background: #000000 !important; color: #ffffff !important;
-        padding: 2px 14px; font-weight: 900; font-size: 11px; letter-spacing: 1px;
-        margin: 4px 0 4px 0; border-radius: 2px;
+        padding: 2px 14px; font-weight: 900; font-size: 10.5px; letter-spacing: 1px;
+        margin: 4px 0; border-radius: 2px;
       }
-      .tr-line { border-top: 1px dashed #000; margin: 4px 0; }
-      .tr-black-bar { width: 100%; height: 4px; background: #000000 !important; margin: 4px 0; }
-      .tr-meta-group { margin: 3px 0; width: 100%; }
+      .tr-line { border-top: 1px dashed #000; margin: 3.5px 0; }
+      .tr-black-bar { width: 100%; height: 3.5px; background: #000000 !important; margin: 3.5px 0; }
+      .tr-meta-group { margin: 2.5px 0; width: 100%; }
       .tr-meta-row {
-        display: flex; justify-content: space-between; align-items: center; gap: 6px;
+        display: flex; justify-content: space-between; align-items: center; gap: 4px;
         font-size: 9.5px; font-weight: 700; margin: 2px 0;
       }
-      .tr-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 4px; }
+      .tr-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 3px; }
       .tr-table th {
         position: static; background: #000000 !important; color: #ffffff !important;
-        border: 1px solid #000000; padding: 3px 1.5px; font-size: 8.5px; font-weight: 900;
-        letter-spacing: 0px; white-space: nowrap; overflow: hidden;
+        border: 1px solid #000000; padding: 3px 1px; font-size: 8px; font-weight: 900;
+        letter-spacing: 0px; white-space: nowrap;
       }
       .tr-table td {
-        border: none; border-bottom: 1px dashed #666; padding: 2.5px 1.5px; font-size: 9px;
+        border: none; border-bottom: 1px dashed #666; padding: 2.5px 1px; font-size: 9px;
         font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: clip;
         vertical-align: middle;
       }
@@ -413,15 +417,14 @@
       .tr-table td.tr-num-big {
         font-family: "Courier New", Courier, monospace; font-size: 9.5px; font-weight: 900;
       }
-      .tr-table tr.tr-pcs-end-row td {
-        border-top: 1px solid #000; border-bottom: none; padding: 3px 1.5px 1px 1.5px;
-        font-size: 9.5px; font-weight: 900;
-      }
       .tr-r { text-align: right; }
       .tr-c { text-align: center; }
       .tr-sum-row {
         display: flex; justify-content: space-between; align-items: center; width: 100%;
         font-size: 10.5px; font-weight: 700; padding: 2px 0;
+      }
+      .tr-sum-row .tr-pcs-inline {
+        font-size: 8.5px; font-weight: 800; text-align: center;
       }
       .tr-sum-row span:last-child {
         font-family: "Courier New", Courier, monospace; font-size: 11px; font-weight: 900; text-align: right;
@@ -430,11 +433,11 @@
         font-weight: 900; font-size: 11.5px; border-top: 1px solid #000;
         border-bottom: 1px solid #000; padding: 3px 0; margin: 2px 0;
       }
-      .tr-sum-row.bold span:last-child { font-size: 12.5px; font-weight: 900; }
+      .tr-sum-row.bold span:last-child { font-size: 12px; font-weight: 900; }
       .tr-thanks-bw {
         display: block; width: 100%; background: #000000 !important; color: #ffffff !important;
-        text-align: center; font-size: 11px; font-weight: 900; letter-spacing: 0.4px;
-        padding: 4px 4px; margin-top: 4px; border-radius: 2px;
+        text-align: center; font-size: 10.5px; font-weight: 900; letter-spacing: 0.3px;
+        padding: 4px; margin-top: 4px; border-radius: 2px;
       }
     }
   </style>
@@ -1041,14 +1044,15 @@
       const logoHtml = cfg.logoSrc
         ? `<img src="${cfg.logoSrc}" alt="Logo" class="tr-logo-landscape" onerror="this.style.display='none'" />`
         : '';
+      const hasJazz = String(cfg.phone || '').toLowerCase().includes('jazzcash');
       return `
         <div class="tr-center">
           ${logoHtml}
           <div class="tr-shop-name-wide">${cfg.name}</div>
-          <div class="tr-shop-sub" style="font-size:12px;font-weight:900;">Hafiz Ahsan</div>
+          <div class="tr-owners-line">Hafiz Ahsan | Ahmad Raza</div>
           <div class="tr-shop-sub">${cfg.addr}</div>
           <div class="tr-shop-sub">${cfg.phone}</div>
-          <div class="tr-shop-sub">JazzCash: 0305-6953093</div>
+          ${hasJazz ? '' : '<div class="tr-shop-sub">JazzCash: 0305-6953093</div>'}
           <div class="tr-badge">${badgeText}</div>
         </div>
       `;
@@ -1092,32 +1096,23 @@
           <div class="tr-line"></div>
           <div class="tr-meta-group">
             <div class="tr-meta-row"><span><strong>Bill #:</strong> ${billNo}</span><span><strong>Date:</strong> ${dateVal}</span></div>
-            <div class="tr-meta-row"><span><strong>Customer:</strong> ${custLabel}</span><span><strong>Name:</strong> Hafiz Ahsan</span></div>
-            <div class="tr-meta-row"><span><strong>Time:</strong> ${nowTime}</span><span></span></div>
+            <div class="tr-meta-row"><span><strong>Customer:</strong> ${custLabel}</span><span><strong>Time:</strong> ${nowTime}</span></div>
           </div>
           <table class="tr-table">
             <thead>
               <tr>
-                <th class="tr-c" style="width:6%;">#</th>
-                <th style="width:44%;">ITEM NAME</th>
-                <th class="tr-c" style="width:9%;">QTY</th>
-                <th class="tr-r" style="width:14%;">PRICE</th>
+                <th class="tr-c" style="width:7%;">#</th>
+                <th style="width:39%;">ITEM NAME</th>
+                <th class="tr-c" style="width:10%;">QTY</th>
+                <th class="tr-r" style="width:15%;">PRICE</th>
                 <th class="tr-r" style="width:10%;">DIS</th>
-                <th class="tr-r" style="width:17%;">AMOUNT</th>
+                <th class="tr-r" style="width:19%;">AMOUNT</th>
               </tr>
             </thead>
-            <tbody>
-              ${rowsHtml || '<tr><td colspan="6" class="tr-c">No Items</td></tr>'}
-              <tr class="tr-pcs-end-row">
-                <td class="tr-c">${lines.length}</td>
-                <td class="tr-item-col">Total Pcs</td>
-                <td class="tr-c tr-num-big">${fmtNum(totalPcs)}</td>
-                <td colspan="3"></td>
-              </tr>
-            </tbody>
+            <tbody>${rowsHtml || '<tr><td colspan="6" class="tr-c">No Items</td></tr>'}</tbody>
           </table>
           <div class="tr-black-bar"></div>
-          <div class="tr-sum-row"><span>Total</span><span>${fmtNum(subTotal)}</span></div>
+          <div class="tr-sum-row"><span>Total</span><span class="tr-pcs-inline">Pcs: ${fmtNum(totalPcs)}</span><span>${fmtNum(subTotal)}</span></div>
           <div class="tr-sum-row"><span>Bill Discount</span><span>${fmtNum(billDisc)}</span></div>
           <div class="tr-sum-row bold"><span>Net Total</span><span>${fmtNum(netTotal)}</span></div>
           <div class="tr-sum-row"><span>Cash Received</span><span>${fmtNum(cashRecv)}</span></div>
@@ -1154,23 +1149,14 @@
           <div class="tr-line"></div>
           <div class="tr-meta-group">
             <div class="tr-meta-row"><span><strong>Bill #:</strong> ${billNo}</span><span><strong>Date:</strong> ${dateVal}</span></div>
-            <div class="tr-meta-row"><span><strong>Supplier:</strong> ${supp}</span><span><strong>Name:</strong> Hafiz Ahsan</span></div>
-            <div class="tr-meta-row"><span><strong>Time:</strong> ${nowTime}</span><span></span></div>
+            <div class="tr-meta-row"><span><strong>Supplier:</strong> ${supp}</span><span><strong>Time:</strong> ${nowTime}</span></div>
           </div>
           <table class="tr-table">
-            <thead><tr><th class="tr-c" style="width:6%;">#</th><th style="width:44%;">ITEM NAME</th><th class="tr-c" style="width:9%;">QTY</th><th class="tr-r" style="width:14%;">PRICE</th><th class="tr-r" style="width:10%;">DIS</th><th class="tr-r" style="width:17%;">AMOUNT</th></tr></thead>
-            <tbody>
-              ${rowsHtml}
-              <tr class="tr-pcs-end-row">
-                <td class="tr-c">${purLines.length}</td>
-                <td class="tr-item-col">Total Pcs</td>
-                <td class="tr-c tr-num-big">${fmtNum(purTotalPcs)}</td>
-                <td colspan="3"></td>
-              </tr>
-            </tbody>
+            <thead><tr><th class="tr-c" style="width:7%;">#</th><th style="width:39%;">ITEM NAME</th><th class="tr-c" style="width:10%;">QTY</th><th class="tr-r" style="width:15%;">PRICE</th><th class="tr-r" style="width:10%;">DIS</th><th class="tr-r" style="width:19%;">AMOUNT</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
           </table>
           <div class="tr-black-bar"></div>
-          <div class="tr-sum-row bold"><span>Total</span><span>${fmtNum(subTotal)}</span></div>
+          <div class="tr-sum-row bold"><span>Total</span><span class="tr-pcs-inline">Pcs: ${fmtNum(purTotalPcs)}</span><span>${fmtNum(subTotal)}</span></div>
           <div class="tr-sum-row"><span>Cash Paid</span><span>${fmtNum(paid)}</span></div>
           <div class="tr-sum-row"><span>Balance</span><span>${fmtNum(bal)}</span></div>
           <div class="tr-thanks-bw">${cfg.thanks}</div>
@@ -1199,23 +1185,14 @@
           <div class="tr-line"></div>
           <div class="tr-meta-group">
             <div class="tr-meta-row"><span><strong>Ret #:</strong> ${billNo}</span><span><strong>Date:</strong> ${dateVal}</span></div>
-            <div class="tr-meta-row"><span><strong>Customer:</strong> ${custLabel}</span><span><strong>Name:</strong> Hafiz Ahsan</span></div>
-            <div class="tr-meta-row"><span><strong>Time:</strong> ${nowTime}</span><span></span></div>
+            <div class="tr-meta-row"><span><strong>Customer:</strong> ${custLabel}</span><span><strong>Time:</strong> ${nowTime}</span></div>
           </div>
           <table class="tr-table">
-            <thead><tr><th class="tr-c" style="width:6%;">#</th><th style="width:44%;">ITEM NAME</th><th class="tr-c" style="width:9%;">QTY</th><th class="tr-r" style="width:14%;">PRICE</th><th class="tr-r" style="width:10%;">DIS</th><th class="tr-r" style="width:17%;">AMOUNT</th></tr></thead>
-            <tbody>
-              ${rowsHtml}
-              <tr class="tr-pcs-end-row">
-                <td class="tr-c">${retLines.length}</td>
-                <td class="tr-item-col">Total Pcs</td>
-                <td class="tr-c tr-num-big">${fmtNum(retTotalPcs)}</td>
-                <td colspan="3"></td>
-              </tr>
-            </tbody>
+            <thead><tr><th class="tr-c" style="width:7%;">#</th><th style="width:39%;">ITEM NAME</th><th class="tr-c" style="width:10%;">QTY</th><th class="tr-r" style="width:15%;">PRICE</th><th class="tr-r" style="width:10%;">DIS</th><th class="tr-r" style="width:19%;">AMOUNT</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
           </table>
           <div class="tr-black-bar"></div>
-          <div class="tr-sum-row bold"><span>Total Return</span><span>${fmtNum(subTotal)}</span></div>
+          <div class="tr-sum-row bold"><span>Total Return</span><span class="tr-pcs-inline">Pcs: ${fmtNum(retTotalPcs)}</span><span>${fmtNum(subTotal)}</span></div>
           <div class="tr-thanks-bw">${cfg.thanks}</div>
         `;
       }
