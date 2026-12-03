@@ -122,7 +122,7 @@
     .s-card strong { font-size: 17px; font-family: monospace; margin-top: 2px; display: block; }
     .sec-hdr { background: #e2e8f0; border: 1px solid #94a3b8; padding: 4px 8px; font-weight: bold; font-size: 12px; color: #0f172a; flex-shrink: 0; }
 
-    /* Spacious & Bold 80mm Thermal Receipt Layout */
+    /* Full-Bleed Edge-to-Edge 80mm Thermal Receipt Layout */
     #thermalReceipt { display: none; }
 
     @media print {
@@ -149,27 +149,50 @@
       #thermalReceipt {
         display: block !important;
         position: static !important;
-        width: 75mm;
-        max-width: 75mm;
-        margin: 0 auto;
-        padding: 2mm 1mm 3mm 1mm;
+        width: 80mm;
+        max-width: 80mm;
+        margin: 0;
+        padding: 1mm 0.5mm 2mm 0.5mm;
         color: #000000;
         background: #ffffff;
         font-family: "Courier New", Courier, monospace;
         font-size: 11.5px;
-        line-height: 1.35;
+        line-height: 1.32;
         page-break-after: avoid;
         break-after: avoid;
       }
       .tr-center { text-align: center; }
-      .tr-logo-box { display: flex; justify-content: center; align-items: center; margin-bottom: 3px; }
-      .tr-shop-name { font-size: 14.5px; font-weight: 900; letter-spacing: 0.3px; text-transform: uppercase; }
-      .tr-shop-sub { font-size: 10px; font-weight: 700; }
+      .tr-banner-wrap {
+        width: 100%;
+        display: block;
+        margin-bottom: 3px;
+      }
+      .tr-banner-wrap svg {
+        width: 100% !important;
+        height: auto !important;
+        display: block;
+      }
+      .tr-shop-name-wide {
+        display: block;
+        width: 100%;
+        text-align: center;
+        font-size: 21px;
+        font-weight: 900;
+        letter-spacing: 0.4px;
+        line-height: 1.05;
+        text-transform: uppercase;
+        padding: 2px 0;
+      }
+      .tr-shop-sub {
+        font-size: 10px;
+        font-weight: 700;
+        text-align: center;
+      }
       .tr-badge {
         display: inline-block;
         background: #000000 !important;
         color: #ffffff !important;
-        padding: 2px 14px;
+        padding: 2px 16px;
         font-weight: 900;
         font-size: 12px;
         letter-spacing: 1px;
@@ -837,17 +860,26 @@
   <script>
     const LOCK_PIN = '7890';
     const SHOP_INFO = {
-      name: 'Qadria Super Mart',
+      name: 'QADRI SUPER MART',
       addr: 'Bahadarpur / Shahbazpur Road',
-      phone: '0305-7860392 | 0304-7860392'
+      phone: '0305-6953093 | 0304-7860392'
     };
-    const SHOP_LOGO_SVG = `
-      <svg width="38" height="38" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="32" cy="32" r="29" fill="none" stroke="#000" stroke-width="3"/>
-        <path d="M16 26h32l-4 18H20l-4-18z" fill="none" stroke="#000" stroke-width="2.5"/>
-        <path d="M24 26v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#000" stroke-width="2.5"/>
-        <circle cx="24" cy="49" r="2.5" fill="#000"/>
-        <circle cx="40" cy="49" r="2.5" fill="#000"/>
+    const SHOP_BANNER_SVG = `
+      <svg viewBox="0 0 420 96" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="416" height="92" rx="10" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+        <rect x="8" y="8" width="404" height="80" rx="7" fill="none" stroke="#000000" stroke-width="1.5"/>
+        <!-- Left Shopping Cart Emblem -->
+        <g transform="translate(16, 16)">
+          <circle cx="32" cy="32" r="28" fill="#000000"/>
+          <path d="M15 22h31l-4 16H19l-4-16z" fill="none" stroke="#ffffff" stroke-width="2.6"/>
+          <path d="M23 22v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#ffffff" stroke-width="2.6"/>
+          <circle cx="23" cy="44" r="2.6" fill="#ffffff"/>
+          <circle cx="38" cy="44" r="2.6" fill="#ffffff"/>
+        </g>
+        <!-- Wide Brand Text -->
+        <text x="242" y="45" text-anchor="middle" font-family="Arial Black, Tahoma, sans-serif" font-size="31" font-weight="900" fill="#000000" letter-spacing="0.5">QADRI</text>
+        <rect x="92" y="51" width="300" height="26" rx="4" fill="#000000"/>
+        <text x="242" y="70" text-anchor="middle" font-family="Arial Black, Tahoma, sans-serif" font-size="16" font-weight="900" fill="#ffffff" letter-spacing="2.2">SUPER MART</text>
       </svg>
     `;
 
@@ -931,6 +963,18 @@
       return !n || n === '1 * counter sale' || n === 'counter sale' || n === 'cash';
     }
 
+    function renderReceiptHeader(badgeText) {
+      return `
+        <div class="tr-center">
+          <div class="tr-banner-wrap">${SHOP_BANNER_SVG}</div>
+          <div class="tr-shop-name-wide">${SHOP_INFO.name}</div>
+          <div class="tr-shop-sub">${SHOP_INFO.addr}</div>
+          <div class="tr-shop-sub">${SHOP_INFO.phone}</div>
+          <div class="tr-badge">${badgeText}</div>
+        </div>
+      `;
+    }
+
     function build80mmReceipt(mode = 'sale') {
       const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       const el = document.getElementById('thermalReceipt');
@@ -970,13 +1014,7 @@
         }).join('');
 
         el.innerHTML = `
-          <div class="tr-center">
-            <div class="tr-logo-box">${SHOP_LOGO_SVG}</div>
-            <div class="tr-shop-name">${SHOP_INFO.name}</div>
-            <div class="tr-shop-sub">${SHOP_INFO.addr}</div>
-            <div class="tr-shop-sub">${SHOP_INFO.phone}</div>
-            <div class="tr-badge">INVOICE</div>
-          </div>
+          ${renderReceiptHeader('INVOICE')}
           <div class="tr-line"></div>
           <div class="tr-meta-group">
             <div class="tr-meta-row">
@@ -1036,11 +1074,7 @@
         `).join('');
 
         el.innerHTML = `
-          <div class="tr-center">
-            <div class="tr-logo-box">${SHOP_LOGO_SVG}</div>
-            <div class="tr-shop-name">${SHOP_INFO.name}</div>
-            <div class="tr-badge">PURCHASE BILL</div>
-          </div>
+          ${renderReceiptHeader('PURCHASE BILL')}
           <div class="tr-line"></div>
           <div class="tr-meta-group">
             <div class="tr-meta-row"><span><strong>Bill #:</strong> ${billNo}</span><span><strong>Date:</strong> ${dateVal}</span></div>
@@ -1084,11 +1118,7 @@
         `).join('');
 
         el.innerHTML = `
-          <div class="tr-center">
-            <div class="tr-logo-box">${SHOP_LOGO_SVG}</div>
-            <div class="tr-shop-name">${SHOP_INFO.name}</div>
-            <div class="tr-badge">SALE RETURN</div>
-          </div>
+          ${renderReceiptHeader('SALE RETURN')}
           <div class="tr-line"></div>
           <div class="tr-meta-group">
             <div class="tr-meta-row"><span><strong>Ret #:</strong> ${billNo}</span><span><strong>Date:</strong> ${dateVal}</span></div>
