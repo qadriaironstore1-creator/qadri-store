@@ -150,7 +150,7 @@
         <div class="row-f">
           <label>Customer</label>
           <input type="text" id="custName" value="1 * COUNTER SALE" autocomplete="off"
-            onfocus="openCustSearch()" oninput="openCustSearch()" onkeydown="onCustKey(event)" onchange="saveSlotMeta();refreshCustBalance()" />
+            onfocus="openCustSearch()" oninput="openCustSearch()" onkeydown="onCustKey(event)" onchange="onCustomerInputChange()" />
           <button type="button" class="plus-btn" title="Add New Customer" onclick="quickAddCustomer()">+</button>
           <button type="button" class="mini-btn" title="View Customer All Data" onclick="openCustomerModal()">Data</button>
         </div>
@@ -239,8 +239,8 @@
     <div class="foot-box">
       <div class="tot-grid">
         <div class="tot-row"><span>Grand Total</span><input type="text" id="grandTot" class="big-num" readonly value="0.00" style="color:#c81e1e;" /></div>
-        <div class="tot-row"><span>Cash Receive</span><input type="number" id="cashRecv" class="big-num" value="0" onchange="calcFoot()" /></div>
-        <div class="tot-row"><span>Discount (Rs)</span><input type="number" id="discRs" class="big-num" value="0" onchange="calcFoot('rs')" /></div>
+        <div class="tot-row"><span>Cash Receive</span><input type="number" id="cashRecv" class="big-num" value="0" oninput="onManualCashInput()" onchange="onManualCashInput()" /></div>
+        <div class="tot-row"><span>Discount (Rs)</span><input type="number" id="discRs" class="big-num" value="0" oninput="calcFoot('rs')" onchange="calcFoot('rs')" /></div>
         <div class="tot-row"><span>Balance</span><input type="text" id="balTxt" class="big-num" readonly value="0.00" /></div>
         <div class="tot-row"><span>Total Amount</span><input type="text" id="totAmt" class="big-num" readonly value="0.00" /></div>
         <div></div>
@@ -580,7 +580,7 @@
 
   <script>
     const LOCK_PIN = '7890';
-    const K_ITEMS = 'qsm_items_14', K_INVS = 'qsm_invs_14', K_PURS = 'qsm_purs_14', K_SLOTS = 'qsm_slots_14', K_PARTIES = 'qsm_parties_14', K_KTXNS = 'qsm_ktxns_14', K_EXPS = 'qsm_exps_14';
+    const K_ITEMS = 'qsm_items_15', K_INVS = 'qsm_invs_15', K_PURS = 'qsm_purs_15', K_SLOTS = 'qsm_slots_15', K_PARTIES = 'qsm_parties_15', K_KTXNS = 'qsm_ktxns_15', K_EXPS = 'qsm_exps_15';
 
     const defaultItems = [
       { barcode: '614514060209', name: 'SECRET BODY SPRAY 200 ML', company: 'RASASI', group: 'NONE', category: 'BODY SPRAY', exp: 0, pur: 590.00, avg: 590.00, trade: 700.00, sell: 780.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
@@ -615,7 +615,7 @@
     let exps = safeLoad(K_EXPS, []);
 
     function blankSlot() {
-      return { cust: '1 * COUNTER SALE', phone: '', mode: 'Cash', date: new Date().toISOString().slice(0,10), store: 'Main', lines: [], dRs: 0, recv: 0, viewIdx: -1 };
+      return { cust: '1 * COUNTER SALE', phone: '', mode: 'Cash', date: new Date().toISOString().slice(0,10), store: 'Main', lines: [], dRs: 0, recv: 0, manualCash: false, viewIdx: -1 };
     }
     let slots = safeLoad(K_SLOTS, [blankSlot(), blankSlot(), blankSlot()]);
     if (!Array.isArray(slots) || slots.length < 3) slots = [blankSlot(), blankSlot(), blankSlot()];
@@ -630,6 +630,11 @@
 
     function escJs(str) {
       return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    function isCounterSale(custName) {
+      const n = String(custName || '').trim().toLowerCase();
+      return !n || n === '1 * counter sale' || n === 'counter sale';
     }
 
     function verifyPin() {
@@ -718,11 +723,37 @@
 
     function refreshCustBalance() {
       const name = document.getElementById('custName').value.trim();
+      if (isCounterSale(name)) {
+        document.getElementById('custTopBal').innerText = '0.00';
+        return 0;
+      }
       const st = getPartyStats('Customer', name);
       document.getElementById('custTopBal').innerText = st.baqaya.toFixed(2);
       if (st.partyObj && st.partyObj.phone && !document.getElementById('custPhone').value) {
         document.getElementById('custPhone').value = st.partyObj.phone;
       }
+      return st.baqaya;
+    }
+
+    function onCustomerInputChange() {
+      const s = slots[curSlot];
+      const custVal = document.getElementById('custName').value.trim();
+      if (s.viewIdx < 0) {
+        if (isCounterSale(custVal)) {
+          s.manualCash = false;
+          s.mode = 'Cash';
+          document.getElementById('payMode').value = 'Cash';
+        } else {
+          s.manualCash = false;
+          s.recv = 0;
+          document.getElementById('cashRecv').value = 0;
+          s.mode = 'Udhaar';
+          document.getElementById('payMode').value = 'Udhaar';
+        }
+      }
+      saveSlotMeta();
+      refreshCustBalance();
+      calcFoot();
     }
 
     function getFilteredCustomers() {
@@ -806,8 +837,7 @@
       document.getElementById('custName').value = name;
       if (cObj && cObj.phone) document.getElementById('custPhone').value = cObj.phone;
       closeCustSearch();
-      saveSlotMeta();
-      refreshCustBalance();
+      onCustomerInputChange();
     }
 
     function quickAddCustomer() {
@@ -820,8 +850,7 @@
       document.getElementById('custName').value = name.trim();
       document.getElementById('custPhone').value = phone.trim();
       saveAll();
-      saveSlotMeta();
-      refreshCustBalance();
+      onCustomerInputChange();
       alert('Customer add ho gaya!');
     }
 
@@ -1153,6 +1182,7 @@
       if (s.viewIdx >= 0 && !verifyPin()) return;
       s.lines = [];
       s.viewIdx = -1;
+      s.manualCash = false;
       draftSearch.sale = { bar: '', name: '', activeIdx: 0, open: false, anchorEl: null };
       saveAll();
       loadSlot();
@@ -1218,26 +1248,55 @@
       if (draftSearch.sale.open) positionSearchPopup('sale');
     }
 
+    function onManualCashInput() {
+      const s = slots[curSlot];
+      if (s.viewIdx < 0) {
+        s.manualCash = true;
+      }
+      calcFoot();
+    }
+
     function calcFoot(src, customLines) {
       const s = slots[curSlot];
-      const lines = customLines || ((s.viewIdx >= 0 && invs[s.viewIdx]) ? invs[s.viewIdx].lines : s.lines);
+      const isViewing = s.viewIdx >= 0 && invs[s.viewIdx];
+      const lines = customLines || (isViewing ? invs[s.viewIdx].lines : s.lines);
       const sum = lines.reduce((a, b) => a + Number(b.tot || 0), 0);
 
       const dRs = parseFloat(document.getElementById('discRs').value) || 0;
-      const grand = Math.max(0, sum - dRs);
-      const recv = parseFloat(document.getElementById('cashRecv').value) || 0;
-      const bal = recv - grand;
+      const todayBill = Math.max(0, sum - dRs);
 
-      if (s.viewIdx < 0) {
-        s.dRs = dRs; s.recv = recv;
+      const custName = document.getElementById('custName').value.trim();
+      const counterMode = isCounterSale(custName);
+      const prevBal = counterMode ? 0 : getPartyStats('Customer', custName).baqaya;
+
+      let recv = parseFloat(document.getElementById('cashRecv').value) || 0;
+
+      if (!isViewing) {
+        if (counterMode) {
+          if (!s.manualCash) {
+            recv = todayBill;
+            document.getElementById('cashRecv').value = recv.toFixed(2);
+          }
+        } else {
+          if (!s.manualCash) {
+            recv = 0;
+            document.getElementById('cashRecv').value = 0;
+          }
+        }
+        s.dRs = dRs;
+        s.recv = recv;
         saveAll();
       }
 
+      const displayBalance = counterMode
+        ? Math.max(0, todayBill - recv)
+        : Math.max(0, (prevBal + todayBill) - recv);
+
       document.getElementById('totAmt').value = sum.toFixed(2);
-      document.getElementById('grandTot').value = grand.toFixed(2);
-      document.getElementById('balTxt').value = bal.toFixed(2);
-      document.getElementById('ledNet').innerText = grand.toFixed(2);
-      document.getElementById('ledBal').innerText = bal.toFixed(2);
+      document.getElementById('grandTot').value = todayBill.toFixed(2);
+      document.getElementById('balTxt').value = displayBalance.toFixed(2);
+      document.getElementById('ledNet').innerText = todayBill.toFixed(2);
+      document.getElementById('ledBal').innerText = displayBalance.toFixed(2);
     }
 
     function saveBill() {
@@ -1247,8 +1306,8 @@
 
       const cust = document.getElementById('custName').value.trim() || '1 * COUNTER SALE';
       const phone = document.getElementById('custPhone').value.trim();
-      const mode = document.getElementById('payMode').value;
-      if (mode === 'Udhaar' && cust === '1 * COUNTER SALE') return alert('Customer ka naam likhein.');
+      const counterMode = isCounterSale(cust);
+      const mode = counterMode ? 'Cash' : document.getElementById('payMode').value;
 
       const grand = parseFloat(document.getElementById('grandTot').value) || 0;
       const recv = parseFloat(document.getElementById('cashRecv').value) || 0;
@@ -1260,10 +1319,12 @@
         if (p) p.stk = Math.max(0, parseFloat((p.stk - l.q1).toFixed(4)));
       });
 
-      const paid = mode === 'Cash' ? grand : Math.min(grand, recv);
-      const udhaar = mode === 'Udhaar' ? Math.max(0, grand - paid) : 0;
+      const paid = counterMode ? (s.manualCash ? recv : grand) : recv;
+      const udhaar = Math.max(0, grand - paid);
 
-      ensureParty('Customer', cust, phone, '', 0);
+      if (!counterMode) {
+        ensureParty('Customer', cust, phone, '', 0);
+      }
 
       invs.unshift({
         invNo: document.getElementById('invNo').value,
