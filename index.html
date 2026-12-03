@@ -6,7 +6,7 @@
   <title>Qadri Super Mart - POS & ERP</title>
   <style>
     * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; margin: 0; padding: 0; }
-    body { background: #cbd2dc; color: #111; font-size: 12px; min-height: 100vh; display: flex; flex-direction: column; }
+    body { background: #ffffff; color: #111; font-size: 12px; min-height: 100vh; display: flex; flex-direction: column; }
     body.wide-mode .top-hdr, body.wide-mode .search-popup, body.wide-mode .cust-popup { display: none; }
 
     .top-bar { background: #16324f; color: #fff; padding: 5px 10px; display: flex; justify-content: space-between; align-items: center; }
@@ -14,31 +14,22 @@
     .tab-btn { padding: 5px 10px; border: 1px solid #8e96a2; border-bottom: none; background: #e2e6ec; font-weight: bold; cursor: pointer; border-radius: 3px 3px 0 0; }
     .tab-btn.active { background: #f4f6f9; }
 
-    .page { display: none; padding: 6px; flex: 1; flex-direction: column; position: relative; }
+    .page { display: none; padding: 6px; flex: 1; flex-direction: column; position: relative; background: #ffffff; }
     .page.active { display: flex; }
 
-    .top-hdr { display: grid; grid-template-columns: 1.2fr 1fr 1fr 145px 1.15fr; gap: 6px; background: #e7ebf0; border: 1px solid #b0b7c2; padding: 6px; margin-bottom: 6px; align-items: start; }
+    .top-hdr { display: grid; grid-template-columns: 1.25fr 1fr 1fr 220px; gap: 8px; background: #e7ebf0; border: 1px solid #b0b7c2; padding: 6px 8px; margin-bottom: 6px; align-items: stretch; }
     .row-f { display: flex; align-items: center; gap: 4px; margin-bottom: 4px; position: relative; }
     .row-f label { width: 66px; text-align: right; font-weight: bold; flex-shrink: 0; }
-    .row-f input, .row-f select { flex: 1; height: 22px; padding: 1px 4px; border: 1px solid #8e96a2; background: #fff; font-size: 12px; min-width: 0; }
+    .row-f input, .row-f select { flex: 1; height: 22px; padding: 1px 5px; border: 1px solid #8e96a2; background: #fff; font-size: 12px; min-width: 0; }
     .mini-btn { height: 22px; padding: 0 7px; background: #16324f; color: #fff; border: none; cursor: pointer; font-weight: bold; border-radius: 2px; flex-shrink: 0; }
     .plus-btn { height: 22px; width: 24px; background: #15803d; color: #fff; border: 1px solid #14532d; cursor: pointer; font-weight: bold; border-radius: 2px; flex-shrink: 0; }
 
     .cust-bal-strip { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px solid #cbd5e1; padding: 2px 6px; font-size: 11px; border-radius: 2px; }
     .cust-bal-strip strong.bal-val { color: #c81e1e; font-family: monospace; font-size: 12px; }
 
-    .led { background: #dfe4ec; border: 1px solid #9ea6b2; padding: 4px 8px; display: flex; flex-direction: column; justify-content: space-around; text-align: right; height: 100%; }
-    .led div { font-size: 11px; font-weight: bold; color: #333; }
-    .led span { font-size: 15px; font-weight: bold; color: #c81e1e; font-family: monospace; display: block; }
-
-    .top-action-panel { background: #dde4ee; border: 1px solid #9ea6b2; padding: 5px 6px; border-radius: 2px; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; }
-    .top-gt-box { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #8e96a2; padding: 3px 6px; border-radius: 2px; }
-    .top-gt-box span { font-weight: bold; color: #16324f; font-size: 11px; }
-    .top-gt-box strong { font-family: monospace; font-size: 15px; color: #c81e1e; }
-    .top-btn-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 4px; }
-    .t-btn { padding: 4px 5px; border: 1px solid #64748b; background: #fff; font-weight: bold; font-size: 11px; cursor: pointer; border-radius: 2px; }
-    .t-btn-save { background: #15803d; color: #fff; border-color: #14532d; }
-    .t-btn-del { background: #b91c1c; color: #fff; border-color: #7f1d1d; }
+    .led { background: #dfe4ec; border: 1px solid #9ea6b2; padding: 6px 10px; display: flex; flex-direction: column; justify-content: space-around; text-align: right; height: 100%; border-radius: 2px; }
+    .led-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 11px; font-weight: bold; color: #1e293b; }
+    .led span { font-size: 16px; font-weight: bold; color: #c81e1e; font-family: monospace; }
 
     .cust-popup {
       display: none;
@@ -66,12 +57,12 @@
     .k-stat span { display: block; font-size: 10px; color: #475569; font-weight: bold; }
     .k-stat strong { font-size: 14px; font-family: monospace; margin-top: 2px; display: block; }
 
-    .slot-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; gap: 6px; flex-wrap: wrap; }
+    .slot-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; flex-wrap: wrap; }
     .slot-btns { display: flex; gap: 4px; align-items: center; }
-    .num-btn { padding: 3px 9px; border: 1px solid #16324f; background: #fff; color: #16324f; font-weight: bold; cursor: pointer; border-radius: 2px; }
+    .num-btn { padding: 2px 8px; border: 1px solid #16324f; background: #fff; color: #16324f; font-weight: bold; cursor: pointer; border-radius: 2px; font-size: 11px; }
     .num-btn.active { background: #16324f; color: #fff; }
 
-    .grid-wrap { background: #fff; border: 1px solid #8e96a2; flex: 1; min-height: 170px; max-height: 350px; overflow: auto; position: relative; }
+    .grid-wrap { background: #ffffff; border: 1px solid #8e96a2; flex: 1; min-height: 0; overflow: auto; position: relative; }
     table { width: 100%; border-collapse: collapse; }
     th { background: #d5dbe3; border: 1px solid #a8b0bc; padding: 4px 6px; text-align: left; position: sticky; top: 0; z-index: 2; white-space: nowrap; }
     td { border: 1px solid #dce1e7; padding: 3px 6px; white-space: nowrap; }
@@ -101,7 +92,7 @@
     .s-list tr { cursor: pointer; }
     .s-list tr:hover td, .s-list tr.active-row td { background: #1d4ed8 !important; color: #fff !important; }
 
-    .foot-box { position: sticky; bottom: 0; z-index: 20; display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; background: #e7ebf0; border: 1px solid #9ea6b2; padding: 6px; margin-top: auto; box-shadow: 0 -2px 6px rgba(0,0,0,0.08); }
+    .foot-box { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; background: #e7ebf0; border: 1px solid #9ea6b2; padding: 6px; margin-top: 4px; }
     .tot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
     .tot-row { display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
     .tot-row input { width: 95px; height: 22px; text-align: right; padding: 1px 5px; border: 1px solid #8e96a2; font-family: monospace; font-weight: bold; }
@@ -175,21 +166,8 @@
       </div>
 
       <div class="led">
-        <div>NET <span id="ledNet">0.00</span></div>
-        <div>BAL <span id="ledBal" style="color:#15803d;">0.00</span></div>
-      </div>
-
-      <div class="top-action-panel">
-        <div class="top-gt-box">
-          <span>GRAND TOTAL</span>
-          <strong id="topGrandTotal">0.00</strong>
-        </div>
-        <div class="top-btn-row">
-          <button type="button" class="t-btn t-btn-save" onclick="saveBill()">Save [F1]</button>
-          <button type="button" class="t-btn" onclick="newBill()">New</button>
-          <button type="button" class="t-btn" onclick="window.print()">Print</button>
-          <button type="button" class="t-btn t-btn-del" onclick="clearLines()">Clear</button>
-        </div>
+        <div class="led-row"><span>NET AMOUNT</span><span id="ledNet">0.00</span></div>
+        <div class="led-row"><span>BALANCE</span><span id="ledBal" style="color:#15803d;">0.00</span></div>
       </div>
     </div>
 
@@ -270,7 +248,7 @@
 
   <!-- PURCHASE INVOICE PAGE -->
   <div id="purPage" class="page">
-    <div class="top-hdr" style="grid-template-columns:1.1fr 1fr 1fr 145px 1fr;">
+    <div class="top-hdr" style="grid-template-columns:1.15fr 1fr 1fr 220px;">
       <div>
         <div class="row-f"><label>Pur Inv #</label><input type="text" id="purNo" readonly style="font-weight:bold;background:#fffbe6;" /></div>
         <div class="row-f"><label>Supplier</label><input type="text" id="purSupp" list="partyDatalist" placeholder="Supplier Name" /></div>
@@ -290,18 +268,8 @@
         <div class="row-f"><label>Store</label><input type="text" id="purStore" value="Main" /></div>
       </div>
       <div class="led">
-        <div>PUR NET <span id="ledPur">0.00</span></div>
-        <div>PAID <span id="ledPurPaid" style="color:#15803d;">0.00</span></div>
-      </div>
-      <div class="top-action-panel">
-        <div class="top-gt-box">
-          <span>PUR TOTAL</span>
-          <strong id="topPurTotal">0.00</strong>
-        </div>
-        <div class="top-btn-row" style="grid-template-columns:1fr 1fr;">
-          <button type="button" class="t-btn t-btn-save" onclick="savePurchase()">Save Pur</button>
-          <button type="button" class="t-btn t-btn-del" onclick="purLines=[];drawPurGrid();">Clear</button>
-        </div>
+        <div class="led-row"><span>PUR NET</span><span id="ledPur">0.00</span></div>
+        <div class="led-row"><span>PAID</span><span id="ledPurPaid" style="color:#15803d;">0.00</span></div>
       </div>
     </div>
 
@@ -555,7 +523,7 @@
 
   <script>
     const LOCK_PIN = '7890';
-    const K_ITEMS = 'qsm_items_6', K_INVS = 'qsm_invs_6', K_PURS = 'qsm_purs_6', K_SLOTS = 'qsm_slots_6', K_PARTIES = 'qsm_parties_6', K_KTXNS = 'qsm_ktxns_6', K_EXPS = 'qsm_exps_6';
+    const K_ITEMS = 'qsm_items_7', K_INVS = 'qsm_invs_7', K_PURS = 'qsm_purs_7', K_SLOTS = 'qsm_slots_7', K_PARTIES = 'qsm_parties_7', K_KTXNS = 'qsm_ktxns_7', K_EXPS = 'qsm_exps_7';
 
     const defaultItems = [
       { barcode: '614514060209', name: 'SECRET BODY SPRAY 200 ML', company: 'RASASI', group: 'NONE', category: 'BODY SPRAY', exp: 0, pur: 590.00, avg: 590.00, trade: 700.00, sell: 780.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
@@ -1206,7 +1174,6 @@
 
       document.getElementById('totAmt').value = sum.toFixed(2);
       document.getElementById('grandTot').value = grand.toFixed(2);
-      document.getElementById('topGrandTotal').innerText = grand.toFixed(2);
       document.getElementById('balTxt').value = bal.toFixed(2);
       document.getElementById('ledNet').innerText = grand.toFixed(2);
       document.getElementById('ledBal').innerText = bal.toFixed(2);
@@ -1346,7 +1313,6 @@
       const bal = sum - paid;
       document.getElementById('purTotAmt').value = sum.toFixed(2);
       document.getElementById('purGrand').value = sum.toFixed(2);
-      document.getElementById('topPurTotal').innerText = sum.toFixed(2);
       document.getElementById('purBal').value = bal.toFixed(2);
       document.getElementById('ledPur').innerText = sum.toFixed(2);
       document.getElementById('ledPurPaid').innerText = paid.toFixed(2);
