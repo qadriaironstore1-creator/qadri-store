@@ -1018,6 +1018,7 @@
         <div class="tr-center">
           ${logoHtml}
           <div class="tr-shop-name-wide">${cfg.name}</div>
+          <div class="tr-shop-sub" style="font-size:12px;font-weight:900;">Hafiz Ahsan</div>
           <div class="tr-shop-sub">${cfg.addr}</div>
           <div class="tr-shop-sub">${cfg.phone}</div>
           <div class="tr-shop-sub">JazzCash: 0305-6953093</div>
@@ -1047,10 +1048,12 @@
         const curBal = counter ? Math.max(0, netTotal - cashRecv) : Math.max(0, (prevBal + netTotal) - cashRecv);
         const billBal = Math.max(0, netTotal - cashRecv);
 
-        const rowsHtml = lines.map(l => `
+        const totalPcs = lines.reduce((a, b) => a + Number(b.q1 || 0), 0);
+        const rowsHtml = lines.map((l, idx) => `
           <tr>
-            <td class="tr-c tr-num-big">${fmtNum(l.q1)}</td>
+            <td class="tr-c" style="font-size:9px;font-weight:700;">${idx + 1}</td>
             <td>${l.name}</td>
+            <td class="tr-c tr-num-big">${fmtNum(l.q1)}</td>
             <td class="tr-r tr-num-big">${fmtNum(l.sell)}</td>
             <td class="tr-r tr-num-big">${fmtNum(l.disc)}</td>
             <td class="tr-r tr-num-big">${fmtNum(l.tot)}</td>
@@ -1068,16 +1071,18 @@
           <table class="tr-table">
             <thead>
               <tr>
+                <th class="tr-c" style="width:7%;">#</th>
+                <th style="width:37%;">ITEM NAME</th>
                 <th class="tr-c" style="width:10%;">QTY</th>
-                <th style="width:41%;">ITEM NAME</th>
-                <th class="tr-r" style="width:16%;">PRICE</th>
-                <th class="tr-r" style="width:12%;">DIS</th>
-                <th class="tr-r" style="width:21%;">AMOUNT</th>
+                <th class="tr-r" style="width:15%;">PRICE</th>
+                <th class="tr-r" style="width:11%;">DIS</th>
+                <th class="tr-r" style="width:20%;">AMOUNT</th>
               </tr>
             </thead>
-            <tbody>${rowsHtml || '<tr><td colspan="5" class="tr-c">No Items</td></tr>'}</tbody>
+            <tbody>${rowsHtml || '<tr><td colspan="6" class="tr-c">No Items</td></tr>'}</tbody>
           </table>
           <div class="tr-black-bar"></div>
+          <div class="tr-sum-row"><span>Total Pcs</span><span>${fmtNum(totalPcs)}</span></div>
           <div class="tr-sum-row"><span>Total</span><span>${fmtNum(subTotal)}</span></div>
           <div class="tr-sum-row"><span>Total Bill Discount</span><span>${fmtNum(billDisc)}</span></div>
           <div class="tr-sum-row bold"><span>Net Total</span><span>${fmtNum(netTotal)}</span></div>
@@ -1100,9 +1105,12 @@
         const subTotal = purLines.reduce((a, b) => a + Number(b.tot || 0), 0);
         const paid = parseFloat(document.getElementById('purPaid').value) || 0;
         const bal = subTotal - paid;
-        const rowsHtml = purLines.map(l => `
+        const purTotalPcs = purLines.reduce((a, b) => a + Number(b.q1 || 0), 0);
+        const rowsHtml = purLines.map((l, idx) => `
           <tr>
-            <td class="tr-c tr-num-big">${fmtNum(l.q1)}</td><td>${l.name}</td>
+            <td class="tr-c" style="font-size:9px;font-weight:700;">${idx + 1}</td>
+            <td>${l.name}</td>
+            <td class="tr-c tr-num-big">${fmtNum(l.q1)}</td>
             <td class="tr-r tr-num-big">${fmtNum(l.purRate)}</td><td class="tr-r tr-num-big">0</td>
             <td class="tr-r tr-num-big">${fmtNum(l.tot)}</td>
           </tr>
@@ -1116,10 +1124,11 @@
             <div class="tr-meta-row"><span><strong>Time:</strong> ${nowTime}</span><span></span></div>
           </div>
           <table class="tr-table">
-            <thead><tr><th class="tr-c" style="width:10%;">QTY</th><th style="width:41%;">ITEM NAME</th><th class="tr-r" style="width:16%;">PRICE</th><th class="tr-r" style="width:12%;">DIS</th><th class="tr-r" style="width:21%;">AMOUNT</th></tr></thead>
+            <thead><tr><th class="tr-c" style="width:7%;">#</th><th style="width:37%;">ITEM NAME</th><th class="tr-c" style="width:10%;">QTY</th><th class="tr-r" style="width:15%;">PRICE</th><th class="tr-r" style="width:11%;">DIS</th><th class="tr-r" style="width:20%;">AMOUNT</th></tr></thead>
             <tbody>${rowsHtml}</tbody>
           </table>
           <div class="tr-black-bar"></div>
+          <div class="tr-sum-row"><span>Total Pcs</span><span>${fmtNum(purTotalPcs)}</span></div>
           <div class="tr-sum-row bold"><span>Total</span><span>${fmtNum(subTotal)}</span></div>
           <div class="tr-sum-row"><span>Cash Paid</span><span>${fmtNum(paid)}</span></div>
           <div class="tr-sum-row"><span>Balance</span><span>${fmtNum(bal)}</span></div>
@@ -1134,9 +1143,12 @@
         const rawCust = (document.getElementById('retCust').value || '').trim();
         const custLabel = isCounterSale(rawCust) ? 'Cash / Counter Sale' : rawCust;
         const subTotal = retLines.reduce((a, b) => a + Number(b.tot || 0), 0);
-        const rowsHtml = retLines.map(l => `
+        const retTotalPcs = retLines.reduce((a, b) => a + Number(b.q1 || 0), 0);
+        const rowsHtml = retLines.map((l, idx) => `
           <tr>
-            <td class="tr-c tr-num-big">${fmtNum(l.q1)}</td><td>${l.name}</td>
+            <td class="tr-c" style="font-size:9px;font-weight:700;">${idx + 1}</td>
+            <td>${l.name}</td>
+            <td class="tr-c tr-num-big">${fmtNum(l.q1)}</td>
             <td class="tr-r tr-num-big">${fmtNum(l.sell)}</td><td class="tr-r tr-num-big">${fmtNum(l.disc)}</td>
             <td class="tr-r tr-num-big">${fmtNum(l.tot)}</td>
           </tr>
@@ -1150,10 +1162,11 @@
             <div class="tr-meta-row"><span><strong>Time:</strong> ${nowTime}</span><span></span></div>
           </div>
           <table class="tr-table">
-            <thead><tr><th class="tr-c" style="width:10%;">QTY</th><th style="width:41%;">ITEM NAME</th><th class="tr-r" style="width:16%;">PRICE</th><th class="tr-r" style="width:12%;">DIS</th><th class="tr-r" style="width:21%;">AMOUNT</th></tr></thead>
+            <thead><tr><th class="tr-c" style="width:7%;">#</th><th style="width:37%;">ITEM NAME</th><th class="tr-c" style="width:10%;">QTY</th><th class="tr-r" style="width:15%;">PRICE</th><th class="tr-r" style="width:11%;">DIS</th><th class="tr-r" style="width:20%;">AMOUNT</th></tr></thead>
             <tbody>${rowsHtml}</tbody>
           </table>
           <div class="tr-black-bar"></div>
+          <div class="tr-sum-row"><span>Total Pcs</span><span>${fmtNum(retTotalPcs)}</span></div>
           <div class="tr-sum-row bold"><span>Total Return</span><span>${fmtNum(subTotal)}</span></div>
           <div class="tr-thanks-bw">${cfg.thanks}</div>
         `;
