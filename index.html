@@ -228,8 +228,8 @@
               <th>Grp</th>
               <th>Cat</th>
               <th class="r">Pur</th>
-              <th class="r">Trade</th>
               <th class="r">Sale</th>
+              <th class="r">Stock</th>
             </tr>
           </thead>
           <tbody id="saleSearchBody"></tbody>
@@ -317,7 +317,6 @@
               <th>Grp</th>
               <th>Cat</th>
               <th class="r">Pur</th>
-              <th class="r">Trade</th>
               <th class="r">Sale</th>
               <th class="r">Stock</th>
             </tr>
@@ -516,7 +515,6 @@
       <input type="number" id="mFact" value="1000" step="0.01" placeholder="Factor" style="width:75px;" />
       <input type="number" id="mExp" value="0" step="0.01" placeholder="Expenses" style="width:80px;" />
       <input type="number" id="mPur" step="0.01" placeholder="Purchase" style="width:85px;" />
-      <input type="number" id="mTrade" step="0.01" placeholder="Trade" style="width:85px;" />
       <input type="number" id="mSell" step="0.01" placeholder="Sale Price" style="width:85px;" />
       <input type="number" id="mStk" step="0.001" placeholder="Stock Qty" style="width:80px;" />
       <button type="button" class="btn btn-save" onclick="saveItem()">Save Item</button>
@@ -534,7 +532,6 @@
             <th class="r">Expenses</th>
             <th class="r">Purchase</th>
             <th class="r">Avg Pur</th>
-            <th class="r">Trade</th>
             <th class="r">Sale</th>
             <th class="r">Qty (Stock)</th>
             <th>Action (Pin 7890)</th>
@@ -581,18 +578,18 @@
 
   <script>
     const LOCK_PIN = '7890';
-    const K_ITEMS = 'qsm_items_16', K_INVS = 'qsm_invs_16', K_PURS = 'qsm_purs_16', K_SLOTS = 'qsm_slots_16', K_PARTIES = 'qsm_parties_16', K_KTXNS = 'qsm_ktxns_16', K_EXPS = 'qsm_exps_16';
+    const K_ITEMS = 'qsm_items_17', K_INVS = 'qsm_invs_17', K_PURS = 'qsm_purs_17', K_SLOTS = 'qsm_slots_17', K_PARTIES = 'qsm_parties_17', K_KTXNS = 'qsm_ktxns_17', K_EXPS = 'qsm_exps_17';
 
     const defaultItems = [
-      { barcode: '614514060209', name: 'SECRET BODY SPRAY 200 ML', company: 'RASASI', group: 'NONE', category: 'BODY SPRAY', exp: 0, pur: 590.00, avg: 590.00, trade: 700.00, sell: 780.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
-      { barcode: '101', name: 'Seekh Kabab 50G Save 20', company: 'NATIONAL', group: 'NONE', category: 'MASALA', exp: 0, pur: 111.87, avg: 111.87, trade: 130.00, sell: 130.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
-      { barcode: '102', name: 'SEEKH KABAB MASALA 50 G', company: 'SHAN', group: 'NONE', category: 'MASALA', exp: 0, pur: 117.31, avg: 117.31, trade: 75.00, sell: 140.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 2 },
-      { barcode: '103', name: 'SEEL DESI ANDA', company: 'LOCAL', group: 'NONE', category: 'ANDA', exp: 0, pur: 33.33, avg: 33.33, trade: 40.00, sell: 40.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 2 },
-      { barcode: '104', name: 'Seezer Medium', company: 'LOCAL', group: 'NONE', category: 'Seezer', exp: 0, pur: 120.00, avg: 120.00, trade: 160.00, sell: 160.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 1 },
-      { barcode: '105', name: 'Seezer Small', company: 'LOCAL', group: 'NONE', category: 'Seezer', exp: 0, pur: 90.00, avg: 90.00, trade: 130.00, sell: 130.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 3 },
-      { barcode: '106', name: 'SEHAR ACHAAR 500G', company: 'PAKIZA', group: 'NONE', category: 'ACHAR', exp: 0, pur: 210.00, avg: 210.00, trade: 290.00, sell: 290.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
-      { barcode: '107', name: 'SENSITIVE BABY WIPES', company: 'LOCAL', group: 'NONE', category: 'WIPES', exp: 0, pur: 80.00, avg: 80.00, trade: 160.00, sell: 140.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
-      { barcode: '108', name: 'SENSODYNE C PROTECTION 30G', company: 'SENSODYNE', group: 'NONE', category: 'PASTE', exp: 0, pur: 143.00, avg: 143.00, trade: 1.00, sell: 165.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 4 }
+      { barcode: '614514060209', name: 'SECRET BODY SPRAY 200 ML', company: 'RASASI', group: 'NONE', category: 'BODY SPRAY', exp: 0, pur: 590.00, avg: 590.00, sell: 780.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
+      { barcode: '101', name: 'Seekh Kabab 50G Save 20', company: 'NATIONAL', group: 'NONE', category: 'MASALA', exp: 0, pur: 111.87, avg: 111.87, sell: 130.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
+      { barcode: '102', name: 'SEEKH KABAB MASALA 50 G', company: 'SHAN', group: 'NONE', category: 'MASALA', exp: 0, pur: 117.31, avg: 117.31, sell: 140.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 2 },
+      { barcode: '103', name: 'SEEL DESI ANDA', company: 'LOCAL', group: 'NONE', category: 'ANDA', exp: 0, pur: 33.33, avg: 33.33, sell: 40.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 2 },
+      { barcode: '104', name: 'Seezer Medium', company: 'LOCAL', group: 'NONE', category: 'Seezer', exp: 0, pur: 120.00, avg: 120.00, sell: 160.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 1 },
+      { barcode: '105', name: 'Seezer Small', company: 'LOCAL', group: 'NONE', category: 'Seezer', exp: 0, pur: 90.00, avg: 90.00, sell: 130.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 3 },
+      { barcode: '106', name: 'SEHAR ACHAAR 500G', company: 'PAKIZA', group: 'NONE', category: 'ACHAR', exp: 0, pur: 210.00, avg: 210.00, sell: 290.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
+      { barcode: '107', name: 'SENSITIVE BABY WIPES', company: 'LOCAL', group: 'NONE', category: 'WIPES', exp: 0, pur: 80.00, avg: 80.00, sell: 140.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
+      { barcode: '108', name: 'SENSODYNE C PROTECTION 30G', company: 'SENSODYNE', group: 'NONE', category: 'PASTE', exp: 0, pur: 143.00, avg: 143.00, sell: 165.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 4 }
     ];
 
     function safeLoad(key, fallback) {
@@ -838,7 +835,7 @@
         const st = getPartyStats('Customer', c.name, s.viewIdx);
         const cls = idx === custSearchActiveIdx ? 'c-active' : '';
         return `
-          <tr class="${cls}" onmousedown="event.preventDefault(); selectCustomerFromList('${escJs(c.name)}')">
+          <tr class="${cls}" onclick="selectCustomerFromList('${escJs(c.name)}')">
             <td><strong>${c.name}</strong></td>
             <td>${c.phone || '-'}</td>
             <td>${c.addr || '-'}</td>
@@ -1119,18 +1116,16 @@
       document.getElementById(bodyId).innerHTML = list.map((i, idx) => {
         const stkNum = Number(i.stk || 0);
         const activeCls = idx === draftSearch[mode].activeIdx ? 'active-row' : (stkNum > 0 ? 'stk-green' : 'stk-white');
-        const stockCell = mode === 'pur' ? `<td class="r"><strong>${stkNum}</strong></td>` : '';
         return `
-          <tr class="${activeCls}" onmousedown="event.preventDefault(); ${clickFn}('${escJs(i.barcode)}')">
+          <tr class="${activeCls}" onclick="event.stopPropagation(); ${clickFn}('${escJs(i.barcode)}')">
             <td><strong>${i.barcode}</strong></td>
             <td class="s-item-name">${i.name}</td>
             <td class="s-comp">${i.company || 'LOCAL'}</td>
             <td>${i.group || 'NONE'}</td>
             <td class="s-cat">${i.category || 'GENERAL'}</td>
             <td class="r">${Number(i.pur || 0).toFixed(2)}</td>
-            <td class="r">${Number(i.trade || 0).toFixed(2)}</td>
             <td class="r"><strong>${Number(i.sell || 0).toFixed(2)}</strong></td>
-            ${stockCell}
+            <td class="r"><strong>${stkNum}</strong></td>
           </tr>
         `;
       }).join('');
@@ -1785,7 +1780,6 @@
       const fact = parseFloat(document.getElementById('mFact').value) || 1;
       const exp = parseFloat(document.getElementById('mExp').value) || 0;
       const pur = parseFloat(document.getElementById('mPur').value);
-      const trade = parseFloat(document.getElementById('mTrade').value) || pur;
       const sell = parseFloat(document.getElementById('mSell').value);
       const stk = parseFloat(document.getElementById('mStk').value);
 
@@ -1795,12 +1789,12 @@
         const totVal = (ex.stk * ex.avg) + (stk * pur);
         const totStk = ex.stk + stk;
         ex.avg = totStk > 0 ? totVal / totStk : pur;
-        ex.pur = pur; ex.trade = trade; ex.sell = sell; ex.exp = exp;
+        ex.pur = pur; ex.sell = sell; ex.exp = exp;
         ex.company = company; ex.group = group; ex.category = category;
         ex.u1 = u1; ex.u2 = u2; ex.fact = fact; ex.name = name;
         ex.stk = parseFloat(totStk.toFixed(4));
       } else {
-        items.push({ barcode, name, company, group, category, exp, pur, avg: pur, trade, sell, u1, u2, fact, stk });
+        items.push({ barcode, name, company, group, category, exp, pur, avg: pur, sell, u1, u2, fact, stk });
       }
       saveAll();
       drawMaster();
@@ -1821,7 +1815,6 @@
       document.getElementById('mFact').value = it.fact;
       document.getElementById('mExp').value = it.exp || 0;
       document.getElementById('mPur').value = it.pur;
-      document.getElementById('mTrade').value = it.trade || it.pur;
       document.getElementById('mSell').value = it.sell;
       document.getElementById('mStk').value = it.stk;
     }
@@ -1846,7 +1839,6 @@
             <td class="r">${Number(i.exp || 0).toFixed(2)}</td>
             <td class="r">${Number(i.pur || 0).toFixed(2)}</td>
             <td class="r">${Number(i.avg || 0).toFixed(2)}</td>
-            <td class="r">${Number(i.trade || 0).toFixed(2)}</td>
             <td class="r">${Number(i.sell || 0).toFixed(2)}</td>
             <td class="r ${cls}">${i.stk}</td>
             <td>
@@ -1868,13 +1860,17 @@
     });
 
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('#saleGridWrap') && !e.target.closest('#saleSearchPopup')) {
+      const target = e.target;
+      const isSaleSearchTrigger = target.matches('[id^="sale_bar_"], [id^="sale_name_"]');
+      const isPurSearchTrigger = target.matches('[id^="pur_bar_"], [id^="pur_name_"]');
+
+      if (!isSaleSearchTrigger && !target.closest('#saleSearchPopup')) {
         closeSearch('sale');
       }
-      if (!e.target.closest('#purGridWrap') && !e.target.closest('#purSearchPopup')) {
+      if (!isPurSearchTrigger && !target.closest('#purSearchPopup')) {
         closeSearch('pur');
       }
-      if (!e.target.closest('#custName') && !e.target.closest('#custSearchPopup')) {
+      if (!target.closest('#custName') && !target.closest('#custSearchPopup')) {
         closeCustSearch();
       }
     });
