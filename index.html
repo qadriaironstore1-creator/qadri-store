@@ -17,7 +17,7 @@
     .page { display: none; padding: 6px 8px; flex: 1; min-height: 0; flex-direction: column; position: relative; background: #ffffff; overflow: hidden; }
     .page.active { display: flex; }
 
-    .top-hdr { display: grid; grid-template-columns: 1.35fr 1fr 1fr 265px; gap: 8px; background: #e7ebf0; border: 1px solid #b0b7c2; padding: 6px 8px; margin-bottom: 5px; align-items: stretch; flex-shrink: 0; }
+    .top-hdr { display: grid; grid-template-columns: 1.3fr 1fr 1fr 290px; gap: 8px; background: #e7ebf0; border: 1px solid #b0b7c2; padding: 6px 8px; margin-bottom: 5px; align-items: stretch; flex-shrink: 0; }
     .row-f { display: flex; align-items: center; gap: 5px; margin-bottom: 4px; position: relative; }
     .row-f:last-child { margin-bottom: 0; }
     .row-f label { width: 72px; text-align: right; font-weight: bold; flex-shrink: 0; font-size: 13px; }
@@ -28,9 +28,10 @@
     .cust-bal-strip { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px solid #cbd5e1; padding: 3px 7px; font-size: 12px; border-radius: 2px; }
     .cust-bal-strip strong.bal-val { color: #c81e1e; font-family: monospace; font-size: 14px; }
 
-    .led { background: #dfe4ec; border: 1px solid #9ea6b2; padding: 5px 11px; display: flex; flex-direction: column; justify-content: space-around; text-align: right; height: 100%; border-radius: 2px; }
-    .led-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; font-weight: bold; color: #1e293b; }
-    .led span.led-num { font-size: 24px; font-weight: bold; color: #c81e1e; font-family: monospace; line-height: 1.08; }
+    /* Landscape-wide LED numbers without increasing box height */
+    .led { background: #dfe4ec; border: 1px solid #9ea6b2; padding: 4px 12px; display: flex; flex-direction: column; justify-content: space-around; text-align: right; height: 100%; border-radius: 2px; }
+    .led-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: bold; color: #1e293b; }
+    .led span.led-num { font-size: 27px; font-weight: bold; color: #c81e1e; font-family: monospace; line-height: 1; letter-spacing: 0.5px; }
 
     .cust-popup {
       display: none;
@@ -79,32 +80,33 @@
     .stk-green { background: #dcfce7; color: #14532d; font-weight: bold; }
     .stk-white { background: #ffffff; color: #111111; }
 
-    /* Full-width detailed item search popup across screen */
+    /* Search popup sized cleanly up to Sale column */
     .search-popup {
       display: none;
       position: fixed;
       z-index: 999;
       left: 8px;
-      right: 8px;
-      width: auto;
-      min-width: 0;
-      max-width: none;
+      width: 680px;
+      max-width: calc(100vw - 16px);
       background: #cfd6e0;
       border: 2px solid #16324f;
       box-shadow: 0 8px 20px rgba(0,0,0,0.28);
     }
     .search-popup.open { display: block; }
-    .search-bar-info { display: flex; justify-content: space-between; align-items: center; padding: 5px 8px; background: #16324f; color: #fff; font-size: 12px; font-weight: bold; }
-    .s-list { max-height: 235px; overflow: auto; background: #fff; }
-    .s-list th { background: #c7d0dc; color: #111; font-size: 12px; padding: 5px 6px; }
-    .s-list td { font-size: 13px; padding: 4px 6px; }
+    .search-bar-info { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; background: #16324f; color: #fff; font-size: 12px; font-weight: bold; }
+    .s-list { max-height: 220px; overflow: auto; background: #fff; }
+    .s-list th { background: #c7d0dc; color: #111; font-size: 12px; padding: 4px 5px; }
+    .s-list td { font-size: 12px; padding: 4px 5px; }
+    .s-list td.s-item-name { font-size: 14px; font-weight: bold; }
+    .s-list .s-comp, .s-list .s-cat { max-width: 78px; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
     .s-list tr { cursor: pointer; }
     .s-list tr:hover td, .s-list tr.active-row td { background: #1d4ed8 !important; color: #fff !important; }
 
-    .foot-box { display: grid; grid-template-columns: 1.45fr 1fr; gap: 9px; background: #e7ebf0; border: 1px solid #9ea6b2; padding: 6px 9px; margin-top: 5px; flex-shrink: 0; }
-    .tot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
-    .tot-row { display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 13px; }
-    .tot-row input { width: 112px; height: 25px; text-align: right; padding: 2px 6px; border: 1px solid #8e96a2; font-family: monospace; font-weight: bold; font-size: 14px; }
+    .foot-box { display: grid; grid-template-columns: 1.55fr 1fr; gap: 9px; background: #e7ebf0; border: 1px solid #9ea6b2; padding: 6px 9px; margin-top: 5px; flex-shrink: 0; }
+    .tot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 6px; }
+    .tot-row { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-weight: bold; font-size: 13px; }
+    .tot-row input { width: 126px; height: 26px; text-align: right; padding: 2px 6px; border: 1px solid #8e96a2; font-family: monospace; font-weight: bold; font-size: 14px; }
+    .tot-row input.big-num { font-size: 19px; height: 28px; width: 134px; }
 
     .act-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
     .btn { padding: 6px 9px; border: 1px solid #666; background: #fff; font-weight: bold; cursor: pointer; border-radius: 2px; font-size: 13px; }
@@ -212,7 +214,7 @@
 
     <div class="search-popup" id="saleSearchPopup">
       <div class="search-bar-info">
-        <span>FULL ITEM SEARCH LIST — BARCODE & COMPLETE DETAILS (Click or Enter to Select)</span>
+        <span>ITEM SEARCH (Click or Enter to Select)</span>
         <span id="saleSearchCount">0 items</span>
       </div>
       <div class="s-list">
@@ -221,14 +223,12 @@
             <tr>
               <th>Barcode</th>
               <th>Item Name</th>
-              <th>Company</th>
-              <th>Group</th>
-              <th>Category</th>
-              <th class="r">Expenses</th>
-              <th class="r">Purchase</th>
+              <th>Comp</th>
+              <th>Grp</th>
+              <th>Cat</th>
+              <th class="r">Pur</th>
               <th class="r">Trade</th>
               <th class="r">Sale</th>
-              <th class="r">Qty (Stock)</th>
             </tr>
           </thead>
           <tbody id="saleSearchBody"></tbody>
@@ -238,10 +238,10 @@
 
     <div class="foot-box">
       <div class="tot-grid">
-        <div class="tot-row"><span>Grand Total</span><input type="text" id="grandTot" readonly value="0.00" style="color:#c81e1e;font-size:16px;" /></div>
+        <div class="tot-row"><span>Grand Total</span><input type="text" id="grandTot" class="big-num" readonly value="0.00" style="color:#c81e1e;" /></div>
         <div class="tot-row"><span>Cash Receive</span><input type="number" id="cashRecv" value="0" onchange="calcFoot()" /></div>
         <div class="tot-row"><span>Discount (%)</span><input type="number" id="discPct" value="0" onchange="calcFoot('pct')" /></div>
-        <div class="tot-row"><span>Balance</span><input type="text" id="balTxt" readonly value="0.00" style="font-size:16px;" /></div>
+        <div class="tot-row"><span>Balance</span><input type="text" id="balTxt" class="big-num" readonly value="0.00" /></div>
         <div class="tot-row"><span>Total Amount</span><input type="text" id="totAmt" readonly value="0.00" /></div>
         <div class="tot-row"><span>Discount (Rs)</span><input type="number" id="discRs" value="0" onchange="calcFoot('rs')" /></div>
       </div>
@@ -257,7 +257,7 @@
 
   <!-- PURCHASE INVOICE PAGE -->
   <div id="purPage" class="page">
-    <div class="top-hdr" style="grid-template-columns:1.25fr 1fr 1fr 265px;">
+    <div class="top-hdr" style="grid-template-columns:1.25fr 1fr 1fr 290px;">
       <div>
         <div class="row-f"><label>Pur Inv #</label><input type="text" id="purNo" readonly style="font-weight:bold;background:#fffbe6;" /></div>
         <div class="row-f"><label>Supplier</label><input type="text" id="purSupp" list="partyDatalist" placeholder="Supplier Name" /></div>
@@ -303,7 +303,7 @@
 
     <div class="search-popup" id="purSearchPopup">
       <div class="search-bar-info">
-        <span>FULL PURCHASE ITEM SEARCH LIST — BARCODE & COMPLETE DETAILS (Click or Enter to Select)</span>
+        <span>PURCHASE ITEM SEARCH (Click or Enter to Select)</span>
         <span id="purSearchCount">0 items</span>
       </div>
       <div class="s-list">
@@ -312,14 +312,12 @@
             <tr>
               <th>Barcode</th>
               <th>Item Name</th>
-              <th>Company</th>
-              <th>Group</th>
-              <th>Category</th>
-              <th class="r">Expenses</th>
-              <th class="r">Purchase</th>
+              <th>Comp</th>
+              <th>Grp</th>
+              <th>Cat</th>
+              <th class="r">Pur</th>
               <th class="r">Trade</th>
               <th class="r">Sale</th>
-              <th class="r">Qty (Stock)</th>
             </tr>
           </thead>
           <tbody id="purSearchBody"></tbody>
@@ -329,10 +327,10 @@
 
     <div class="foot-box">
       <div class="tot-grid">
-        <div class="tot-row"><span>Grand Total</span><input type="text" id="purGrand" readonly value="0.00" style="color:#c81e1e;font-size:16px;" /></div>
+        <div class="tot-row"><span>Grand Total</span><input type="text" id="purGrand" class="big-num" readonly value="0.00" style="color:#c81e1e;" /></div>
         <div class="tot-row"><span>Cash Paid</span><input type="number" id="purPaid" value="0" onchange="calcPurFoot()" /></div>
         <div class="tot-row"><span>Total Amount</span><input type="text" id="purTotAmt" readonly value="0.00" /></div>
-        <div class="tot-row"><span>Balance</span><input type="text" id="purBal" readonly value="0.00" style="font-size:16px;" /></div>
+        <div class="tot-row"><span>Balance</span><input type="text" id="purBal" class="big-num" readonly value="0.00" /></div>
       </div>
       <div class="act-grid">
         <button type="button" class="btn btn-save" onclick="savePurchase()">Save Purchase</button>
@@ -532,7 +530,7 @@
 
   <script>
     const LOCK_PIN = '7890';
-    const K_ITEMS = 'qsm_items_10', K_INVS = 'qsm_invs_10', K_PURS = 'qsm_purs_10', K_SLOTS = 'qsm_slots_10', K_PARTIES = 'qsm_parties_10', K_KTXNS = 'qsm_ktxns_10', K_EXPS = 'qsm_exps_10';
+    const K_ITEMS = 'qsm_items_11', K_INVS = 'qsm_invs_11', K_PURS = 'qsm_purs_11', K_SLOTS = 'qsm_slots_11', K_PARTIES = 'qsm_parties_11', K_KTXNS = 'qsm_ktxns_11', K_EXPS = 'qsm_exps_11';
 
     const defaultItems = [
       { barcode: '614514060209', name: 'SECRET BODY SPRAY 200 ML', company: 'RASASI', group: 'NONE', category: 'BODY SPRAY', exp: 0, pur: 590.00, avg: 590.00, trade: 700.00, sell: 780.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
@@ -991,15 +989,13 @@
         return `
           <tr class="${activeCls}" onmousedown="event.preventDefault(); ${clickFn}('${escJs(i.barcode)}')">
             <td><strong>${i.barcode}</strong></td>
-            <td><strong>${i.name}</strong></td>
-            <td>${i.company || 'LOCAL'}</td>
+            <td class="s-item-name">${i.name}</td>
+            <td class="s-comp">${i.company || 'LOCAL'}</td>
             <td>${i.group || 'NONE'}</td>
-            <td>${i.category || 'GENERAL'}</td>
-            <td class="r">${Number(i.exp || 0).toFixed(2)}</td>
+            <td class="s-cat">${i.category || 'GENERAL'}</td>
             <td class="r">${Number(i.pur || 0).toFixed(2)}</td>
             <td class="r">${Number(i.trade || 0).toFixed(2)}</td>
-            <td class="r">${Number(i.sell || 0).toFixed(2)}</td>
-            <td class="r">${stkNum}</td>
+            <td class="r"><strong>${Number(i.sell || 0).toFixed(2)}</strong></td>
           </tr>
         `;
       }).join('');
