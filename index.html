@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
   <title>Qadri Super Mart - POS & ERP</title>
   <style>
     * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; margin: 0; padding: 0; }
@@ -14,7 +14,7 @@
     .tab-btn { padding: 5px 12px; border: 1px solid #8e96a2; border-bottom: none; background: #e2e6ec; font-weight: bold; cursor: pointer; border-radius: 3px 3px 0 0; font-size: 13px; text-decoration: none; color: #111; }
     .tab-btn.active { background: #f4f6f9; }
 
-    .mobile-orient-bar { display: none; }
+    .mobile-hint { display: none; }
 
     .page { display: none; padding: 6px 8px; flex: 1; min-height: 0; flex-direction: column; position: relative; background: #ffffff; overflow: auto; }
     .page.active { display: flex; }
@@ -122,171 +122,234 @@
     #thermalReceipt { display: none; }
 
     /* ============================================================
-       MOBILE ONLY SETTINGS (max-width: 900px) — PC LAYOUT UNCHANGED
+       MOBILE SIMPLE & BIG VIEW ONLY (max-width: 900px)
+       PC layout above is completely untouched.
        ============================================================ */
     @media (max-width: 900px) {
       html, body {
+        width: 100% !important;
+        max-width: 100% !important;
         height: auto !important;
         min-height: 100vh !important;
         overflow-x: hidden !important;
         overflow-y: auto !important;
         display: block !important;
-        font-size: 12px;
+        background: #f4f6f9 !important;
+        font-size: 14px !important;
       }
 
       .top-bar {
-        padding: 6px 8px;
-        font-size: 12px;
+        padding: 8px 10px !important;
+        font-size: 14px !important;
+      }
+
+      /* Hide less-used mobile tabs so mobile stays clean & focused */
+      #tPur, #tSaleRet, #tLedger, #tProfit, #tIncomeExp {
+        display: none !important;
       }
 
       .tabs {
-        padding: 4px 6px;
-        gap: 4px;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        -webkit-overflow-scrolling: touch;
+        padding: 6px !important;
+        gap: 6px !important;
+        flex-wrap: wrap !important;
+        background: #cbd5e1 !important;
       }
 
       .tab-btn {
-        padding: 5px 8px;
-        font-size: 11.5px;
-        white-space: nowrap;
-        flex-shrink: 0;
-        border-radius: 3px;
-        border-bottom: 1px solid #8e96a2;
+        padding: 8px 10px !important;
+        font-size: 13px !important;
+        border-radius: 5px !important;
+        border: 1px solid #64748b !important;
+        background: #ffffff !important;
       }
 
-      .mobile-orient-bar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: #fef3c7;
-        border-bottom: 1px solid #f59e0b;
-        color: #78350f;
-        padding: 4px 8px;
-        font-size: 11px;
+      .tab-btn.active {
+        background: #16324f !important;
+        color: #ffffff !important;
+      }
+
+      .mobile-hint {
+        display: block !important;
+        background: #e0f2fe;
+        color: #0c4a6e;
+        padding: 5px 10px;
+        font-size: 12px;
         font-weight: bold;
+        border-bottom: 1px solid #7dd3fc;
       }
 
       .page {
         display: none;
-        padding: 6px;
+        width: 100% !important;
+        padding: 8px !important;
         height: auto !important;
-        min-height: calc(100vh - 80px);
+        min-height: auto !important;
         overflow: visible !important;
+        background: #f4f6f9 !important;
       }
+
       .page.active {
-        display: block;
+        display: block !important;
+      }
+
+      .slot-controls {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 8px;
+        margin-bottom: 8px !important;
+        font-size: 14px !important;
+      }
+
+      /* Hide extra slot/wide buttons on mobile for simplicity */
+      #b1, #b2, #b3, .slot-btns > span {
+        display: none !important;
       }
 
       .top-hdr {
         grid-template-columns: 1fr !important;
-        gap: 6px;
-        padding: 6px;
+        gap: 8px !important;
+        padding: 8px !important;
+        border-radius: 6px;
+        background: #ffffff !important;
+      }
+
+      .row-f {
+        margin-bottom: 8px !important;
+        gap: 8px !important;
       }
 
       .row-f label {
-        width: 68px;
-        font-size: 12px;
+        width: 78px !important;
+        font-size: 14px !important;
+        text-align: left !important;
       }
 
       .row-f input, .row-f select {
-        height: 28px;
-        font-size: 12.5px;
+        height: 38px !important;
+        font-size: 15px !important;
+        padding: 4px 8px !important;
+        border-radius: 5px;
+      }
+
+      .mini-btn, .plus-btn {
+        height: 38px !important;
+        min-width: 38px !important;
+        font-size: 15px !important;
+        border-radius: 5px;
+      }
+
+      .cust-bal-strip {
+        padding: 6px 8px !important;
+        font-size: 14px !important;
+      }
+
+      .cust-bal-strip strong.bal-val {
+        font-size: 17px !important;
       }
 
       .led {
-        padding: 6px 10px;
-        height: auto;
-        gap: 4px;
+        padding: 8px 10px !important;
+        height: auto !important;
+        border-radius: 6px;
+        background: #f8fafc !important;
+      }
+
+      .led-row {
+        font-size: 14px !important;
+        padding: 2px 0;
       }
 
       .led span.led-num {
-        font-size: 24px;
+        font-size: 26px !important;
       }
 
-      .slot-controls {
-        margin: 6px 0;
-        font-size: 11.5px;
-      }
-
+      /* Show roughly 3 big items at once, scroll smoothly for more */
       .grid-wrap {
-        max-height: 260px;
-        min-height: 150px;
-        overflow: auto;
+        max-height: 235px !important;
+        min-height: 210px !important;
+        overflow-y: auto !important;
+        overflow-x: auto !important;
         -webkit-overflow-scrolling: touch;
+        border-radius: 6px;
+        background: #ffffff !important;
       }
 
       th, td {
-        padding: 4px 5px;
-        font-size: 11.5px;
+        padding: 8px 6px !important;
+        font-size: 14px !important;
       }
 
       .col-item-name {
-        width: 175px !important;
-        min-width: 155px !important;
+        width: 195px !important;
+        min-width: 175px !important;
       }
 
       .item-name-in {
-        font-size: 13px !important;
-        height: 26px !important;
+        font-size: 16px !important;
+        height: 36px !important;
       }
 
       .g-in {
-        width: 66px;
-        height: 24px;
-        font-size: 11.5px;
+        width: 78px !important;
+        height: 34px !important;
+        font-size: 15px !important;
+        font-weight: bold;
       }
 
       .foot-box {
         grid-template-columns: 1fr !important;
-        gap: 8px;
-        padding: 7px;
-        margin-top: 8px;
+        gap: 10px !important;
+        padding: 10px !important;
+        margin-top: 8px !important;
+        border-radius: 6px;
+        background: #ffffff !important;
       }
 
       .tot-grid {
         grid-template-columns: 1fr !important;
-        gap: 6px;
+        gap: 8px !important;
       }
 
       .tot-row {
-        font-size: 12.5px;
+        font-size: 15px !important;
+        background: #f8fafc;
+        padding: 6px 8px;
+        border-radius: 5px;
+        border: 1px solid #e2e8f0;
       }
 
       .tot-row input.big-num {
-        font-size: 16px;
-        height: 28px;
-        width: 130px;
+        font-size: 20px !important;
+        height: 36px !important;
+        width: 145px !important;
       }
 
       .act-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 6px;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
       }
 
       .act-grid .btn {
-        padding: 9px 8px;
-        font-size: 12.5px;
+        padding: 12px 10px !important;
+        font-size: 15px !important;
+        border-radius: 6px;
       }
 
-      .stmt-box {
-        grid-template-columns: 1fr 1fr !important;
-        gap: 6px;
-      }
-
-      .s-card strong {
-        font-size: 14px;
+      .set-form input, .set-form select {
+        height: 36px !important;
+        font-size: 14px !important;
+        width: 100% !important;
       }
 
       .cust-popup {
-        min-width: calc(100vw - 16px);
-        max-width: calc(100vw - 16px);
+        min-width: calc(100vw - 16px) !important;
+        max-width: calc(100vw - 16px) !important;
         left: 8px !important;
       }
 
-      .k-summary-row {
-        grid-template-columns: 1fr 1fr;
+      .k-summary-row, .stmt-box {
+        grid-template-columns: 1fr !important;
       }
     }
 
@@ -353,10 +416,7 @@
     <span id="clockTxt"></span>
   </div>
 
-  <div class="mobile-orient-bar">
-    <span>Mobile View Active</span>
-    <span>Tip: Rotate phone Landscape for wider view</span>
-  </div>
+  <div class="mobile-hint">Mobile Simple Mode — Scroll down for Total & Save Bill</div>
 
   <div class="tabs">
     <button type="button" class="tab-btn active" id="tSale" onclick="showPage('salePage')">Sale Invoice</button>
