@@ -143,7 +143,6 @@
         font-size: 14px !important;
       }
 
-      /* Hide less-used mobile tabs so mobile stays clean & focused */
       #tPur, #tSaleRet, #tLedger, #tProfit, #tIncomeExp {
         display: none !important;
       }
@@ -201,7 +200,6 @@
         font-size: 14px !important;
       }
 
-      /* Hide extra slot/wide buttons on mobile for simplicity */
       #b1, #b2, #b3, .slot-btns > span {
         display: none !important;
       }
@@ -264,7 +262,6 @@
         font-size: 26px !important;
       }
 
-      /* Show roughly 3 big items at once, scroll smoothly for more */
       .grid-wrap {
         max-height: 235px !important;
         min-height: 210px !important;
@@ -444,7 +441,7 @@
         <div class="row-f">
           <label>Customer</label>
           <input type="text" id="custName" value="1 * COUNTER SALE" autocomplete="off"
-            onfocus="openCustSearch()" oninput="openCustSearch()" onkeydown="onCustKey(event)" onchange="onCustomerInputChange()" />
+            onfocus="openCustSearch()" oninput="onCustomerTyping()" onkeydown="onCustKey(event)" onchange="onCustomerInputChange()" />
           <button type="button" class="plus-btn" title="Add New Customer" onclick="quickAddCustomer()">+</button>
           <button type="button" class="mini-btn" title="View Customer All Data" onclick="openCustomerModal()">Data</button>
         </div>
@@ -527,7 +524,7 @@
     <div class="foot-box">
       <div class="tot-grid">
         <div class="tot-row"><span>Grand Total</span><input type="text" id="grandTot" class="big-num" readonly value="0.00" style="color:#c81e1e;" /></div>
-        <div class="tot-row"><span>Cash Receive</span><input type="number" id="cashRecv" class="big-num" value="0" oninput="onManualCashInput()" onchange="onManualCashInput()" /></div>
+        <div class="tot-row"><span>Cash Receive</span><input type="number" id="cashRecv" class="big-num" value="0" step="0.01" onfocus="this.select()" oninput="onManualCashInput()" onchange="onManualCashInput()" /></div>
         <div class="tot-row"><span>Discount (Rs)</span><input type="number" id="discRs" class="big-num" value="0" oninput="calcFoot('rs')" onchange="calcFoot('rs')" /></div>
         <div class="tot-row"><span>Balance</span><input type="text" id="balTxt" class="big-num" readonly value="0.00" /></div>
         <div class="tot-row"><span>Total Amount</span><input type="text" id="totAmt" class="big-num" readonly value="0.00" /></div>
@@ -1240,15 +1237,52 @@
       return st.baqaya;
     }
 
+    // Typing inside Customer field: update search list + keep named customer cashRecv = 0 unless user manually types into Cash Receive
+    function onCustomerTyping() {
+      openCustSearch();
+      const s = slots[curSlot];
+      const custVal = document.getElementById('custName').value.trim();
+      const isViewing = s.viewIdx >= 0 && invs[s.viewIdx];
+      if (!isCounterSale(custVal)) {
+        if (!isViewing) {
+          s.cust = custVal;
+          s.mode = 'Udhaar';
+          document.getElementById('payMode').value = 'Udhaar';
+          if (!s.manualCash) {
+            s.recv = 0;
+            document.getElementById('cashRecv').value = 0;
+          }
+        } else {
+          document.getElementById('payMode').value = 'Udhaar';
+          if (!s.editManualCash) {
+            document.getElementById('cashRecv').value = 0;
+          }
+        }
+      } else {
+        if (!isViewing) {
+          s.cust = custVal || '1 * COUNTER SALE';
+          s.mode = 'Cash';
+          document.getElementById('payMode').value = 'Cash';
+        }
+      }
+      refreshCustBalance();
+      calcFoot();
+    }
+
     function onCustomerInputChange() {
       const s = slots[curSlot];
       const custVal = document.getElementById('custName').value.trim();
+      const isViewing = s.viewIdx >= 0 && invs[s.viewIdx];
       if (isCounterSale(custVal)) {
-        if (s.viewIdx >= 0) s.editManualCash = false; else s.manualCash = false;
+        if (isViewing) s.editManualCash = false; else s.manualCash = false;
         s.mode = 'Cash'; document.getElementById('payMode').value = 'Cash';
       } else {
-        if (s.viewIdx >= 0) { s.editManualCash = false; document.getElementById('cashRecv').value = 0; }
-        else { s.manualCash = false; s.recv = 0; document.getElementById('cashRecv').value = 0; }
+        // Only reset Cash Receive to 0 if the user has NOT manually typed a Cash Receive amount yet
+        if (isViewing) {
+          if (!s.editManualCash) document.getElementById('cashRecv').value = 0;
+        } else {
+          if (!s.manualCash) { s.recv = 0; document.getElementById('cashRecv').value = 0; }
+        }
         s.mode = 'Udhaar'; document.getElementById('payMode').value = 'Udhaar';
       }
       saveSlotMeta(); refreshCustBalance(); calcFoot();
@@ -1286,7 +1320,7 @@
       document.getElementById('custSearchCount').innerText = list.length + ' customers';
       document.getElementById('custSearchBody').innerHTML = list.map((c, idx) => {
         const st = getPartyStats('Customer', c.name, s.viewIdx);
-        return `<tr class="${idx === custSearchActiveIdx ? 'c-active' : ''}" onclick="selectCustomerFromList('${escJs(c.name)}')"><td><strong>${c.name}</strong></td><td>${c.phone || '-'}</td><td>${c.addr || '-'}</td><td class="r" style="color:${st.baqaya > 0 ? '#c81e1e' : '#15803d'};font-weight:bold;">${st.baqaya.toFixed(2)}</td></tr>`;
+        return `<tr class="${idx === custSearchActiveIdx ? 'c-active' : ''}" onmousedown="event.preventDefault(); selectCustomerFromList('${escJs(c.name)}')" onclick="selectCustomerFromList('${escJs(c.name)}')"><td><strong>${c.name}</strong></td><td>${c.phone || '-'}</td><td>${c.addr || '-'}</td><td class="r" style="color:${st.baqaya > 0 ? '#c81e1e' : '#15803d'};font-weight:bold;">${st.baqaya.toFixed(2)}</td></tr>`;
       }).join('');
     }
 
@@ -1349,6 +1383,7 @@
         document.getElementById('custPhone').value = iv.phone || ''; document.getElementById('payMode').value = iv.mode;
         document.getElementById('invDate').value = iv.date; document.getElementById('storeName').value = iv.store || 'Main';
         document.getElementById('discRs').value = iv.dRs || 0; document.getElementById('cashRecv').value = iv.paid || 0;
+        if (Number(iv.paid || 0) > 0) s.editManualCash = true;
       } else {
         s.viewIdx = -1; s.editLines = []; s.editManualCash = false;
         document.getElementById('invNo').value = 72419 + invs.length + curSlot;
@@ -1573,15 +1608,42 @@
       document.getElementById('gridBody').innerHTML = html; calcFoot(null, lines); if (draftSearch.sale.open) positionSearchPopup('sale');
     }
 
-    function onManualCashInput() { const s = slots[curSlot]; if (s.viewIdx >= 0) s.editManualCash = true; else s.manualCash = true; calcFoot(); }
+    function onManualCashInput() {
+      const s = slots[curSlot];
+      const rawVal = document.getElementById('cashRecv').value;
+      const isViewing = s.viewIdx >= 0 && invs[s.viewIdx];
+      // If user clears the box or types a number, mark manualCash true while typing; if cleared to empty/0 and user didn't want it, keep 0
+      if (isViewing) {
+        s.editManualCash = true;
+      } else {
+        s.manualCash = true;
+        s.recv = parseFloat(rawVal) || 0;
+      }
+      calcFoot();
+    }
+
     function calcFoot(src, customLines) {
       const s = slots[curSlot]; const isViewing = s.viewIdx >= 0 && invs[s.viewIdx]; const lines = customLines || getActiveSaleLines(s);
       const sum = lines.reduce((a, b) => a + Number(b.tot || 0), 0); const dRs = parseFloat(document.getElementById('discRs').value) || 0;
       const todayBill = Math.max(0, sum - dRs); const custName = document.getElementById('custName').value.trim(); const counterMode = isCounterSale(custName);
       const prevBal = counterMode ? 0 : getPartyStats('Customer', custName, s.viewIdx).baqaya;
-      let recv = parseFloat(document.getElementById('cashRecv').value) || 0; const manualFlag = isViewing ? !!s.editManualCash : !!s.manualCash;
-      if (counterMode) { if (!manualFlag) { recv = todayBill; document.getElementById('cashRecv').value = recv.toFixed(2); } }
-      else { if (!manualFlag) { recv = 0; document.getElementById('cashRecv').value = 0; } }
+      const cashEl = document.getElementById('cashRecv');
+      let recv = parseFloat(cashEl.value) || 0;
+      const manualFlag = isViewing ? !!s.editManualCash : !!s.manualCash;
+
+      if (counterMode) {
+        if (!manualFlag) {
+          recv = todayBill;
+          cashEl.value = recv.toFixed(2);
+        }
+      } else {
+        // For named customers: stay 0 automatically unless user manually types into Cash Receive!
+        if (!manualFlag) {
+          recv = 0;
+          if (document.activeElement !== cashEl) cashEl.value = 0;
+        }
+      }
+
       if (!isViewing) { s.dRs = dRs; s.recv = recv; saveAll(); }
       const displayBalance = counterMode ? Math.max(0, todayBill - recv) : Math.max(0, (prevBal + todayBill) - recv);
       document.getElementById('totAmt').value = sum.toFixed(2); document.getElementById('grandTot').value = todayBill.toFixed(2);
@@ -1591,10 +1653,34 @@
 
     function saveBill() {
       const s = slots[curSlot]; const isUpdating = s.viewIdx >= 0 && invs[s.viewIdx]; const activeLines = getActiveSaleLines(s);
-      if (!activeLines.length) return alert('Item add karein.');
-      const cust = document.getElementById('custName').value.trim() || '1 * COUNTER SALE'; const phone = document.getElementById('custPhone').value.trim();
-      const counterMode = isCounterSale(cust); const mode = counterMode ? 'Cash' : document.getElementById('payMode').value;
-      const grand = parseFloat(document.getElementById('grandTot').value) || 0; const recv = parseFloat(document.getElementById('cashRecv').value) || 0; const dRs = parseFloat(document.getElementById('discRs').value) || 0;
+      const cust = document.getElementById('custName').value.trim() || '1 * COUNTER SALE';
+      const phone = document.getElementById('custPhone').value.trim();
+      const counterMode = isCounterSale(cust);
+      const grand = parseFloat(document.getElementById('grandTot').value) || 0;
+      const recv = parseFloat(document.getElementById('cashRecv').value) || 0;
+      const dRs = parseFloat(document.getElementById('discRs').value) || 0;
+
+      // Allow saving standalone Cash Receive (Receipt) for a named customer even if no items are in the grid!
+      if (!activeLines.length) {
+        if (!counterMode && recv > 0) {
+          ensureParty('Customer', cust, phone, '', 0);
+          kTxns.unshift({
+            date: document.getElementById('invDate').value || getLocalTodayIso(),
+            type: 'Customer',
+            name: cust,
+            action: 'Cash Wasool',
+            amt: recv
+          });
+          slots[curSlot] = blankSlot();
+          draftSearch.sale = { bar: '', name: '', searchMode: 'name', activeIdx: 0, open: false, anchorEl: null };
+          saveAll(); loadSlot(); closeSearch('sale');
+          alert(`Cash Receive Rs ${recv.toFixed(2)} (${cust}) save ho gaya!`);
+          return;
+        }
+        return alert('Item add karein ya Customer ke liye Cash Receive likhein.');
+      }
+
+      const mode = counterMode ? 'Cash' : document.getElementById('payMode').value;
       if (isUpdating) {
         const oldIv = invs[s.viewIdx];
         (oldIv.lines || []).forEach(ol => { const p = items.find(x => x.barcode === ol.bar); if (p) p.stk = parseFloat((Number(p.stk || 0) + Number(ol.q1 || 0)).toFixed(4)); });
