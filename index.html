@@ -17,8 +17,7 @@
     .page { display: none; padding: 6px; flex: 1; flex-direction: column; position: relative; }
     .page.active { display: flex; }
 
-    /* Top Header with Customer + Top Grand Total & Save Actions */
-    .top-hdr { display: grid; grid-template-columns: 1.15fr 1fr 1fr 150px 1.1fr; gap: 6px; background: #e7ebf0; border: 1px solid #b0b7c2; padding: 6px; margin-bottom: 6px; align-items: start; }
+    .top-hdr { display: grid; grid-template-columns: 1.2fr 1fr 1fr 145px 1.15fr; gap: 6px; background: #e7ebf0; border: 1px solid #b0b7c2; padding: 6px; margin-bottom: 6px; align-items: start; }
     .row-f { display: flex; align-items: center; gap: 4px; margin-bottom: 4px; position: relative; }
     .row-f label { width: 66px; text-align: right; font-weight: bold; flex-shrink: 0; }
     .row-f input, .row-f select { flex: 1; height: 22px; padding: 1px 4px; border: 1px solid #8e96a2; background: #fff; font-size: 12px; min-width: 0; }
@@ -32,7 +31,6 @@
     .led div { font-size: 11px; font-weight: bold; color: #333; }
     .led span { font-size: 15px; font-weight: bold; color: #c81e1e; font-family: monospace; display: block; }
 
-    /* Top-placed Grand Total & Save / Action Bar */
     .top-action-panel { background: #dde4ee; border: 1px solid #9ea6b2; padding: 5px 6px; border-radius: 2px; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; }
     .top-gt-box { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #8e96a2; padding: 3px 6px; border-radius: 2px; }
     .top-gt-box span { font-weight: bold; color: #16324f; font-size: 11px; }
@@ -42,7 +40,6 @@
     .t-btn-save { background: #15803d; color: #fff; border-color: #14532d; }
     .t-btn-del { background: #b91c1c; color: #fff; border-color: #7f1d1d; }
 
-    /* Customer Search Dropdown */
     .cust-popup {
       display: none;
       position: fixed;
@@ -59,7 +56,6 @@
     .cust-pop-list td { font-size: 11px; padding: 3px 6px; cursor: pointer; }
     .cust-pop-list tr:hover td, .cust-pop-list tr.c-active td { background: #1d4ed8 !important; color: #fff !important; }
 
-    /* Customer All Data Modal */
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 2000; align-items: center; justify-content: center; padding: 12px; }
     .modal-backdrop.open { display: flex; }
     .modal-box { background: #f1f5f9; border: 2px solid #16324f; width: 100%; max-width: 760px; max-height: 85vh; display: flex; flex-direction: column; border-radius: 3px; overflow: hidden; }
@@ -87,7 +83,6 @@
     .stk-green { background: #dcfce7; color: #14532d; font-weight: bold; }
     .stk-white { background: #ffffff; color: #111111; }
 
-    /* Floating Item Search Popup anchored directly beneath Item Name */
     .search-popup {
       display: none;
       position: fixed;
@@ -106,11 +101,1549 @@
     .s-list tr { cursor: pointer; }
     .s-list tr:hover td, .s-list tr.active-row td { background: #1d4ed8 !important; color: #fff !important; }
 
-    /* Fixed bottom summary bar */
     .foot-box { position: sticky; bottom: 0; z-index: 20; display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; background: #e7ebf0; border: 1px solid #9ea6b2; padding: 6px; margin-top: auto; box-shadow: 0 -2px 6px rgba(0,0,0,0.08); }
     .tot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
     .tot-row { display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
     .tot-row input { width: 95px; height: 22px; text-align: right; padding: 1px 5px; border: 1px solid #8e96a2; font-family: monospace; font-weight: bold; }
 
     .act-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-    .btn { padding: 
+    .btn { padding: 6px 8px; border: 1px solid #666; background: #fff; font-weight: bold; cursor: pointer; border-radius: 2px; }
+    .btn-save { background: #15803d; color: #fff; border-color: #14532d; }
+    .btn-del { background: #b91c1c; color: #fff; border-color: #7f1d1d; }
+
+    .set-form { display: flex; flex-wrap: wrap; gap: 5px; background: #dde2ea; border: 1px solid #8e96a2; padding: 6px; margin-bottom: 6px; align-items: center; }
+    .set-form input, .set-form select { height: 24px; padding: 2px 5px; border: 1px solid #7e8692; }
+
+    .stmt-box { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; }
+    .s-card { background: #fff; border: 1px solid #9ea6b2; padding: 7px; border-radius: 2px; }
+    .s-card span { display: block; font-size: 11px; color: #444; font-weight: bold; }
+    .s-card strong { font-size: 16px; font-family: monospace; margin-top: 2px; display: block; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <strong>Qadri Super Mart — POS & ERP</strong>
+    <span id="clockTxt"></span>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab-btn active" id="tSale" onclick="showPage('salePage')">Sale Invoice</button>
+    <button type="button" class="tab-btn" id="tPur" onclick="showPage('purPage')">Purchase Invoice</button>
+    <button type="button" class="tab-btn" id="tKhata" onclick="showPage('khataPage')">Khata</button>
+    <button type="button" class="tab-btn" id="tProfit" onclick="showPage('profitPage')">Profit & Income</button>
+    <button type="button" class="tab-btn" id="tSet" onclick="showPage('setPage')">Setting</button>
+  </div>
+
+  <!-- SALE INVOICE PAGE -->
+  <div id="salePage" class="page active">
+    <div class="top-hdr">
+      <div>
+        <div class="row-f">
+          <label>Invoice #</label>
+          <button type="button" class="mini-btn" onclick="moveInv(-1)">◀</button>
+          <input type="text" id="invNo" readonly style="text-align:center;font-weight:bold;background:#fffbe6;" />
+          <button type="button" class="mini-btn" onclick="moveInv(1)">▶</button>
+        </div>
+        <div class="row-f">
+          <label>Customer</label>
+          <input type="text" id="custName" value="1 * COUNTER SALE" autocomplete="off"
+            onfocus="openCustSearch()" oninput="openCustSearch()" onkeydown="onCustKey(event)" onchange="saveSlotMeta();refreshCustBalance()" />
+          <button type="button" class="plus-btn" title="Add New Customer" onclick="quickAddCustomer()">+</button>
+          <button type="button" class="mini-btn" title="View Customer All Data" onclick="openCustomerModal()">Data</button>
+        </div>
+        <div class="cust-bal-strip">
+          <span>Cust Balance:</span>
+          <strong class="bal-val" id="custTopBal">0.00</strong>
+        </div>
+      </div>
+
+      <div>
+        <div class="row-f"><label>Inv Date</label><input type="date" id="invDate" onchange="saveSlotMeta()" /></div>
+        <div class="row-f"><label>Mobile #</label><input type="text" id="custPhone" onchange="saveSlotMeta()" /></div>
+      </div>
+
+      <div>
+        <div class="row-f">
+          <label>Mode</label>
+          <select id="payMode" onchange="saveSlotMeta()">
+            <option value="Cash">CASH</option>
+            <option value="Udhaar">KHATA</option>
+          </select>
+        </div>
+        <div class="row-f"><label>Store</label><input type="text" id="storeName" value="Main" onchange="saveSlotMeta()" /></div>
+      </div>
+
+      <div class="led">
+        <div>NET <span id="ledNet">0.00</span></div>
+        <div>BAL <span id="ledBal" style="color:#15803d;">0.00</span></div>
+      </div>
+
+      <div class="top-action-panel">
+        <div class="top-gt-box">
+          <span>GRAND TOTAL</span>
+          <strong id="topGrandTotal">0.00</strong>
+        </div>
+        <div class="top-btn-row">
+          <button type="button" class="t-btn t-btn-save" onclick="saveBill()">Save [F1]</button>
+          <button type="button" class="t-btn" onclick="newBill()">New</button>
+          <button type="button" class="t-btn" onclick="window.print()">Print</button>
+          <button type="button" class="t-btn t-btn-del" onclick="clearLines()">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slot-controls">
+      <strong id="slotLabel">Bill Slot 1</strong>
+      <div class="slot-btns">
+        <span>Views / Hold:</span>
+        <button type="button" class="num-btn active" id="b1" onclick="pressNumBtn(1)">1 (Bada)</button>
+        <button type="button" class="num-btn" id="b2" onclick="pressNumBtn(2)">2</button>
+        <button type="button" class="num-btn" id="b3" onclick="pressNumBtn(3)">3</button>
+      </div>
+    </div>
+
+    <div class="grid-wrap" id="saleGridWrap" onscroll="positionSearchPopup('sale')">
+      <table>
+        <thead>
+          <tr>
+            <th>Serial #</th>
+            <th style="width:135px;">Barcode</th>
+            <th style="width:250px;">Item Name</th>
+            <th class="r">Stock</th>
+            <th class="r">Main Qty</th>
+            <th class="r">2nd Qty</th>
+            <th class="r">Sale Price</th>
+            <th class="r">Disc</th>
+            <th class="r">Net Amt</th>
+            <th>Del</th>
+          </tr>
+        </thead>
+        <tbody id="gridBody"></tbody>
+      </table>
+    </div>
+
+    <div class="search-popup" id="saleSearchPopup">
+      <div class="search-bar-info">
+        <span>ITEM SEARCH LIST (Click or Enter to Save in Box)</span>
+        <span id="saleSearchCount">0 items</span>
+      </div>
+      <div class="s-list">
+        <table>
+          <thead>
+            <tr>
+              <th>Barcode</th>
+              <th>Item Name</th>
+              <th>Company</th>
+              <th>Group</th>
+              <th>Category</th>
+              <th class="r">Expenses</th>
+              <th class="r">Purchase</th>
+              <th class="r">Trade</th>
+              <th class="r">Sale</th>
+              <th class="r">Qty (Stock)</th>
+            </tr>
+          </thead>
+          <tbody id="saleSearchBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="foot-box">
+      <div class="tot-grid">
+        <div class="tot-row"><span>Grand Total</span><input type="text" id="grandTot" readonly value="0.00" style="color:#c81e1e;" /></div>
+        <div class="tot-row"><span>Cash Receive</span><input type="number" id="cashRecv" value="0" onchange="calcFoot()" /></div>
+        <div class="tot-row"><span>Discount (%)</span><input type="number" id="discPct" value="0" onchange="calcFoot('pct')" /></div>
+        <div class="tot-row"><span>Balance</span><input type="text" id="balTxt" readonly value="0.00" /></div>
+        <div class="tot-row"><span>Total Amount</span><input type="text" id="totAmt" readonly value="0.00" /></div>
+        <div class="tot-row"><span>Discount (Rs)</span><input type="number" id="discRs" value="0" onchange="calcFoot('rs')" /></div>
+      </div>
+
+      <div class="act-grid">
+        <button type="button" class="btn btn-save" onclick="saveBill()">Save Bill [F1]</button>
+        <button type="button" class="btn" onclick="newBill()">New Bill</button>
+        <button type="button" class="btn" onclick="window.print()">Print [F6]</button>
+        <button type="button" class="btn btn-del" onclick="clearLines()">Clear Grid</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PURCHASE INVOICE PAGE -->
+  <div id="purPage" class="page">
+    <div class="top-hdr" style="grid-template-columns:1.1fr 1fr 1fr 145px 1fr;">
+      <div>
+        <div class="row-f"><label>Pur Inv #</label><input type="text" id="purNo" readonly style="font-weight:bold;background:#fffbe6;" /></div>
+        <div class="row-f"><label>Supplier</label><input type="text" id="purSupp" list="partyDatalist" placeholder="Supplier Name" /></div>
+      </div>
+      <div>
+        <div class="row-f"><label>Pur Date</label><input type="date" id="purDate" /></div>
+        <div class="row-f"><label>Mobile #</label><input type="text" id="purPhone" /></div>
+      </div>
+      <div>
+        <div class="row-f">
+          <label>Mode</label>
+          <select id="purMode">
+            <option value="Cash">CASH</option>
+            <option value="Udhaar">KHATA</option>
+          </select>
+        </div>
+        <div class="row-f"><label>Store</label><input type="text" id="purStore" value="Main" /></div>
+      </div>
+      <div class="led">
+        <div>PUR NET <span id="ledPur">0.00</span></div>
+        <div>PAID <span id="ledPurPaid" style="color:#15803d;">0.00</span></div>
+      </div>
+      <div class="top-action-panel">
+        <div class="top-gt-box">
+          <span>PUR TOTAL</span>
+          <strong id="topPurTotal">0.00</strong>
+        </div>
+        <div class="top-btn-row" style="grid-template-columns:1fr 1fr;">
+          <button type="button" class="t-btn t-btn-save" onclick="savePurchase()">Save Pur</button>
+          <button type="button" class="t-btn t-btn-del" onclick="purLines=[];drawPurGrid();">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-wrap" id="purGridWrap" onscroll="positionSearchPopup('pur')">
+      <table>
+        <thead>
+          <tr>
+            <th>Serial #</th>
+            <th style="width:135px;">Barcode</th>
+            <th style="width:250px;">Item Name</th>
+            <th class="r">Stock</th>
+            <th class="r">Main Qty</th>
+            <th class="r">2nd Qty</th>
+            <th class="r">Purchase Price</th>
+            <th class="r">Total Cost</th>
+            <th>Del</th>
+          </tr>
+        </thead>
+        <tbody id="purGridBody"></tbody>
+      </table>
+    </div>
+
+    <div class="search-popup" id="purSearchPopup">
+      <div class="search-bar-info">
+        <span>PURCHASE ITEM SEARCH LIST (Click or Enter to Save in Box)</span>
+        <span id="purSearchCount">0 items</span>
+      </div>
+      <div class="s-list">
+        <table>
+          <thead>
+            <tr>
+              <th>Barcode</th>
+              <th>Item Name</th>
+              <th>Company</th>
+              <th>Group</th>
+              <th>Category</th>
+              <th class="r">Expenses</th>
+              <th class="r">Purchase</th>
+              <th class="r">Trade</th>
+              <th class="r">Sale</th>
+              <th class="r">Qty (Stock)</th>
+            </tr>
+          </thead>
+          <tbody id="purSearchBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="foot-box">
+      <div class="tot-grid">
+        <div class="tot-row"><span>Grand Total</span><input type="text" id="purGrand" readonly value="0.00" style="color:#c81e1e;" /></div>
+        <div class="tot-row"><span>Cash Paid</span><input type="number" id="purPaid" value="0" onchange="calcPurFoot()" /></div>
+        <div class="tot-row"><span>Total Amount</span><input type="text" id="purTotAmt" readonly value="0.00" /></div>
+        <div class="tot-row"><span>Balance</span><input type="text" id="purBal" readonly value="0.00" /></div>
+      </div>
+      <div class="act-grid">
+        <button type="button" class="btn btn-save" onclick="savePurchase()">Save Purchase</button>
+        <button type="button" class="btn btn-del" onclick="purLines=[];drawPurGrid();">Clear Grid</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KHATA PAGE -->
+  <div id="khataPage" class="page">
+    <div class="set-form">
+      <select id="khataType" onchange="drawKhata()">
+        <option value="Customer">CUSTOMER</option>
+        <option value="Supplier">SUPPLIER</option>
+      </select>
+      <input type="text" id="kName" placeholder="Name" style="width:140px;" />
+      <input type="text" id="kPhone" placeholder="Mobile Number" style="width:115px;" />
+      <input type="text" id="kAddr" placeholder="Address" style="width:160px;" />
+      <input type="number" id="kOpen" placeholder="Opening Bal" step="0.01" style="width:100px;" />
+      <button type="button" class="btn btn-save" onclick="addKhataParty()">+ Add Khata</button>
+      <label style="margin-left:8px;">Date:</label>
+      <input type="date" id="kTxnDate" />
+      <button type="button" class="mini-btn" onclick="drawKhata()">Date Filter</button>
+      <button type="button" class="mini-btn" style="background:#555;" onclick="document.getElementById('kTxnDate').value='';drawKhata();">All Dates</button>
+    </div>
+
+    <div class="grid-wrap" style="max-height:45vh; margin-bottom:6px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Name</th>
+            <th>Mobile #</th>
+            <th>Address</th>
+            <th class="r">Total Bill</th>
+            <th class="r">Wasool / Ada</th>
+            <th class="r">Baqaya</th>
+            <th class="r">Amount</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="kBody"></tbody>
+      </table>
+    </div>
+
+    <div class="grid-wrap" style="max-height:26vh;">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Name</th>
+            <th>Action Type</th>
+            <th class="r">Amount</th>
+            <th>Del</th>
+          </tr>
+        </thead>
+        <tbody id="kTxnBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PROFIT & INCOME STATEMENT PAGE -->
+  <div id="profitPage" class="page">
+    <div class="stmt-box">
+      <div class="s-card"><span>Monthly Profit (<span id="mProfLabel"></span>)</span><strong id="stMonthProf" style="color:#1d4ed8;">0.00</strong></div>
+      <div class="s-card"><span>Gross Profit</span><strong id="stGrossProf" style="color:#15803d;">0.00</strong></div>
+      <div class="s-card"><span>Total Expense</span><strong id="stExp" style="color:#b91c1c;">0.00</strong></div>
+      <div class="s-card"><span>Income Statement (Net)</span><strong id="stNetInc" style="color:#16324f;">0.00</strong></div>
+    </div>
+
+    <div class="set-form">
+      <label>Month:</label>
+      <input type="month" id="pMonth" onchange="drawProfit()" />
+      <input type="date" id="expDate" />
+      <input type="text" id="expTitle" placeholder="Expense (e.g. Kiraya, Bijli)" style="width:180px;" />
+      <input type="number" id="expAmt" placeholder="Amount" step="0.01" style="width:105px;" />
+      <button type="button" class="btn btn-save" onclick="addExpense()">+ Add Expense</button>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; flex:1;">
+      <div class="grid-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Inv #</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th class="r">Sale</th>
+              <th class="r">Profit</th>
+            </tr>
+          </thead>
+          <tbody id="pBody"></tbody>
+        </table>
+      </div>
+      <div class="grid-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Expense</th>
+              <th class="r">Amount</th>
+              <th>Del</th>
+            </tr>
+          </thead>
+          <tbody id="expBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTING PAGE -->
+  <div id="setPage" class="page">
+    <div class="set-form">
+      <input type="text" id="mBar" placeholder="Barcode" style="width:95px;" />
+      <input type="text" id="mName" placeholder="Item Name" style="width:155px;" />
+      <input type="text" id="mComp" placeholder="Company" style="width:100px;" />
+      <input type="text" id="mGrp" placeholder="Group" style="width:85px;" />
+      <input type="text" id="mCat" placeholder="Category" style="width:95px;" />
+      <select id="mUnit1" onchange="setRatio()">
+        <option value="KG">KG</option>
+        <option value="DABBA">DABBA</option>
+        <option value="BOX">BOX</option>
+        <option value="PIECE">PIECE</option>
+        <option value="LTR">LTR</option>
+      </select>
+      <select id="mUnit2">
+        <option value="GRAM">GRAM</option>
+        <option value="PIECE">PIECE</option>
+        <option value="ML">ML</option>
+      </select>
+      <input type="number" id="mFact" value="1000" step="0.01" placeholder="Factor" style="width:70px;" />
+      <input type="number" id="mExp" value="0" step="0.01" placeholder="Expenses" style="width:75px;" />
+      <input type="number" id="mPur" step="0.01" placeholder="Purchase" style="width:80px;" />
+      <input type="number" id="mTrade" step="0.01" placeholder="Trade" style="width:80px;" />
+      <input type="number" id="mSell" step="0.01" placeholder="Sale Price" style="width:80px;" />
+      <input type="number" id="mStk" step="0.001" placeholder="Stock Qty" style="width:75px;" />
+      <button type="button" class="btn btn-save" onclick="saveItem()">Save Item</button>
+    </div>
+
+    <div class="grid-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Barcode</th>
+            <th>Item Name</th>
+            <th>Company</th>
+            <th>Group</th>
+            <th>Category</th>
+            <th class="r">Expenses</th>
+            <th class="r">Purchase</th>
+            <th class="r">Avg Pur</th>
+            <th class="r">Trade</th>
+            <th class="r">Sale</th>
+            <th class="r">Qty (Stock)</th>
+            <th>Action (Pin 7890)</th>
+          </tr>
+        </thead>
+        <tbody id="mBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Customer Live Search Popup -->
+  <div class="cust-popup" id="custSearchPopup">
+    <div class="cust-pop-hdr">
+      <span>CUSTOMER LIST (Name + Balance)</span>
+      <span id="custSearchCount">0</span>
+    </div>
+    <div class="cust-pop-list">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Mobile #</th>
+            <th>Address</th>
+            <th class="r">Balance</th>
+          </tr>
+        </thead>
+        <tbody id="custSearchBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Customer Complete Data Modal -->
+  <div class="modal-backdrop" id="custDataModal">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <span id="custModalTitle">Customer All Data</span>
+        <button type="button" class="mini-btn" style="background:#b91c1c;" onclick="closeCustomerModal()">Close</button>
+      </div>
+      <div class="modal-body" id="custModalBody"></div>
+    </div>
+  </div>
+
+  <datalist id="partyDatalist"></datalist>
+
+  <script>
+    const LOCK_PIN = '7890';
+    const K_ITEMS = 'qsm_items_6', K_INVS = 'qsm_invs_6', K_PURS = 'qsm_purs_6', K_SLOTS = 'qsm_slots_6', K_PARTIES = 'qsm_parties_6', K_KTXNS = 'qsm_ktxns_6', K_EXPS = 'qsm_exps_6';
+
+    const defaultItems = [
+      { barcode: '614514060209', name: 'SECRET BODY SPRAY 200 ML', company: 'RASASI', group: 'NONE', category: 'BODY SPRAY', exp: 0, pur: 590.00, avg: 590.00, trade: 700.00, sell: 780.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
+      { barcode: '101', name: 'Seekh Kabab 50G Save 20', company: 'NATIONAL', group: 'NONE', category: 'MASALA', exp: 0, pur: 111.87, avg: 111.87, trade: 130.00, sell: 130.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
+      { barcode: '102', name: 'SEEKH KABAB MASALA 50 G', company: 'SHAN', group: 'NONE', category: 'MASALA', exp: 0, pur: 117.31, avg: 117.31, trade: 75.00, sell: 140.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 2 },
+      { barcode: '103', name: 'SEEL DESI ANDA', company: 'LOCAL', group: 'NONE', category: 'ANDA', exp: 0, pur: 33.33, avg: 33.33, trade: 40.00, sell: 40.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 2 },
+      { barcode: '104', name: 'Seezer Medium', company: 'LOCAL', group: 'NONE', category: 'Seezer', exp: 0, pur: 120.00, avg: 120.00, trade: 160.00, sell: 160.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 1 },
+      { barcode: '105', name: 'Seezer Small', company: 'LOCAL', group: 'NONE', category: 'Seezer', exp: 0, pur: 90.00, avg: 90.00, trade: 130.00, sell: 130.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 3 },
+      { barcode: '106', name: 'SEHAR ACHAAR 500G', company: 'PAKIZA', group: 'NONE', category: 'ACHAR', exp: 0, pur: 210.00, avg: 210.00, trade: 290.00, sell: 290.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
+      { barcode: '107', name: 'SENSITIVE BABY WIPES', company: 'LOCAL', group: 'NONE', category: 'WIPES', exp: 0, pur: 80.00, avg: 80.00, trade: 160.00, sell: 140.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
+      { barcode: '108', name: 'SENSODYNE C PROTECTION 30G', company: 'SENSODYNE', group: 'NONE', category: 'PASTE', exp: 0, pur: 143.00, avg: 143.00, trade: 1.00, sell: 165.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 4 }
+    ];
+
+    function safeLoad(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    let items = safeLoad(K_ITEMS, defaultItems);
+    let invs = safeLoad(K_INVS, []);
+    let purs = safeLoad(K_PURS, []);
+    let parties = safeLoad(K_PARTIES, [
+      { type: 'Customer', name: '1 * COUNTER SALE', phone: '', addr: 'Counter', openBal: 0, settled: 0 }
+    ]);
+    let kTxns = safeLoad(K_KTXNS, []);
+    let exps = safeLoad(K_EXPS, []);
+
+    function blankSlot() {
+      return { cust: '1 * COUNTER SALE', phone: '', mode: 'Cash', date: new Date().toISOString().slice(0,10), store: 'Main', lines: [], dPct: 0, dRs: 0, recv: 0, viewIdx: -1 };
+    }
+    let slots = safeLoad(K_SLOTS, [blankSlot(), blankSlot(), blankSlot()]);
+    if (!Array.isArray(slots) || slots.length < 3) slots = [blankSlot(), blankSlot(), blankSlot()];
+    let curSlot = 0;
+    let purLines = [];
+
+    let draftSearch = {
+      sale: { bar: '', name: '', activeIdx: 0, open: false, anchorEl: null },
+      pur: { bar: '', name: '', activeIdx: 0, open: false, anchorEl: null }
+    };
+    let custSearchActiveIdx = 0;
+
+    function escJs(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    function verifyPin() {
+      const entered = prompt('Edit / Delete Lock Code darj karein:');
+      if (entered !== LOCK_PIN) {
+        alert('Galat code! Access denied.');
+        return false;
+      }
+      return true;
+    }
+
+    function saveAll() {
+      try {
+        localStorage.setItem(K_ITEMS, JSON.stringify(items));
+        localStorage.setItem(K_INVS, JSON.stringify(invs));
+        localStorage.setItem(K_PURS, JSON.stringify(purs));
+        localStorage.setItem(K_SLOTS, JSON.stringify(slots));
+        localStorage.setItem(K_PARTIES, JSON.stringify(parties));
+        localStorage.setItem(K_KTXNS, JSON.stringify(kTxns));
+        localStorage.setItem(K_EXPS, JSON.stringify(exps));
+      } catch (e) {}
+      syncDatalist();
+    }
+
+    function syncDatalist() {
+      document.getElementById('partyDatalist').innerHTML = parties.map(p => `<option value="${p.name}"></option>`).join('');
+    }
+
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      closeSearch('sale');
+      closeSearch('pur');
+      closeCustSearch();
+      if (id === 'salePage') { document.getElementById('tSale').classList.add('active'); loadSlot(); }
+      if (id === 'purPage') { document.getElementById('tPur').classList.add('active'); initPurPage(); }
+      if (id === 'khataPage') { document.getElementById('tKhata').classList.add('active'); drawKhata(); }
+      if (id === 'profitPage') { document.getElementById('tProfit').classList.add('active'); drawProfit(); }
+      if (id === 'setPage') { document.getElementById('tSet').classList.add('active'); drawMaster(); }
+    }
+
+    function pressNumBtn(n) {
+      if (n === 1) { document.body.classList.toggle('wide-mode'); curSlot = 0; }
+      else { document.body.classList.remove('wide-mode'); curSlot = n - 1; }
+      document.querySelectorAll('.num-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('b' + n).classList.add('active');
+      loadSlot();
+    }
+
+    function getPartyStats(type, name) {
+      const partyObj = parties.find(p => p.type === type && p.name.toLowerCase() === String(name || '').toLowerCase());
+      let bill = partyObj ? Number(partyObj.openBal || 0) : 0;
+      let cashDone = 0;
+      let invCount = 0;
+
+      if (type === 'Customer') {
+        invs.forEach(iv => {
+          if (iv.cust.toLowerCase() === String(name || '').toLowerCase()) {
+            bill += Number(iv.grand || 0);
+            cashDone += Number(iv.paid || 0);
+            invCount++;
+          }
+        });
+      } else {
+        purs.forEach(pr => {
+          if (pr.supp.toLowerCase() === String(name || '').toLowerCase()) {
+            bill += Number(pr.grand || 0);
+            cashDone += Number(pr.paid || 0);
+            invCount++;
+          }
+        });
+      }
+
+      kTxns.forEach(t => {
+        if (t.type === type && t.name.toLowerCase() === String(name || '').toLowerCase()) {
+          if (t.action === 'Cash Wasool' || t.action === 'Cash Dena') cashDone += Number(t.amt || 0);
+        }
+      });
+
+      const baqaya = Math.max(0, bill - cashDone);
+      return { partyObj, bill, cashDone, baqaya, invCount };
+    }
+
+    function refreshCustBalance() {
+      const name = document.getElementById('custName').value.trim();
+      const st = getPartyStats('Customer', name);
+      document.getElementById('custTopBal').innerText = st.baqaya.toFixed(2);
+      if (st.partyObj && st.partyObj.phone && !document.getElementById('custPhone').value) {
+        document.getElementById('custPhone').value = st.partyObj.phone;
+      }
+    }
+
+    function getFilteredCustomers() {
+      const q = (document.getElementById('custName').value || '').trim().toLowerCase();
+      const custs = parties.filter(p => p.type === 'Customer');
+      if (!q || q === '1 * counter sale') return custs;
+      return custs.filter(p =>
+        String(p.name).toLowerCase().includes(q) ||
+        String(p.phone || '').toLowerCase().includes(q) ||
+        String(p.addr || '').toLowerCase().includes(q)
+      );
+    }
+
+    function openCustSearch() {
+      custSearchActiveIdx = 0;
+      drawCustSearch();
+      positionCustPopup();
+    }
+
+    function closeCustSearch() {
+      const pop = document.getElementById('custSearchPopup');
+      if (pop) pop.classList.remove('open');
+    }
+
+    function positionCustPopup() {
+      const pop = document.getElementById('custSearchPopup');
+      const inp = document.getElementById('custName');
+      if (!pop || !inp || !pop.classList.contains('open')) return;
+      const r = inp.getBoundingClientRect();
+      pop.style.top = (r.bottom + 1) + 'px';
+      pop.style.left = r.left + 'px';
+    }
+
+    function onCustKey(e) {
+      const pop = document.getElementById('custSearchPopup');
+      const list = getFilteredCustomers();
+      if (!pop.classList.contains('open') && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+        openCustSearch();
+        return;
+      }
+      if (!pop.classList.contains('open') || !list.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        custSearchActiveIdx = (custSearchActiveIdx + 1) % list.length;
+        drawCustSearch();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        custSearchActiveIdx = (custSearchActiveIdx - 1 + list.length) % list.length;
+        drawCustSearch();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const chosen = list[custSearchActiveIdx] || list[0];
+        if (chosen) selectCustomerFromList(chosen.name);
+      } else if (e.key === 'Escape') {
+        closeCustSearch();
+      }
+    }
+
+    function drawCustSearch() {
+      const pop = document.getElementById('custSearchPopup');
+      const list = getFilteredCustomers();
+      if (custSearchActiveIdx >= list.length) custSearchActiveIdx = 0;
+      pop.classList.add('open');
+      document.getElementById('custSearchCount').innerText = list.length + ' customers';
+      document.getElementById('custSearchBody').innerHTML = list.map((c, idx) => {
+        const st = getPartyStats('Customer', c.name);
+        const cls = idx === custSearchActiveIdx ? 'c-active' : '';
+        return `
+          <tr class="${cls}" onmousedown="event.preventDefault(); selectCustomerFromList('${escJs(c.name)}')">
+            <td><strong>${c.name}</strong></td>
+            <td>${c.phone || '-'}</td>
+            <td>${c.addr || '-'}</td>
+            <td class="r" style="color:${st.baqaya > 0 ? '#c81e1e' : '#15803d'};font-weight:bold;">${st.baqaya.toFixed(2)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function selectCustomerFromList(name) {
+      const cObj = parties.find(p => p.type === 'Customer' && p.name === name);
+      document.getElementById('custName').value = name;
+      if (cObj && cObj.phone) document.getElementById('custPhone').value = cObj.phone;
+      closeCustSearch();
+      saveSlotMeta();
+      refreshCustBalance();
+    }
+
+    function quickAddCustomer() {
+      const name = prompt('Naye Customer ka naam likhein:');
+      if (!name || !name.trim()) return;
+      const phone = prompt('Mobile number (optional):') || '';
+      const addr = prompt('Address (optional):') || '';
+      const openBal = parseFloat(prompt('Opening Balance (0 agar koi nahi):') || '0') || 0;
+      ensureParty('Customer', name.trim(), phone.trim(), addr.trim(), openBal);
+      document.getElementById('custName').value = name.trim();
+      document.getElementById('custPhone').value = phone.trim();
+      saveAll();
+      saveSlotMeta();
+      refreshCustBalance();
+      alert('Customer add ho gaya!');
+    }
+
+    function openCustomerModal() {
+      const name = document.getElementById('custName').value.trim() || '1 * COUNTER SALE';
+      const st = getPartyStats('Customer', name);
+      const custInvs = invs.filter(iv => iv.cust.toLowerCase() === name.toLowerCase());
+      const custTxns = kTxns.filter(t => t.type === 'Customer' && t.name.toLowerCase() === name.toLowerCase());
+
+      document.getElementById('custModalTitle').innerText = `Customer Complete Data - ${name}`;
+      document.getElementById('custModalBody').innerHTML = `
+        <div style="background:#fff;border:1px solid #cbd5e1;padding:6px 8px;font-size:11px;">
+          <strong>Mobile:</strong> ${st.partyObj?.phone || document.getElementById('custPhone').value || '-'} &nbsp;|&nbsp;
+          <strong>Address:</strong> ${st.partyObj?.addr || '-'} &nbsp;|&nbsp;
+          <strong>Total Bills:</strong> ${st.invCount}
+        </div>
+        <div class="k-summary-row">
+          <div class="k-stat"><span>Opening Bal</span><strong>${Number(st.partyObj?.openBal || 0).toFixed(2)}</strong></div>
+          <div class="k-stat"><span>Total Bill</span><strong>${st.bill.toFixed(2)}</strong></div>
+          <div class="k-stat"><span>Wasool / Paid</span><strong style="color:#15803d;">${st.cashDone.toFixed(2)}</strong></div>
+          <div class="k-stat"><span>Baqaya Balance</span><strong style="color:#c81e1e;">${st.baqaya.toFixed(2)}</strong></div>
+        </div>
+        <div class="grid-wrap" style="max-height:170px;">
+          <table>
+            <thead>
+              <tr><th>Inv #</th><th>Date</th><th>Mode</th><th class="r">Grand Total</th><th class="r">Paid</th><th class="r">Udhaar</th></tr>
+            </thead>
+            <tbody>
+              ${custInvs.length ? custInvs.map(iv => `
+                <tr>
+                  <td>${iv.invNo}</td><td>${iv.date}</td><td>${iv.mode}</td>
+                  <td class="r">${Number(iv.grand).toFixed(2)}</td>
+                  <td class="r">${Number(iv.paid).toFixed(2)}</td>
+                  <td class="r">${Number(iv.udhaar || 0).toFixed(2)}</td>
+                </tr>
+              `).join('') : '<tr><td colspan="6" style="text-align:center;">Koi invoice record nahi</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-wrap" style="max-height:140px;">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Action</th><th class="r">Amount</th></tr>
+            </thead>
+            <tbody>
+              ${custTxns.length ? custTxns.map(t => `
+                <tr><td>${t.date}</td><td>${t.action}</td><td class="r">${Number(t.amt).toFixed(2)}</td></tr>
+              `).join('') : '<tr><td colspan="3" style="text-align:center;">Koi wasooli transaction nahi</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      `;
+      document.getElementById('custDataModal').classList.add('open');
+    }
+
+    function closeCustomerModal() {
+      document.getElementById('custDataModal').classList.remove('open');
+    }
+
+    function loadSlot() {
+      const s = slots[curSlot];
+      document.getElementById('slotLabel').innerText = 'Bill Slot ' + (curSlot + 1);
+      if (s.viewIdx >= 0 && invs[s.viewIdx]) {
+        const iv = invs[s.viewIdx];
+        document.getElementById('invNo').value = iv.invNo;
+        document.getElementById('custName').value = iv.cust;
+        document.getElementById('custPhone').value = iv.phone || '';
+        document.getElementById('payMode').value = iv.mode;
+        document.getElementById('invDate').value = iv.date;
+        document.getElementById('storeName').value = iv.store || 'Main';
+        document.getElementById('discPct').value = iv.dPct || 0;
+        document.getElementById('discRs').value = iv.dRs || 0;
+        document.getElementById('cashRecv').value = iv.paid || 0;
+      } else {
+        s.viewIdx = -1;
+        document.getElementById('invNo').value = 72419 + invs.length + curSlot;
+        document.getElementById('custName').value = s.cust;
+        document.getElementById('custPhone').value = s.phone;
+        document.getElementById('payMode').value = s.mode;
+        document.getElementById('invDate').value = s.date;
+        document.getElementById('storeName').value = s.store;
+        document.getElementById('discPct').value = s.dPct;
+        document.getElementById('discRs').value = s.dRs;
+        document.getElementById('cashRecv').value = s.recv;
+      }
+      refreshCustBalance();
+      drawGrid();
+    }
+
+    function saveSlotMeta() {
+      const s = slots[curSlot];
+      if (s.viewIdx >= 0) return;
+      s.cust = document.getElementById('custName').value;
+      s.phone = document.getElementById('custPhone').value;
+      s.mode = document.getElementById('payMode').value;
+      s.date = document.getElementById('invDate').value;
+      s.store = document.getElementById('storeName').value;
+      saveAll();
+    }
+
+    function moveInv(d) {
+      if (!invs.length) return alert('Koi saved bill nahi hai.');
+      const s = slots[curSlot];
+      if (d === -1) s.viewIdx = s.viewIdx < 0 ? 0 : Math.min(invs.length - 1, s.viewIdx + 1);
+      else s.viewIdx = s.viewIdx <= 0 ? -1 : s.viewIdx - 1;
+      loadSlot();
+    }
+
+    function positionSearchPopup(mode) {
+      const st = draftSearch[mode];
+      const popup = document.getElementById(mode === 'sale' ? 'saleSearchPopup' : 'purSearchPopup');
+      if (!st.open || !popup) return;
+      const anchor = st.anchorEl || document.getElementById(mode === 'sale' ? 'sale_name_0' : 'pur_name_0');
+      if (!anchor) return;
+      const rect = anchor.getBoundingClientRect();
+      popup.style.top = (rect.bottom + 1) + 'px';
+      popup.style.left = rect.left + 'px';
+    }
+
+    function focusNextInRow(mode, rowIdx, currentField) {
+      const prefix = mode === 'sale' ? 'sale' : 'pur';
+      const order = mode === 'sale'
+        ? ['bar', 'name', 'q1', 'q2', 'sell', 'disc', 'tot']
+        : ['bar', 'name', 'q1', 'q2', 'purRate', 'tot'];
+      const pos = order.indexOf(currentField);
+      if (pos >= 0 && pos < order.length - 1) {
+        const nextField = order[pos + 1];
+        const nextEl = document.getElementById(`${prefix}_${nextField}_${rowIdx}`);
+        if (nextEl) { nextEl.focus(); if (nextEl.select) nextEl.select(); return; }
+      }
+      const nextRowName = document.getElementById(`${prefix}_name_${rowIdx + 1}`);
+      if (nextRowName) { nextRowName.focus(); if (nextRowName.select) nextRowName.select(); }
+    }
+
+    function getFilteredItems(mode) {
+      const st = draftSearch[mode];
+      const bq = (st.bar || '').trim().toLowerCase();
+      const nq = (st.name || '').trim().toLowerCase();
+
+      return items.filter(i =>
+        (!bq || String(i.barcode).toLowerCase().includes(bq)) &&
+        (!nq ||
+          String(i.name).toLowerCase().includes(nq) ||
+          String(i.company || '').toLowerCase().includes(nq) ||
+          String(i.category || '').toLowerCase().includes(nq))
+      );
+    }
+
+    function openAndFilter(mode, field, val, el) {
+      draftSearch[mode][field] = val;
+      if (field === 'name' && el) draftSearch[mode].anchorEl = el;
+      draftSearch[mode].activeIdx = 0;
+      draftSearch[mode].open = true;
+      drawSearchList(mode);
+      positionSearchPopup(mode);
+    }
+
+    function closeSearch(mode) {
+      draftSearch[mode].open = false;
+      const popup = document.getElementById(mode === 'sale' ? 'saleSearchPopup' : 'purSearchPopup');
+      if (popup) popup.classList.remove('open');
+    }
+
+    function handleCellKey(e, mode, field, rowIdx) {
+      const st = draftSearch[mode];
+      const list = getFilteredItems(mode);
+
+      if (st.open && list.length) {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          st.activeIdx = (st.activeIdx + 1) % list.length;
+          drawSearchList(mode);
+          return;
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          st.activeIdx = (st.activeIdx - 1 + list.length) % list.length;
+          drawSearchList(mode);
+          return;
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const chosen = list[st.activeIdx] || list[0];
+          if (chosen) {
+            if (mode === 'sale') selectSaleItem(chosen.barcode);
+            else selectPurItem(chosen.barcode);
+          }
+          return;
+        } else if (e.key === 'Escape') {
+          closeSearch(mode);
+          return;
+        }
+      }
+
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        focusNextInRow(mode, rowIdx, field);
+      }
+    }
+
+    function drawSearchList(mode) {
+      const popup = document.getElementById(mode === 'sale' ? 'saleSearchPopup' : 'purSearchPopup');
+      if (!draftSearch[mode].open) {
+        popup.classList.remove('open');
+        return;
+      }
+      popup.classList.add('open');
+
+      const list = getFilteredItems(mode);
+      if (draftSearch[mode].activeIdx >= list.length) draftSearch[mode].activeIdx = 0;
+
+      const bodyId = mode === 'sale' ? 'saleSearchBody' : 'purSearchBody';
+      const countId = mode === 'sale' ? 'saleSearchCount' : 'purSearchCount';
+      const clickFn = mode === 'sale' ? 'selectSaleItem' : 'selectPurItem';
+
+      document.getElementById(countId).innerText = list.length + ' items';
+      document.getElementById(bodyId).innerHTML = list.map((i, idx) => {
+        const stkNum = Number(i.stk || 0);
+        const activeCls = idx === draftSearch[mode].activeIdx ? 'active-row' : (stkNum > 0 ? 'stk-green' : 'stk-white');
+        return `
+          <tr class="${activeCls}" onmousedown="event.preventDefault(); ${clickFn}('${escJs(i.barcode)}')">
+            <td><strong>${i.barcode}</strong></td>
+            <td><strong>${i.name}</strong></td>
+            <td>${i.company || 'LOCAL'}</td>
+            <td>${i.group || 'NONE'}</td>
+            <td>${i.category || 'GENERAL'}</td>
+            <td class="r">${Number(i.exp || 0).toFixed(2)}</td>
+            <td class="r">${Number(i.pur || 0).toFixed(2)}</td>
+            <td class="r">${Number(i.trade || 0).toFixed(2)}</td>
+            <td class="r">${Number(i.sell || 0).toFixed(2)}</td>
+            <td class="r">${stkNum}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function selectSaleItem(bar) {
+      const s = slots[curSlot];
+      if (s.viewIdx >= 0) { s.viewIdx = -1; loadSlot(); }
+      const p = items.find(x => x.barcode === bar);
+      if (!p) return;
+
+      draftSearch.sale = { bar: '', name: '', activeIdx: 0, open: false, anchorEl: null };
+      closeSearch('sale');
+
+      const existingIdx = s.lines.findIndex(x => x.bar === p.barcode);
+      if (existingIdx >= 0) {
+        const l = s.lines[existingIdx];
+        l.q1 = parseFloat((Number(l.q1 || 0) + 1).toFixed(4));
+        l.q2 = parseFloat((l.q1 * l.fact).toFixed(2));
+        l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - Number(l.disc || 0)).toFixed(2));
+        saveAll();
+        drawGrid();
+        const nameBox = document.getElementById('sale_name_' + existingIdx);
+        if (nameBox) nameBox.focus();
+        return;
+      }
+
+      const newIdx = s.lines.length;
+      s.lines.push({
+        bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact,
+        stk: p.stk, avg: p.avg, q1: 1, q2: p.fact, sell: p.sell, disc: 0, tot: p.sell
+      });
+      saveAll();
+      drawGrid();
+      const nameBox = document.getElementById('sale_name_' + newIdx);
+      if (nameBox) nameBox.focus();
+    }
+
+    function editLine(idx, f, val) {
+      const s = slots[curSlot];
+      if (s.viewIdx >= 0) return;
+      const v = parseFloat(val);
+      if (isNaN(v) || v < 0) return;
+      const l = s.lines[idx];
+      if (!l) return;
+
+      if (f === 'q1') {
+        l.q1 = v;
+        l.q2 = parseFloat((v * l.fact).toFixed(2));
+        l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - l.disc).toFixed(2));
+      } else if (f === 'q2') {
+        l.q2 = v;
+        l.q1 = l.fact > 0 ? parseFloat((v / l.fact).toFixed(4)) : v;
+        l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - l.disc).toFixed(2));
+      } else if (f === 'sell') {
+        l.sell = v;
+        l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - l.disc).toFixed(2));
+      } else if (f === 'disc') {
+        l.disc = v;
+        l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - l.disc).toFixed(2));
+      } else if (f === 'tot') {
+        l.tot = v;
+        const need = v + l.disc;
+        if (l.sell > 0) {
+          l.q1 = parseFloat((need / l.sell).toFixed(4));
+          l.q2 = parseFloat((l.q1 * l.fact).toFixed(2));
+        }
+      }
+      saveAll();
+      drawGrid();
+    }
+
+    function delLine(idx) {
+      const s = slots[curSlot];
+      if (s.viewIdx >= 0) {
+        if (!verifyPin()) return;
+        invs[s.viewIdx].lines.splice(idx, 1);
+        saveAll();
+        drawGrid();
+        return;
+      }
+      s.lines.splice(idx, 1);
+      saveAll();
+      drawGrid();
+    }
+
+    function clearLines() {
+      const s = slots[curSlot];
+      if (s.viewIdx >= 0 && !verifyPin()) return;
+      s.lines = [];
+      s.viewIdx = -1;
+      draftSearch.sale = { bar: '', name: '', activeIdx: 0, open: false, anchorEl: null };
+      saveAll();
+      loadSlot();
+      closeSearch('sale');
+    }
+
+    function newBill() {
+      slots[curSlot] = blankSlot();
+      draftSearch.sale = { bar: '', name: '', activeIdx: 0, open: false, anchorEl: null };
+      saveAll();
+      loadSlot();
+      closeSearch('sale');
+    }
+
+    function drawGrid() {
+      const s = slots[curSlot];
+      const isViewing = s.viewIdx >= 0 && invs[s.viewIdx];
+      const lines = isViewing ? invs[s.viewIdx].lines : s.lines;
+      const ro = isViewing ? 'readonly' : '';
+
+      let html = lines.map((l, i) => {
+        const cls = Number(l.stk || 0) > 0 ? 'stk-green' : 'stk-white';
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td><input id="sale_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${l.bar}" ${ro} onkeydown="handleCellKey(event,'sale','bar',${i})" /></td>
+            <td><input id="sale_name_${i}" class="cell-in" style="border-color:#94a3b8;" type="text" value="${l.name}" ${ro} onkeydown="handleCellKey(event,'sale','name',${i})" /></td>
+            <td class="r ${cls}">${l.stk} ${l.u1}</td>
+            <td class="r"><input id="sale_q1_${i}" class="g-in" type="number" step="0.001" value="${l.q1}" ${ro} onchange="editLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'sale','q1',${i})" /> ${l.u1}</td>
+            <td class="r"><input id="sale_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" ${ro} onchange="editLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'sale','q2',${i})" /> ${l.u2}</td>
+            <td class="r"><input id="sale_sell_${i}" class="g-in" type="number" step="0.01" value="${l.sell}" ${ro} onchange="editLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'sale','sell',${i})" /></td>
+            <td class="r"><input id="sale_disc_${i}" class="g-in" type="number" step="0.01" value="${l.disc}" ${ro} onchange="editLine(${i},'disc',this.value)" onkeydown="handleCellKey(event,'sale','disc',${i})" /></td>
+            <td class="r"><input id="sale_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" ${ro} onchange="editLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'sale','tot',${i})" /></td>
+            <td><button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delLine(${i})">X</button></td>
+          </tr>
+        `;
+      }).join('');
+
+      const entryIdx = lines.length;
+      if (!isViewing) {
+        html += `
+          <tr style="background:#f8fbff;">
+            <td>►</td>
+            <td>
+              <input id="sale_bar_${entryIdx}" type="text" class="cell-in" placeholder="Barcode..." value="${draftSearch.sale.bar}"
+                onfocus="openAndFilter('sale','bar',this.value, document.getElementById('sale_name_${entryIdx}'))"
+                oninput="openAndFilter('sale','bar',this.value, document.getElementById('sale_name_${entryIdx}'))"
+                onkeydown="handleCellKey(event,'sale','bar',${entryIdx})" />
+            </td>
+            <td>
+              <input id="sale_name_${entryIdx}" type="text" class="cell-in" placeholder="Item Name likhein..." value="${draftSearch.sale.name}"
+                onfocus="openAndFilter('sale','name',this.value, this)"
+                oninput="openAndFilter('sale','name',this.value, this)"
+                onkeydown="handleCellKey(event,'sale','name',${entryIdx})" />
+            </td>
+            <td colspan="7" style="font-size:11px;color:#475569;">Item Name mein likhein - Enter se yahin save - Enter se agle khanay mein</td>
+          </tr>
+        `;
+      }
+
+      document.getElementById('gridBody').innerHTML = html;
+      calcFoot(null, lines);
+      if (draftSearch.sale.open) positionSearchPopup('sale');
+    }
+
+    function calcFoot(src, customLines) {
+      const s = slots[curSlot];
+      const lines = customLines || ((s.viewIdx >= 0 && invs[s.viewIdx]) ? invs[s.viewIdx].lines : s.lines);
+      const sum = lines.reduce((a, b) => a + Number(b.tot || 0), 0);
+
+      let dPct = parseFloat(document.getElementById('discPct').value) || 0;
+      let dRs = parseFloat(document.getElementById('discRs').value) || 0;
+      if (src === 'pct') {
+        dRs = parseFloat(((sum * dPct) / 100).toFixed(2));
+        document.getElementById('discRs').value = dRs;
+      } else if (src === 'rs') {
+        dPct = 0;
+        document.getElementById('discPct').value = 0;
+      }
+
+      const grand = Math.max(0, sum - dRs);
+      const recv = parseFloat(document.getElementById('cashRecv').value) || 0;
+      const bal = recv - grand;
+
+      if (s.viewIdx < 0) {
+        s.dPct = dPct; s.dRs = dRs; s.recv = recv;
+        saveAll();
+      }
+
+      document.getElementById('totAmt').value = sum.toFixed(2);
+      document.getElementById('grandTot').value = grand.toFixed(2);
+      document.getElementById('topGrandTotal').innerText = grand.toFixed(2);
+      document.getElementById('balTxt').value = bal.toFixed(2);
+      document.getElementById('ledNet').innerText = grand.toFixed(2);
+      document.getElementById('ledBal').innerText = bal.toFixed(2);
+    }
+
+    function saveBill() {
+      const s = slots[curSlot];
+      if (s.viewIdx >= 0) return alert('New Bill dabayein.');
+      if (!s.lines.length) return alert('Item add karein.');
+
+      const cust = document.getElementById('custName').value.trim() || '1 * COUNTER SALE';
+      const phone = document.getElementById('custPhone').value.trim();
+      const mode = document.getElementById('payMode').value;
+      if (mode === 'Udhaar' && cust === '1 * COUNTER SALE') return alert('Customer ka naam likhein.');
+
+      const grand = parseFloat(document.getElementById('grandTot').value) || 0;
+      const recv = parseFloat(document.getElementById('cashRecv').value) || 0;
+      let cost = 0;
+
+      s.lines.forEach(l => {
+        cost += l.q1 * l.avg;
+        const p = items.find(x => x.barcode === l.bar);
+        if (p) p.stk = Math.max(0, parseFloat((p.stk - l.q1).toFixed(4)));
+      });
+
+      const paid = mode === 'Cash' ? grand : Math.min(grand, recv);
+      const udhaar = mode === 'Udhaar' ? Math.max(0, grand - paid) : 0;
+
+      ensureParty('Customer', cust, phone, '', 0);
+
+      invs.unshift({
+        invNo: document.getElementById('invNo').value,
+        date: document.getElementById('invDate').value,
+        cust, phone, mode, store: document.getElementById('storeName').value,
+        dPct: s.dPct, dRs: s.dRs,
+        lines: JSON.parse(JSON.stringify(s.lines)),
+        grand, cost, profit: grand - cost, paid, udhaar
+      });
+
+      slots[curSlot] = blankSlot();
+      draftSearch.sale = { bar: '', name: '', activeIdx: 0, open: false, anchorEl: null };
+      saveAll();
+      loadSlot();
+      closeSearch('sale');
+      alert('Bill Save Ho Gaya!');
+    }
+
+    function initPurPage() {
+      document.getElementById('purNo').value = 5001 + purs.length;
+      if (!document.getElementById('purDate').value) document.getElementById('purDate').value = new Date().toISOString().slice(0,10);
+      drawPurGrid();
+    }
+
+    function selectPurItem(bar) {
+      const p = items.find(x => x.barcode === bar);
+      if (!p) return;
+
+      draftSearch.pur = { bar: '', name: '', activeIdx: 0, open: false, anchorEl: null };
+      closeSearch('pur');
+
+      const existingIdx = purLines.findIndex(x => x.bar === p.barcode);
+      if (existingIdx >= 0) {
+        const l = purLines[existingIdx];
+        l.q1 = parseFloat((Number(l.q1 || 0) + 1).toFixed(4));
+        l.q2 = parseFloat((l.q1 * l.fact).toFixed(2));
+        l.tot = parseFloat((l.q1 * l.purRate).toFixed(2));
+        drawPurGrid();
+        const nameBox = document.getElementById('pur_name_' + existingIdx);
+        if (nameBox) nameBox.focus();
+        return;
+      }
+
+      const newIdx = purLines.length;
+      purLines.push({ bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, q1: 1, q2: p.fact, purRate: p.pur, tot: p.pur });
+      drawPurGrid();
+      const nameBox = document.getElementById('pur_name_' + newIdx);
+      if (nameBox) nameBox.focus();
+    }
+
+    function editPurLine(idx, f, val) {
+      const v = parseFloat(val);
+      if (isNaN(v) || v < 0) return;
+      const l = purLines[idx];
+      if (f === 'q1') { l.q1 = v; l.q2 = parseFloat((v * l.fact).toFixed(2)); l.tot = parseFloat((l.q1 * l.purRate).toFixed(2)); }
+      else if (f === 'q2') { l.q2 = v; l.q1 = l.fact > 0 ? parseFloat((v / l.fact).toFixed(4)) : v; l.tot = parseFloat((l.q1 * l.purRate).toFixed(2)); }
+      else if (f === 'purRate') { l.purRate = v; l.tot = parseFloat((l.q1 * l.purRate).toFixed(2)); }
+      else if (f === 'tot') { l.tot = v; if (l.purRate > 0) { l.q1 = parseFloat((v / l.purRate).toFixed(4)); l.q2 = parseFloat((l.q1 * l.fact).toFixed(2)); } }
+      drawPurGrid();
+    }
+
+    function drawPurGrid() {
+      let html = purLines.map((l, i) => {
+        const cls = Number(l.stk || 0) > 0 ? 'stk-green' : 'stk-white';
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td><input id="pur_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${l.bar}" onkeydown="handleCellKey(event,'pur','bar',${i})" /></td>
+            <td><input id="pur_name_${i}" class="cell-in" style="border-color:#94a3b8;" type="text" value="${l.name}" onkeydown="handleCellKey(event,'pur','name',${i})" /></td>
+            <td class="r ${cls}">${l.stk} ${l.u1}</td>
+            <td class="r"><input id="pur_q1_${i}" class="g-in" type="number" step="0.001" value="${l.q1}" onchange="editPurLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'pur','q1',${i})" /> ${l.u1}</td>
+            <td class="r"><input id="pur_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onchange="editPurLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'pur','q2',${i})" /> ${l.u2}</td>
+            <td class="r"><input id="pur_purRate_${i}" class="g-in" type="number" step="0.01" value="${l.purRate}" onchange="editPurLine(${i},'purRate',this.value)" onkeydown="handleCellKey(event,'pur','purRate',${i})" /></td>
+            <td class="r"><input id="pur_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editPurLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'pur','tot',${i})" /></td>
+            <td><button type="button" class="mini-btn" style="background:#b91c1c;" onclick="purLines.splice(${i},1);drawPurGrid();">X</button></td>
+          </tr>
+        `;
+      }).join('');
+
+      const entryIdx = purLines.length;
+      html += `
+        <tr style="background:#f8fbff;">
+          <td>►</td>
+          <td>
+            <input id="pur_bar_${entryIdx}" type="text" class="cell-in" placeholder="Barcode..." value="${draftSearch.pur.bar}"
+              onfocus="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'))"
+              oninput="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'))"
+              onkeydown="handleCellKey(event,'pur','bar',${entryIdx})" />
+          </td>
+          <td>
+            <input id="pur_name_${entryIdx}" type="text" class="cell-in" placeholder="Item Name likhein..." value="${draftSearch.pur.name}"
+              onfocus="openAndFilter('pur','name',this.value, this)"
+              oninput="openAndFilter('pur','name',this.value, this)"
+              onkeydown="handleCellKey(event,'pur','name',${entryIdx})" />
+          </td>
+          <td colspan="6" style="font-size:11px;color:#475569;">Item Name mein likhein - Enter se yahin save - Enter se agle khanay mein</td>
+        </tr>
+      `;
+
+      document.getElementById('purGridBody').innerHTML = html;
+      calcPurFoot();
+      if (draftSearch.pur.open) positionSearchPopup('pur');
+    }
+
+    function calcPurFoot() {
+      const sum = purLines.reduce((a, b) => a + Number(b.tot || 0), 0);
+      const paid = parseFloat(document.getElementById('purPaid').value) || 0;
+      const bal = sum - paid;
+      document.getElementById('purTotAmt').value = sum.toFixed(2);
+      document.getElementById('purGrand').value = sum.toFixed(2);
+      document.getElementById('topPurTotal').innerText = sum.toFixed(2);
+      document.getElementById('purBal').value = bal.toFixed(2);
+      document.getElementById('ledPur').innerText = sum.toFixed(2);
+      document.getElementById('ledPurPaid').innerText = paid.toFixed(2);
+    }
+
+    function savePurchase() {
+      if (!purLines.length) return alert('Purchase items add karein.');
+      const supp = document.getElementById('purSupp').value.trim() || 'General Supplier';
+      const phone = document.getElementById('purPhone').value.trim();
+      const mode = document.getElementById('purMode').value;
+      const grand = parseFloat(document.getElementById('purGrand').value) || 0;
+      const paid = parseFloat(document.getElementById('purPaid').value) || 0;
+
+      purLines.forEach(l => {
+        const p = items.find(x => x.barcode === l.bar);
+        if (p) {
+          const oldVal = p.stk * p.avg;
+          const newVal = l.q1 * l.purRate;
+          const newStk = p.stk + l.q1;
+          p.avg = newStk > 0 ? (oldVal + newVal) / newStk : l.purRate;
+          p.pur = l.purRate;
+          p.stk = parseFloat(newStk.toFixed(4));
+        }
+      });
+
+      const paidFinal = mode === 'Cash' ? grand : Math.min(grand, paid);
+      const udhaarFinal = mode === 'Udhaar' ? Math.max(0, grand - paidFinal) : 0;
+
+      ensureParty('Supplier', supp, phone, '', 0);
+
+      purs.unshift({
+        purNo: document.getElementById('purNo').value,
+        date: document.getElementById('purDate').value,
+        supp, phone, mode, grand, paid: paidFinal, udhaar: udhaarFinal
+      });
+
+      purLines = [];
+      draftSearch.pur = { bar: '', name: '', activeIdx: 0, open: false, anchorEl: null };
+      document.getElementById('purPaid').value = 0;
+      saveAll();
+      initPurPage();
+      closeSearch('pur');
+      alert('Purchase Save Ho Gaya!');
+    }
+
+    function ensureParty(type, name, phone, addr, openBal) {
+      if (!name) return;
+      if (!parties.some(p => p.type === type && p.name.toLowerCase() === name.toLowerCase())) {
+        parties.push({ type, name, phone: phone || '', addr: addr || '', openBal: Number(openBal || 0), settled: 0 });
+      }
+    }
+
+    function addKhataParty() {
+      const type = document.getElementById('khataType').value;
+      const name = document.getElementById('kName').value.trim();
+      const phone = document.getElementById('kPhone').value.trim();
+      const addr = document.getElementById('kAddr').value.trim();
+      const openBal = parseFloat(document.getElementById('kOpen').value) || 0;
+      if (!name) return alert('Name likhein.');
+      ensureParty(type, name, phone, addr, openBal);
+      document.getElementById('kName').value = '';
+      document.getElementById('kPhone').value = '';
+      document.getElementById('kAddr').value = '';
+      document.getElementById('kOpen').value = '';
+      saveAll();
+      drawKhata();
+    }
+
+    function drawKhata() {
+      const type = document.getElementById('khataType').value;
+      const df = document.getElementById('kTxnDate').value;
+      const list = parties.filter(p => p.type === type);
+
+      document.getElementById('kBody').innerHTML = list.map((p, idx) => {
+        const st = getPartyStats(type, p.name);
+        const actionBtn = type === 'Customer'
+          ? `<button type="button" class="mini-btn" style="background:#15803d;" onclick="khataCashAction('${type}','${escJs(p.name)}',${idx},'Cash Wasool')">Cash Wasool</button>`
+          : `<button type="button" class="mini-btn" style="background:#1d4ed8;" onclick="khataCashAction('${type}','${escJs(p.name)}',${idx},'Cash Dena')">Cash Dena</button>`;
+
+        return `
+          <tr>
+            <td>${p.type}</td>
+            <td><strong>${p.name}</strong></td>
+            <td>${p.phone || '-'}</td>
+            <td>${p.addr || '-'}</td>
+            <td class="r">${st.bill.toFixed(2)}</td>
+            <td class="r">${st.cashDone.toFixed(2)}</td>
+            <td class="r" style="color:#c81e1e;">${st.baqaya.toFixed(2)}</td>
+            <td class="r"><input id="ka_${idx}" type="number" step="0.01" style="width:80px;" /></td>
+            <td>${actionBtn}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const filteredTxns = kTxns.filter(t => (!df || t.date === df));
+      document.getElementById('kTxnBody').innerHTML = filteredTxns.map((t, i) => `
+        <tr>
+          <td>${t.date}</td>
+          <td>${t.type}</td>
+          <td><strong>${t.name}</strong></td>
+          <td>${t.action}</td>
+          <td class="r">${Number(t.amt).toFixed(2)}</td>
+          <td><button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delKhataTxn(${i})">X</button></td>
+        </tr>
+      `).join('');
+      refreshCustBalance();
+    }
+
+    function khataCashAction(type, name, idx, actionLabel) {
+      const amt = parseFloat(document.getElementById('ka_' + idx).value);
+      if (isNaN(amt) || amt <= 0) return alert('Amount likhein.');
+      const date = document.getElementById('kTxnDate').value || new Date().toISOString().slice(0,10);
+      kTxns.unshift({ date, type, name, action: actionLabel, amt });
+      saveAll();
+      drawKhata();
+      alert(`${actionLabel}: Rs ${amt.toFixed(2)} darj ho gaya.`);
+    }
+
+    function delKhataTxn(i) {
+      if (!verifyPin()) return;
+      kTxns.splice(i, 1);
+      saveAll();
+      drawKhata();
+    }
+
+    function addExpense() {
+      const date = document.getElementById('expDate').value || new Date().toISOString().slice(0,10);
+      const title = document.getElementById('expTitle').value.trim();
+      const amt = parseFloat(document.getElementById('expAmt').value);
+      if (!title || isNaN(amt) || amt <= 0) return alert('Expense aur amount likhein.');
+      exps.unshift({ id: Date.now(), date, title, amt });
+      document.getElementById('expTitle').value = '';
+      document.getElementById('expAmt').value = '';
+      saveAll();
+      drawProfit();
+    }
+
+    function delExpense(id) {
+      if (!verifyPin()) return;
+      exps = exps.filter(e => e.id !== id);
+      saveAll();
+      drawProfit();
+    }
+
+    function drawProfit() {
+      const nowIso = new Date().toISOString().slice(0,10);
+      if (!document.getElementById('expDate').value) document.getElementById('expDate').value = nowIso;
+      if (!document.getElementById('pMonth').value) document.getElementById('pMonth').value = nowIso.slice(0,7);
+
+      const mSel = document.getElementById('pMonth').value;
+      document.getElementById('mProfLabel').innerText = mSel || 'All';
+
+      const grossProf = invs.reduce((a, b) => a + Number(b.profit || 0), 0);
+      const expSum = exps.reduce((a, b) => a + Number(b.amt || 0), 0);
+      const netInc = grossProf - expSum;
+
+      const monthProf = invs
+        .filter(iv => !mSel || String(iv.date || '').startsWith(mSel))
+        .reduce((a, b) => a + Number(b.profit || 0), 0);
+
+      document.getElementById('stMonthProf').innerText = monthProf.toFixed(2);
+      document.getElementById('stGrossProf').innerText = grossProf.toFixed(2);
+      document.getElementById('stExp').innerText = expSum.toFixed(2);
+      const netEl = document.getElementById('stNetInc');
+      netEl.innerText = netInc.toFixed(2);
+      netEl.style.color = netInc >= 0 ? '#15803d' : '#c81e1e';
+
+      document.getElementById('pBody').innerHTML = invs.map(iv => `
+        <tr>
+          <td>${iv.invNo}</td><td>${iv.date}</td><td>${iv.cust}</td>
+          <td class="r">${Number(iv.grand).toFixed(2)}</td>
+          <td class="r" style="color:#15803d;">${Number(iv.profit).toFixed(2)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('expBody').innerHTML = exps.map(e => `
+        <tr>
+          <td>${e.date}</td><td>${e.title}</td>
+          <td class="r" style="color:#b91c1c;">${Number(e.amt).toFixed(2)}</td>
+          <td><button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delExpense(${e.id})">X</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function setRatio() {
+      const u1 = document.getElementById('mUnit1').value;
+      const u2 = document.getElementById('mUnit2');
+      const f = document.getElementById('mFact');
+      if (u1 === 'KG' || u1 === 'LTR') { u2.value = u1 === 'KG' ? 'GRAM' : 'ML'; f.value = 1000; }
+      else { u2.value = 'PIECE'; f.value = 1; }
+    }
+
+    function saveItem() {
+      const barcode = document.getElementById('mBar').value.trim();
+      const name = document.getElementById('mName').value.trim();
+      const company = (document.getElementById('mComp').value.trim() || 'LOCAL').toUpperCase();
+      const group = (document.getElementById('mGrp').value.trim() || 'NONE').toUpperCase();
+      const category = (document.getElementById('mCat').value.trim() || 'GENERAL').toUpperCase();
+      const u1 = document.getElementById('mUnit1').value;
+      const u2 = document.getElementById('mUnit2').value;
+      const fact = parseFloat(document.getElementById('mFact').value) || 1;
+      const exp = parseFloat(document.getElementById('mExp').value) || 0;
+      const pur = parseFloat(document.getElementById('mPur').value);
+      const trade = parseFloat(document.getElementById('mTrade').value) || pur;
+      const sell = parseFloat(document.getElementById('mSell').value);
+      const stk = parseFloat(document.getElementById('mStk').value);
+
+      if (!barcode || !name || isNaN(pur) || isNaN(sell) || isNaN(stk)) return alert('Sari zaroori fields bharein.');
+      const ex = items.find(i => i.barcode === barcode);
+      if (ex) {
+        const totVal = (ex.stk * ex.avg) + (stk * pur);
+        const totStk = ex.stk + stk;
+        ex.avg = totStk > 0 ? totVal / totStk : pur;
+        ex.pur = pur; ex.trade = trade; ex.sell = sell; ex.exp = exp;
+        ex.company = company; ex.group = group; ex.category = category;
+        ex.u1 = u1; ex.u2 = u2; ex.fact = fact; ex.name = name;
+        ex.stk = parseFloat(totStk.toFixed(4));
+      } else {
+        items.push({ barcode, name, company, group, category, exp, pur, avg: pur, trade, sell, u1, u2, fact, stk });
+      }
+      saveAll();
+      drawMaster();
+      alert('Item Save Ho Gaya!');
+    }
+
+    function editMasterRow(bar) {
+      if (!verifyPin()) return;
+      const it = items.find(i => i.barcode === bar);
+      if (!it) return;
+      document.getElementById('mBar').value = it.barcode;
+      document.getElementById('mName').value = it.name;
+      document.getElementById('mComp').value = it.company || 'LOCAL';
+      document.getElementById('mGrp').value = it.group || 'NONE';
+      document.getElementById('mCat').value = it.category || 'GENERAL';
+      document.getElementById('mUnit1').value = it.u1;
+      document.getElementById('mUnit2').value = it.u2;
+      document.getElementById('mFact').value = it.fact;
+      document.getElementById('mExp').value = it.exp || 0;
+      document.getElementById('mPur').value = it.pur;
+      document.getElementById('mTrade').value = it.trade || it.pur;
+      document.getElementById('mSell').value = it.sell;
+      document.getElementById('mStk').value = it.stk;
+    }
+
+    function delMasterRow(bar) {
+      if (!verifyPin()) return;
+      items = items.filter(i => i.barcode !== bar);
+      saveAll();
+      drawMaster();
+    }
+
+    function drawMaster() {
+      document.getElementById('mBody').innerHTML = items.map(i => {
+        const cls = Number(i.stk || 0) > 0 ? 'stk-green' : 'stk-white';
+        return `
+          <tr>
+            <td>${i.barcode}</td>
+            <td><strong>${i.name}</strong></td>
+            <td>${i.company || 'LOCAL'}</td>
+            <td>${i.group || 'NONE'}</td>
+            <td>${i.category || 'GENERAL'}</td>
+            <td class="r">${Number(i.exp || 0).toFixed(2)}</td>
+            <td class="r">${Number(i.pur || 0).toFixed(2)}</td>
+            <td class="r">${Number(i.avg || 0).toFixed(2)}</td>
+            <td class="r">${Number(i.trade || 0).toFixed(2)}</td>
+            <td class="r">${Number(i.sell || 0).toFixed(2)}</td>
+            <td class="r ${cls}">${i.stk}</td>
+            <td>
+              <button type="button" class="mini-btn" onclick="editMasterRow('${escJs(i.barcode)}')">Edit</button>
+              <button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delMasterRow('${escJs(i.barcode)}')">Del</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#saleGridWrap') && !e.target.closest('#saleSearchPopup')) {
+        closeSearch('sale');
+      }
+      if (!e.target.closest('#purGridWrap') && !e.target.closest('#purSearchPopup')) {
+        closeSearch('pur');
+      }
+      if (!e.target.closest('#custName') && !e.target.closest('#custSearchPopup')) {
+        closeCustSearch();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (draftSearch.sale.open) positionSearchPopup('sale');
+      if (draftSearch.pur.open) positionSearchPopup('pur');
+      positionCustPopup();
+    });
+
+    syncDatalist();
+    loadSlot();
+    setInterval(() => { document.getElementById('clockTxt').innerText = new Date().toLocaleTimeString(); }, 1000);
+  </script>
+</body>
+</html>
