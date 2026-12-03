@@ -11,7 +11,7 @@
 
     .top-bar { background: #16324f; color: #fff; padding: 5px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; flex-shrink: 0; }
     .tabs { background: #c5ccd6; padding: 4px 8px 0; display: flex; gap: 5px; border-bottom: 1px solid #8e96a2; flex-wrap: wrap; flex-shrink: 0; }
-    .tab-btn { padding: 5px 13px; border: 1px solid #8e96a2; border-bottom: none; background: #e2e6ec; font-weight: bold; cursor: pointer; border-radius: 3px 3px 0 0; font-size: 13px; }
+    .tab-btn { padding: 5px 12px; border: 1px solid #8e96a2; border-bottom: none; background: #e2e6ec; font-weight: bold; cursor: pointer; border-radius: 3px 3px 0 0; font-size: 13px; }
     .tab-btn.active { background: #f4f6f9; }
 
     .page { display: none; padding: 6px 8px; flex: 1; min-height: 0; flex-direction: column; position: relative; background: #ffffff; overflow: hidden; }
@@ -28,7 +28,6 @@
     .cust-bal-strip { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px solid #cbd5e1; padding: 3px 7px; font-size: 12px; border-radius: 2px; }
     .cust-bal-strip strong.bal-val { color: #c81e1e; font-family: monospace; font-size: 14px; }
 
-    /* Larger NET AMOUNT & BALANCE numbers */
     .led { background: #dfe4ec; border: 1px solid #9ea6b2; padding: 4px 12px; display: flex; flex-direction: column; justify-content: space-around; text-align: right; height: 100%; border-radius: 2px; }
     .led-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: bold; color: #1e293b; }
     .led span.led-num { font-size: 38px; font-weight: bold; color: #c81e1e; font-family: monospace; line-height: 1; letter-spacing: 0.5px; }
@@ -132,8 +131,10 @@
     <button type="button" class="tab-btn active" id="tSale" onclick="showPage('salePage')">Sale Invoice</button>
     <button type="button" class="tab-btn" id="tPur" onclick="showPage('purPage')">Purchase Invoice</button>
     <button type="button" class="tab-btn" id="tKhata" onclick="showPage('khataPage')">Khata</button>
-    <button type="button" class="tab-btn" id="tProfit" onclick="showPage('profitPage')">Profit & Income</button>
-    <button type="button" class="tab-btn" id="tSet" onclick="showPage('setPage')">Setting</button>
+    <button type="button" class="tab-btn" id="tLedger" onclick="showPage('ledgerPage')">Ledger</button>
+    <button type="button" class="tab-btn" id="tProfit" onclick="showPage('profitPage')">Profit</button>
+    <button type="button" class="tab-btn" id="tIncomeExp" onclick="showPage('incomeExpPage')">Income & Expense</button>
+    <button type="button" class="tab-btn" id="tSet" onclick="showPage('setPage')">Item Add</button>
   </div>
 
   <!-- SALE INVOICE PAGE -->
@@ -291,7 +292,7 @@
             <th class="r">Stock</th>
             <th class="r">Main Qty</th>
             <th class="r">2nd Qty</th>
-            <th class="r">Purchase Price</th>
+            <th class="r" id="purPriceTh">Purchase Price</th>
             <th class="r">Total Cost</th>
             <th class="col-del">Del</th>
           </tr>
@@ -317,6 +318,7 @@
               <th class="r">Pur</th>
               <th class="r">Trade</th>
               <th class="r">Sale</th>
+              <th class="r">Stock</th>
             </tr>
           </thead>
           <tbody id="purSearchBody"></tbody>
@@ -392,56 +394,96 @@
     </div>
   </div>
 
-  <!-- PROFIT & INCOME STATEMENT PAGE -->
+  <!-- SEPARATE LEDGER PAGE -->
+  <div id="ledgerPage" class="page">
+    <div class="set-form">
+      <select id="ldgType" onchange="drawLedger()">
+        <option value="Customer">CUSTOMER LEDGER</option>
+        <option value="Supplier">SUPPLIER LEDGER</option>
+      </select>
+      <input type="text" id="ldgSearch" placeholder="Party name search..." oninput="drawLedger()" style="width:180px;" />
+      <button type="button" class="mini-btn" onclick="drawLedger()">Refresh Ledger</button>
+    </div>
+
+    <div class="grid-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Party Type</th>
+            <th>Party Name</th>
+            <th>Ref / Detail</th>
+            <th class="r">Debit (Bill / Khata)</th>
+            <th class="r">Credit (Wasool / Paid)</th>
+            <th class="r">Balance</th>
+          </tr>
+        </thead>
+        <tbody id="ldgBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SEPARATE PROFIT PAGE -->
   <div id="profitPage" class="page">
-    <div class="stmt-box">
+    <div class="stmt-box" style="grid-template-columns: repeat(3, 1fr);">
       <div class="s-card"><span>Monthly Profit (<span id="mProfLabel"></span>)</span><strong id="stMonthProf" style="color:#1d4ed8;">0.00</strong></div>
       <div class="s-card"><span>Gross Profit</span><strong id="stGrossProf" style="color:#15803d;">0.00</strong></div>
-      <div class="s-card"><span>Total Expense</span><strong id="stExp" style="color:#b91c1c;">0.00</strong></div>
-      <div class="s-card"><span>Income Statement (Net)</span><strong id="stNetInc" style="color:#16324f;">0.00</strong></div>
+      <div class="s-card"><span>Total Sale Amount</span><strong id="stTotalSale" style="color:#16324f;">0.00</strong></div>
     </div>
 
     <div class="set-form">
       <label>Month:</label>
       <input type="month" id="pMonth" onchange="drawProfit()" />
-      <input type="date" id="expDate" />
-      <input type="text" id="expTitle" placeholder="Expense (e.g. Kiraya, Bijli)" style="width:190px;" />
-      <input type="number" id="expAmt" placeholder="Amount" step="0.01" style="width:115px;" />
-      <button type="button" class="btn btn-save" onclick="addExpense()">+ Add Expense</button>
     </div>
 
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; flex:1; min-height:0;">
-      <div class="grid-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Inv #</th>
-              <th>Date</th>
-              <th>Customer</th>
-              <th class="r">Sale</th>
-              <th class="r">Profit</th>
-            </tr>
-          </thead>
-          <tbody id="pBody"></tbody>
-        </table>
-      </div>
-      <div class="grid-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Expense</th>
-              <th class="r">Amount</th>
-              <th>Del</th>
-            </tr>
-          </thead>
-          <tbody id="expBody"></tbody>
-        </table>
-      </div>
+    <div class="grid-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Inv #</th>
+            <th>Date</th>
+            <th>Customer</th>
+            <th class="r">Sale Amt</th>
+            <th class="r">Cost Amt</th>
+            <th class="r">Profit</th>
+          </tr>
+        </thead>
+        <tbody id="pBody"></tbody>
+      </table>
     </div>
   </div>
 
-  <!-- SETTING PAGE -->
+  <!-- SEPARATE INCOME STATEMENT & EXPENSE PAGE -->
+  <div id="incomeExpPage" class="page">
+    <div class="stmt-box" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="s-card"><span>Gross Profit</span><strong id="ieGrossProf" style="color:#15803d;">0.00</strong></div>
+      <div class="s-card"><span>Total Expense</span><strong id="ieTotalExp" style="color:#b91c1c;">0.00</strong></div>
+      <div class="s-card"><span>Income Statement (Net Income)</span><strong id="ieNetInc" style="color:#16324f;">0.00</strong></div>
+    </div>
+
+    <div class="set-form">
+      <input type="date" id="expDate" />
+      <input type="text" id="expTitle" placeholder="Expense (e.g. Kiraya, Bijli)" style="width:200px;" />
+      <input type="number" id="expAmt" placeholder="Amount" step="0.01" style="width:120px;" />
+      <button type="button" class="btn btn-save" onclick="addExpense()">+ Add Expense</button>
+    </div>
+
+    <div class="grid-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Expense</th>
+            <th class="r">Amount</th>
+            <th>Del</th>
+          </tr>
+        </thead>
+        <tbody id="expBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ITEM ADD PAGE -->
   <div id="setPage" class="page">
     <div class="set-form">
       <input type="text" id="mBar" placeholder="Barcode" style="width:100px;" />
@@ -455,11 +497,20 @@
         <option value="BOX">BOX</option>
         <option value="PIECE">PIECE</option>
         <option value="LTR">LTR</option>
+        <option value="BORI">BORI</option>
+        <option value="BAG">BAG</option>
+        <option value="CARTON">CARTON</option>
       </select>
       <select id="mUnit2">
         <option value="GRAM">GRAM</option>
         <option value="PIECE">PIECE</option>
         <option value="ML">ML</option>
+        <option value="KG">KG</option>
+        <option value="BOX">BOX</option>
+        <option value="CARTON">CARTON</option>
+        <option value="BORI">BORI</option>
+        <option value="BAG">BAG</option>
+        <option value="PRICE">PRICE</option>
       </select>
       <input type="number" id="mFact" value="1000" step="0.01" placeholder="Factor" style="width:75px;" />
       <input type="number" id="mExp" value="0" step="0.01" placeholder="Expenses" style="width:80px;" />
@@ -529,7 +580,7 @@
 
   <script>
     const LOCK_PIN = '7890';
-    const K_ITEMS = 'qsm_items_13', K_INVS = 'qsm_invs_13', K_PURS = 'qsm_purs_13', K_SLOTS = 'qsm_slots_13', K_PARTIES = 'qsm_parties_13', K_KTXNS = 'qsm_ktxns_13', K_EXPS = 'qsm_exps_13';
+    const K_ITEMS = 'qsm_items_14', K_INVS = 'qsm_invs_14', K_PURS = 'qsm_purs_14', K_SLOTS = 'qsm_slots_14', K_PARTIES = 'qsm_parties_14', K_KTXNS = 'qsm_ktxns_14', K_EXPS = 'qsm_exps_14';
 
     const defaultItems = [
       { barcode: '614514060209', name: 'SECRET BODY SPRAY 200 ML', company: 'RASASI', group: 'NONE', category: 'BODY SPRAY', exp: 0, pur: 590.00, avg: 590.00, trade: 700.00, sell: 780.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
@@ -617,7 +668,9 @@
       if (id === 'salePage') { document.getElementById('tSale').classList.add('active'); loadSlot(); }
       if (id === 'purPage') { document.getElementById('tPur').classList.add('active'); initPurPage(); }
       if (id === 'khataPage') { document.getElementById('tKhata').classList.add('active'); drawKhata(); }
+      if (id === 'ledgerPage') { document.getElementById('tLedger').classList.add('active'); drawLedger(); }
       if (id === 'profitPage') { document.getElementById('tProfit').classList.add('active'); drawProfit(); }
+      if (id === 'incomeExpPage') { document.getElementById('tIncomeExp').classList.add('active'); drawIncomeExp(); }
       if (id === 'setPage') { document.getElementById('tSet').classList.add('active'); drawMaster(); }
     }
 
@@ -888,8 +941,13 @@
         const discTh = document.getElementById('saleDiscTh');
         if (discTh) {
           const dr = discTh.getBoundingClientRect();
-          const targetW = Math.max(520, Math.round(dr.right - 8));
-          popup.style.width = targetW + 'px';
+          popup.style.width = Math.max(520, Math.round(dr.right - 8)) + 'px';
+        }
+      } else if (mode === 'pur') {
+        const purPriceTh = document.getElementById('purPriceTh');
+        if (purPriceTh) {
+          const pr = purPriceTh.getBoundingClientRect();
+          popup.style.width = Math.max(560, Math.round(pr.right - 8)) + 'px';
         }
       }
     }
@@ -992,6 +1050,7 @@
       document.getElementById(bodyId).innerHTML = list.map((i, idx) => {
         const stkNum = Number(i.stk || 0);
         const activeCls = idx === draftSearch[mode].activeIdx ? 'active-row' : (stkNum > 0 ? 'stk-green' : 'stk-white');
+        const stockCell = mode === 'pur' ? `<td class="r"><strong>${stkNum}</strong></td>` : '';
         return `
           <tr class="${activeCls}" onmousedown="event.preventDefault(); ${clickFn}('${escJs(i.barcode)}')">
             <td><strong>${i.barcode}</strong></td>
@@ -1002,6 +1061,7 @@
             <td class="r">${Number(i.pur || 0).toFixed(2)}</td>
             <td class="r">${Number(i.trade || 0).toFixed(2)}</td>
             <td class="r"><strong>${Number(i.sell || 0).toFixed(2)}</strong></td>
+            ${stockCell}
           </tr>
         `;
       }).join('');
@@ -1439,6 +1499,46 @@
       drawKhata();
     }
 
+    function drawLedger() {
+      const type = document.getElementById('ldgType').value;
+      const q = (document.getElementById('ldgSearch').value || '').trim().toLowerCase();
+      const rows = [];
+
+      parties.filter(p => p.type === type && Number(p.openBal || 0) !== 0 && (!q || p.name.toLowerCase().includes(q))).forEach(p => {
+        rows.push({ date: '-', type, name: p.name, ref: 'Opening Balance', debit: Number(p.openBal || 0), credit: 0 });
+      });
+
+      if (type === 'Customer') {
+        invs.filter(iv => !q || iv.cust.toLowerCase().includes(q)).forEach(iv => {
+          rows.push({ date: iv.date, type: 'Customer', name: iv.cust, ref: `Sale Inv #${iv.invNo}`, debit: Number(iv.grand || 0), credit: Number(iv.paid || 0) });
+        });
+      } else {
+        purs.filter(pr => !q || pr.supp.toLowerCase().includes(q)).forEach(pr => {
+          rows.push({ date: pr.date, type: 'Supplier', name: pr.supp, ref: `Pur Inv #${pr.purNo}`, debit: Number(pr.grand || 0), credit: Number(pr.paid || 0) });
+        });
+      }
+
+      kTxns.filter(t => t.type === type && (!q || t.name.toLowerCase().includes(q))).forEach(t => {
+        rows.push({ date: t.date, type: t.type, name: t.name, ref: t.action, debit: 0, credit: Number(t.amt || 0) });
+      });
+
+      let runBal = 0;
+      document.getElementById('ldgBody').innerHTML = rows.length ? rows.map(r => {
+        runBal += (r.debit - r.credit);
+        return `
+          <tr>
+            <td>${r.date}</td>
+            <td>${r.type}</td>
+            <td><strong>${r.name}</strong></td>
+            <td>${r.ref}</td>
+            <td class="r">${r.debit.toFixed(2)}</td>
+            <td class="r" style="color:#15803d;">${r.credit.toFixed(2)}</td>
+            <td class="r" style="font-weight:bold;color:${runBal > 0 ? '#c81e1e' : '#111'};">${runBal.toFixed(2)}</td>
+          </tr>
+        `;
+      }).join('') : '<tr><td colspan="7" style="text-align:center;">Koi ledger entry nahi</td></tr>';
+    }
+
     function addExpense() {
       const date = document.getElementById('expDate').value || new Date().toISOString().slice(0,10);
       const title = document.getElementById('expTitle').value.trim();
@@ -1448,54 +1548,64 @@
       document.getElementById('expTitle').value = '';
       document.getElementById('expAmt').value = '';
       saveAll();
-      drawProfit();
+      drawIncomeExp();
     }
 
     function delExpense(id) {
       if (!verifyPin()) return;
       exps = exps.filter(e => e.id !== id);
       saveAll();
-      drawProfit();
+      drawIncomeExp();
     }
 
     function drawProfit() {
       const nowIso = new Date().toISOString().slice(0,10);
-      if (!document.getElementById('expDate').value) document.getElementById('expDate').value = nowIso;
       if (!document.getElementById('pMonth').value) document.getElementById('pMonth').value = nowIso.slice(0,7);
 
       const mSel = document.getElementById('pMonth').value;
       document.getElementById('mProfLabel').innerText = mSel || 'All';
 
       const grossProf = invs.reduce((a, b) => a + Number(b.profit || 0), 0);
-      const expSum = exps.reduce((a, b) => a + Number(b.amt || 0), 0);
-      const netInc = grossProf - expSum;
-
+      const totalSale = invs.reduce((a, b) => a + Number(b.grand || 0), 0);
       const monthProf = invs
         .filter(iv => !mSel || String(iv.date || '').startsWith(mSel))
         .reduce((a, b) => a + Number(b.profit || 0), 0);
 
       document.getElementById('stMonthProf').innerText = monthProf.toFixed(2);
       document.getElementById('stGrossProf').innerText = grossProf.toFixed(2);
-      document.getElementById('stExp').innerText = expSum.toFixed(2);
-      const netEl = document.getElementById('stNetInc');
-      netEl.innerText = netInc.toFixed(2);
-      netEl.style.color = netInc >= 0 ? '#15803d' : '#c81e1e';
+      document.getElementById('stTotalSale').innerText = totalSale.toFixed(2);
 
-      document.getElementById('pBody').innerHTML = invs.map(iv => `
+      document.getElementById('pBody').innerHTML = invs.length ? invs.map(iv => `
         <tr>
           <td>${iv.invNo}</td><td>${iv.date}</td><td>${iv.cust}</td>
           <td class="r">${Number(iv.grand).toFixed(2)}</td>
-          <td class="r" style="color:#15803d;">${Number(iv.profit).toFixed(2)}</td>
+          <td class="r">${Number(iv.cost || 0).toFixed(2)}</td>
+          <td class="r" style="color:#15803d;font-weight:bold;">${Number(iv.profit).toFixed(2)}</td>
         </tr>
-      `).join('');
+      `).join('') : '<tr><td colspan="6" style="text-align:center;">Koi sale profit record nahi</td></tr>';
+    }
 
-      document.getElementById('expBody').innerHTML = exps.map(e => `
+    function drawIncomeExp() {
+      const nowIso = new Date().toISOString().slice(0,10);
+      if (!document.getElementById('expDate').value) document.getElementById('expDate').value = nowIso;
+
+      const grossProf = invs.reduce((a, b) => a + Number(b.profit || 0), 0);
+      const expSum = exps.reduce((a, b) => a + Number(b.amt || 0), 0);
+      const netInc = grossProf - expSum;
+
+      document.getElementById('ieGrossProf').innerText = grossProf.toFixed(2);
+      document.getElementById('ieTotalExp').innerText = expSum.toFixed(2);
+      const netEl = document.getElementById('ieNetInc');
+      netEl.innerText = netInc.toFixed(2);
+      netEl.style.color = netInc >= 0 ? '#15803d' : '#c81e1e';
+
+      document.getElementById('expBody').innerHTML = exps.length ? exps.map(e => `
         <tr>
           <td>${e.date}</td><td>${e.title}</td>
           <td class="r" style="color:#b91c1c;">${Number(e.amt).toFixed(2)}</td>
           <td><button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delExpense(${e.id})">X</button></td>
         </tr>
-      `).join('');
+      `).join('') : '<tr><td colspan="4" style="text-align:center;">Koi expense record nahi</td></tr>';
     }
 
     function setRatio() {
