@@ -23,6 +23,7 @@
     .row-f label { width: 72px; text-align: right; font-weight: bold; flex-shrink: 0; font-size: 13px; }
     .row-f input, .row-f select { flex: 1; height: 26px; padding: 2px 6px; border: 1px solid #8e96a2; background: #fff; font-size: 13px; min-width: 0; }
     .mini-btn { height: 26px; padding: 0 9px; background: #16324f; color: #fff; border: none; cursor: pointer; font-weight: bold; border-radius: 2px; flex-shrink: 0; font-size: 12px; }
+    .mini-btn:focus { outline: 2px solid #f59e0b; box-shadow: 0 0 0 2px #1d4ed8; }
     .plus-btn { height: 26px; width: 28px; background: #15803d; color: #fff; border: 1px solid #14532d; cursor: pointer; font-weight: bold; border-radius: 2px; flex-shrink: 0; font-size: 14px; }
 
     .cust-bal-strip { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px solid #cbd5e1; padding: 3px 7px; font-size: 12px; border-radius: 2px; }
@@ -578,7 +579,7 @@
 
   <script>
     const LOCK_PIN = '7890';
-    const K_ITEMS = 'qsm_items_18', K_INVS = 'qsm_invs_18', K_PURS = 'qsm_purs_18', K_SLOTS = 'qsm_slots_18', K_PARTIES = 'qsm_parties_18', K_KTXNS = 'qsm_ktxns_18', K_EXPS = 'qsm_exps_18';
+    const K_ITEMS = 'qsm_items_19', K_INVS = 'qsm_invs_19', K_PURS = 'qsm_purs_19', K_SLOTS = 'qsm_slots_19', K_PARTIES = 'qsm_parties_19', K_KTXNS = 'qsm_ktxns_19', K_EXPS = 'qsm_exps_19';
 
     const defaultItems = [
       { barcode: '614514060209', name: 'SECRET BODY SPRAY 200 ML', company: 'RASASI', group: 'NONE', category: 'BODY SPRAY', exp: 0, pur: 590.00, avg: 590.00, sell: 780.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
@@ -1018,19 +1019,74 @@
       }
     }
 
-    function focusNextInRow(mode, rowIdx, currentField) {
+    function getRowFields(mode, rowIdx, totalSavedLines) {
       const prefix = mode === 'sale' ? 'sale' : 'pur';
-      const order = mode === 'sale'
-        ? ['bar', 'name', 'q1', 'q2', 'sell', 'disc', 'tot']
-        : ['bar', 'name', 'q1', 'q2', 'purRate', 'tot'];
-      const pos = order.indexOf(currentField);
-      if (pos >= 0 && pos < order.length - 1) {
-        const nextField = order[pos + 1];
-        const nextEl = document.getElementById(`${prefix}_${nextField}_${rowIdx}`);
-        if (nextEl) { nextEl.focus(); if (nextEl.select) nextEl.select(); return; }
+      const baseFields = mode === 'sale'
+        ? ['bar', 'name', 'q1', 'q2', 'sell', 'disc', 'tot', 'del']
+        : ['bar', 'name', 'q1', 'q2', 'purRate', 'tot', 'del'];
+
+      if (rowIdx === totalSavedLines) {
+        return ['bar', 'name'];
       }
-      const nextRowName = document.getElementById(`${prefix}_name_${rowIdx + 1}`);
-      if (nextRowName) { nextRowName.focus(); if (nextRowName.select) nextRowName.select(); }
+      return baseFields;
+    }
+
+    function focusGridTarget(mode, rowIdx, field) {
+      const prefix = mode === 'sale' ? 'sale' : 'pur';
+      const el = document.getElementById(`${prefix}_${field}_${rowIdx}`);
+      if (el) {
+        el.focus();
+        if (el.select && el.tagName === 'INPUT') el.select();
+        if (el.scrollIntoView) el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        return true;
+      }
+      return false;
+    }
+
+    function focusNextInRow(mode, rowIdx, currentField) {
+      const totalSaved = mode === 'sale' ? getActiveSaleLines(slots[curSlot]).length : purLines.length;
+      const fields = getRowFields(mode, rowIdx, totalSaved);
+      const pos = fields.indexOf(currentField);
+      if (pos >= 0 && pos < fields.length - 1) {
+        if (focusGridTarget(mode, rowIdx, fields[pos + 1])) return;
+      }
+      if (rowIdx < totalSaved) {
+        const nextRowFields = getRowFields(mode, rowIdx + 1, totalSaved);
+        const preferred = nextRowFields.includes(currentField) ? currentField : 'name';
+        focusGridTarget(mode, rowIdx + 1, preferred);
+      }
+    }
+
+    function moveGridFocus(mode, rowIdx, currentField, dir) {
+      const totalSaved = mode === 'sale' ? getActiveSaleLines(slots[curSlot]).length : purLines.length;
+      const maxRow = totalSaved; // includes entry row at index = totalSaved
+
+      if (dir === 'left' || dir === 'right') {
+        const fields = getRowFields(mode, rowIdx, totalSaved);
+        const pos = fields.indexOf(currentField);
+        if (pos === -1) return;
+        const nextPos = dir === 'left' ? pos - 1 : pos + 1;
+        if (nextPos >= 0 && nextPos < fields.length) {
+          focusGridTarget(mode, rowIdx, fields[nextPos]);
+        } else if (dir === 'right' && rowIdx < maxRow) {
+          focusGridTarget(mode, rowIdx + 1, 'bar');
+        } else if (dir === 'left' && rowIdx > 0) {
+          const prevFields = getRowFields(mode, rowIdx - 1, totalSaved);
+          focusGridTarget(mode, rowIdx - 1, prevFields[prevFields.length - 1]);
+        }
+        return;
+      }
+
+      if (dir === 'up' || dir === 'down') {
+        const targetRow = dir === 'up' ? rowIdx - 1 : rowIdx + 1;
+        if (targetRow < 0 || targetRow > maxRow) return;
+        const targetFields = getRowFields(mode, targetRow, totalSaved);
+        let targetField = currentField;
+        if (!targetFields.includes(targetField)) {
+          targetField = targetFields.includes('name') ? 'name' : targetFields[targetFields.length - 1];
+        }
+        focusGridTarget(mode, targetRow, targetField);
+      }
     }
 
     function getFilteredItems(mode) {
@@ -1066,7 +1122,21 @@
       const st = draftSearch[mode];
       const list = getFilteredItems(mode);
 
-      if (st.open && list.length) {
+      if (field === 'del') {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (mode === 'sale') delLine(rowIdx);
+          else delPurLine(rowIdx);
+          return;
+        }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); moveGridFocus(mode, rowIdx, field, 'left'); return; }
+        if (e.key === 'ArrowRight') { e.preventDefault(); moveGridFocus(mode, rowIdx, field, 'right'); return; }
+        if (e.key === 'ArrowUp') { e.preventDefault(); moveGridFocus(mode, rowIdx, field, 'up'); return; }
+        if (e.key === 'ArrowDown') { e.preventDefault(); moveGridFocus(mode, rowIdx, field, 'down'); return; }
+        return;
+      }
+
+      if (st.open && list.length && (field === 'bar' || field === 'name')) {
         if (e.key === 'ArrowDown') {
           e.preventDefault();
           st.activeIdx = (st.activeIdx + 1) % list.length;
@@ -1087,6 +1157,40 @@
           return;
         } else if (e.key === 'Escape') {
           closeSearch(mode);
+          return;
+        }
+      }
+
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        closeSearch(mode);
+        moveGridFocus(mode, rowIdx, field, 'up');
+        return;
+      }
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        closeSearch(mode);
+        moveGridFocus(mode, rowIdx, field, 'down');
+        return;
+      }
+      if (e.key === 'ArrowLeft') {
+        const inputEl = e.currentTarget;
+        const atStart = inputEl.tagName !== 'INPUT' || inputEl.type === 'number' || (inputEl.selectionStart === 0 && inputEl.selectionEnd === 0);
+        if (atStart) {
+          e.preventDefault();
+          closeSearch(mode);
+          moveGridFocus(mode, rowIdx, field, 'left');
+          return;
+        }
+      }
+      if (e.key === 'ArrowRight') {
+        const inputEl = e.currentTarget;
+        const valLen = String(inputEl.value || '').length;
+        const atEnd = inputEl.tagName !== 'INPUT' || inputEl.type === 'number' || (inputEl.selectionStart === valLen && inputEl.selectionEnd === valLen);
+        if (atEnd) {
+          e.preventDefault();
+          closeSearch(mode);
+          moveGridFocus(mode, rowIdx, field, 'right');
           return;
         }
       }
@@ -1214,6 +1318,23 @@
       targetLines.splice(idx, 1);
       saveAll();
       drawGrid();
+      const nextDel = document.getElementById('sale_del_' + idx) || document.getElementById('sale_del_' + (idx - 1));
+      if (nextDel) nextDel.focus();
+      else {
+        const entryName = document.getElementById('sale_name_' + targetLines.length);
+        if (entryName) entryName.focus();
+      }
+    }
+
+    function delPurLine(idx) {
+      purLines.splice(idx, 1);
+      drawPurGrid();
+      const nextDel = document.getElementById('pur_del_' + idx) || document.getElementById('pur_del_' + (idx - 1));
+      if (nextDel) nextDel.focus();
+      else {
+        const entryName = document.getElementById('pur_name_' + purLines.length);
+        if (entryName) entryName.focus();
+      }
     }
 
     function clearLines() {
@@ -1257,7 +1378,7 @@
             <td class="r"><input id="sale_sell_${i}" class="g-in" type="number" step="0.01" value="${l.sell}" onchange="editLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'sale','sell',${i})" /></td>
             <td class="r"><input id="sale_disc_${i}" class="g-in" type="number" step="0.01" value="${l.disc}" onchange="editLine(${i},'disc',this.value)" onkeydown="handleCellKey(event,'sale','disc',${i})" /></td>
             <td class="r"><input id="sale_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'sale','tot',${i})" /></td>
-            <td class="col-del"><button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delLine(${i})">X</button></td>
+            <td class="col-del"><button id="sale_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onclick="delLine(${i})" onkeydown="handleCellKey(event,'sale','del',${i})">X</button></td>
           </tr>
         `;
       }).join('');
@@ -1278,7 +1399,7 @@
               oninput="openAndFilter('sale','name',this.value, this)"
               onkeydown="handleCellKey(event,'sale','name',${entryIdx})" />
           </td>
-          <td colspan="7" style="font-size:13px;color:#334155;">${isViewing ? 'Purani invoice mein naya item add karein aur Update Bill [F1] dabayein' : 'Item Name mein likhein - Enter se yahin save'}</td>
+          <td colspan="7" style="font-size:13px;color:#334155;">${isViewing ? 'Purani invoice mein naya item add karein aur Update Bill [F1] dabayein' : 'Arrow keys se kisi bhi خانے/Del par jayein • Enter se save'}</td>
         </tr>
       `;
 
@@ -1491,7 +1612,7 @@
             <td class="r"><input id="pur_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onchange="editPurLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'pur','q2',${i})" /> ${l.u2}</td>
             <td class="r"><input id="pur_purRate_${i}" class="g-in" type="number" step="0.01" value="${l.purRate}" onchange="editPurLine(${i},'purRate',this.value)" onkeydown="handleCellKey(event,'pur','purRate',${i})" /></td>
             <td class="r"><input id="pur_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editPurLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'pur','tot',${i})" /></td>
-            <td class="col-del"><button type="button" class="mini-btn" style="background:#b91c1c;" onclick="purLines.splice(${i},1);drawPurGrid();">X</button></td>
+            <td class="col-del"><button id="pur_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onclick="delPurLine(${i})" onkeydown="handleCellKey(event,'pur','del',${i})">X</button></td>
           </tr>
         `;
       }).join('');
@@ -1512,7 +1633,7 @@
               oninput="openAndFilter('pur','name',this.value, this)"
               onkeydown="handleCellKey(event,'pur','name',${entryIdx})" />
           </td>
-          <td colspan="6" style="font-size:13px;color:#334155;">Item Name mein likhein - Enter se yahin save</td>
+          <td colspan="6" style="font-size:13px;color:#334155;">Arrow keys se kisi bhi خانے/Del par jayein • Enter se save</td>
         </tr>
       `;
 
