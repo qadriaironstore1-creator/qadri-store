@@ -14,7 +14,7 @@
     .tab-btn { padding: 5px 10px; border: 1px solid #8e96a2; border-bottom: none; background: #e2e6ec; font-weight: bold; cursor: pointer; border-radius: 3px 3px 0 0; }
     .tab-btn.active { background: #f4f6f9; }
 
-    .page { display: none; padding: 6px; flex: 1; flex-direction: column; }
+    .page { display: none; padding: 6px; flex: 1; flex-direction: column; position: relative; }
     .page.active { display: flex; }
 
     .top-hdr { display: grid; grid-template-columns: 1fr 1fr 1fr 145px; gap: 6px; background: #e7ebf0; border: 1px solid #b0b7c2; padding: 6px; margin-bottom: 6px; }
@@ -32,23 +32,33 @@
     .num-btn { padding: 3px 9px; border: 1px solid #16324f; background: #fff; color: #16324f; font-weight: bold; cursor: pointer; border-radius: 2px; }
     .num-btn.active { background: #16324f; color: #fff; }
 
-    .grid-wrap { background: #fff; border: 1px solid #8e96a2; flex: 1; min-height: 150px; max-height: 270px; overflow: auto; }
+    .grid-wrap { background: #fff; border: 1px solid #8e96a2; flex: 1; min-height: 170px; max-height: 330px; overflow: auto; position: relative; }
     table { width: 100%; border-collapse: collapse; }
     th { background: #d5dbe3; border: 1px solid #a8b0bc; padding: 4px 6px; text-align: left; position: sticky; top: 0; z-index: 2; white-space: nowrap; }
     td { border: 1px solid #dce1e7; padding: 3px 6px; white-space: nowrap; }
     .r { text-align: right; font-family: monospace; }
     .g-in { width: 72px; text-align: right; padding: 2px 4px; border: 1px solid #8e96a2; font-family: monospace; background: #fff; }
+    .g-in:focus, .cell-in:focus { outline: 2px solid #1d4ed8; background: #eff6ff; }
     .cell-in { width: 100%; height: 22px; padding: 1px 5px; border: 1px solid #2563eb; background: #fff; font-size: 12px; font-weight: bold; }
 
     /* Stock color coding */
     .stk-green { background: #dcfce7; color: #14532d; font-weight: bold; }
     .stk-white { background: #ffffff; color: #111111; }
 
-    /* Attached Item Search Popup */
-    .search-popup { display: none; background: #cfd6e0; border: 1px solid #7d8794; border-top: none; margin-bottom: 6px; }
+    /* Floating popup anchored directly beneath the Item Name box */
+    .search-popup {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      background: #cfd6e0;
+      border: 1px solid #16324f;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+      min-width: 560px;
+      max-width: 820px;
+    }
     .search-popup.open { display: block; }
-    .search-bar-info { display: flex; justify-content: space-between; align-items: center; padding: 3px 6px; background: #bac3d0; border-bottom: 1px solid #8e96a2; font-size: 11px; font-weight: bold; color: #1b263b; }
-    .s-list { max-height: 165px; overflow: auto; background: #fff; }
+    .search-bar-info { display: flex; justify-content: space-between; align-items: center; padding: 3px 6px; background: #16324f; color: #fff; font-size: 11px; font-weight: bold; }
+    .s-list { max-height: 175px; overflow: auto; background: #fff; }
     .s-list th { background: #c7d0dc; color: #111; font-size: 11px; padding: 3px 5px; }
     .s-list td { font-size: 11px; padding: 3px 5px; }
     .s-list tr { cursor: pointer; }
@@ -138,13 +148,13 @@
     </div>
 
     <!-- Sale Grid -->
-    <div class="grid-wrap" id="saleGridWrap">
+    <div class="grid-wrap" id="saleGridWrap" onscroll="positionSearchPopup('sale')">
       <table>
         <thead>
           <tr>
             <th>Serial #</th>
-            <th style="width:140px;">Barcode</th>
-            <th style="width:240px;">Item Name</th>
+            <th style="width:135px;">Barcode</th>
+            <th style="width:250px;">Item Name</th>
             <th class="r">Stock</th>
             <th class="r">Main Qty</th>
             <th class="r">2nd Qty</th>
@@ -158,10 +168,10 @@
       </table>
     </div>
 
-    <!-- Attached Item Search Popup (shown right under grid when typing Barcode or Item Name) -->
+    <!-- Search Popup anchored right below the Item Name box -->
     <div class="search-popup" id="saleSearchPopup">
       <div class="search-bar-info">
-        <span>ITEM SEARCH LIST (Click or Enter to Select)</span>
+        <span>ITEM SEARCH LIST (Click or Enter to Save in Box)</span>
         <span id="saleSearchCount">0 items</span>
       </div>
       <div class="s-list">
@@ -232,13 +242,13 @@
       </div>
     </div>
 
-    <div class="grid-wrap" id="purGridWrap">
+    <div class="grid-wrap" id="purGridWrap" onscroll="positionSearchPopup('pur')">
       <table>
         <thead>
           <tr>
             <th>Serial #</th>
-            <th style="width:140px;">Barcode</th>
-            <th style="width:240px;">Item Name</th>
+            <th style="width:135px;">Barcode</th>
+            <th style="width:250px;">Item Name</th>
             <th class="r">Stock</th>
             <th class="r">Main Qty</th>
             <th class="r">2nd Qty</th>
@@ -253,7 +263,7 @@
 
     <div class="search-popup" id="purSearchPopup">
       <div class="search-bar-info">
-        <span>PURCHASE ITEM SEARCH LIST (Click or Enter to Select)</span>
+        <span>PURCHASE ITEM SEARCH LIST (Click or Enter to Save in Box)</span>
         <span id="purSearchCount">0 items</span>
       </div>
       <div class="s-list">
@@ -450,7 +460,7 @@
 
   <script>
     const LOCK_PIN = '7890';
-    const K_ITEMS = 'qsm_items_3', K_INVS = 'qsm_invs_3', K_PURS = 'qsm_purs_3', K_SLOTS = 'qsm_slots_3', K_PARTIES = 'qsm_parties_3', K_KTXNS = 'qsm_ktxns_3', K_EXPS = 'qsm_exps_3';
+    const K_ITEMS = 'qsm_items_4', K_INVS = 'qsm_invs_4', K_PURS = 'qsm_purs_4', K_SLOTS = 'qsm_slots_4', K_PARTIES = 'qsm_parties_4', K_KTXNS = 'qsm_ktxns_4', K_EXPS = 'qsm_exps_4';
 
     const defaultItems = [
       { barcode: '614514060209', name: 'SECRET BODY SPRAY 200 ML', company: 'RASASI', group: 'NONE', category: 'BODY SPRAY', exp: 0, pur: 590.00, avg: 590.00, trade: 700.00, sell: 780.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
@@ -478,10 +488,9 @@
     let curSlot = 0;
     let purLines = [];
 
-    // Draft search values inside the active row's Barcode / Item Name cells
     let draftSearch = {
-      sale: { bar: '', name: '', activeIdx: 0, open: false },
-      pur: { bar: '', name: '', activeIdx: 0, open: false }
+      sale: { bar: '', name: '', activeIdx: 0, open: false, anchorEl: null },
+      pur: { bar: '', name: '', activeIdx: 0, open: false, anchorEl: null }
     };
 
     function verifyPin() {
@@ -575,7 +584,35 @@
       loadSlot();
     }
 
-    // Inline cell search logic
+    // Position popup directly beneath the active Item Name box
+    function positionSearchPopup(mode) {
+      const st = draftSearch[mode];
+      const popup = document.getElementById(mode === 'sale' ? 'saleSearchPopup' : 'purSearchPopup');
+      if (!st.open || !popup) return;
+      const anchor = st.anchorEl || document.getElementById(mode === 'sale' ? 'saleNameBox' : 'purNameBox');
+      if (!anchor) return;
+      const rect = anchor.getBoundingClientRect();
+      popup.style.top = (rect.bottom + 1) + 'px';
+      popup.style.left = rect.left + 'px';
+    }
+
+    // Enter-to-next-box navigation across row fields
+    function focusNextInRow(mode, rowIdx, currentField) {
+      const prefix = mode === 'sale' ? 'sale' : 'pur';
+      const order = mode === 'sale'
+        ? ['bar', 'name', 'q1', 'q2', 'sell', 'disc', 'tot']
+        : ['bar', 'name', 'q1', 'q2', 'purRate', 'tot'];
+      const pos = order.indexOf(currentField);
+      if (pos >= 0 && pos < order.length - 1) {
+        const nextField = order[pos + 1];
+        const nextEl = document.getElementById(`${prefix}_${nextField}_${rowIdx}`);
+        if (nextEl) { nextEl.focus(); if (nextEl.select) nextEl.select(); return; }
+      }
+      // Move to next row's Item Name box
+      const nextRowName = document.getElementById(`${prefix}_name_${rowIdx + 1}`);
+      if (nextRowName) { nextRowName.focus(); if (nextRowName.select) nextRowName.select(); }
+    }
+
     function getFilteredItems(mode) {
       const st = draftSearch[mode];
       const bq = (st.bar || '').trim().toLowerCase();
@@ -590,11 +627,16 @@
       );
     }
 
-    function openAndFilter(mode, field, val) {
+    function openAndFilter(mode, field, val, el) {
       draftSearch[mode][field] = val;
+      if (field === 'name' && el) draftSearch[mode].anchorEl = el;
+      else if (!draftSearch[mode].anchorEl) {
+        draftSearch[mode].anchorEl = document.getElementById(mode === 'sale' ? 'saleNameBox' : 'purNameBox');
+      }
       draftSearch[mode].activeIdx = 0;
       draftSearch[mode].open = true;
       drawSearchList(mode);
+      positionSearchPopup(mode);
     }
 
     function closeSearch(mode) {
@@ -603,31 +645,38 @@
       if (popup) popup.classList.remove('open');
     }
 
-    function handleCellKey(e, mode) {
+    function handleCellKey(e, mode, field, rowIdx) {
+      const st = draftSearch[mode];
       const list = getFilteredItems(mode);
-      if (!draftSearch[mode].open && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
-        draftSearch[mode].open = true;
-        drawSearchList(mode);
-      }
-      if (!list.length) return;
 
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        draftSearch[mode].activeIdx = (draftSearch[mode].activeIdx + 1) % list.length;
-        drawSearchList(mode);
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        draftSearch[mode].activeIdx = (draftSearch[mode].activeIdx - 1 + list.length) % list.length;
-        drawSearchList(mode);
-      } else if (e.key === 'Enter') {
-        e.preventDefault();
-        const chosen = list[draftSearch[mode].activeIdx] || list[0];
-        if (chosen) {
-          if (mode === 'sale') selectSaleItem(chosen.barcode);
-          else selectPurItem(chosen.barcode);
+      if (st.open && list.length) {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          st.activeIdx = (st.activeIdx + 1) % list.length;
+          drawSearchList(mode);
+          return;
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          st.activeIdx = (st.activeIdx - 1 + list.length) % list.length;
+          drawSearchList(mode);
+          return;
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const chosen = list[st.activeIdx] || list[0];
+          if (chosen) {
+            if (mode === 'sale') selectSaleItem(chosen.barcode);
+            else selectPurItem(chosen.barcode);
+          }
+          return;
+        } else if (e.key === 'Escape') {
+          closeSearch(mode);
+          return;
         }
-      } else if (e.key === 'Escape') {
-        closeSearch(mode);
+      }
+
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        focusNextInRow(mode, rowIdx, field);
       }
     }
 
@@ -667,14 +716,14 @@
       }).join('');
     }
 
-    // Sale Invoice Select (Increment Qty if already in bill, otherwise fill row)
+    // Save selected item inside the Item Name / Barcode boxes; increment Qty if already present
     function selectSaleItem(bar) {
       const s = slots[curSlot];
       if (s.viewIdx >= 0) { s.viewIdx = -1; loadSlot(); }
       const p = items.find(x => x.barcode === bar);
       if (!p) return;
 
-      draftSearch.sale = { bar: '', name: '', activeIdx: 0, open: false };
+      draftSearch.sale = { bar: '', name: '', activeIdx: 0, open: false, anchorEl: null };
       closeSearch('sale');
 
       const existingIdx = s.lines.findIndex(x => x.bar === p.barcode);
@@ -685,8 +734,8 @@
         l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - Number(l.disc || 0)).toFixed(2));
         saveAll();
         drawGrid();
-        const qIn = document.getElementById('sale_q1_' + existingIdx);
-        if (qIn) { qIn.focus(); qIn.select(); }
+        const nameBox = document.getElementById('sale_name_' + existingIdx);
+        if (nameBox) { nameBox.focus(); }
         return;
       }
 
@@ -697,8 +746,8 @@
       });
       saveAll();
       drawGrid();
-      const qIn = document.getElementById('sale_q1_' + newIdx);
-      if (qIn) { qIn.focus(); qIn.select(); }
+      const nameBox = document.getElementById('sale_name_' + newIdx);
+      if (nameBox) { nameBox.focus(); }
     }
 
     function editLine(idx, f, val) {
@@ -754,7 +803,7 @@
       if (s.viewIdx >= 0 && !verifyPin()) return;
       s.lines = [];
       s.viewIdx = -1;
-      draftSearch.sale = { bar: '', name: '', activeIdx: 0, open: false };
+      draftSearch.sale = { bar: '', name: '', activeIdx: 0, open: false, anchorEl: null };
       saveAll();
       loadSlot();
       closeSearch('sale');
@@ -762,7 +811,7 @@
 
     function newBill() {
       slots[curSlot] = blankSlot();
-      draftSearch.sale = { bar: '', name: '', activeIdx: 0, open: false };
+      draftSearch.sale = { bar: '', name: '', activeIdx: 0, open: false, anchorEl: null };
       saveAll();
       loadSlot();
       closeSearch('sale');
@@ -779,43 +828,44 @@
         return `
           <tr>
             <td>${i + 1}</td>
-            <td><strong>${l.bar}</strong></td>
-            <td><strong>${l.name}</strong></td>
+            <td><input id="sale_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${l.bar}" ${ro} onkeydown="handleCellKey(event,'sale','bar',${i})" /></td>
+            <td><input id="sale_name_${i}" class="cell-in" style="border-color:#94a3b8;" type="text" value="${l.name}" ${ro} onkeydown="handleCellKey(event,'sale','name',${i})" /></td>
             <td class="r ${cls}">${l.stk} ${l.u1}</td>
-            <td class="r"><input id="sale_q1_${i}" class="g-in" type="number" step="0.001" value="${l.q1}" ${ro} onchange="editLine(${i},'q1',this.value)" /> ${l.u1}</td>
-            <td class="r"><input class="g-in" type="number" step="1" value="${l.q2}" ${ro} onchange="editLine(${i},'q2',this.value)" /> ${l.u2}</td>
-            <td class="r"><input class="g-in" type="number" step="0.01" value="${l.sell}" ${ro} onchange="editLine(${i},'sell',this.value)" /></td>
-            <td class="r"><input class="g-in" type="number" step="0.01" value="${l.disc}" ${ro} onchange="editLine(${i},'disc',this.value)" /></td>
-            <td class="r"><input class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" ${ro} onchange="editLine(${i},'tot',this.value)" /></td>
+            <td class="r"><input id="sale_q1_${i}" class="g-in" type="number" step="0.001" value="${l.q1}" ${ro} onchange="editLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'sale','q1',${i})" /> ${l.u1}</td>
+            <td class="r"><input id="sale_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" ${ro} onchange="editLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'sale','q2',${i})" /> ${l.u2}</td>
+            <td class="r"><input id="sale_sell_${i}" class="g-in" type="number" step="0.01" value="${l.sell}" ${ro} onchange="editLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'sale','sell',${i})" /></td>
+            <td class="r"><input id="sale_disc_${i}" class="g-in" type="number" step="0.01" value="${l.disc}" ${ro} onchange="editLine(${i},'disc',this.value)" onkeydown="handleCellKey(event,'sale','disc',${i})" /></td>
+            <td class="r"><input id="sale_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" ${ro} onchange="editLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'sale','tot',${i})" /></td>
             <td><button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delLine(${i})">X</button></td>
           </tr>
         `;
       }).join('');
 
-      // Active entry row at bottom of grid where Barcode & Item Name cells live directly
+      const entryIdx = lines.length;
       if (!isViewing) {
         html += `
           <tr style="background:#f8fbff;">
             <td>►</td>
             <td>
-              <input type="text" class="cell-in" placeholder="Barcode..." value="${draftSearch.sale.bar}"
-                onfocus="openAndFilter('sale','bar',this.value)"
-                oninput="openAndFilter('sale','bar',this.value)"
-                onkeydown="handleCellKey(event,'sale')" />
+              <input id="sale_bar_${entryIdx}" type="text" class="cell-in" placeholder="Barcode..." value="${draftSearch.sale.bar}"
+                onfocus="openAndFilter('sale','bar',this.value, document.getElementById('sale_name_${entryIdx}'))"
+                oninput="openAndFilter('sale','bar',this.value, document.getElementById('sale_name_${entryIdx}'))"
+                onkeydown="handleCellKey(event,'sale','bar',${entryIdx})" />
             </td>
             <td>
-              <input type="text" class="cell-in" placeholder="Item Name likhein..." value="${draftSearch.sale.name}"
-                onfocus="openAndFilter('sale','name',this.value)"
-                oninput="openAndFilter('sale','name',this.value)"
-                onkeydown="handleCellKey(event,'sale')" />
+              <input id="sale_name_${entryIdx}" type="text" class="cell-in" placeholder="Item Name likhein..." value="${draftSearch.sale.name}"
+                onfocus="openAndFilter('sale','name',this.value, this)"
+                oninput="openAndFilter('sale','name',this.value, this)"
+                onkeydown="handleCellKey(event,'sale','name',${entryIdx})" />
             </td>
-            <td colspan="7" style="font-size:11px;color:#475569;">Barcode ya Item Name likhte hi neeche search list khul jayegi</td>
+            <td colspan="7" style="font-size:11px;color:#475569;">Item Name mein likhein ➔ Enter se yahin save ➔ Enter se agle خانے</td>
           </tr>
         `;
       }
 
       document.getElementById('gridBody').innerHTML = html;
       calcFoot(null, lines);
+      if (draftSearch.sale.open) positionSearchPopup('sale');
     }
 
     function calcFoot(src, customLines) {
@@ -884,7 +934,7 @@
       });
 
       slots[curSlot] = blankSlot();
-      draftSearch.sale = { bar: '', name: '', activeIdx: 0, open: false };
+      draftSearch.sale = { bar: '', name: '', activeIdx: 0, open: false, anchorEl: null };
       saveAll();
       loadSlot();
       closeSearch('sale');
@@ -902,7 +952,7 @@
       const p = items.find(x => x.barcode === bar);
       if (!p) return;
 
-      draftSearch.pur = { bar: '', name: '', activeIdx: 0, open: false };
+      draftSearch.pur = { bar: '', name: '', activeIdx: 0, open: false, anchorEl: null };
       closeSearch('pur');
 
       const existingIdx = purLines.findIndex(x => x.bar === p.barcode);
@@ -912,16 +962,16 @@
         l.q2 = parseFloat((l.q1 * l.fact).toFixed(2));
         l.tot = parseFloat((l.q1 * l.purRate).toFixed(2));
         drawPurGrid();
-        const qIn = document.getElementById('pur_q1_' + existingIdx);
-        if (qIn) { qIn.focus(); qIn.select(); }
+        const nameBox = document.getElementById('pur_name_' + existingIdx);
+        if (nameBox) { nameBox.focus(); }
         return;
       }
 
       const newIdx = purLines.length;
       purLines.push({ bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, q1: 1, q2: p.fact, purRate: p.pur, tot: p.pur });
       drawPurGrid();
-      const qIn = document.getElementById('pur_q1_' + newIdx);
-      if (qIn) { qIn.focus(); qIn.select(); }
+      const nameBox = document.getElementById('pur_name_' + newIdx);
+      if (nameBox) { nameBox.focus(); }
     }
 
     function editPurLine(idx, f, val) {
@@ -941,39 +991,41 @@
         return `
           <tr>
             <td>${i + 1}</td>
-            <td><strong>${l.bar}</strong></td>
-            <td><strong>${l.name}</strong></td>
+            <td><input id="pur_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${l.bar}" onkeydown="handleCellKey(event,'pur','bar',${i})" /></td>
+            <td><input id="pur_name_${i}" class="cell-in" style="border-color:#94a3b8;" type="text" value="${l.name}" onkeydown="handleCellKey(event,'pur','name',${i})" /></td>
             <td class="r ${cls}">${l.stk} ${l.u1}</td>
-            <td class="r"><input id="pur_q1_${i}" class="g-in" type="number" step="0.001" value="${l.q1}" onchange="editPurLine(${i},'q1',this.value)" /> ${l.u1}</td>
-            <td class="r"><input class="g-in" type="number" step="1" value="${l.q2}" onchange="editPurLine(${i},'q2',this.value)" /> ${l.u2}</td>
-            <td class="r"><input class="g-in" type="number" step="0.01" value="${l.purRate}" onchange="editPurLine(${i},'purRate',this.value)" /></td>
-            <td class="r"><input class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editPurLine(${i},'tot',this.value)" /></td>
+            <td class="r"><input id="pur_q1_${i}" class="g-in" type="number" step="0.001" value="${l.q1}" onchange="editPurLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'pur','q1',${i})" /> ${l.u1}</td>
+            <td class="r"><input id="pur_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onchange="editPurLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'pur','q2',${i})" /> ${l.u2}</td>
+            <td class="r"><input id="pur_purRate_${i}" class="g-in" type="number" step="0.01" value="${l.purRate}" onchange="editPurLine(${i},'purRate',this.value)" onkeydown="handleCellKey(event,'pur','purRate',${i})" /></td>
+            <td class="r"><input id="pur_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editPurLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'pur','tot',${i})" /></td>
             <td><button type="button" class="mini-btn" style="background:#b91c1c;" onclick="purLines.splice(${i},1);drawPurGrid();">X</button></td>
           </tr>
         `;
       }).join('');
 
+      const entryIdx = purLines.length;
       html += `
         <tr style="background:#f8fbff;">
           <td>►</td>
           <td>
-            <input type="text" class="cell-in" placeholder="Barcode..." value="${draftSearch.pur.bar}"
-              onfocus="openAndFilter('pur','bar',this.value)"
-              oninput="openAndFilter('pur','bar',this.value)"
-              onkeydown="handleCellKey(event,'pur')" />
+            <input id="pur_bar_${entryIdx}" type="text" class="cell-in" placeholder="Barcode..." value="${draftSearch.pur.bar}"
+              onfocus="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'))"
+              oninput="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'))"
+              onkeydown="handleCellKey(event,'pur','bar',${entryIdx})" />
           </td>
           <td>
-            <input type="text" class="cell-in" placeholder="Item Name likhein..." value="${draftSearch.pur.name}"
-              onfocus="openAndFilter('pur','name',this.value)"
-              oninput="openAndFilter('pur','name',this.value)"
-              onkeydown="handleCellKey(event,'pur')" />
+            <input id="pur_name_${entryIdx}" type="text" class="cell-in" placeholder="Item Name likhein..." value="${draftSearch.pur.name}"
+              onfocus="openAndFilter('pur','name',this.value, this)"
+              oninput="openAndFilter('pur','name',this.value, this)"
+              onkeydown="handleCellKey(event,'pur','name',${entryIdx})" />
           </td>
-          <td colspan="6" style="font-size:11px;color:#475569;">Barcode ya Item Name likhte hi neeche search list khul jayegi</td>
+          <td colspan="6" style="font-size:11px;color:#475569;">Item Name mein likhein ➔ Enter se yahin save ➔ Enter se agle خانے</td>
         </tr>
       `;
 
       document.getElementById('purGridBody').innerHTML = html;
       calcPurFoot();
+      if (draftSearch.pur.open) positionSearchPopup('pur');
     }
 
     function calcPurFoot() {
@@ -1019,7 +1071,7 @@
       });
 
       purLines = [];
-      draftSearch.pur = { bar: '', name: '', activeIdx: 0, open: false };
+      draftSearch.pur = { bar: '', name: '', activeIdx: 0, open: false, anchorEl: null };
       document.getElementById('purPaid').value = 0;
       saveAll();
       initPurPage();
@@ -1165,4 +1217,135 @@
       document.getElementById('stExp').innerText = expSum.toFixed(2);
       const netEl = document.getElementById('stNetInc');
       netEl.innerText = netInc.toFixed(2);
-      netEl.style.color = netInc >= 0 ? '#15803d' : '#c8
+      netEl.style.color = netInc >= 0 ? '#15803d' : '#c81e1e';
+
+      document.getElementById('pBody').innerHTML = invs.map(iv => `
+        <tr>
+          <td>${iv.invNo}</td><td>${iv.date}</td><td>${iv.cust}</td>
+          <td class="r">${Number(iv.grand).toFixed(2)}</td>
+          <td class="r" style="color:#15803d;">${Number(iv.profit).toFixed(2)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('expBody').innerHTML = exps.map(e => `
+        <tr>
+          <td>${e.date}</td><td>${e.title}</td>
+          <td class="r" style="color:#b91c1c;">${Number(e.amt).toFixed(2)}</td>
+          <td><button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delExpense(${e.id})">X</button></td>
+        </tr>
+      `).join('');
+    }
+
+    // Setting Tab
+    function setRatio() {
+      const u1 = document.getElementById('mUnit1').value;
+      const u2 = document.getElementById('mUnit2');
+      const f = document.getElementById('mFact');
+      if (u1 === 'KG' || u1 === 'LTR') { u2.value = u1 === 'KG' ? 'GRAM' : 'ML'; f.value = 1000; }
+      else { u2.value = 'PIECE'; f.value = 1; }
+    }
+
+    function saveItem() {
+      const barcode = document.getElementById('mBar').value.trim();
+      const name = document.getElementById('mName').value.trim();
+      const company = (document.getElementById('mComp').value.trim() || 'LOCAL').toUpperCase();
+      const group = (document.getElementById('mGrp').value.trim() || 'NONE').toUpperCase();
+      const category = (document.getElementById('mCat').value.trim() || 'GENERAL').toUpperCase();
+      const u1 = document.getElementById('mUnit1').value;
+      const u2 = document.getElementById('mUnit2').value;
+      const fact = parseFloat(document.getElementById('mFact').value) || 1;
+      const exp = parseFloat(document.getElementById('mExp').value) || 0;
+      const pur = parseFloat(document.getElementById('mPur').value);
+      const trade = parseFloat(document.getElementById('mTrade').value) || pur;
+      const sell = parseFloat(document.getElementById('mSell').value);
+      const stk = parseFloat(document.getElementById('mStk').value);
+
+      if (!barcode || !name || isNaN(pur) || isNaN(sell) || isNaN(stk)) return alert('Sari zaroori fields bharein.');
+      const ex = items.find(i => i.barcode === barcode);
+      if (ex) {
+        const totVal = (ex.stk * ex.avg) + (stk * pur);
+        const totStk = ex.stk + stk;
+        ex.avg = totStk > 0 ? totVal / totStk : pur;
+        ex.pur = pur; ex.trade = trade; ex.sell = sell; ex.exp = exp;
+        ex.company = company; ex.group = group; ex.category = category;
+        ex.u1 = u1; ex.u2 = u2; ex.fact = fact; ex.name = name;
+        ex.stk = parseFloat(totStk.toFixed(4));
+      } else {
+        items.push({ barcode, name, company, group, category, exp, pur, avg: pur, trade, sell, u1, u2, fact, stk });
+      }
+      saveAll();
+      drawMaster();
+      alert('Item Save Ho Gaya!');
+    }
+
+    function editMasterRow(bar) {
+      if (!verifyPin()) return;
+      const it = items.find(i => i.barcode === bar);
+      if (!it) return;
+      document.getElementById('mBar').value = it.barcode;
+      document.getElementById('mName').value = it.name;
+      document.getElementById('mComp').value = it.company || 'LOCAL';
+      document.getElementById('mGrp').value = it.group || 'NONE';
+      document.getElementById('mCat').value = it.category || 'GENERAL';
+      document.getElementById('mUnit1').value = it.u1;
+      document.getElementById('mUnit2').value = it.u2;
+      document.getElementById('mFact').value = it.fact;
+      document.getElementById('mExp').value = it.exp || 0;
+      document.getElementById('mPur').value = it.pur;
+      document.getElementById('mTrade').value = it.trade || it.pur;
+      document.getElementById('mSell').value = it.sell;
+      document.getElementById('mStk').value = it.stk;
+    }
+
+    function delMasterRow(bar) {
+      if (!verifyPin()) return;
+      items = items.filter(i => i.barcode !== bar);
+      saveAll();
+      drawMaster();
+    }
+
+    function drawMaster() {
+      document.getElementById('mBody').innerHTML = items.map(i => {
+        const cls = Number(i.stk || 0) > 0 ? 'stk-green' : 'stk-white';
+        return `
+          <tr>
+            <td>${i.barcode}</td>
+            <td><strong>${i.name}</strong></td>
+            <td>${i.company || 'LOCAL'}</td>
+            <td>${i.group || 'NONE'}</td>
+            <td>${i.category || 'GENERAL'}</td>
+            <td class="r">${Number(i.exp || 0).toFixed(2)}</td>
+            <td class="r">${Number(i.pur || 0).toFixed(2)}</td>
+            <td class="r">${Number(i.avg || 0).toFixed(2)}</td>
+            <td class="r">${Number(i.trade || 0).toFixed(2)}</td>
+            <td class="r">${Number(i.sell || 0).toFixed(2)}</td>
+            <td class="r ${cls}">${i.stk}</td>
+            <td>
+              <button type="button" class="mini-btn" onclick="editMasterRow('${i.barcode}')">Edit</button>
+              <button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delMasterRow('${i.barcode}')">Del</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#saleGridWrap') && !e.target.closest('#saleSearchPopup')) {
+        closeSearch('sale');
+      }
+      if (!e.target.closest('#purGridWrap') && !e.target.closest('#purSearchPopup')) {
+        closeSearch('pur');
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (draftSearch.sale.open) positionSearchPopup('sale');
+      if (draftSearch.pur.open) positionSearchPopup('pur');
+    });
+
+    syncDatalist();
+    loadSlot();
+    setInterval(() => { document.getElementById('clockTxt').innerText = new Date().toLocaleTimeString(); }, 1000);
+  </script>
+</body>
+</html>
