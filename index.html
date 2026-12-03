@@ -578,7 +578,7 @@
 
   <script>
     const LOCK_PIN = '7890';
-    const K_ITEMS = 'qsm_items_17', K_INVS = 'qsm_invs_17', K_PURS = 'qsm_purs_17', K_SLOTS = 'qsm_slots_17', K_PARTIES = 'qsm_parties_17', K_KTXNS = 'qsm_ktxns_17', K_EXPS = 'qsm_exps_17';
+    const K_ITEMS = 'qsm_items_18', K_INVS = 'qsm_invs_18', K_PURS = 'qsm_purs_18', K_SLOTS = 'qsm_slots_18', K_PARTIES = 'qsm_parties_18', K_KTXNS = 'qsm_ktxns_18', K_EXPS = 'qsm_exps_18';
 
     const defaultItems = [
       { barcode: '614514060209', name: 'SECRET BODY SPRAY 200 ML', company: 'RASASI', group: 'NONE', category: 'BODY SPRAY', exp: 0, pur: 590.00, avg: 590.00, sell: 780.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
@@ -1252,7 +1252,7 @@
             <td><input id="sale_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${l.bar}" onkeydown="handleCellKey(event,'sale','bar',${i})" /></td>
             <td class="col-item-name"><input id="sale_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${l.name}" onkeydown="handleCellKey(event,'sale','name',${i})" /></td>
             <td class="r ${cls}">${l.stk} ${l.u1}</td>
-            <td class="r"><input id="sale_q1_${i}" class="g-in" type="number" step="0.001" value="${l.q1}" onchange="editLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'sale','q1',${i})" /> ${l.u1}</td>
+            <td class="r"><input id="sale_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onchange="editLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'sale','q1',${i})" /> ${l.u1}</td>
             <td class="r"><input id="sale_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onchange="editLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'sale','q2',${i})" /> ${l.u2}</td>
             <td class="r"><input id="sale_sell_${i}" class="g-in" type="number" step="0.01" value="${l.sell}" onchange="editLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'sale','sell',${i})" /></td>
             <td class="r"><input id="sale_disc_${i}" class="g-in" type="number" step="0.01" value="${l.disc}" onchange="editLine(${i},'disc',this.value)" onkeydown="handleCellKey(event,'sale','disc',${i})" /></td>
@@ -1487,7 +1487,7 @@
             <td><input id="pur_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${l.bar}" onkeydown="handleCellKey(event,'pur','bar',${i})" /></td>
             <td class="col-item-name"><input id="pur_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${l.name}" onkeydown="handleCellKey(event,'pur','name',${i})" /></td>
             <td class="r ${cls}">${l.stk} ${l.u1}</td>
-            <td class="r"><input id="pur_q1_${i}" class="g-in" type="number" step="0.001" value="${l.q1}" onchange="editPurLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'pur','q1',${i})" /> ${l.u1}</td>
+            <td class="r"><input id="pur_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onchange="editPurLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'pur','q1',${i})" /> ${l.u1}</td>
             <td class="r"><input id="pur_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onchange="editPurLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'pur','q2',${i})" /> ${l.u2}</td>
             <td class="r"><input id="pur_purRate_${i}" class="g-in" type="number" step="0.01" value="${l.purRate}" onchange="editPurLine(${i},'purRate',this.value)" onkeydown="handleCellKey(event,'pur','purRate',${i})" /></td>
             <td class="r"><input id="pur_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editPurLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'pur','tot',${i})" /></td>
