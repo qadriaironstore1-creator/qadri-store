@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qadri Super Mart - Backup Only</title>
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; margin: 0; padding: 0; }
+    body { background: #eef2f6; color: #111; padding: 16px; }
+    .top-bar { background: #16324f; color: #fff; padding: 10px 14px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .top-bar a { background: #e2e8f0; color: #111; text-decoration: none; padding: 6px 12px; border-radius: 3px; font-weight: bold; font-size: 13px; }
+    .card { max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 4px; padding: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .card h2 { margin-bottom: 8px; color: #16324f; font-size: 18px; }
+    .desc { font-size: 13px; color: #475569; margin-bottom: 14px; line-height: 1.5; }
+    .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .btn { padding: 9px 16px; border: none; border-radius: 3px; font-weight: bold; cursor: pointer; font-size: 13px; }
+    .btn-blue { background: #1d4ed8; color: #fff; }
+    .btn-dark { background: #16324f; color: #fff; display: inline-block; }
+    .stats { background: #f8fafc; border: 1px solid #cbd5e1; padding: 12px; border-radius: 3px; font-size: 13px; line-height: 1.8; }
+    .status { margin-top: 10px; font-weight: bold; color: #15803d; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <strong>QADRI SUPER MART — Data Backup & Restore</strong>
+    <a href="index.html">◀ Back to POS</a>
+  </div>
+
+  <div class="card">
+    <h2>Data Backup & Restore Only</h2>
+    <p class="desc">
+      Yahan se aap apne software ka mukammal data (.json) download aur restore kar sakte hain.
+    </p>
+    <div class="btns">
+      <button type="button" class="btn btn-blue" onclick="downloadBackup()">Download Backup (.json)</button>
+      <label class="btn btn-dark">
+        Restore Backup (.json)
+        <input type="file" accept=".json" style="display:none;" onchange="restoreBackup(event)" />
+      </label>
+    </div>
+    <div class="stats" id="statsBox"></div>
+    <div class="status" id="statusMsg"></div>
+  </div>
+
+  <script>
+    const K_CFG = 'qsm_config_fixed';
+    const DATA_KEYS = {
+      items: 'qsm_data_items_fixed',
+      invs: 'qsm_data_invs_fixed',
+      purs: 'qsm_data_purs_fixed',
+      rets: 'qsm_data_rets_fixed',
+      slots: 'qsm_data_slots_fixed',
+      parties: 'qsm_data_parties_fixed',
+      ktxns: 'qsm_data_ktxns_fixed',
+      exps: 'qsm_data_exps_fixed'
+    };
+
+    function readJson(key, fallback) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+      catch (e) { return fallback; }
+    }
+
+    function renderStats() {
+      const lenOf = k => { const v = readJson(k, []); return Array.isArray(v) ? v.length : 0; };
+      document.getElementById('statsBox').innerHTML = `
+        <strong>Current Saved Data:</strong><br/>
+        • Items: <strong>${lenOf(DATA_KEYS.items)}</strong><br/>
+        • Sale Invoices: <strong>${lenOf(DATA_KEYS.invs)}</strong><br/>
+        • Purchase Bills: <strong>${lenOf(DATA_KEYS.purs)}</strong><br/>
+        • Sale Returns: <strong>${lenOf(DATA_KEYS.rets)}</strong><br/>
+        • Khata Parties: <strong>${lenOf(DATA_KEYS.parties)}</strong> | Khata Txns: <strong>${lenOf(DATA_KEYS.ktxns)}</strong><br/>
+        • Expenses: <strong>${lenOf(DATA_KEYS.exps)}</strong>
+      `;
+    }
+
+    function downloadBackup() {
+      const payload = {
+        config: readJson(K_CFG, null),
+        data: {}
+      };
+      Object.entries(DATA_KEYS).forEach(([k, storageKey]) => {
+        payload.data[k] = readJson(storageKey, null);
+      });
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `qadri-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById('statusMsg').innerText = 'Backup file download ho gayi!';
+    }
+
+    function restoreBackup(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.config) localStorage.setItem(K_CFG, JSON.stringify(parsed.config));
+          if (parsed.data) {
+            Object.entries(DATA_KEYS).forEach(([k, storageKey]) => {
+              if (parsed.data[k] !== undefined && parsed.data[k] !== null) {
+                localStorage.setItem(storageKey, JSON.stringify(parsed.data[k]));
+              }
+            });
+          }
+          renderStats();
+          document.getElementById('statusMsg').innerText = 'Backup restore ho gaya!';
+          alert('Backup restore ho gaya!');
+        } catch (e) {
+          alert('Galat backup file!');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    renderStats();
+  </script>
+</body>
+</html>
