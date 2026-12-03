@@ -121,6 +121,74 @@
     .s-card span { display: block; font-size: 12px; color: #444; font-weight: bold; }
     .s-card strong { font-size: 17px; font-family: monospace; margin-top: 2px; display: block; }
     .sec-hdr { background: #e2e8f0; border: 1px solid #94a3b8; padding: 4px 8px; font-weight: bold; font-size: 12px; color: #0f172a; flex-shrink: 0; }
+
+    /* 80mm Thermal Receipt Layout (Hidden on screen, shown only on print) */
+    #thermalReceipt { display: none; }
+
+    @media print {
+      @page {
+        size: 80mm auto;
+        margin: 0;
+      }
+      html, body {
+        width: 80mm !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .top-bar, .tabs, .page, .search-popup, .cust-popup, .modal-backdrop {
+        display: none !important;
+      }
+      #thermalReceipt {
+        display: block !important;
+        width: 76mm;
+        max-width: 76mm;
+        margin: 0 auto;
+        padding: 2mm 1mm 4mm 1mm;
+        color: #000000;
+        background: #ffffff;
+        font-family: "Courier New", Courier, monospace;
+        font-size: 10.5px;
+        line-height: 1.25;
+      }
+      .tr-center { text-align: center; }
+      .tr-logo-box { display: flex; justify-content: center; align-items: center; margin-bottom: 2px; }
+      .tr-shop-name { font-size: 14px; font-weight: 800; letter-spacing: 0.3px; text-transform: uppercase; }
+      .tr-shop-sub { font-size: 9.5px; }
+      .tr-badge { display: inline-block; border: 1px solid #000; padding: 1px 8px; font-weight: 800; font-size: 11px; margin: 3px 0; }
+      .tr-line { border-top: 1px dashed #000; margin: 3px 0; }
+      .tr-meta-row { display: flex; justify-content: space-between; font-size: 10px; margin: 1px 0; }
+      .tr-table { width: 100%; border-collapse: collapse; margin-top: 2px; }
+      .tr-table th {
+        position: static;
+        background: none;
+        border-top: 1px solid #000;
+        border-bottom: 1px solid #000;
+        border-left: none;
+        border-right: none;
+        padding: 2px 1px;
+        font-size: 9.5px;
+        font-weight: 800;
+      }
+      .tr-table td {
+        border: none;
+        border-bottom: 1px dotted #666;
+        padding: 2px 1px;
+        font-size: 9.5px;
+        white-space: normal;
+        word-break: break-word;
+        vertical-align: top;
+      }
+      .tr-r { text-align: right; }
+      .tr-c { text-align: center; }
+      .tr-sum-row { display: flex; justify-content: space-between; font-size: 10.5px; padding: 1.5px 0; }
+      .tr-sum-row.bold { font-weight: 800; font-size: 11.5px; }
+      .tr-foot-note { text-align: center; font-size: 9.5px; margin-top: 4px; }
+    }
   </style>
 </head>
 <body>
@@ -253,7 +321,7 @@
       <div class="act-grid">
         <button type="button" class="btn btn-save" id="saveBillBtn" onclick="saveBill()">Save Bill [F1]</button>
         <button type="button" class="btn" onclick="refreshSaleBill()">Refresh Bill [F2]</button>
-        <button type="button" class="btn" onclick="window.print()">Print [F6]</button>
+        <button type="button" class="btn" onclick="trigger80mmPrint('sale')">Print [F6]</button>
         <button type="button" class="btn btn-del" onclick="deleteSaleBill()">Delete Bill</button>
       </div>
     </div>
@@ -344,7 +412,7 @@
       <div class="act-grid">
         <button type="button" class="btn btn-save" onclick="savePurchase()">Save Purchase [F1]</button>
         <button type="button" class="btn" onclick="refreshPurBill()">Refresh Bill [F2]</button>
-        <button type="button" class="btn" onclick="window.print()">Print [F6]</button>
+        <button type="button" class="btn" onclick="trigger80mmPrint('pur')">Print [F6]</button>
         <button type="button" class="btn btn-del" onclick="deletePurBill()">Delete Bill</button>
       </div>
     </div>
@@ -429,7 +497,7 @@
       <div class="act-grid">
         <button type="button" class="btn btn-save" onclick="saveSaleReturn()">Save Return [F1]</button>
         <button type="button" class="btn" onclick="refreshSaleReturn()">Refresh Bill [F2]</button>
-        <button type="button" class="btn" onclick="window.print()">Print [F6]</button>
+        <button type="button" class="btn" onclick="trigger80mmPrint('ret')">Print [F6]</button>
         <button type="button" class="btn btn-del" onclick="retLines=[];drawRetGrid();">Clear Grid</button>
       </div>
     </div>
@@ -704,11 +772,29 @@
     </div>
   </div>
 
+  <!-- 80mm Thermal Receipt Container -->
+  <div id="thermalReceipt"></div>
+
   <datalist id="partyDatalist"></datalist>
 
   <script>
     const LOCK_PIN = '7890';
-    const K_ITEMS = 'qsm_items_21', K_INVS = 'qsm_invs_21', K_PURS = 'qsm_purs_21', K_RETS = 'qsm_rets_21', K_SLOTS = 'qsm_slots_21', K_PARTIES = 'qsm_parties_21', K_KTXNS = 'qsm_ktxns_21', K_EXPS = 'qsm_exps_21';
+    const SHOP_INFO = {
+      name: 'Qadria Super Mart',
+      addr: 'Bahadarpur / Shahbazpur Road',
+      phone: '0305-7860392 | 0304-7860392'
+    };
+    const SHOP_LOGO_SVG = `
+      <svg width="42" height="42" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="32" r="29" fill="none" stroke="#000" stroke-width="3"/>
+        <path d="M16 26h32l-4 18H20l-4-18z" fill="none" stroke="#000" stroke-width="2.5"/>
+        <path d="M24 26v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#000" stroke-width="2.5"/>
+        <circle cx="24" cy="49" r="2.5" fill="#000"/>
+        <circle cx="40" cy="49" r="2.5" fill="#000"/>
+      </svg>
+    `;
+
+    const K_ITEMS = 'qsm_items_22', K_INVS = 'qsm_invs_22', K_PURS = 'qsm_purs_22', K_RETS = 'qsm_rets_22', K_SLOTS = 'qsm_slots_22', K_PARTIES = 'qsm_parties_22', K_KTXNS = 'qsm_ktxns_22', K_EXPS = 'qsm_exps_22';
 
     const defaultItems = [
       { barcode: '614514060209', name: 'SECRET BODY SPRAY 200 ML', company: 'RASASI', group: 'NONE', category: 'BODY SPRAY', exp: 0, pur: 590.00, avg: 590.00, sell: 780.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
@@ -728,6 +814,11 @@
       const m = String(now.getMonth() + 1).padStart(2, '0');
       const d = String(now.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
+    }
+
+    function fmtNum(v) {
+      const n = Number(v || 0);
+      return Number.isInteger(n) ? String(n) : n.toFixed(2);
     }
 
     function safeLoad(key, fallback) {
@@ -780,7 +871,181 @@
 
     function isCounterSale(custName) {
       const n = String(custName || '').trim().toLowerCase();
-      return !n || n === '1 * counter sale' || n === 'counter sale';
+      return !n || n === '1 * counter sale' || n === 'counter sale' || n === 'cash';
+    }
+
+    function build80mmReceipt(mode = 'sale') {
+      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const el = document.getElementById('thermalReceipt');
+
+      if (mode === 'sale') {
+        const s = slots[curSlot];
+        const lines = getActiveSaleLines(s);
+        const billNo = document.getElementById('invNo').value || '';
+        const dateVal = document.getElementById('invDate').value || getLocalTodayIso();
+        const rawCust = (document.getElementById('custName').value || '').trim();
+        const counter = isCounterSale(rawCust);
+        const custLabel = counter ? 'Cash / Counter Sale' : rawCust;
+        const subTotal = lines.reduce((a, b) => a + Number(b.tot || 0), 0);
+        const billDisc = parseFloat(document.getElementById('discRs').value) || 0;
+        const netTotal = Math.max(0, subTotal - billDisc);
+        const cashRecv = parseFloat(document.getElementById('cashRecv').value) || 0;
+        const prevBal = counter ? 0 : getPartyStats('Customer', rawCust, s.viewIdx).baqaya;
+        const curBal = counter
+          ? Math.max(0, netTotal - cashRecv)
+          : Math.max(0, (prevBal + netTotal) - cashRecv);
+        const billBal = Math.max(0, netTotal - cashRecv);
+
+        const rowsHtml = lines.map(l => {
+          const qty = Number(l.q1 || 0);
+          const price = Number(l.sell || 0);
+          const dis = Number(l.disc || 0);
+          const amt = Number(l.tot || 0);
+          return `
+            <tr>
+              <td class="tr-c">${fmtNum(qty)}</td>
+              <td>${l.name}</td>
+              <td class="tr-r">${fmtNum(price)}</td>
+              <td class="tr-r">${fmtNum(dis)}</td>
+              <td class="tr-r">${fmtNum(amt)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        el.innerHTML = `
+          <div class="tr-center">
+            <div class="tr-logo-box">${SHOP_LOGO_SVG}</div>
+            <div class="tr-shop-name">${SHOP_INFO.name}</div>
+            <div class="tr-shop-sub">${SHOP_INFO.addr}</div>
+            <div class="tr-shop-sub">${SHOP_INFO.phone}</div>
+            <div class="tr-badge">INVOICE</div>
+          </div>
+          <div class="tr-line"></div>
+          <div class="tr-meta-row"><span><strong>Bill #:</strong> ${billNo}</span><span><strong>Date:</strong> ${dateVal}</span></div>
+          <div class="tr-meta-row"><span><strong>Customer:</strong> ${custLabel}</span><span><strong>Time:</strong> ${nowTime}</span></div>
+          <table class="tr-table">
+            <thead>
+              <tr>
+                <th class="tr-c" style="width:11%;">QTY</th>
+                <th style="width:41%;">ITEM NAME</th>
+                <th class="tr-r" style="width:16%;">PRICE</th>
+                <th class="tr-r" style="width:12%;">DIS</th>
+                <th class="tr-r" style="width:20%;">AMOUNT</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml || '<tr><td colspan="5" class="tr-c">No Items</td></tr>'}</tbody>
+          </table>
+          <div class="tr-line"></div>
+          <div class="tr-sum-row"><span>Total</span><span>${fmtNum(subTotal)}</span></div>
+          <div class="tr-sum-row"><span>Total Bill Discount</span><span>${fmtNum(billDisc)}</span></div>
+          <div class="tr-sum-row bold"><span>Net Total</span><span>${fmtNum(netTotal)}</span></div>
+          <div class="tr-sum-row"><span>Cash Received</span><span>${fmtNum(cashRecv)}</span></div>
+          <div class="tr-sum-row"><span>Balance</span><span>${fmtNum(billBal)}</span></div>
+          ${!counter ? `
+            <div class="tr-line"></div>
+            <div class="tr-sum-row"><span>Previous Balance</span><span>${fmtNum(prevBal)}</span></div>
+            <div class="tr-sum-row bold"><span>Current Balance</span><span>${fmtNum(curBal)}</span></div>
+          ` : ''}
+          <div class="tr-line"></div>
+          <div class="tr-foot-note">Thank You For Shopping!</div>
+        `;
+        return;
+      }
+
+      if (mode === 'pur') {
+        const billNo = document.getElementById('purNo').value || '';
+        const dateVal = document.getElementById('purDate').value || getLocalTodayIso();
+        const supp = (document.getElementById('purSupp').value || '').trim() || 'General Supplier';
+        const subTotal = purLines.reduce((a, b) => a + Number(b.tot || 0), 0);
+        const paid = parseFloat(document.getElementById('purPaid').value) || 0;
+        const bal = subTotal - paid;
+
+        const rowsHtml = purLines.map(l => `
+          <tr>
+            <td class="tr-c">${fmtNum(l.q1)}</td>
+            <td>${l.name}</td>
+            <td class="tr-r">${fmtNum(l.purRate)}</td>
+            <td class="tr-r">0</td>
+            <td class="tr-r">${fmtNum(l.tot)}</td>
+          </tr>
+        `).join('');
+
+        el.innerHTML = `
+          <div class="tr-center">
+            <div class="tr-logo-box">${SHOP_LOGO_SVG}</div>
+            <div class="tr-shop-name">${SHOP_INFO.name}</div>
+            <div class="tr-badge">PURCHASE BILL</div>
+          </div>
+          <div class="tr-line"></div>
+          <div class="tr-meta-row"><span><strong>Bill #:</strong> ${billNo}</span><span><strong>Date:</strong> ${dateVal}</span></div>
+          <div class="tr-meta-row"><span><strong>Supplier:</strong> ${supp}</span><span><strong>Time:</strong> ${nowTime}</span></div>
+          <table class="tr-table">
+            <thead>
+              <tr>
+                <th class="tr-c" style="width:11%;">QTY</th>
+                <th style="width:41%;">ITEM NAME</th>
+                <th class="tr-r" style="width:16%;">PRICE</th>
+                <th class="tr-r" style="width:12%;">DIS</th>
+                <th class="tr-r" style="width:20%;">AMOUNT</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+          <div class="tr-line"></div>
+          <div class="tr-sum-row bold"><span>Total</span><span>${fmtNum(subTotal)}</span></div>
+          <div class="tr-sum-row"><span>Cash Paid</span><span>${fmtNum(paid)}</span></div>
+          <div class="tr-sum-row"><span>Balance</span><span>${fmtNum(bal)}</span></div>
+        `;
+        return;
+      }
+
+      if (mode === 'ret') {
+        const billNo = document.getElementById('retNo').value || '';
+        const dateVal = document.getElementById('retDate').value || getLocalTodayIso();
+        const rawCust = (document.getElementById('retCust').value || '').trim();
+        const custLabel = isCounterSale(rawCust) ? 'Cash / Counter Sale' : rawCust;
+        const subTotal = retLines.reduce((a, b) => a + Number(b.tot || 0), 0);
+
+        const rowsHtml = retLines.map(l => `
+          <tr>
+            <td class="tr-c">${fmtNum(l.q1)}</td>
+            <td>${l.name}</td>
+            <td class="tr-r">${fmtNum(l.sell)}</td>
+            <td class="tr-r">${fmtNum(l.disc)}</td>
+            <td class="tr-r">${fmtNum(l.tot)}</td>
+          </tr>
+        `).join('');
+
+        el.innerHTML = `
+          <div class="tr-center">
+            <div class="tr-logo-box">${SHOP_LOGO_SVG}</div>
+            <div class="tr-shop-name">${SHOP_INFO.name}</div>
+            <div class="tr-badge">SALE RETURN</div>
+          </div>
+          <div class="tr-line"></div>
+          <div class="tr-meta-row"><span><strong>Ret #:</strong> ${billNo}</span><span><strong>Date:</strong> ${dateVal}</span></div>
+          <div class="tr-meta-row"><span><strong>Customer:</strong> ${custLabel}</span><span><strong>Time:</strong> ${nowTime}</span></div>
+          <table class="tr-table">
+            <thead>
+              <tr>
+                <th class="tr-c" style="width:11%;">QTY</th>
+                <th style="width:41%;">ITEM NAME</th>
+                <th class="tr-r" style="width:16%;">PRICE</th>
+                <th class="tr-r" style="width:12%;">DIS</th>
+                <th class="tr-r" style="width:20%;">AMOUNT</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+          <div class="tr-line"></div>
+          <div class="tr-sum-row bold"><span>Total Return</span><span>${fmtNum(subTotal)}</span></div>
+        `;
+      }
+    }
+
+    function trigger80mmPrint(mode) {
+      build80mmReceipt(mode);
+      window.print();
     }
 
     function verifyPin() {
@@ -2438,7 +2703,9 @@
         else if (pageId === 'saleRetPage') { e.preventDefault(); refreshSaleReturn(); }
       } else if (e.key === 'F6') {
         e.preventDefault();
-        window.print();
+        if (pageId === 'purPage') trigger80mmPrint('pur');
+        else if (pageId === 'saleRetPage') trigger80mmPrint('ret');
+        else trigger80mmPrint('sale');
       }
     });
 
