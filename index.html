@@ -110,6 +110,11 @@
 
     .stk-green { background: #dcfce7; color: #14532d; font-weight: bold; }
     .stk-white { background: #ffffff; color: #111111; }
+    .stk-neg { background: #fee2e2; color: #991b1b; font-weight: bold; }
+    .bar-badge { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 10px; background: #1d4ed8; color: #fff; font-size: 10.5px; font-weight: bold; cursor: pointer; vertical-align: middle; }
+    .bar-badge:hover { background: #1e3a8a; }
+    .extra-bar-chip { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 1px solid #cbd5e1; border-radius: 4px; padding: 5px 8px; font-family: monospace; font-size: 13px; font-weight: bold; }
+    .bar-in-group { display: inline-flex; align-items: center; gap: 3px; }
 
     .item-cell-wrap { display: flex; align-items: center; gap: 2px; width: 100%; }
     .item-cell-wrap input { flex: 1; min-width: 0; }
@@ -1153,7 +1158,10 @@
   <div id="setPage" class="page">
     <div id="itemAddView" class="sub-view">
       <div class="set-form">
-        <input type="text" id="mBar" placeholder="Barcode" style="width:100px;" onkeydown="handleMasterFormKey(event,'mBar')" />
+        <div class="bar-in-group">
+          <input type="text" id="mBar" placeholder="Barcode" style="width:108px;" oninput="syncExtraBarBtnBadge()" onkeydown="handleMasterFormKey(event,'mBar')" />
+          <button type="button" id="mExtraBarBtn" class="plus-btn" style="width:auto;min-width:28px;padding:0 7px;font-size:13px;" title="Add / View Extra Barcodes for this Item" onclick="openExtraBarcodesModal()">+</button>
+        </div>
         <button type="button" class="mob-scan-btn" onclick="openMobileScanner('item')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h3v2H5v3H3V5zm18 0a2 2 0 0 0-2-2h-3v2h3v3h2V5zM3 19a2 2 0 0 0 2 2h3v-2H5v-3H3v3zm18 0a2 2 0 0 1-2 2h-3v-2h3v-3h2v3zM6 8h2v8H6V8zm3 0h1v8H9V8zm2 0h2v8h-2V8zm3 0h1v8h-1V8zm2 0h2v8h-2V8z"/></svg><span>Scan</span></button>
         <input type="text" id="mName" placeholder="Item Name" style="width:165px;" onkeydown="handleMasterFormKey(event,'mName')" />
         <input type="text" id="mComp" placeholder="Company" style="width:105px;" onkeydown="handleMasterFormKey(event,'mComp')" />
@@ -1175,6 +1183,7 @@
         <input type="number" id="mSell" step="0.01" placeholder="Sale Price" style="width:85px;" onkeydown="handleMasterFormKey(event,'mSell')" />
         <input type="number" id="mStk" step="0.001" placeholder="Stock Qty" style="width:80px;" onkeydown="handleMasterFormKey(event,'mStk')" />
         <button type="button" id="mSaveBtn" class="btn btn-save" onclick="saveItem()">Save Item</button>
+        <button type="button" id="mClearBtn" class="btn" style="display:none;" onclick="resetMasterForm()">Cancel Edit</button>
         <button type="button" class="btn btn-update" style="margin-left:auto;" onclick="openStockView()">🔒 Stock Report</button>
       </div>
       <div class="grid-wrap">
@@ -1388,6 +1397,33 @@
         <div style="display:flex;gap:8px;justify-content:flex-end;">
           <button type="button" class="btn" onclick="closeEditPartyModal()">Cancel</button>
           <button type="button" class="btn btn-save" onclick="saveEditedParty()">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="extraBarModal">
+    <div class="pin-modal-box" style="max-width:430px;">
+      <div class="modal-hdr">
+        <span id="extraBarModalTitle">Multiple Barcodes</span>
+        <button type="button" class="mini-btn" style="background:#b91c1c;" onclick="closeExtraBarcodesModal()">Close</button>
+      </div>
+      <div class="pin-modal-body" style="gap:9px;">
+        <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:4px;padding:6px 9px;font-size:12.5px;">
+          <strong>Primary Barcode (Bahar Show):</strong> <span id="ebPrimaryTxt" style="font-family:monospace;color:#1d4ed8;font-weight:bold;">-</span>
+        </div>
+        <div style="display:flex;gap:5px;align-items:center;">
+          <input type="text" id="extraBarInput" placeholder="Naya Barcode scan ya type karein..." autocomplete="off"
+            style="flex:1;height:32px;text-align:left;letter-spacing:0;font-size:13px;"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();addExtraBarcodeToList();}" />
+          <button type="button" class="mob-scan-btn" style="height:32px;padding:0 8px;" onclick="openMobileScanner('extra_bar')"><span>Scan</span></button>
+          <button type="button" class="btn btn-save" style="height:32px;padding:0 12px;" onclick="addExtraBarcodeToList()">+ Add</button>
+        </div>
+        <div id="extraBarErr" style="color:#b91c1c;font-size:12px;font-weight:bold;min-height:14px;"></div>
+        <div style="font-size:12px;font-weight:bold;color:#334155;">Extra Barcodes (<span id="extraBarCount">0</span>):</div>
+        <div id="extraBarList" style="display:flex;flex-direction:column;gap:5px;max-height:210px;overflow:auto;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:4px;padding:7px;"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-save" onclick="doneExtraBarcodesModal()">Done / Save</button>
         </div>
       </div>
     </div>
@@ -1761,6 +1797,9 @@
     let curPurSlot = 0;
     let todayModalState = { mode: 'sale', fromDate: '', toDate: '', search: '' };
     let editPartyCtx = { idx: -1, type: 'Customer', oldName: '' };
+    let extraBarDraft = [];
+    let editingMasterOrigBar = null;
+    let extraBarDirectItemBar = null;
     let retLines = [];
     let retViewIdx = -1;
     let cfViewIdx = -1;
@@ -2522,7 +2561,7 @@
         if (lType === 'Item') {
           title = 'ITEM SEARCH (Barcode / Name / Company / Category)';
           headHtml = '<tr><th>Barcode</th><th>Item Name</th><th>Company</th><th>Cat</th><th class="r">Sale</th><th class="r">Stock</th></tr>';
-          items.filter(i => !q || String(i.barcode || '').toLowerCase().includes(q) || String(i.name || '').toLowerCase().includes(q) || String(i.company || '').toLowerCase().includes(q) || String(i.category || '').toLowerCase().includes(q))
+          items.filter(i => !q || itemMatchesBarcodeQuery(i, q) || String(i.name || '').toLowerCase().includes(q) || String(i.company || '').toLowerCase().includes(q) || String(i.category || '').toLowerCase().includes(q))
             .slice(0, 60).forEach(i => {
               rows.push({
                 cells: `<td><strong>${i.barcode}</strong></td><td><strong>${i.name}</strong></td><td>${i.company || 'LOCAL'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r"><strong>${i.stk}</strong></td>`,
@@ -2565,7 +2604,7 @@
         } else {
           title = 'ITEM SEARCH (Barcode / Name)';
           headHtml = '<tr><th>Barcode</th><th>Item Name</th><th>Company</th><th>Group</th><th>Cat</th><th class="r">Stock</th></tr>';
-          items.filter(i => !q || String(i.barcode || '').toLowerCase().includes(q) || String(i.name || '').toLowerCase().includes(q))
+          items.filter(i => !q || itemMatchesBarcodeQuery(i, q) || String(i.name || '').toLowerCase().includes(q))
             .slice(0, 45).forEach(i => rows.push({
               cells: `<td><strong>${i.barcode}</strong></td><td><strong>${i.name}</strong></td><td>${i.company || 'LOCAL'}</td><td>${i.group || 'NONE'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${i.stk}</td>`,
               apply: () => { anchorEl.value = i.name; drawProfit(); }
@@ -2574,7 +2613,7 @@
       } else if (kind === 'meta_item') {
         title = 'ITEM SEARCH (Barcode / Name)';
         headHtml = '<tr><th>Barcode</th><th>Item Name</th><th>Company</th><th>Category</th><th class="r">Sale</th><th class="r">Stock</th></tr>';
-        items.filter(i => !q || String(i.barcode || '').toLowerCase().includes(q) || String(i.name || '').toLowerCase().includes(q))
+        items.filter(i => !q || itemMatchesBarcodeQuery(i, q) || String(i.name || '').toLowerCase().includes(q))
           .slice(0, 50).forEach(i => rows.push({
             cells: `<td><strong>${i.barcode}</strong></td><td><strong>${i.name}</strong></td><td>${i.company || 'LOCAL'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r"><strong>${i.stk}</strong></td>`,
             apply: () => { anchorEl.value = i.name; if (uniSearchState.onSelectCb) uniSearchState.onSelectCb(); }
@@ -3130,7 +3169,7 @@
         requirePin(() => {
           const iv = invs[s.viewIdx];
           if (!iv) return;
-          (iv.lines || []).forEach(l => { const p = items.find(x => x.barcode === l.bar); if (p) p.stk = parseFloat((Number(p.stk || 0) + Number(l.q1 || 0)).toFixed(4)); });
+          (iv.lines || []).forEach(l => { const p = findExactBarcodeItem(l.bar); if (p) p.stk = parseFloat((Number(p.stk || 0) + Number(l.q1 || 0)).toFixed(4)); });
           invs.splice(s.viewIdx, 1); slots[curSlot] = blankSlot(); saveAll(); loadSlot();
           alert('Bill Delete Ho Gaya aur Stock wapas aa gaya!');
         });
@@ -3199,10 +3238,91 @@
       focusGridTarget(mode, targetRow, targetFields.includes(currentField) ? currentField : (targetFields.includes('name') ? 'name' : targetFields[targetFields.length - 1]));
     }
 
+    function stkClass(v) {
+      const n = Number(v || 0);
+      if (n > 0) return 'stk-green';
+      if (n < 0) return 'stk-neg';
+      return 'stk-white';
+    }
+
+    function getItemAllBarcodes(item) {
+      if (!item) return [];
+      const out = [];
+      const seen = new Set();
+      const pushCode = (c) => {
+        const s = String(c || '').trim();
+        if (!s) return;
+        const low = s.toLowerCase();
+        if (!seen.has(low)) { seen.add(low); out.push(s); }
+      };
+      pushCode(item.barcode);
+      if (Array.isArray(item.extraBarcodes)) item.extraBarcodes.forEach(pushCode);
+      return out;
+    }
+
+    function itemHasBarcode(item, code) {
+      const clean = String(code || '').trim().toLowerCase();
+      if (!clean || !item) return false;
+      if (String(item.barcode || '').trim().toLowerCase() === clean) return true;
+      if (Array.isArray(item.extraBarcodes)) {
+        return item.extraBarcodes.some(b => String(b || '').trim().toLowerCase() === clean);
+      }
+      return false;
+    }
+
+    function itemMatchesBarcodeQuery(item, qLow) {
+      if (!qLow || !item) return true;
+      return getItemAllBarcodes(item).some(b => b.toLowerCase().includes(qLow));
+    }
+
     function findExactBarcodeItem(code) {
       const clean = String(code || '').trim().toLowerCase();
       if (!clean) return null;
-      return items.find(i => String(i.barcode || '').trim().toLowerCase() === clean) || null;
+      return items.find(i => itemHasBarcode(i, clean)) || null;
+    }
+
+    function getEffectiveLineUnitCost(l, liveMaster = null) {
+      if (!l) return 0;
+      const master = liveMaster || findExactBarcodeItem(l.bar) || items.find(x => String(x.name || '').trim().toLowerCase() === String(l.name || '').trim().toLowerCase());
+      const masterPur = master ? Number(master.pur || 0) : 0;
+      const masterAvg = master ? Number(master.avg || 0) : 0;
+      const linePur = Number(l.pur || 0);
+      const lineAvg = Number(l.avg || 0);
+      const lineUnit = Number(l.unitCost || 0);
+      const lineStk = (l.stk !== undefined && l.stk !== null && l.stk !== '') ? Number(l.stk) : (master ? Number(master.stk || 0) : 0);
+      // If stock was 0 or negative (minus), ALWAYS calculate cost using Purchase Price!
+      if (lineStk <= 0) {
+        return linePur || masterPur || lineUnit || lineAvg || masterAvg || 0;
+      }
+      return lineUnit || lineAvg || masterAvg || linePur || masterPur || 0;
+    }
+
+    function getInvFinancials(iv) {
+      const grand = Number(iv?.grand || 0);
+      const lines = Array.isArray(iv?.lines) ? iv.lines : [];
+      if (!lines.length) {
+        const c = Number(iv?.cost || 0);
+        return { grand, cost: c, profit: grand - c };
+      }
+      let cost = 0;
+      lines.forEach(l => {
+        cost += Number(l.q1 || 0) * getEffectiveLineUnitCost(l);
+      });
+      return { grand, cost, profit: grand - cost };
+    }
+
+    function getRetFinancials(rt) {
+      const grand = Number(rt?.grand || 0);
+      const lines = Array.isArray(rt?.lines) ? rt.lines : [];
+      if (!lines.length) {
+        const c = Number(rt?.cost || 0);
+        return { grand, cost: c, profitMinus: grand - c };
+      }
+      let cost = 0;
+      lines.forEach(l => {
+        cost += Number(l.q1 || 0) * getEffectiveLineUnitCost(l);
+      });
+      return { grand, cost, profitMinus: grand - cost };
     }
 
     function selectItemByMode(mode, barcode, fromBarcode = false) {
@@ -3218,7 +3338,7 @@
         return exact ? [exact] : [];
       }
       const nq = (st.name || '').trim().toLowerCase();
-      return items.filter(i => (!nq || String(i.name).toLowerCase().includes(nq) || String(i.company || '').toLowerCase().includes(nq) || String(i.category || '').toLowerCase().includes(nq) || String(i.barcode || '').toLowerCase().includes(nq)));
+      return items.filter(i => (!nq || String(i.name).toLowerCase().includes(nq) || String(i.company || '').toLowerCase().includes(nq) || String(i.category || '').toLowerCase().includes(nq) || itemMatchesBarcodeQuery(i, nq)));
     }
 
     function openAndFilter(mode, field, val, el, editRowIdx = -1) {
@@ -3427,8 +3547,9 @@
       const bodyEl = document.getElementById(bodyId);
       bodyEl.innerHTML = list.length ? list.map((i, idx) => {
         const stkNum = Number(i.stk || 0);
-        const cls = idx === draftSearch[mode].activeIdx ? 'active-row' : (stkNum > 0 ? 'stk-green' : 'stk-white');
-        return `<tr class="${cls}" onmousedown="event.preventDefault()" onclick="event.stopPropagation(); ${clickFn}('${escJs(i.barcode)}')"><td><strong>${i.barcode}</strong></td><td class="s-item-name">${i.name}</td><td class="s-comp">${i.company || 'LOCAL'}</td><td>${i.group || 'NONE'}</td><td class="s-cat">${i.category || 'GENERAL'}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r"><strong>${Number(i.sell || 0).toFixed(2)}</strong></td><td class="r"><strong>${stkNum}</strong></td></tr>`;
+        const cls = idx === draftSearch[mode].activeIdx ? 'active-row' : stkClass(stkNum);
+        const exCnt = Array.isArray(i.extraBarcodes) ? i.extraBarcodes.length : 0;
+        return `<tr class="${cls}" onmousedown="event.preventDefault()" onclick="event.stopPropagation(); ${clickFn}('${escJs(i.barcode)}')"><td><strong>${i.barcode}</strong>${exCnt ? ` <span style="font-size:10px;opacity:0.85;">(+${exCnt})</span>` : ''}</td><td class="s-item-name">${i.name}</td><td class="s-comp">${i.company || 'LOCAL'}</td><td>${i.group || 'NONE'}</td><td class="s-cat">${i.category || 'GENERAL'}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r"><strong>${Number(i.sell || 0).toFixed(2)}</strong></td><td class="r"><strong>${stkNum}</strong></td></tr>`;
       }).join('') : '<tr><td colspan="8" style="text-align:center;color:#b91c1c;font-weight:bold;padding:8px;">کوئی محفوظ آئٹم نہیں ملا — صرف سیو آئٹم سلیکٹ ہو سکتا ہے</td></tr>';
       const actRow = bodyEl.querySelector('tr.active-row');
       if (actRow && actRow.scrollIntoView) actRow.scrollIntoView({ block: 'nearest' });
@@ -3451,21 +3572,24 @@
     }
 
     function selectSaleItem(bar, fromBarcode = false) {
-      const s = slots[curSlot]; const p = items.find(x => x.barcode === bar); if (!p) return;
+      const s = slots[curSlot]; const p = findExactBarcodeItem(bar); if (!p) return;
       const targetLines = getActiveSaleLines(s);
       const editIdx = draftSearch.sale.editRowIdx;
       const isBarScan = !!fromBarcode || draftSearch.sale.searchMode === 'bar';
+      const unitCostEff = Number(p.stk || 0) <= 0 ? Number(p.pur || p.avg || 0) : Number(p.avg || p.pur || 0);
       draftSearch.sale = { bar: '', name: '', searchMode: 'name', activeIdx: 0, open: false, anchorEl: null, editRowIdx: -1 }; closeSearch('sale');
       if (editIdx >= 0 && editIdx < targetLines.length) {
         const old = targetLines[editIdx];
-        if (String(old.bar || '').trim().toLowerCase() === String(p.barcode || '').trim().toLowerCase()) {
+        if (itemHasBarcode(p, old.bar)) {
+          old.bar = p.barcode;
           old.name = p.name;
           old.stk = p.stk;
-          old.avg = p.avg;
+          old.pur = Number(p.pur || 0);
+          old.avg = unitCostEff;
         } else {
           const q1 = Math.max(1, Number(old.q1 || 1));
           const q2 = parseFloat((q1 * p.fact).toFixed(2));
-          targetLines[editIdx] = { bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, avg: p.avg, q1, q2, sell: p.sell, disc: 0, tot: parseFloat((q1 * p.sell).toFixed(2)) };
+          targetLines[editIdx] = { bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, q1, q2, sell: p.sell, disc: 0, tot: parseFloat((q1 * p.sell).toFixed(2)) };
         }
         activeSaleRowIdx = editIdx;
         saveAll(); drawGrid();
@@ -3473,10 +3597,14 @@
         else { const nb = document.getElementById('sale_name_' + editIdx); if (nb) nb.focus(); }
         return;
       }
-      const pBarLow = String(p.barcode || '').trim().toLowerCase();
-      const existingIdx = targetLines.findIndex(x => String(x.bar || '').trim().toLowerCase() === pBarLow);
+      const existingIdx = targetLines.findIndex(x => itemHasBarcode(p, x.bar));
       if (existingIdx >= 0) {
-        const l = targetLines[existingIdx]; l.q1 = parseFloat((Number(l.q1 || 0) + 1).toFixed(4)); l.q2 = parseFloat((l.q1 * l.fact).toFixed(2));
+        const l = targetLines[existingIdx];
+        l.bar = p.barcode;
+        l.stk = p.stk;
+        l.pur = Number(p.pur || 0);
+        l.avg = unitCostEff;
+        l.q1 = parseFloat((Number(l.q1 || 0) + 1).toFixed(4)); l.q2 = parseFloat((l.q1 * l.fact).toFixed(2));
         l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - Number(l.disc || 0)).toFixed(2));
         activeSaleRowIdx = existingIdx;
         saveAll(); drawGrid();
@@ -3485,7 +3613,7 @@
         return;
       }
       const newIdx = targetLines.length;
-      targetLines.push({ bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, avg: p.avg, q1: 1, q2: p.fact, sell: p.sell, disc: 0, tot: p.sell });
+      targetLines.push({ bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, q1: 1, q2: p.fact, sell: p.sell, disc: 0, tot: p.sell });
       activeSaleRowIdx = newIdx;
       saveAll(); drawGrid();
       if (isBarScan) { focusBottomBarcode('sale', targetLines.length); }
@@ -3512,7 +3640,7 @@
     function drawGrid() {
       const s = slots[curSlot]; const isViewing = s.viewIdx >= 0 && invs[s.viewIdx]; const lines = getActiveSaleLines(s);
       let html = lines.map((l, i) => {
-        const cls = Number(l.stk || 0) > 0 ? 'stk-green' : 'stk-white';
+        const cls = stkClass(l.stk);
         const safeName = String(l.name || '').replace(/"/g, '&quot;');
         const safeBar = String(l.bar || '').replace(/"/g, '&quot;');
         return `<tr onclick="setActiveSaleRow(${i})"><td class="col-sr">${i + 1}</td><td><input id="sale_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" onfocus="setActiveSaleRow(${i})" oninput="onEditRowBarcode('sale',${i},this.value,this)" onblur="onRowInputBlur('sale','bar',${i},this)" onkeydown="handleCellKey(event,'sale','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="sale_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" onfocus="setActiveSaleRow(${i})" oninput="onEditRowItemName('sale',${i},this.value,this)" onblur="onRowInputBlur('sale','name',${i},this)" onkeydown="handleCellKey(event,'sale','name',${i})" /><button type="button" class="item-dd-btn" data-mode="sale" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('sale',${i})">⇅</button></div></td><td class="r ${cls}">${l.stk} ${l.u1}</td><td class="r"><input id="sale_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'sale','q1',${i})" /> ${l.u1}</td><td class="r"><input id="sale_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'sale','q2',${i})" /> ${l.u2}</td><td class="r"><input id="sale_sell_${i}" class="g-in" type="number" step="0.01" value="${l.sell}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'sale','sell',${i})" /></td><td class="r"><input id="sale_disc_${i}" class="g-in" type="number" step="0.01" value="${l.disc}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'disc',this.value)" onkeydown="handleCellKey(event,'sale','disc',${i})" /></td><td class="r"><input id="sale_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'sale','tot',${i})" /></td><td class="col-del"><button id="sale_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onfocus="setActiveSaleRow(${i})" onclick="delLine(${i})" onkeydown="handleCellKey(event,'sale','del',${i})">X</button></td></tr>`;
@@ -3597,8 +3725,8 @@
       }
       const idx = (activeSaleRowIdx >= 0 && activeSaleRowIdx < lines.length) ? activeSaleRowIdx : (lines.length - 1);
       const l = lines[idx];
-      const masterItem = items.find(x => x.barcode === l.bar);
-      const purPrice = masterItem ? Number(masterItem.pur || masterItem.avg || 0) : Number(l.avg || 0);
+      const masterItem = findExactBarcodeItem(l.bar);
+      const purPrice = masterItem ? Number(masterItem.pur || masterItem.avg || 0) : Number(l.pur || l.avg || 0);
       nameEl.innerText = l.name || '-';
       valEl.innerText = `Rs ${purPrice.toFixed(2)}`;
     }
@@ -3619,11 +3747,8 @@
       const netSale = Math.max(0, sum - dRs);
       let totalCost = 0;
       lines.forEach(l => {
-        let unitCost = Number(l.avg || 0);
-        if (!unitCost) {
-          const it = items.find(x => x.barcode === l.bar);
-          if (it) unitCost = Number(it.avg || it.pur || 0);
-        }
+        const it = findExactBarcodeItem(l.bar);
+        const unitCost = getEffectiveLineUnitCost(l, it);
         totalCost += Number(l.q1 || 0) * unitCost;
       });
       const profit = netSale - totalCost;
@@ -3711,8 +3836,29 @@
           const curOld = invs[s.viewIdx];
           if (!curOld) return;
           const prevBal = counterMode ? 0 : getPartyStats('Customer', cust, s.viewIdx).baqaya;
-          (curOld.lines || []).forEach(ol => { const p = items.find(x => x.barcode === ol.bar); if (p) p.stk = parseFloat((Number(p.stk || 0) + Number(ol.q1 || 0)).toFixed(4)); });
-          let cost = 0; activeLines.forEach(l => { cost += Number(l.q1 || 0) * Number(l.avg || 0); const p = items.find(x => x.barcode === l.bar); if (p) p.stk = Math.max(0, parseFloat((Number(p.stk || 0) - Number(l.q1 || 0)).toFixed(4))); });
+          (curOld.lines || []).forEach(ol => { const p = findExactBarcodeItem(ol.bar); if (p) p.stk = parseFloat((Number(p.stk || 0) + Number(ol.q1 || 0)).toFixed(4)); });
+          let cost = 0;
+          activeLines.forEach(l => {
+            const p = findExactBarcodeItem(l.bar);
+            const oldStk = p ? Number(p.stk || 0) : Number(l.stk || 0);
+            const q1 = Number(l.q1 || 0);
+            const purP = p ? Number(p.pur || p.avg || 0) : Number(l.pur || l.avg || 0);
+            const avgP = p ? Number(p.avg || p.pur || 0) : Number(l.avg || l.pur || 0);
+            let lineCost = 0;
+            if (oldStk <= 0) {
+              lineCost = q1 * purP;
+            } else if (q1 > oldStk) {
+              lineCost = (oldStk * avgP) + ((q1 - oldStk) * purP);
+            } else {
+              lineCost = q1 * avgP;
+            }
+            l.stk = oldStk;
+            l.pur = purP;
+            l.unitCost = q1 > 0 ? (lineCost / q1) : purP;
+            l.avg = l.unitCost;
+            cost += lineCost;
+            if (p) p.stk = parseFloat((oldStk - q1).toFixed(4));
+          });
           const paid = counterMode ? (s.editManualCash ? recv : grand) : recv; const udhaar = Math.max(0, grand - paid);
           if (!counterMode) ensureParty('Customer', cust, phone, '', 0);
           const savedLines = JSON.parse(JSON.stringify(activeLines));
@@ -3731,7 +3877,28 @@
       }
 
       const prevBal = counterMode ? 0 : getPartyStats('Customer', cust, -1).baqaya;
-      let cost = 0; activeLines.forEach(l => { cost += l.q1 * l.avg; const p = items.find(x => x.barcode === l.bar); if (p) p.stk = Math.max(0, parseFloat((p.stk - l.q1).toFixed(4))); });
+      let cost = 0;
+      activeLines.forEach(l => {
+        const p = findExactBarcodeItem(l.bar);
+        const oldStk = p ? Number(p.stk || 0) : Number(l.stk || 0);
+        const q1 = Number(l.q1 || 0);
+        const purP = p ? Number(p.pur || p.avg || 0) : Number(l.pur || l.avg || 0);
+        const avgP = p ? Number(p.avg || p.pur || 0) : Number(l.avg || l.pur || 0);
+        let lineCost = 0;
+        if (oldStk <= 0) {
+          lineCost = q1 * purP;
+        } else if (q1 > oldStk) {
+          lineCost = (oldStk * avgP) + ((q1 - oldStk) * purP);
+        } else {
+          lineCost = q1 * avgP;
+        }
+        l.stk = oldStk;
+        l.pur = purP;
+        l.unitCost = q1 > 0 ? (lineCost / q1) : purP;
+        l.avg = l.unitCost;
+        cost += lineCost;
+        if (p) p.stk = parseFloat((oldStk - q1).toFixed(4));
+      });
       const paid = counterMode ? (s.manualCash ? recv : grand) : recv; const udhaar = Math.max(0, grand - paid);
       if (!counterMode) ensureParty('Customer', cust, phone, '', 0);
       const assignedInvNo = allocateNextDocNo('sale');
@@ -3837,8 +4004,8 @@
           const pr = purs[ps.viewIdx];
           if (pr) {
             (pr.lines || []).forEach(l => {
-              const p = items.find(x => x.barcode === l.bar);
-              if (p) p.stk = Math.max(0, parseFloat((Number(p.stk || 0) - Number(l.q1 || 0)).toFixed(4)));
+              const p = findExactBarcodeItem(l.bar);
+              if (p) p.stk = parseFloat((Number(p.stk || 0) - Number(l.q1 || 0)).toFixed(4));
             });
             purs.splice(ps.viewIdx, 1);
           }
@@ -3851,14 +4018,15 @@
 
     function selectPurItem(bar, fromBarcode = false) {
       const ps = purSlots[curPurSlot];
-      const p = items.find(x => x.barcode === bar); if (!p) return;
+      const p = findExactBarcodeItem(bar); if (!p) return;
       const lines = getActivePurLines(ps);
       const editIdx = draftSearch.pur.editRowIdx;
       const isBarScan = !!fromBarcode || draftSearch.pur.searchMode === 'bar';
       draftSearch.pur = { bar: '', name: '', searchMode: 'name', activeIdx: 0, open: false, anchorEl: null, editRowIdx: -1 }; closeSearch('pur');
       if (editIdx >= 0 && editIdx < lines.length) {
         const old = lines[editIdx];
-        if (String(old.bar || '').trim().toLowerCase() === String(p.barcode || '').trim().toLowerCase()) {
+        if (itemHasBarcode(p, old.bar)) {
+          old.bar = p.barcode;
           old.name = p.name;
           old.stk = p.stk;
         } else {
@@ -3871,8 +4039,7 @@
         else { const nb = document.getElementById('pur_name_' + editIdx); if (nb) nb.focus(); }
         return;
       }
-      const pBarLow = String(p.barcode || '').trim().toLowerCase();
-      const existingIdx = lines.findIndex(x => String(x.bar || '').trim().toLowerCase() === pBarLow);
+      const existingIdx = lines.findIndex(x => itemHasBarcode(p, x.bar));
       if (existingIdx >= 0) {
         const l = lines[existingIdx]; l.q1 = parseFloat((Number(l.q1 || 0) + 1).toFixed(4)); l.q2 = parseFloat((l.q1 * l.fact).toFixed(2)); l.tot = parseFloat((l.q1 * l.purRate).toFixed(2));
         saveAll(); drawPurGrid();
@@ -3909,7 +4076,7 @@
       let html = lines.map((l, i) => {
         const safeName = String(l.name || '').replace(/"/g, '&quot;');
         const safeBar = String(l.bar || '').replace(/"/g, '&quot;');
-        return `<tr class="${Number(l.stk || 0) > 0 ? 'stk-green' : 'stk-white'}"><td class="col-sr">${i + 1}</td><td><input id="pur_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" oninput="onEditRowBarcode('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','bar',${i},this)" onkeydown="handleCellKey(event,'pur','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="pur_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" oninput="onEditRowItemName('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','name',${i},this)" onkeydown="handleCellKey(event,'pur','name',${i})" /><button type="button" class="item-dd-btn" data-mode="pur" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('pur',${i})">⇅</button></div></td><td class="r">${l.stk} ${l.u1}</td><td class="r"><input id="pur_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onchange="editPurLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'pur','q1',${i})" /> ${l.u1}</td><td class="r"><input id="pur_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onchange="editPurLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'pur','q2',${i})" /> ${l.u2}</td><td class="r"><input id="pur_purRate_${i}" class="g-in" type="number" step="0.01" value="${l.purRate}" onchange="editPurLine(${i},'purRate',this.value)" onkeydown="handleCellKey(event,'pur','purRate',${i})" /></td><td class="r"><input id="pur_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editPurLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'pur','tot',${i})" /></td><td class="col-del"><button id="pur_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onclick="delPurLine(${i})" onkeydown="handleCellKey(event,'pur','del',${i})">X</button></td></tr>`;
+        return `<tr class="${stkClass(l.stk)}"><td class="col-sr">${i + 1}</td><td><input id="pur_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" oninput="onEditRowBarcode('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','bar',${i},this)" onkeydown="handleCellKey(event,'pur','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="pur_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" oninput="onEditRowItemName('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','name',${i},this)" onkeydown="handleCellKey(event,'pur','name',${i})" /><button type="button" class="item-dd-btn" data-mode="pur" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('pur',${i})">⇅</button></div></td><td class="r">${l.stk} ${l.u1}</td><td class="r"><input id="pur_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onchange="editPurLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'pur','q1',${i})" /> ${l.u1}</td><td class="r"><input id="pur_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onchange="editPurLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'pur','q2',${i})" /> ${l.u2}</td><td class="r"><input id="pur_purRate_${i}" class="g-in" type="number" step="0.01" value="${l.purRate}" onchange="editPurLine(${i},'purRate',this.value)" onkeydown="handleCellKey(event,'pur','purRate',${i})" /></td><td class="r"><input id="pur_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editPurLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'pur','tot',${i})" /></td><td class="col-del"><button id="pur_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onclick="delPurLine(${i})" onkeydown="handleCellKey(event,'pur','del',${i})">X</button></td></tr>`;
       }).join('');
       const entryIdx = lines.length;
       html += `<tr style="background:#f8fbff;"><td class="col-sr">►</td><td><input id="pur_bar_${entryIdx}" type="text" class="cell-in" placeholder="Exact Barcode + Enter" value="${draftSearch.pur.bar}" onfocus="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'), -1)" oninput="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'pur','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="pur_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Item Name likhein..." value="${draftSearch.pur.name}" onfocus="openAndFilter('pur','name',this.value, this, -1)" oninput="openAndFilter('pur','name',this.value, this, -1)" onkeydown="handleCellKey(event,'pur','name',${entryIdx})" /><button type="button" class="item-dd-btn" data-mode="pur" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('pur','name','',document.getElementById('pur_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="6" style="font-size:12px;color:#334155;">${isViewing ? 'Purani purchase mein tabdeeli kar ke Update Purchase [F1] dabayein' : 'Exact Barcode likh kar Enter dabayein'}</td></tr>`;
@@ -3960,15 +4127,25 @@
           const curOld = purs[ps.viewIdx];
           if (!curOld) return;
           (curOld.lines || []).forEach(ol => {
-            const p = items.find(x => x.barcode === ol.bar);
-            if (p) p.stk = Math.max(0, parseFloat((Number(p.stk || 0) - Number(ol.q1 || 0)).toFixed(4)));
+            const p = findExactBarcodeItem(ol.bar);
+            if (p) p.stk = parseFloat((Number(p.stk || 0) - Number(ol.q1 || 0)).toFixed(4));
           });
           lines.forEach(l => {
-            const p = items.find(x => x.barcode === l.bar);
+            const p = findExactBarcodeItem(l.bar);
             if (p) {
-              const oldVal = p.stk * p.avg; const newVal = l.q1 * l.purRate; const newStk = p.stk + l.q1;
-              p.avg = newStk > 0 ? (oldVal + newVal) / newStk : l.purRate;
-              p.pur = l.purRate; p.stk = parseFloat(newStk.toFixed(4));
+              const oldStk = Number(p.stk || 0);
+              const q1 = Number(l.q1 || 0);
+              const rate = Number(l.purRate || 0);
+              const newStk = parseFloat((oldStk + q1).toFixed(4));
+              if (oldStk <= 0) {
+                p.avg = rate;
+              } else {
+                const oldVal = oldStk * Number(p.avg || p.pur || 0);
+                const newVal = q1 * rate;
+                p.avg = newStk > 0 ? (oldVal + newVal) / newStk : rate;
+              }
+              p.pur = rate;
+              p.stk = newStk;
             }
           });
           const savedLines = JSON.parse(JSON.stringify(lines));
@@ -3987,7 +4164,24 @@
         return;
       }
 
-      lines.forEach(l => { const p = items.find(x => x.barcode === l.bar); if (p) { const oldVal = p.stk * p.avg; const newVal = l.q1 * l.purRate; const newStk = p.stk + l.q1; p.avg = newStk > 0 ? (oldVal + newVal) / newStk : l.purRate; p.pur = l.purRate; p.stk = parseFloat(newStk.toFixed(4)); } });
+      lines.forEach(l => {
+        const p = findExactBarcodeItem(l.bar);
+        if (p) {
+          const oldStk = Number(p.stk || 0);
+          const q1 = Number(l.q1 || 0);
+          const rate = Number(l.purRate || 0);
+          const newStk = parseFloat((oldStk + q1).toFixed(4));
+          if (oldStk <= 0) {
+            p.avg = rate;
+          } else {
+            const oldVal = oldStk * Number(p.avg || p.pur || 0);
+            const newVal = q1 * rate;
+            p.avg = newStk > 0 ? (oldVal + newVal) / newStk : rate;
+          }
+          p.pur = rate;
+          p.stk = newStk;
+        }
+      });
       const assignedPurNo = allocateNextDocNo('pur');
       const devId = getDeviceId();
       const savedLines = JSON.parse(JSON.stringify(lines));
@@ -4069,8 +4263,8 @@
           const rt = saleRets[retViewIdx];
           if (rt) {
             (rt.lines || []).forEach(l => {
-              const p = items.find(x => x.barcode === l.bar);
-              if (p) p.stk = Math.max(0, parseFloat((Number(p.stk || 0) - Number(l.q1 || 0)).toFixed(4)));
+              const p = findExactBarcodeItem(l.bar);
+              if (p) p.stk = parseFloat((Number(p.stk || 0) - Number(l.q1 || 0)).toFixed(4));
             });
             saleRets.splice(retViewIdx, 1);
           }
@@ -4082,36 +4276,39 @@
     }
 
     function selectRetItem(bar, fromBarcode = false) {
-      const p = items.find(x => x.barcode === bar); if (!p) return;
+      const p = findExactBarcodeItem(bar); if (!p) return;
       const editIdx = draftSearch.ret.editRowIdx;
       const isBarScan = !!fromBarcode || draftSearch.ret.searchMode === 'bar';
+      const unitCostEff = Number(p.stk || 0) <= 0 ? Number(p.pur || p.avg || 0) : Number(p.avg || p.pur || 0);
       draftSearch.ret = { bar: '', name: '', searchMode: 'name', activeIdx: 0, open: false, anchorEl: null, editRowIdx: -1 }; closeSearch('ret');
       if (editIdx >= 0 && editIdx < retLines.length) {
         const old = retLines[editIdx];
-        if (String(old.bar || '').trim().toLowerCase() === String(p.barcode || '').trim().toLowerCase()) {
+        if (itemHasBarcode(p, old.bar)) {
+          old.bar = p.barcode;
           old.name = p.name;
           old.stk = p.stk;
-          old.avg = p.avg;
+          old.pur = Number(p.pur || 0);
+          old.avg = unitCostEff;
         } else {
           const q1 = Math.max(1, Number(old.q1 || 1));
           const q2 = parseFloat((q1 * p.fact).toFixed(2));
-          retLines[editIdx] = { bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, avg: p.avg, q1, q2, sell: p.sell, disc: 0, tot: parseFloat((q1 * p.sell).toFixed(2)) };
+          retLines[editIdx] = { bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, q1, q2, sell: p.sell, disc: 0, tot: parseFloat((q1 * p.sell).toFixed(2)) };
         }
         drawRetGrid();
         if (isBarScan) { focusBottomBarcode('ret', retLines.length); }
         else { const nb = document.getElementById('ret_name_' + editIdx); if (nb) nb.focus(); }
         return;
       }
-      const pBarLow = String(p.barcode || '').trim().toLowerCase();
-      const existingIdx = retLines.findIndex(x => String(x.bar || '').trim().toLowerCase() === pBarLow);
+      const existingIdx = retLines.findIndex(x => itemHasBarcode(p, x.bar));
       if (existingIdx >= 0) {
-        const l = retLines[existingIdx]; l.q1 = parseFloat((Number(l.q1 || 0) + 1).toFixed(4)); l.q2 = parseFloat((l.q1 * l.fact).toFixed(2)); l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - Number(l.disc || 0)).toFixed(2));
+        const l = retLines[existingIdx]; l.bar = p.barcode; l.stk = p.stk; l.pur = Number(p.pur || 0); l.avg = unitCostEff;
+        l.q1 = parseFloat((Number(l.q1 || 0) + 1).toFixed(4)); l.q2 = parseFloat((l.q1 * l.fact).toFixed(2)); l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - Number(l.disc || 0)).toFixed(2));
         drawRetGrid();
         if (isBarScan) { focusBottomBarcode('ret', retLines.length); }
         else { const nb = document.getElementById('ret_name_' + existingIdx); if (nb) nb.focus(); }
         return;
       }
-      const newIdx = retLines.length; retLines.push({ bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, avg: p.avg, q1: 1, q2: p.fact, sell: p.sell, disc: 0, tot: p.sell });
+      const newIdx = retLines.length; retLines.push({ bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, q1: 1, q2: p.fact, sell: p.sell, disc: 0, tot: p.sell });
       drawRetGrid();
       if (isBarScan) { focusBottomBarcode('ret', retLines.length); }
       else { const nb = document.getElementById('ret_name_' + newIdx); if (nb) nb.focus(); }
@@ -4127,7 +4324,7 @@
     }
     function delRetLine(idx) { retLines.splice(idx, 1); drawRetGrid(); const nd = document.getElementById('ret_del_' + idx) || document.getElementById('ret_del_' + (idx - 1)); if (nd) nd.focus(); else { const en = document.getElementById('ret_name_' + retLines.length); if (en) en.focus(); } }
     function calcRetFoot() {
-      const grand = retLines.reduce((a, b) => a + Number(b.tot || 0), 0); const cost = retLines.reduce((a, b) => a + (Number(b.q1 || 0) * Number(b.avg || 0)), 0); const profMinus = grand - cost;
+      const grand = retLines.reduce((a, b) => a + Number(b.tot || 0), 0); const cost = retLines.reduce((a, b) => a + (Number(b.q1 || 0) * getEffectiveLineUnitCost(b)), 0); const profMinus = grand - cost;
       document.getElementById('retGrand').value = grand.toFixed(2); document.getElementById('retProfMinus').value = profMinus.toFixed(2);
       document.getElementById('ledRet').innerText = grand.toFixed(2); document.getElementById('ledRetProf').innerText = profMinus.toFixed(2);
     }
@@ -4136,7 +4333,7 @@
       let html = retLines.map((l, i) => {
         const safeName = String(l.name || '').replace(/"/g, '&quot;');
         const safeBar = String(l.bar || '').replace(/"/g, '&quot;');
-        return `<tr><td class="col-sr">${i + 1}</td><td><input id="ret_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" oninput="onEditRowBarcode('ret',${i},this.value,this)" onblur="onRowInputBlur('ret','bar',${i},this)" onkeydown="handleCellKey(event,'ret','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="ret_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" oninput="onEditRowItemName('ret',${i},this.value,this)" onblur="onRowInputBlur('ret','name',${i},this)" onkeydown="handleCellKey(event,'ret','name',${i})" /><button type="button" class="item-dd-btn" data-mode="ret" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('ret',${i})">⇅</button></div></td><td class="r ${Number(l.stk || 0) > 0 ? 'stk-green' : 'stk-white'}">${l.stk} ${l.u1}</td><td class="r"><input id="ret_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onchange="editRetLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'ret','q1',${i})" /> ${l.u1}</td><td class="r"><input id="ret_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onchange="editRetLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'ret','q2',${i})" /> ${l.u2}</td><td class="r"><input id="ret_sell_${i}" class="g-in" type="number" step="0.01" value="${l.sell}" onchange="editRetLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'ret','sell',${i})" /></td><td class="r"><input id="ret_disc_${i}" class="g-in" type="number" step="0.01" value="${l.disc}" onchange="editRetLine(${i},'disc',this.value)" onkeydown="handleCellKey(event,'ret','disc',${i})" /></td><td class="r"><input id="ret_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editRetLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'ret','tot',${i})" /></td><td class="col-del"><button id="ret_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onclick="delRetLine(${i})" onkeydown="handleCellKey(event,'ret','del',${i})">X</button></td></tr>`;
+        return `<tr><td class="col-sr">${i + 1}</td><td><input id="ret_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" oninput="onEditRowBarcode('ret',${i},this.value,this)" onblur="onRowInputBlur('ret','bar',${i},this)" onkeydown="handleCellKey(event,'ret','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="ret_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" oninput="onEditRowItemName('ret',${i},this.value,this)" onblur="onRowInputBlur('ret','name',${i},this)" onkeydown="handleCellKey(event,'ret','name',${i})" /><button type="button" class="item-dd-btn" data-mode="ret" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('ret',${i})">⇅</button></div></td><td class="r ${stkClass(l.stk)}">${l.stk} ${l.u1}</td><td class="r"><input id="ret_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onchange="editRetLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'ret','q1',${i})" /> ${l.u1}</td><td class="r"><input id="ret_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onchange="editRetLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'ret','q2',${i})" /> ${l.u2}</td><td class="r"><input id="ret_sell_${i}" class="g-in" type="number" step="0.01" value="${l.sell}" onchange="editRetLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'ret','sell',${i})" /></td><td class="r"><input id="ret_disc_${i}" class="g-in" type="number" step="0.01" value="${l.disc}" onchange="editRetLine(${i},'disc',this.value)" onkeydown="handleCellKey(event,'ret','disc',${i})" /></td><td class="r"><input id="ret_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editRetLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'ret','tot',${i})" /></td><td class="col-del"><button id="ret_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onclick="delRetLine(${i})" onkeydown="handleCellKey(event,'ret','del',${i})">X</button></td></tr>`;
       }).join('');
       const entryIdx = retLines.length;
       html += `<tr style="background:#f8fbff;"><td class="col-sr">►</td><td><input id="ret_bar_${entryIdx}" type="text" class="cell-in" placeholder="Exact Barcode + Enter" value="${draftSearch.ret.bar}" onfocus="openAndFilter('ret','bar',this.value, document.getElementById('ret_name_${entryIdx}'), -1)" oninput="openAndFilter('ret','bar',this.value, document.getElementById('ret_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'ret','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="ret_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Return Item Name likhein..." value="${draftSearch.ret.name}" onfocus="openAndFilter('ret','name',this.value, this, -1)" oninput="openAndFilter('ret','name',this.value, this, -1)" onkeydown="handleCellKey(event,'ret','name',${entryIdx})" /><button type="button" class="item-dd-btn" data-mode="ret" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('ret','name','',document.getElementById('ret_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="7" style="font-size:12px;color:#334155;">${isViewing ? 'Purane sale return mein tabdeeli kar ke Update Return [F1] dabayein' : 'Exact Barcode likh kar Enter dabayein'}</td></tr>`;
@@ -4169,13 +4366,16 @@
           const curOld = saleRets[retViewIdx];
           if (!curOld) return;
           (curOld.lines || []).forEach(ol => {
-            const p = items.find(x => x.barcode === ol.bar);
-            if (p) p.stk = Math.max(0, parseFloat((Number(p.stk || 0) - Number(ol.q1 || 0)).toFixed(4)));
+            const p = findExactBarcodeItem(ol.bar);
+            if (p) p.stk = parseFloat((Number(p.stk || 0) - Number(ol.q1 || 0)).toFixed(4));
           });
           let grand = 0, cost = 0;
           retLines.forEach(l => {
-            grand += Number(l.tot || 0); cost += Number(l.q1 || 0) * Number(l.avg || 0);
-            const p = items.find(x => x.barcode === l.bar);
+            const p = findExactBarcodeItem(l.bar);
+            const uCost = getEffectiveLineUnitCost(l, p);
+            l.pur = p ? Number(p.pur || 0) : Number(l.pur || 0);
+            l.unitCost = uCost; l.avg = uCost;
+            grand += Number(l.tot || 0); cost += Number(l.q1 || 0) * uCost;
             if (p) p.stk = parseFloat((Number(p.stk || 0) + Number(l.q1 || 0)).toFixed(4));
           });
           const savedLines = JSON.parse(JSON.stringify(retLines));
@@ -4193,7 +4393,14 @@
       }
 
       let grand = 0, cost = 0;
-      retLines.forEach(l => { grand += Number(l.tot || 0); cost += Number(l.q1 || 0) * Number(l.avg || 0); const p = items.find(x => x.barcode === l.bar); if (p) p.stk = parseFloat((Number(p.stk || 0) + Number(l.q1 || 0)).toFixed(4)); });
+      retLines.forEach(l => {
+        const p = findExactBarcodeItem(l.bar);
+        const uCost = getEffectiveLineUnitCost(l, p);
+        l.pur = p ? Number(p.pur || 0) : Number(l.pur || 0);
+        l.unitCost = uCost; l.avg = uCost;
+        grand += Number(l.tot || 0); cost += Number(l.q1 || 0) * uCost;
+        if (p) p.stk = parseFloat((Number(p.stk || 0) + Number(l.q1 || 0)).toFixed(4));
+      });
       const assignedRetNo = allocateNextDocNo('ret');
       const devId = getDeviceId();
       const savedLines = JSON.parse(JSON.stringify(retLines));
@@ -4915,7 +5122,7 @@
         if (fComp && !c.includes(fComp)) return false;
         if (fGrp && !g.includes(fGrp)) return false;
         if (fCat && !cat.includes(fCat)) return false;
-        return !q || String(i.name || '').toLowerCase().includes(q) || String(i.barcode || '').toLowerCase().includes(q);
+        return !q || String(i.name || '').toLowerCase().includes(q) || itemMatchesBarcodeQuery(i, q);
       });
       const curStkSum = matchedItems.reduce((a, b) => a + Number(b.stk || 0), 0);
       document.getElementById('ldgTotDeb').innerText = `${fmtNum(totSaleQty)} | Rs ${totSaleAmt.toFixed(0)}`;
@@ -5257,7 +5464,7 @@
       const itEl = document.getElementById('camTotItems');
       const amtEl = document.getElementById('camTotAmt');
       if (!strip || !itEl || !amtEl) return;
-      if (mobileScanTarget === 'item') {
+      if (mobileScanTarget === 'item' || mobileScanTarget === 'extra_bar') {
         strip.style.display = 'none';
         return;
       }
@@ -5419,7 +5626,7 @@
       const modal = document.getElementById('camScanModal');
       const stEl = document.getElementById('camScanStatus');
       const liveEl = document.getElementById('camLastScan');
-      const titleMap = { sale: 'Sale — Continuous Barcode Scanner', pur: 'Purchase — Continuous Barcode Scanner', ret: 'Return — Continuous Barcode Scanner', item: 'Item Add — Scan Barcode' };
+      const titleMap = { sale: 'Sale — Continuous Barcode Scanner', pur: 'Purchase — Continuous Barcode Scanner', ret: 'Return — Continuous Barcode Scanner', item: 'Item Add — Scan Barcode', extra_bar: 'Extra Barcode — Scan' };
       const titleEl = document.getElementById('camScanTitle');
       if (titleEl) titleEl.innerText = titleMap[mobileScanTarget] || 'Camera Barcode Scanner';
       if (liveEl) {
@@ -5474,8 +5681,15 @@
         playScanBeep(true);
         closeMobileScanner();
         const inp = document.getElementById('mBar');
-        if (inp) { inp.value = code; document.getElementById('mName')?.focus(); }
+        if (inp) { inp.value = code; syncExtraBarBtnBadge(); document.getElementById('mName')?.focus(); }
         showBarcodeToast(`Barcode scanned: ${code}`);
+        return;
+      }
+      if (targetMode === 'extra_bar') {
+        playScanBeep(true);
+        closeMobileScanner();
+        const inp = document.getElementById('extraBarInput');
+        if (inp) { inp.value = code; addExtraBarcodeToList(); }
         return;
       }
       const exact = findExactBarcodeItem(code);
@@ -5550,7 +5764,7 @@
     }
     function initIncomeExpDates() { const today = getLocalTodayIso(); if (!document.getElementById('ieFromDate').value) document.getElementById('ieFromDate').value = today; if (!document.getElementById('ieToDate').value) document.getElementById('ieToDate').value = today; if (!document.getElementById('expDate').value) document.getElementById('expDate').value = today; }
     function isDateInRange(d, fromD, toD) { if (!d) return false; if (fromD && d < fromD) return false; if (toD && d > toD) return false; return true; }
-    function getNetProfitByPredicate(predFn) { return invs.filter(predFn).reduce((a, b) => a + Number(b.profit || 0), 0) - saleRets.filter(predFn).reduce((a, b) => a + Number(b.profitMinus || 0), 0); }
+    function getNetProfitByPredicate(predFn) { return invs.filter(predFn).reduce((a, b) => a + getInvFinancials(b).profit, 0) - saleRets.filter(predFn).reduce((a, b) => a + getRetFinancials(b).profitMinus, 0); }
     function unlockProfitPage() {
       const entered = (document.getElementById('profPinInput').value || '').trim();
       document.getElementById('profPinInput').value = '';
@@ -5595,7 +5809,7 @@
     function getItemMeta(bar, nameHint = '') {
       const bStr = String(bar || '').trim().toLowerCase();
       const nStr = String(nameHint || '').trim().toLowerCase();
-      let it = bStr ? items.find(x => String(x.barcode || '').trim().toLowerCase() === bStr) : null;
+      let it = bStr ? findExactBarcodeItem(bStr) : null;
       if (!it && nStr) it = items.find(x => String(x.name || '').trim().toLowerCase() === nStr);
       return {
         company: ((it && it.company) || 'LOCAL').toUpperCase(),
@@ -5646,7 +5860,7 @@
           if (!passFilter(meta, l.name, l.bar)) return;
           const shareDisc = lineSum > 0 ? (Number(l.tot || 0) / lineSum) * invDisc : 0;
           const netSale = Math.max(0, Number(l.tot || 0) - shareDisc);
-          const cost = Number(l.q1 || 0) * Number(l.avg || 0);
+          const cost = Number(l.q1 || 0) * getEffectiveLineUnitCost(l);
           const key = mode === 'item' ? `${l.bar} — ${l.name}` : (mode === 'company' ? meta.company : (mode === 'group' ? meta.group : meta.category));
           addEntry(key, { bar: l.bar, name: l.name, company: meta.company, group: meta.group, category: meta.category }, Number(l.q1 || 0), netSale, cost, 0, 0);
         });
@@ -5657,7 +5871,7 @@
           const meta = getItemMeta(l.bar, l.name);
           if (!passFilter(meta, l.name, l.bar)) return;
           const netRet = Number(l.tot || 0);
-          const cost = Number(l.q1 || 0) * Number(l.avg || 0);
+          const cost = Number(l.q1 || 0) * getEffectiveLineUnitCost(l);
           const key = mode === 'item' ? `${l.bar} — ${l.name}` : (mode === 'company' ? meta.company : (mode === 'group' ? meta.group : meta.category));
           addEntry(key, { bar: l.bar, name: l.name, company: meta.company, group: meta.group, category: meta.category }, -Number(l.q1 || 0), -netRet, -cost, 0, 0);
         });
@@ -5744,22 +5958,24 @@
       if (mode === 'invoice') {
         invSec.style.display = 'flex';
         grpSec.style.display = 'none';
-        const sSale = filteredInvs.reduce((a, b) => a + Number(b.grand || 0), 0);
-        const sCost = filteredInvs.reduce((a, b) => a + Number(b.cost || 0), 0);
-        const sProf = filteredInvs.reduce((a, b) => a + Number(b.profit || 0), 0);
+        const invFins = filteredInvs.map(iv => ({ iv, f: getInvFinancials(iv) }));
+        const retFins = filteredRets.map(rt => ({ rt, f: getRetFinancials(rt) }));
+        const sSale = invFins.reduce((a, b) => a + b.f.grand, 0);
+        const sCost = invFins.reduce((a, b) => a + b.f.cost, 0);
+        const sProf = invFins.reduce((a, b) => a + b.f.profit, 0);
         const pGrand = filteredPurs.reduce((a, b) => a + Number(b.grand || 0), 0);
         const pPaid = filteredPurs.reduce((a, b) => a + Number(b.paid || 0), 0);
-        const rGrand = filteredRets.reduce((a, b) => a + Number(b.grand || 0), 0);
-        const rCost = filteredRets.reduce((a, b) => a + Number(b.cost || 0), 0);
-        const rProf = filteredRets.reduce((a, b) => a + Number(b.profitMinus || 0), 0);
+        const rGrand = retFins.reduce((a, b) => a + b.f.grand, 0);
+        const rCost = retFins.reduce((a, b) => a + b.f.cost, 0);
+        const rProf = retFins.reduce((a, b) => a + b.f.profitMinus, 0);
 
         document.getElementById('stRangeSale').innerText = (sSale - rGrand).toFixed(2);
         document.getElementById('stRangePur').innerText = pGrand.toFixed(2);
         document.getElementById('stRangeProf').innerText = (sProf - rProf).toFixed(2);
 
-        document.getElementById('pBody').innerHTML = filteredInvs.length
-          ? filteredInvs.map(iv => `<tr><td><strong>${iv.invNo}</strong></td><td>${renderDeviceBadge(iv.device || 'PC1')}</td><td>${iv.date}</td><td>${iv.cust}</td><td class="r">${Number(iv.grand).toFixed(2)}</td><td class="r">${Number(iv.cost || 0).toFixed(2)}</td><td class="r" style="color:#15803d;font-weight:bold;">${Number(iv.profit).toFixed(2)}</td></tr>`).join('')
-            + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="4">TOTAL SALE (${filteredInvs.length} Bills)</td><td class="r">${sSale.toFixed(2)}</td><td class="r">${sCost.toFixed(2)}</td><td class="r" style="color:#15803d;">${sProf.toFixed(2)}</td></tr>`
+        document.getElementById('pBody').innerHTML = invFins.length
+          ? invFins.map(({ iv, f }) => `<tr><td><strong>${iv.invNo}</strong></td><td>${renderDeviceBadge(iv.device || 'PC1')}</td><td>${iv.date}</td><td>${iv.cust}</td><td class="r">${f.grand.toFixed(2)}</td><td class="r">${f.cost.toFixed(2)}</td><td class="r" style="color:${f.profit >= 0 ? '#15803d' : '#b91c1c'};font-weight:bold;">${f.profit.toFixed(2)}</td></tr>`).join('')
+            + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="4">TOTAL SALE (${invFins.length} Bills)</td><td class="r">${sSale.toFixed(2)}</td><td class="r">${sCost.toFixed(2)}</td><td class="r" style="color:${sProf >= 0 ? '#15803d' : '#b91c1c'};">${sProf.toFixed(2)}</td></tr>`
           : '<tr><td colspan="7" style="text-align:center;">Is date range mein koi sale invoice nahi</td></tr>';
 
         document.getElementById('pPurBody').innerHTML = filteredPurs.length
@@ -5767,8 +5983,8 @@
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="5">TOTAL PURCHASE (${filteredPurs.length} Bills)</td><td class="r" style="color:#b45309;">${pGrand.toFixed(2)}</td><td class="r">${pPaid.toFixed(2)}</td></tr>`
           : '<tr><td colspan="7" style="text-align:center;">Is date range mein koi purchase invoice nahi</td></tr>';
 
-        document.getElementById('pRetBody').innerHTML = filteredRets.length
-          ? filteredRets.map(rt => `<tr><td><strong>${rt.retNo}</strong></td><td>${renderDeviceBadge(rt.device || 'PC1')}</td><td>${rt.date}</td><td>${rt.cust}</td><td class="r">${Number(rt.grand).toFixed(2)}</td><td class="r">${Number(rt.cost || 0).toFixed(2)}</td><td class="r" style="color:#b91c1c;font-weight:bold;">-${Number(rt.profitMinus || 0).toFixed(2)}</td></tr>`).join('')
+        document.getElementById('pRetBody').innerHTML = retFins.length
+          ? retFins.map(({ rt, f }) => `<tr><td><strong>${rt.retNo}</strong></td><td>${renderDeviceBadge(rt.device || 'PC1')}</td><td>${rt.date}</td><td>${rt.cust}</td><td class="r">${f.grand.toFixed(2)}</td><td class="r">${f.cost.toFixed(2)}</td><td class="r" style="color:#b91c1c;font-weight:bold;">-${f.profitMinus.toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="4">TOTAL RETURNS (${filteredRets.length})</td><td class="r">${rGrand.toFixed(2)}</td><td class="r">${rCost.toFixed(2)}</td><td class="r" style="color:#b91c1c;">-${rProf.toFixed(2)}</td></tr>`
           : '<tr><td colspan="7" style="text-align:center;">Is date range mein koi sale return invoice nahi</td></tr>';
       } else {
@@ -5887,7 +6103,7 @@
         if (fComp && !comp.includes(fComp)) return false;
         if (fGrp && !grp.includes(fGrp)) return false;
         if (fCat && !cat.includes(fCat)) return false;
-        if (q && !String(i.name || '').toLowerCase().includes(q) && !String(i.barcode || '').toLowerCase().includes(q)) return false;
+        if (q && !String(i.name || '').toLowerCase().includes(q) && !itemMatchesBarcodeQuery(i, q)) return false;
         return true;
       }).map(i => {
         const p = purByBar[i.barcode] || { qty: 0, amt: 0 };
@@ -5949,7 +6165,7 @@
 
         document.getElementById('stkHead').innerHTML = `<tr><th>${colLbl}</th><th class="r">Items</th><th class="r">Pur Qty</th><th class="r">Pur Amt</th><th class="r">Sale Qty</th><th class="r">Sale Amt</th><th class="r">Current Stock</th><th class="r">Stock Cost Val</th><th class="r">Stock Sale Val</th></tr>`;
         document.getElementById('stkBody').innerHTML = gList.length
-          ? gList.map(g => `<tr><td><strong>${g.key}</strong></td><td class="r">${g.count}</td><td class="r">${fmtNum(g.purQty)}</td><td class="r">${g.purAmt.toFixed(2)}</td><td class="r">${fmtNum(g.saleQty)}</td><td class="r">${g.saleAmt.toFixed(2)}</td><td class="r ${g.stk > 0 ? 'stk-green' : 'stk-white'}">${fmtNum(g.stk)}</td><td class="r">${g.stkCostVal.toFixed(2)}</td><td class="r">${g.stkSaleVal.toFixed(2)}</td></tr>`).join('')
+          ? gList.map(g => `<tr><td><strong>${g.key}</strong></td><td class="r">${g.count}</td><td class="r">${fmtNum(g.purQty)}</td><td class="r">${g.purAmt.toFixed(2)}</td><td class="r">${fmtNum(g.saleQty)}</td><td class="r">${g.saleAmt.toFixed(2)}</td><td class="r ${stkClass(g.stk)}">${fmtNum(g.stk)}</td><td class="r">${g.stkCostVal.toFixed(2)}</td><td class="r">${g.stkSaleVal.toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td>TOTAL</td><td class="r">${rows.length}</td><td class="r">${fmtNum(tPQ)}</td><td class="r">${tPA.toFixed(2)}</td><td class="r">${fmtNum(tSQ)}</td><td class="r">${tSA.toFixed(2)}</td><td class="r">${fmtNum(tStk)}</td><td class="r">${tCost.toFixed(2)}</td><td class="r">${tSaleV.toFixed(2)}</td></tr>`
           : '<tr><td colspan="9" style="text-align:center;">Koi stock record nahi</td></tr>';
         return;
@@ -5974,7 +6190,7 @@
 
       document.getElementById('stkHead').innerHTML = '<tr><th>Barcode</th><th>Item Name</th><th>Company</th><th>Group</th><th>Category</th><th class="r">Pur Qty</th><th class="r">Pur Amt</th><th class="r">Sale Qty</th><th class="r">Sale Amt</th><th class="r">Curr Stock</th><th class="r">Cost Val</th><th class="r">Sale Val</th></tr>';
       document.getElementById('stkBody').innerHTML = rows.length
-        ? rows.map(r => `<tr><td>${r.barcode}</td><td><strong>${r.name}</strong></td><td>${r.company}</td><td>${r.group}</td><td>${r.category}</td><td class="r">${fmtNum(r.purQty)}</td><td class="r">${r.purAmt.toFixed(2)}</td><td class="r">${fmtNum(r.saleQty)}</td><td class="r">${r.saleAmt.toFixed(2)}</td><td class="r ${r.stk > 0 ? 'stk-green' : 'stk-white'}">${fmtNum(r.stk)} ${r.u1}</td><td class="r">${r.stkCostVal.toFixed(2)}</td><td class="r">${r.stkSaleVal.toFixed(2)}</td></tr>`).join('')
+        ? rows.map(r => `<tr><td>${r.barcode}</td><td><strong>${r.name}</strong></td><td>${r.company}</td><td>${r.group}</td><td>${r.category}</td><td class="r">${fmtNum(r.purQty)}</td><td class="r">${r.purAmt.toFixed(2)}</td><td class="r">${fmtNum(r.saleQty)}</td><td class="r">${r.saleAmt.toFixed(2)}</td><td class="r ${stkClass(r.stk)}">${fmtNum(r.stk)} ${r.u1}</td><td class="r">${r.stkCostVal.toFixed(2)}</td><td class="r">${r.stkSaleVal.toFixed(2)}</td></tr>`).join('')
           + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="5">TOTAL (${rows.length} Items)</td><td class="r">${fmtNum(tPQ)}</td><td class="r">${tPA.toFixed(2)}</td><td class="r">${fmtNum(tSQ)}</td><td class="r">${tSA.toFixed(2)}</td><td class="r">${fmtNum(tStk)}</td><td class="r">${tCost.toFixed(2)}</td><td class="r">${tSaleV.toFixed(2)}</td></tr>`
         : '<tr><td colspan="12" style="text-align:center;">Koi stock record nahi</td></tr>';
     }
@@ -6025,6 +6241,135 @@
     }
 
     function setRatio() { const u1 = document.getElementById('mUnit1').value; const u2 = document.getElementById('mUnit2'); const f = document.getElementById('mFact'); if (u1 === 'KG' || u1 === 'LTR') { u2.value = u1 === 'KG' ? 'GRAM' : 'ML'; f.value = 1000; } else { u2.value = 'PIECE'; f.value = 1; } }
+    function syncExtraBarBtnBadge() {
+      const btn = document.getElementById('mExtraBarBtn');
+      if (!btn) return;
+      const cnt = extraBarDraft.length;
+      btn.innerText = cnt > 0 ? `+${cnt}` : '+';
+      btn.style.background = cnt > 0 ? '#1d4ed8' : '#15803d';
+    }
+
+    function openExtraBarcodesModal(directItemBar = null) {
+      extraBarDirectItemBar = directItemBar || null;
+      const errEl = document.getElementById('extraBarErr');
+      if (errEl) errEl.innerText = '';
+      if (extraBarDirectItemBar) {
+        const it = findExactBarcodeItem(extraBarDirectItemBar);
+        if (!it) return;
+        extraBarDirectItemBar = it.barcode;
+        document.getElementById('extraBarModalTitle').innerText = `Barcodes — ${it.name}`;
+        document.getElementById('ebPrimaryTxt').innerText = it.barcode;
+        extraBarDraft = Array.isArray(it.extraBarcodes) ? [...it.extraBarcodes] : [];
+      } else {
+        const prim = (document.getElementById('mBar')?.value || '').trim();
+        if (!extraBarDraft.length && prim) {
+          const ex = findExactBarcodeItem(prim);
+          if (ex && Array.isArray(ex.extraBarcodes) && ex.extraBarcodes.length) {
+            extraBarDraft = [...ex.extraBarcodes];
+          }
+        }
+        document.getElementById('extraBarModalTitle').innerText = 'Multiple Barcodes Add Karein';
+        document.getElementById('ebPrimaryTxt').innerText = prim || '(Pehle bahar Barcode likhein)';
+      }
+      renderExtraBarcodeList();
+      document.getElementById('extraBarModal').classList.add('open');
+      setTimeout(() => { const inp = document.getElementById('extraBarInput'); if (inp) { inp.value = ''; inp.focus(); } }, 30);
+    }
+
+    function openItemBarcodesDirect(primaryBar) {
+      requirePin(() => openExtraBarcodesModal(primaryBar));
+    }
+
+    function renderExtraBarcodeList() {
+      const listEl = document.getElementById('extraBarList');
+      const cntEl = document.getElementById('extraBarCount');
+      if (cntEl) cntEl.innerText = String(extraBarDraft.length);
+      if (!listEl) return;
+      if (!extraBarDraft.length) {
+        listEl.innerHTML = '<div style="text-align:center;color:#64748b;font-size:12px;padding:8px;">Abhi koi extra barcode add nahi — upar naya barcode likh kar + Add dabayein</div>';
+        return;
+      }
+      listEl.innerHTML = extraBarDraft.map((code, idx) => `
+        <div class="extra-bar-chip">
+          <span>${idx + 1}. ${code}</span>
+          <button type="button" class="mini-btn" style="background:#b91c1c;height:22px;padding:0 8px;" onclick="removeExtraBarcode(${idx})">X</button>
+        </div>`).join('');
+    }
+
+    function addExtraBarcodeToList() {
+      const inp = document.getElementById('extraBarInput');
+      const errEl = document.getElementById('extraBarErr');
+      if (!inp) return;
+      const code = String(inp.value || '').trim();
+      if (!code) { if (errEl) errEl.innerText = 'Barcode khali hai!'; return; }
+      const primaryBar = extraBarDirectItemBar
+        ? extraBarDirectItemBar
+        : (document.getElementById('mBar')?.value || '').trim();
+      if (primaryBar && code.toLowerCase() === primaryBar.toLowerCase()) {
+        if (errEl) errEl.innerText = 'Ye barcode pehle se Primary Barcode mein likha hua hai!';
+        inp.select(); return;
+      }
+      if (extraBarDraft.some(b => b.toLowerCase() === code.toLowerCase())) {
+        if (errEl) errEl.innerText = 'Ye barcode is list mein pehle se add hai!';
+        inp.select(); return;
+      }
+      const conflictItem = findExactBarcodeItem(code);
+      const currentOwner = extraBarDirectItemBar || editingMasterOrigBar || primaryBar;
+      if (conflictItem && (!currentOwner || conflictItem.barcode.toLowerCase() !== currentOwner.toLowerCase())) {
+        if (errEl) errEl.innerText = `Ye barcode pehle se "${conflictItem.name}" (${conflictItem.barcode}) par laga hua hai!`;
+        inp.select(); return;
+      }
+      if (errEl) errEl.innerText = '';
+      extraBarDraft.push(code);
+      inp.value = '';
+      renderExtraBarcodeList();
+      syncExtraBarBtnBadge();
+      inp.focus();
+    }
+
+    function removeExtraBarcode(idx) {
+      extraBarDraft.splice(idx, 1);
+      renderExtraBarcodeList();
+      syncExtraBarBtnBadge();
+    }
+
+    function doneExtraBarcodesModal() {
+      if (extraBarDirectItemBar) {
+        const it = items.find(x => x.barcode === extraBarDirectItemBar);
+        if (it) {
+          it.extraBarcodes = [...extraBarDraft];
+          saveAll();
+          drawMaster();
+          showBarcodeToast(`${it.name} ke barcodes save ho gaye!`);
+        }
+        extraBarDraft = [];
+        extraBarDirectItemBar = null;
+      }
+      syncExtraBarBtnBadge();
+      document.getElementById('extraBarModal').classList.remove('open');
+    }
+
+    function closeExtraBarcodesModal() {
+      if (extraBarDirectItemBar) {
+        extraBarDraft = [];
+        extraBarDirectItemBar = null;
+      }
+      syncExtraBarBtnBadge();
+      document.getElementById('extraBarModal').classList.remove('open');
+    }
+
+    function resetMasterForm() {
+      editingMasterOrigBar = null;
+      extraBarDraft = [];
+      ['mBar','mName','mComp','mGrp','mCat','mPur','mSell','mStk'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      document.getElementById('mExp').value = 0;
+      const saveBtn = document.getElementById('mSaveBtn');
+      if (saveBtn) { saveBtn.innerText = 'Save Item'; saveBtn.classList.remove('btn-update'); saveBtn.classList.add('btn-save'); }
+      const clrBtn = document.getElementById('mClearBtn');
+      if (clrBtn) clrBtn.style.display = 'none';
+      syncExtraBarBtnBadge();
+    }
+
     function saveItem() {
       const barcode = document.getElementById('mBar').value.trim(); const name = document.getElementById('mName').value.trim();
       const company = (document.getElementById('mComp').value.trim() || 'LOCAL').toUpperCase(); const group = (document.getElementById('mGrp').value.trim() || 'NONE').toUpperCase();
@@ -6032,29 +6377,97 @@
       const fact = parseFloat(document.getElementById('mFact').value) || 1; const exp = parseFloat(document.getElementById('mExp').value) || 0;
       const pur = parseFloat(document.getElementById('mPur').value); const sell = parseFloat(document.getElementById('mSell').value); const stk = parseFloat(document.getElementById('mStk').value);
       if (!barcode || !name || isNaN(pur) || isNaN(sell) || isNaN(stk)) return alert('Sari zaroori fields bharein.');
-      const ex = items.find(i => i.barcode === barcode);
-      if (ex) { const totVal = (ex.stk * ex.avg) + (stk * pur); const totStk = ex.stk + stk; ex.avg = totStk > 0 ? totVal / totStk : pur; ex.pur = pur; ex.sell = sell; ex.exp = exp; ex.company = company; ex.group = group; ex.category = category; ex.u1 = u1; ex.u2 = u2; ex.fact = fact; ex.name = name; ex.stk = parseFloat(totStk.toFixed(4)); }
-      else items.push({ barcode, name, company, group, category, exp, pur, avg: pur, sell, u1, u2, fact, stk });
+
+      const cleanedExtras = [];
+      const seenEx = new Set([barcode.toLowerCase()]);
+      extraBarDraft.forEach(b => {
+        const s = String(b || '').trim();
+        if (s && !seenEx.has(s.toLowerCase())) { seenEx.add(s.toLowerCase()); cleanedExtras.push(s); }
+      });
+
+      const isEditMode = !!editingMasterOrigBar;
+      const ex = isEditMode
+        ? items.find(i => i.barcode === editingMasterOrigBar)
+        : findExactBarcodeItem(barcode);
+
+      // Check barcode conflicts with OTHER items
+      const allNewCodes = [barcode, ...cleanedExtras];
+      for (const c of allNewCodes) {
+        const hit = findExactBarcodeItem(c);
+        if (hit && hit !== ex) {
+          return alert(`Barcode "${c}" pehle se "${hit.name}" (${hit.barcode}) par laga hua hai!`);
+        }
+      }
+
+      if (ex) {
+        if (isEditMode) {
+          const oldStk = Number(ex.stk || 0);
+          ex.barcode = barcode;
+          ex.extraBarcodes = cleanedExtras;
+          ex.pur = pur;
+          ex.sell = sell;
+          ex.exp = exp;
+          ex.company = company;
+          ex.group = group;
+          ex.category = category;
+          ex.u1 = u1;
+          ex.u2 = u2;
+          ex.fact = fact;
+          ex.name = name;
+          ex.stk = parseFloat(stk.toFixed(4));
+          if (oldStk <= 0 || ex.stk <= 0 || !Number(ex.avg || 0)) ex.avg = pur;
+        } else {
+          const oldStk = Number(ex.stk || 0);
+          const totStk = parseFloat((oldStk + stk).toFixed(4));
+          if (oldStk <= 0) {
+            ex.avg = pur;
+          } else {
+            const totVal = (oldStk * Number(ex.avg || ex.pur || 0)) + (stk * pur);
+            ex.avg = totStk > 0 ? totVal / totStk : pur;
+          }
+          ex.pur = pur; ex.sell = sell; ex.exp = exp; ex.company = company; ex.group = group; ex.category = category;
+          ex.u1 = u1; ex.u2 = u2; ex.fact = fact; ex.name = name; ex.stk = totStk;
+          const mergedExtras = Array.isArray(ex.extraBarcodes) ? [...ex.extraBarcodes] : [];
+          cleanedExtras.forEach(c => {
+            if (!itemHasBarcode(ex, c)) mergedExtras.push(c);
+          });
+          ex.extraBarcodes = mergedExtras;
+        }
+      } else {
+        items.push({ barcode, extraBarcodes: cleanedExtras, name, company, group, category, exp, pur, avg: pur, sell, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
+      }
       saveAll(); drawMaster();
-      ['mBar','mName','mComp','mGrp','mCat','mPur','mSell','mStk'].forEach(id => document.getElementById(id).value = '');
-      document.getElementById('mExp').value = 0;
-      alert('Item Save Ho Gaya!');
+      resetMasterForm();
+      alert(isEditMode ? 'Item Update Ho Gaya!' : 'Item Save Ho Gaya!');
       const barEl = document.getElementById('mBar');
       if (barEl) barEl.focus();
     }
     function editMasterRow(bar) {
       requirePin(() => {
-        const it = items.find(i => i.barcode === bar); if (!it) return;
+        const it = findExactBarcodeItem(bar); if (!it) return;
+        editingMasterOrigBar = it.barcode;
+        extraBarDraft = Array.isArray(it.extraBarcodes) ? [...it.extraBarcodes] : [];
         ['mBar','mName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mExp','mPur','mSell','mStk'].forEach(id => {
           const keyMap = { mBar:'barcode', mName:'name', mComp:'company', mGrp:'group', mCat:'category', mUnit1:'u1', mUnit2:'u2', mFact:'fact', mExp:'exp', mPur:'pur', mSell:'sell', mStk:'stk' };
           document.getElementById(id).value = it[keyMap[id]] ?? '';
         });
+        const saveBtn = document.getElementById('mSaveBtn');
+        if (saveBtn) { saveBtn.innerText = 'Update Item'; saveBtn.classList.remove('btn-save'); saveBtn.classList.add('btn-update'); }
+        const clrBtn = document.getElementById('mClearBtn');
+        if (clrBtn) clrBtn.style.display = 'inline-block';
+        syncExtraBarBtnBadge();
         const barEl = document.getElementById('mBar');
         if (barEl) barEl.focus();
       });
     }
     function drawMaster() {
-      document.getElementById('mBody').innerHTML = items.map(i => `<tr><td>${i.barcode}</td><td><strong>${i.name}</strong></td><td>${i.company || 'LOCAL'}</td><td>${i.group || 'NONE'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${Number(i.exp || 0).toFixed(2)}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r">${Number(i.avg || 0).toFixed(2)}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r ${Number(i.stk || 0) > 0 ? 'stk-green' : 'stk-white'}">${i.stk}</td><td><button type="button" class="mini-btn" onclick="editMasterRow('${escJs(i.barcode)}')">Edit</button></td></tr>`).join('');
+      document.getElementById('mBody').innerHTML = items.map(i => {
+        const exCnt = Array.isArray(i.extraBarcodes) ? i.extraBarcodes.length : 0;
+        const badgeHtml = exCnt > 0
+          ? `<span class="bar-badge" title="View/Add Extra Barcodes (${i.extraBarcodes.join(', ')})" onclick="openItemBarcodesDirect('${escJs(i.barcode)}')">+${exCnt}</span>`
+          : `<span class="bar-badge" style="background:#64748b;" title="Add Extra Barcode" onclick="openItemBarcodesDirect('${escJs(i.barcode)}')">+</span>`;
+        return `<tr><td><strong>${i.barcode}</strong>${badgeHtml}</td><td><strong>${i.name}</strong></td><td>${i.company || 'LOCAL'}</td><td>${i.group || 'NONE'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${Number(i.exp || 0).toFixed(2)}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r">${Number(i.avg || 0).toFixed(2)}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r ${stkClass(i.stk)}">${i.stk}</td><td><button type="button" class="mini-btn" onclick="editMasterRow('${escJs(i.barcode)}')">Edit</button></td></tr>`;
+      }).join('');
     }
 
     document.addEventListener('keydown', (e) => {
