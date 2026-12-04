@@ -49,7 +49,8 @@
     .page { display: none; padding: 6px 8px; flex: 1; min-height: 0; flex-direction: column; position: relative; background: #ffffff; overflow: auto; }
     .page.active { display: flex; }
 
-    .top-hdr { display: grid; grid-template-columns: 1.25fr 1fr 1fr 330px; gap: 8px; background: #e7ebf0; border: 1px solid #b0b7c2; padding: 6px 8px; margin-bottom: 5px; align-items: stretch; flex-shrink: 0; }
+    .top-hdr { display: grid; grid-template-columns: minmax(270px, 1.25fr) minmax(175px, 0.95fr) minmax(180px, 0.95fr) minmax(290px, 330px); gap: 8px; width: 100%; max-width: 100%; background: #e7ebf0; border: 1px solid #b0b7c2; padding: 6px 8px; margin-bottom: 5px; align-items: stretch; flex-shrink: 0; }
+    .top-hdr > div { min-width: 0; }
     .row-f { display: flex; align-items: center; gap: 5px; margin-bottom: 4px; position: relative; }
     .row-f:last-child { margin-bottom: 0; }
     .row-f label { width: 72px; text-align: right; font-weight: bold; flex-shrink: 0; font-size: 13px; }
@@ -61,9 +62,10 @@
     .cust-bal-strip { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px solid #cbd5e1; padding: 3px 7px; font-size: 12px; border-radius: 2px; }
     .cust-bal-strip strong.bal-val { color: #c81e1e; font-family: monospace; font-size: 14px; }
 
-    .led { background: #dfe4ec; border: 1px solid #9ea6b2; padding: 4px 12px; display: flex; flex-direction: column; justify-content: space-around; text-align: right; height: 100%; border-radius: 2px; }
-    .led-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: bold; color: #1e293b; }
-    .led span.led-num { font-size: 38px; font-weight: bold; color: #c81e1e; font-family: monospace; line-height: 1; letter-spacing: 0.5px; }
+    .led { background: #dfe4ec; border: 1px solid #9ea6b2; padding: 6px 22px 6px 12px; display: flex; flex-direction: column; justify-content: space-around; gap: 4px; text-align: left; height: 100%; border-radius: 2px; overflow: hidden; }
+    .led-row { display: flex; justify-content: flex-start; align-items: center; gap: 12px; font-size: 12px; font-weight: bold; color: #1e293b; min-width: 0; }
+    .led-row > span:first-child { min-width: 86px; text-align: left; flex-shrink: 0; line-height: 1.15; }
+    .led span.led-num { font-size: 38px; font-weight: bold; color: #c81e1e; font-family: monospace; line-height: 1; letter-spacing: 0.5px; white-space: nowrap; flex-shrink: 0; }
 
     .cust-popup { display: none; position: fixed; z-index: 1000; background: #fff; border: 2px solid #16324f; box-shadow: 0 8px 20px rgba(0,0,0,0.28); min-width: 500px; max-width: 720px; }
     .uni-popup { display: none; position: fixed; z-index: 1200; background: #fff; border: 2px solid #16324f; box-shadow: 0 8px 20px rgba(0,0,0,0.28); min-width: 280px; max-width: calc(100vw - 16px); }
@@ -540,11 +542,44 @@
     body[data-theme="aurora"] #tIncomeExp { background: linear-gradient(135deg, #b45309 0%, #84cc16 100%) !important; }
     body[data-theme="aurora"] #tSet { background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%) !important; }
     body[data-theme="aurora"] #tShopCfg { background: linear-gradient(135deg, #334155 0%, #6366f1 100%) !important; }
-    body[data-theme="aurora"] .page { background: linear-gradient(180deg, #f0f9ff 0%, #fdf4ff 100%); }
-    body[data-theme="aurora"] .top-hdr { border-radius: 8px; box-shadow: 0 3px 10px rgba(30,58,138,0.09); }
-    body[data-theme="aurora"] .foot-box { border-radius: 8px; box-shadow: 0 3px 10px rgba(30,58,138,0.09); }
-    body[data-theme="aurora"] .s-card { border-radius: 7px; background: rgba(255,255,255,0.92); }
-    body[data-theme="aurora"] .grid-wrap { border-radius: 8px; border-color: #a5b4fc; }
+    body[data-theme="aurora"] .page { background: linear-gradient(180deg, #edf9ff 0%, #f0fdf9 100%) !important; }
+    body[data-theme="aurora"] .top-hdr {
+      background: linear-gradient(135deg, #d8f3ff 0%, #c8f3f8 52%, #d5f9eb 100%) !important;
+      border: 1.5px solid #7dd3fc !important;
+      border-left: 4px solid #0284c7 !important;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(2,132,199,0.12);
+    }
+    body[data-theme="aurora"] .cust-bal-strip {
+      background: linear-gradient(90deg, #e0f6ff 0%, #dcfce7 100%) !important;
+      border: 1px solid #7dd3fc !important;
+      border-radius: 4px;
+    }
+    body[data-theme="aurora"] .led {
+      background: linear-gradient(135deg, #c7ecff 0%, #c4f4ef 55%, #d1f8e6 100%) !important;
+      border: 1.5px solid #38bdf8 !important;
+      border-radius: 7px;
+      box-shadow: inset 0 1px 3px rgba(2,132,199,0.12);
+    }
+    body[data-theme="aurora"] .slot-controls {
+      background: linear-gradient(90deg, #e0f5ff 0%, #dcf8f0 100%) !important;
+      border: 1px solid #7dd3fc !important;
+      border-radius: 6px;
+    }
+    body[data-theme="aurora"] .foot-box {
+      background: linear-gradient(135deg, #dcf3ff 0%, #d4f7ec 100%) !important;
+      border: 1.5px solid #7dd3fc !important;
+      border-left: 4px solid #0d9488 !important;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(2,132,199,0.10);
+    }
+    body[data-theme="aurora"] .set-form {
+      background: linear-gradient(90deg, #dcf3ff 0%, #d8f8ee 100%) !important;
+      border-color: #7dd3fc !important;
+      border-radius: 6px;
+    }
+    body[data-theme="aurora"] .s-card { border-radius: 7px; background: linear-gradient(135deg, #ffffff 0%, #ecfeff 100%); border-left-color: #0284c7; }
+    body[data-theme="aurora"] .grid-wrap { border-radius: 8px; border-color: #7dd3fc; }
 
     /* =========================================================================
        ADVANCED THEME 4: ROYAL NAVY & GOLD (Luxury Executive Design)
@@ -1034,7 +1069,7 @@
 
   <!-- PURCHASE INVOICE PAGE -->
   <div id="purPage" class="page">
-    <div class="top-hdr" style="grid-template-columns:1.25fr 1fr 1fr 330px;">
+    <div class="top-hdr">
       <div>
         <div class="row-f">
           <label>Pur Inv #</label>
@@ -1127,7 +1162,7 @@
 
   <!-- SALE RETURN PAGE -->
   <div id="saleRetPage" class="page">
-    <div class="top-hdr" style="grid-template-columns:1.25fr 1fr 1fr 330px;">
+    <div class="top-hdr">
       <div>
         <div class="row-f">
           <label>Return #</label>
@@ -1224,7 +1259,7 @@
       <div class="s-card"><span>Total Slips</span><strong id="cfTotCnt" style="color:#1d4ed8;">0</strong></div>
     </div>
 
-    <div class="top-hdr" style="grid-template-columns:1.2fr 1fr 1fr 310px;">
+    <div class="top-hdr" style="grid-template-columns:minmax(240px,1.2fr) minmax(180px,1fr) minmax(180px,1fr) minmax(260px,310px);">
       <div>
         <div class="row-f">
           <label>Voucher #</label>
