@@ -891,7 +891,7 @@
         <div class="act-grid">
           <button type="button" class="btn btn-save" id="saveCfBtn" onclick="saveCashFlow()">Save Cash [F1]</button>
           <button type="button" class="btn" onclick="refreshCashFlow()">New / Clear [F2]</button>
-          <button type="button" class="btn" onclick="printCurrentCashFlow()">Print Slip [F6]</button>
+          <button type="button" class="btn" style="background:#0f766e;color:#fff;border-color:#115e59;" onclick="saveAndPrintCashFlow()">Save & Print [F6]</button>
           <button type="button" class="btn btn-del" onclick="deleteCurrentCashFlow()">Delete Slip</button>
         </div>
       </div>
@@ -3162,10 +3162,10 @@
       return items.find(i => String(i.barcode || '').trim().toLowerCase() === clean) || null;
     }
 
-    function selectItemByMode(mode, barcode) {
-      if (mode === 'sale') selectSaleItem(barcode);
-      else if (mode === 'pur') selectPurItem(barcode);
-      else selectRetItem(barcode);
+    function selectItemByMode(mode, barcode, fromBarcode = false) {
+      if (mode === 'sale') selectSaleItem(barcode, fromBarcode);
+      else if (mode === 'pur') selectPurItem(barcode, fromBarcode);
+      else selectRetItem(barcode, fromBarcode);
     }
 
     function getFilteredItems(mode) {
@@ -3299,7 +3299,7 @@
         const exact = findExactBarcodeItem(typedCode);
         st.editRowIdx = isExisting ? rowIdx : -1;
         if (exact) {
-          selectItemByMode(mode, exact.barcode);
+          selectItemByMode(mode, exact.barcode, true);
         } else {
           closeSearch(mode); st.bar = ''; st.name = '';
           if (!isExisting) {
@@ -3397,14 +3397,24 @@
       return s.lines;
     }
 
-    function selectSaleItem(bar) {
+    function focusBottomBarcode(mode, entryIdx) {
+      const el = document.getElementById(`${mode}_bar_${entryIdx}`);
+      if (el) {
+        el.value = '';
+        el.focus();
+        if (el.scrollIntoView) el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+    }
+
+    function selectSaleItem(bar, fromBarcode = false) {
       const s = slots[curSlot]; const p = items.find(x => x.barcode === bar); if (!p) return;
       const targetLines = getActiveSaleLines(s);
       const editIdx = draftSearch.sale.editRowIdx;
+      const isBarScan = !!fromBarcode || draftSearch.sale.searchMode === 'bar';
       draftSearch.sale = { bar: '', name: '', searchMode: 'name', activeIdx: 0, open: false, anchorEl: null, editRowIdx: -1 }; closeSearch('sale');
       if (editIdx >= 0 && editIdx < targetLines.length) {
         const old = targetLines[editIdx];
-        if (old.bar === p.barcode) {
+        if (String(old.bar || '').trim().toLowerCase() === String(p.barcode || '').trim().toLowerCase()) {
           old.name = p.name;
           old.stk = p.stk;
           old.avg = p.avg;
@@ -3415,20 +3425,27 @@
         }
         activeSaleRowIdx = editIdx;
         saveAll(); drawGrid();
-        const nb = document.getElementById('sale_name_' + editIdx); if (nb) nb.focus();
+        if (isBarScan) { focusBottomBarcode('sale', targetLines.length); }
+        else { const nb = document.getElementById('sale_name_' + editIdx); if (nb) nb.focus(); }
         return;
       }
-      const existingIdx = targetLines.findIndex(x => x.bar === p.barcode);
+      const pBarLow = String(p.barcode || '').trim().toLowerCase();
+      const existingIdx = targetLines.findIndex(x => String(x.bar || '').trim().toLowerCase() === pBarLow);
       if (existingIdx >= 0) {
         const l = targetLines[existingIdx]; l.q1 = parseFloat((Number(l.q1 || 0) + 1).toFixed(4)); l.q2 = parseFloat((l.q1 * l.fact).toFixed(2));
         l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - Number(l.disc || 0)).toFixed(2));
         activeSaleRowIdx = existingIdx;
-        saveAll(); drawGrid(); const nb = document.getElementById('sale_name_' + existingIdx); if (nb) nb.focus(); return;
+        saveAll(); drawGrid();
+        if (isBarScan) { focusBottomBarcode('sale', targetLines.length); }
+        else { const nb = document.getElementById('sale_name_' + existingIdx); if (nb) nb.focus(); }
+        return;
       }
       const newIdx = targetLines.length;
       targetLines.push({ bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, avg: p.avg, q1: 1, q2: p.fact, sell: p.sell, disc: 0, tot: p.sell });
       activeSaleRowIdx = newIdx;
-      saveAll(); drawGrid(); const nb = document.getElementById('sale_name_' + newIdx); if (nb) nb.focus();
+      saveAll(); drawGrid();
+      if (isBarScan) { focusBottomBarcode('sale', targetLines.length); }
+      else { const nb = document.getElementById('sale_name_' + newIdx); if (nb) nb.focus(); }
     }
 
     function editLine(idx, f, val) {
@@ -3788,15 +3805,16 @@
       } else refreshPurBill();
     }
 
-    function selectPurItem(bar) {
+    function selectPurItem(bar, fromBarcode = false) {
       const ps = purSlots[curPurSlot];
       const p = items.find(x => x.barcode === bar); if (!p) return;
       const lines = getActivePurLines(ps);
       const editIdx = draftSearch.pur.editRowIdx;
+      const isBarScan = !!fromBarcode || draftSearch.pur.searchMode === 'bar';
       draftSearch.pur = { bar: '', name: '', searchMode: 'name', activeIdx: 0, open: false, anchorEl: null, editRowIdx: -1 }; closeSearch('pur');
       if (editIdx >= 0 && editIdx < lines.length) {
         const old = lines[editIdx];
-        if (old.bar === p.barcode) {
+        if (String(old.bar || '').trim().toLowerCase() === String(p.barcode || '').trim().toLowerCase()) {
           old.name = p.name;
           old.stk = p.stk;
         } else {
@@ -3805,13 +3823,23 @@
           lines[editIdx] = { bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, q1, q2, purRate: p.pur, tot: parseFloat((q1 * p.pur).toFixed(2)) };
         }
         saveAll(); drawPurGrid();
-        const nb = document.getElementById('pur_name_' + editIdx); if (nb) nb.focus();
+        if (isBarScan) { focusBottomBarcode('pur', lines.length); }
+        else { const nb = document.getElementById('pur_name_' + editIdx); if (nb) nb.focus(); }
         return;
       }
-      const existingIdx = lines.findIndex(x => x.bar === p.barcode);
-      if (existingIdx >= 0) { const l = lines[existingIdx]; l.q1 = parseFloat((Number(l.q1 || 0) + 1).toFixed(4)); l.q2 = parseFloat((l.q1 * l.fact).toFixed(2)); l.tot = parseFloat((l.q1 * l.purRate).toFixed(2)); saveAll(); drawPurGrid(); const nb = document.getElementById('pur_name_' + existingIdx); if (nb) nb.focus(); return; }
+      const pBarLow = String(p.barcode || '').trim().toLowerCase();
+      const existingIdx = lines.findIndex(x => String(x.bar || '').trim().toLowerCase() === pBarLow);
+      if (existingIdx >= 0) {
+        const l = lines[existingIdx]; l.q1 = parseFloat((Number(l.q1 || 0) + 1).toFixed(4)); l.q2 = parseFloat((l.q1 * l.fact).toFixed(2)); l.tot = parseFloat((l.q1 * l.purRate).toFixed(2));
+        saveAll(); drawPurGrid();
+        if (isBarScan) { focusBottomBarcode('pur', lines.length); }
+        else { const nb = document.getElementById('pur_name_' + existingIdx); if (nb) nb.focus(); }
+        return;
+      }
       const newIdx = lines.length; lines.push({ bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, q1: 1, q2: p.fact, purRate: p.pur, tot: p.pur });
-      saveAll(); drawPurGrid(); const nb = document.getElementById('pur_name_' + newIdx); if (nb) nb.focus();
+      saveAll(); drawPurGrid();
+      if (isBarScan) { focusBottomBarcode('pur', lines.length); }
+      else { const nb = document.getElementById('pur_name_' + newIdx); if (nb) nb.focus(); }
     }
     function editPurLine(idx, f, val) {
       const ps = purSlots[curPurSlot];
@@ -4009,13 +4037,14 @@
       } else refreshSaleReturn();
     }
 
-    function selectRetItem(bar) {
+    function selectRetItem(bar, fromBarcode = false) {
       const p = items.find(x => x.barcode === bar); if (!p) return;
       const editIdx = draftSearch.ret.editRowIdx;
+      const isBarScan = !!fromBarcode || draftSearch.ret.searchMode === 'bar';
       draftSearch.ret = { bar: '', name: '', searchMode: 'name', activeIdx: 0, open: false, anchorEl: null, editRowIdx: -1 }; closeSearch('ret');
       if (editIdx >= 0 && editIdx < retLines.length) {
         const old = retLines[editIdx];
-        if (old.bar === p.barcode) {
+        if (String(old.bar || '').trim().toLowerCase() === String(p.barcode || '').trim().toLowerCase()) {
           old.name = p.name;
           old.stk = p.stk;
           old.avg = p.avg;
@@ -4025,13 +4054,23 @@
           retLines[editIdx] = { bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, avg: p.avg, q1, q2, sell: p.sell, disc: 0, tot: parseFloat((q1 * p.sell).toFixed(2)) };
         }
         drawRetGrid();
-        const nb = document.getElementById('ret_name_' + editIdx); if (nb) nb.focus();
+        if (isBarScan) { focusBottomBarcode('ret', retLines.length); }
+        else { const nb = document.getElementById('ret_name_' + editIdx); if (nb) nb.focus(); }
         return;
       }
-      const existingIdx = retLines.findIndex(x => x.bar === p.barcode);
-      if (existingIdx >= 0) { const l = retLines[existingIdx]; l.q1 = parseFloat((Number(l.q1 || 0) + 1).toFixed(4)); l.q2 = parseFloat((l.q1 * l.fact).toFixed(2)); l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - Number(l.disc || 0)).toFixed(2)); drawRetGrid(); const nb = document.getElementById('ret_name_' + existingIdx); if (nb) nb.focus(); return; }
+      const pBarLow = String(p.barcode || '').trim().toLowerCase();
+      const existingIdx = retLines.findIndex(x => String(x.bar || '').trim().toLowerCase() === pBarLow);
+      if (existingIdx >= 0) {
+        const l = retLines[existingIdx]; l.q1 = parseFloat((Number(l.q1 || 0) + 1).toFixed(4)); l.q2 = parseFloat((l.q1 * l.fact).toFixed(2)); l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - Number(l.disc || 0)).toFixed(2));
+        drawRetGrid();
+        if (isBarScan) { focusBottomBarcode('ret', retLines.length); }
+        else { const nb = document.getElementById('ret_name_' + existingIdx); if (nb) nb.focus(); }
+        return;
+      }
       const newIdx = retLines.length; retLines.push({ bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, avg: p.avg, q1: 1, q2: p.fact, sell: p.sell, disc: 0, tot: p.sell });
-      drawRetGrid(); const nb = document.getElementById('ret_name_' + newIdx); if (nb) nb.focus();
+      drawRetGrid();
+      if (isBarScan) { focusBottomBarcode('ret', retLines.length); }
+      else { const nb = document.getElementById('ret_name_' + newIdx); if (nb) nb.focus(); }
     }
     function editRetLine(idx, f, val) {
       const v = parseFloat(val); if (isNaN(v) || v < 0) return; const l = retLines[idx]; if (!l) return;
@@ -4393,17 +4432,39 @@
       };
     }
 
-    function saveCashFlow() {
+    function saveAndPrintCashFlow() { saveCashFlow(true); }
+
+    function saveCashFlow(printAfter = false) {
       const obj = getCurrentCfPreviewObj();
       if (!obj) return alert('Party Name aur Amount (0 se zyada) darj karein.');
       ensureParty(obj.type, obj.name, '', '', 0);
       if (cfViewIdx >= 0 && kTxns[cfViewIdx]) {
+        const oldT = kTxns[cfViewIdx];
+        const unchanged = (
+          (oldT.date || '') === obj.date &&
+          (oldT.type || 'Customer') === obj.type &&
+          String(oldT.name || '').trim() === obj.name &&
+          normalizeCfAction(oldT.action) === normalizeCfAction(obj.action) &&
+          String(oldT.refInvNo || '').trim() === obj.refInvNo &&
+          String(oldT.note || '').trim() === obj.note &&
+          Number(oldT.amt || 0) === Number(obj.amt || 0)
+        );
+        if (printAfter && unchanged) {
+          trigger80mmPrint('cashflow', oldT);
+          return;
+        }
         requirePin(() => {
-          kTxns[cfViewIdx] = { ...kTxns[cfViewIdx], ...obj };
+          const updated = { ...kTxns[cfViewIdx], ...obj };
+          kTxns[cfViewIdx] = updated;
           saveAll();
           refreshCashFlow();
           refreshCustBalance();
-          alert(`${obj.action} (${obj.cfNo}) Update Ho Gaya!`);
+          if (printAfter) {
+            showBarcodeToast(`${updated.action} (${updated.cfNo}) Update Ho Gaya!`);
+            trigger80mmPrint('cashflow', updated);
+          } else {
+            alert(`${updated.action} (${updated.cfNo}) Update Ho Gaya!`);
+          }
         });
         return;
       }
@@ -4415,7 +4476,12 @@
       saveAll();
       refreshCashFlow();
       refreshCustBalance();
-      alert(`${obj.action} (${obj.cfNo}) Rs ${obj.amt.toFixed(2)} Save Ho Gaya!`);
+      if (printAfter) {
+        showBarcodeToast(`${obj.action} (${obj.cfNo}) Save Ho Gaya!`);
+        trigger80mmPrint('cashflow', obj);
+      } else {
+        alert(`${obj.action} (${obj.cfNo}) Rs ${obj.amt.toFixed(2)} Save Ho Gaya!`);
+      }
     }
 
     function loadCashFlowRow(idx) {
@@ -5146,7 +5212,7 @@
       }
       const exact = findExactBarcodeItem(code);
       if (exact) {
-        selectItemByMode(targetMode, exact.barcode);
+        selectItemByMode(targetMode, exact.barcode, true);
       } else {
         showBarcodeToast(`Barcode "${code}" موجود نہیں ہے`);
       }
@@ -5710,7 +5776,7 @@
       const pageId = getActivePageId();
       if (e.key === 'F1') { if (pageId === 'salePage') { e.preventDefault(); saveBill(); } else if (pageId === 'purPage') { e.preventDefault(); savePurchase(); } else if (pageId === 'saleRetPage') { e.preventDefault(); saveSaleReturn(); } else if (pageId === 'cashFlowPage') { e.preventDefault(); saveCashFlow(); } }
       else if (e.key === 'F2') { if (pageId === 'salePage') { e.preventDefault(); refreshSaleBill(); } else if (pageId === 'purPage') { e.preventDefault(); refreshPurBill(); } else if (pageId === 'saleRetPage') { e.preventDefault(); refreshSaleReturn(); } else if (pageId === 'cashFlowPage') { e.preventDefault(); refreshCashFlow(); } }
-      else if (e.key === 'F6') { e.preventDefault(); if (pageId === 'cashFlowPage') printCurrentCashFlow(); else if (pageId === 'ledgerPage') printLedgerStatement(); else if (pageId === 'purPage') saveAndPrintPur(); else if (pageId === 'saleRetPage') saveAndPrintRet(); else saveAndPrintSale(); }
+      else if (e.key === 'F6') { e.preventDefault(); if (pageId === 'cashFlowPage') saveAndPrintCashFlow(); else if (pageId === 'ledgerPage') printLedgerStatement(); else if (pageId === 'purPage') saveAndPrintPur(); else if (pageId === 'saleRetPage') saveAndPrintRet(); else saveAndPrintSale(); }
     });
 
     document.addEventListener('click', (e) => {
