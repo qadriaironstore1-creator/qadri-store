@@ -796,7 +796,12 @@
         <div class="row-f">
           <label>Customer</label>
           <input type="text" id="retCust" autocomplete="off" value="1 * COUNTER SALE" placeholder="Acc # ya Customer Name..."
-            onfocus="openUniSearch('party_cust_ret',this)" oninput="openUniSearch('party_cust_ret',this)" onkeydown="onUniKey(event)" />
+            onfocus="openUniSearch('party_cust_ret',this)" oninput="openUniSearch('party_cust_ret',this);onRetCustomerChange()" onchange="onRetCustomerChange()" onkeydown="onUniKey(event)" />
+          <button type="button" class="mini-btn" style="background:#475569;" title="Switch to Counter Sale" onclick="setCounterSaleRetCustomer()">Cash</button>
+        </div>
+        <div class="cust-bal-strip" id="retBalStrip" style="display:none;gap:10px;">
+          <span>Prev Bal: <strong class="bal-val" id="retPrevBal" style="font-size:13px;">0.00</strong></span>
+          <span>Curr Bal: <strong class="bal-val" id="retCurBal" style="font-size:13px;color:#15803d;">0.00</strong></span>
         </div>
       </div>
       <div>
@@ -854,6 +859,8 @@
       <div class="tot-grid">
         <div class="tot-row"><span>Return Total</span><input type="text" id="retGrand" class="big-num" readonly value="0.00" style="color:#c81e1e;" /></div>
         <div class="tot-row"><span>Profit Minus</span><input type="text" id="retProfMinus" class="big-num" readonly value="0.00" style="color:#b91c1c;" /></div>
+        <div class="tot-row" id="retPrevBalRow" style="display:none;"><span>Previous Balance</span><input type="text" id="retPrevBalFoot" class="big-num" readonly value="0.00" style="color:#0f172a;" /></div>
+        <div class="tot-row" id="retCurBalRow" style="display:none;"><span>Current Balance</span><input type="text" id="retCurBalFoot" class="big-num" readonly value="0.00" style="color:#15803d;" /></div>
       </div>
       <div class="act-grid">
         <button type="button" class="btn btn-save" id="saveRetBtn" onclick="saveSaleReturn()">Save Return [F1]</button>
@@ -1976,9 +1983,14 @@
         const billNo = snap ? (snap.billNo || '') : (document.getElementById('retNo').value || '');
         const dateVal = snap ? (snap.dateVal || getLocalTodayIso()) : (document.getElementById('retDate').value || getLocalTodayIso());
         const rawCust = snap ? String(snap.rawCust || '').trim() : (document.getElementById('retCust').value || '').trim();
-        const custLabel = isCounterSale(rawCust) ? 'Cash / Counter Sale' : rawCust;
+        const counter = isCounterSale(rawCust);
+        const custLabel = counter ? 'Cash / Counter Sale' : rawCust;
         const subTotal = lines.reduce((a, b) => a + Number(b.tot || 0), 0);
         const retTotalPcs = lines.reduce((a, b) => a + Number(b.q1 || 0), 0);
+        const prevBal = (snap && snap.prevBal !== undefined)
+          ? Number(snap.prevBal || 0)
+          : (counter ? 0 : getPartyStats('Customer', rawCust, -1, -1, retViewIdx).baqaya);
+        const curBal = prevBal - subTotal;
         const rowsHtml = lines.map((l, idx) => `
           <tr>
             <td class="tr-c" style="font-size:8.5px;font-weight:700;">${idx + 1}</td>
@@ -2001,6 +2013,11 @@
           </table>
           <div class="tr-black-bar"></div>
           <div class="tr-sum-row bold"><span>Total Return</span><span class="tr-pcs-inline">Pcs: ${fmtNum(retTotalPcs)}</span><span>${fmtNum(subTotal)}</span></div>
+          ${!counter ? `
+            <div class="tr-line"></div>
+            <div class="tr-sum-row"><span>Previous Balance</span><span>${fmtNum(prevBal)}</span></div>
+            <div class="tr-sum-row bold"><span>Current Balance</span><span>${fmtNum(curBal)}</span></div>
+          ` : ''}
           <div class="tr-thanks-bw">${cfg.thanks}</div>
         `;
         return;
@@ -2550,7 +2567,7 @@
               apply: () => {
                 anchorEl.value = p.name;
                 if (kind === 'party_supp_pur') { if (p.phone) document.getElementById('purPhone').value = p.phone; savePurSlotMeta(); }
-                if (kind === 'party_cust_ret' && p.phone) document.getElementById('retPhone').value = p.phone;
+                if (kind === 'party_cust_ret') { if (p.phone) document.getElementById('retPhone').value = p.phone; onRetCustomerChange(); }
                 if (kind === 'party_cf') updateCfPartyBal();
                 if (kind === 'khata_search') drawKhata();
               }
@@ -4323,10 +4340,69 @@
       drawRetGrid();
     }
     function delRetLine(idx) { retLines.splice(idx, 1); drawRetGrid(); const nd = document.getElementById('ret_del_' + idx) || document.getElementById('ret_del_' + (idx - 1)); if (nd) nd.focus(); else { const en = document.getElementById('ret_name_' + retLines.length); if (en) en.focus(); } }
+    function setCounterSaleRetCustomer() {
+      document.getElementById('retCust').value = '1 * COUNTER SALE';
+      document.getElementById('retPhone').value = '';
+      document.getElementById('retMode').value = 'Cash';
+      closeUniSearch();
+      refreshRetCustBalance();
+    }
+
+    function onRetCustomerChange() {
+      const custVal = (document.getElementById('retCust')?.value || '').trim();
+      const modeEl = document.getElementById('retMode');
+      if (modeEl) {
+        modeEl.value = isCounterSale(custVal) ? 'Cash' : 'Udhaar';
+      }
+      refreshRetCustBalance();
+    }
+
+    function refreshRetCustBalance() {
+      const custName = (document.getElementById('retCust')?.value || '').trim();
+      const strip = document.getElementById('retBalStrip');
+      const prevEl = document.getElementById('retPrevBal');
+      const curEl = document.getElementById('retCurBal');
+      const prevRow = document.getElementById('retPrevBalRow');
+      const curRow = document.getElementById('retCurBalRow');
+      const prevFoot = document.getElementById('retPrevBalFoot');
+      const curFoot = document.getElementById('retCurBalFoot');
+      const counter = isCounterSale(custName);
+
+      if (counter) {
+        if (strip) strip.style.display = 'none';
+        if (prevRow) prevRow.style.display = 'none';
+        if (curRow) curRow.style.display = 'none';
+        if (prevEl) prevEl.innerText = '0.00';
+        if (curEl) curEl.innerText = '0.00';
+        if (prevFoot) prevFoot.value = '0.00';
+        if (curFoot) curFoot.value = '0.00';
+        return { prevBal: 0, curBal: 0 };
+      }
+
+      const st = getPartyStats('Customer', custName, -1, -1, retViewIdx);
+      const grand = retLines.reduce((a, b) => a + Number(b.tot || 0), 0);
+      const prevBal = Number(st.baqaya || 0);
+      const curBal = prevBal - grand;
+
+      if (st.partyObj && st.partyObj.phone && !document.getElementById('retPhone').value) {
+        document.getElementById('retPhone').value = st.partyObj.phone;
+      }
+
+      if (strip) strip.style.display = 'flex';
+      if (prevRow) prevRow.style.display = 'flex';
+      if (curRow) curRow.style.display = 'flex';
+      if (prevEl) { prevEl.innerText = prevBal.toFixed(2); prevEl.style.color = prevBal > 0 ? '#c81e1e' : '#15803d'; }
+      if (curEl) { curEl.innerText = curBal.toFixed(2); curEl.style.color = curBal > 0 ? '#c81e1e' : '#15803d'; }
+      if (prevFoot) { prevFoot.value = prevBal.toFixed(2); prevFoot.style.color = prevBal > 0 ? '#c81e1e' : '#15803d'; }
+      if (curFoot) { curFoot.value = curBal.toFixed(2); curFoot.style.color = curBal > 0 ? '#c81e1e' : '#15803d'; }
+      return { prevBal, curBal };
+    }
+
     function calcRetFoot() {
       const grand = retLines.reduce((a, b) => a + Number(b.tot || 0), 0); const cost = retLines.reduce((a, b) => a + (Number(b.q1 || 0) * getEffectiveLineUnitCost(b)), 0); const profMinus = grand - cost;
       document.getElementById('retGrand').value = grand.toFixed(2); document.getElementById('retProfMinus').value = profMinus.toFixed(2);
       document.getElementById('ledRet').innerText = grand.toFixed(2); document.getElementById('ledRetProf').innerText = profMinus.toFixed(2);
+      refreshRetCustBalance();
     }
     function drawRetGrid() {
       const isViewing = retViewIdx >= 0 && saleRets[retViewIdx];
@@ -4359,7 +4435,8 @@
           JSON.stringify(oldRt.lines || []) === JSON.stringify(retLines)
         );
         if (printAfter && unchanged) {
-          trigger80mmPrint('ret', { billNo: oldRt.retNo, dateVal: oldRt.date, rawCust: oldRt.cust, lines: JSON.parse(JSON.stringify(oldRt.lines || [])) });
+          const prevBal = isCounterSale(oldRt.cust) ? 0 : getPartyStats('Customer', oldRt.cust, -1, -1, retViewIdx).baqaya;
+          trigger80mmPrint('ret', { billNo: oldRt.retNo, dateVal: oldRt.date, rawCust: oldRt.cust, lines: JSON.parse(JSON.stringify(oldRt.lines || [])), prevBal });
           return;
         }
         requirePin(() => {
@@ -4378,9 +4455,10 @@
             grand += Number(l.tot || 0); cost += Number(l.q1 || 0) * uCost;
             if (p) p.stk = parseFloat((Number(p.stk || 0) + Number(l.q1 || 0)).toFixed(4));
           });
+          const prevBal = isCounterSale(cust) ? 0 : getPartyStats('Customer', cust, -1, -1, retViewIdx).baqaya;
           const savedLines = JSON.parse(JSON.stringify(retLines));
           saleRets[retViewIdx] = { ...curOld, date, cust, phone, mode, store, lines: savedLines, grand, cost, profitMinus: grand - cost };
-          const snap = { billNo: curOld.retNo, dateVal: date, rawCust: cust, lines: savedLines };
+          const snap = { billNo: curOld.retNo, dateVal: date, rawCust: cust, lines: savedLines, prevBal };
           saveAll(); refreshSaleReturn();
           if (printAfter) {
             showBarcodeToast(`Return #${curOld.retNo} Update Ho Gaya!`);
@@ -4401,11 +4479,12 @@
         grand += Number(l.tot || 0); cost += Number(l.q1 || 0) * uCost;
         if (p) p.stk = parseFloat((Number(p.stk || 0) + Number(l.q1 || 0)).toFixed(4));
       });
+      const prevBal = isCounterSale(cust) ? 0 : getPartyStats('Customer', cust, -1, -1, -1).baqaya;
       const assignedRetNo = allocateNextDocNo('ret');
       const devId = getDeviceId();
       const savedLines = JSON.parse(JSON.stringify(retLines));
       saleRets.unshift({ retNo: assignedRetNo, ts: Date.now(), device: devId, deviceType: isMobileDeviceTag(devId) ? 'Mobile' : 'PC', date, cust, phone, mode, store, lines: savedLines, grand, cost, profitMinus: grand - cost });
-      const snap = { billNo: assignedRetNo, dateVal: date, rawCust: cust, lines: savedLines };
+      const snap = { billNo: assignedRetNo, dateVal: date, rawCust: cust, lines: savedLines, prevBal };
       saveAll(); refreshSaleReturn();
       if (printAfter) {
         showBarcodeToast(`Return #${assignedRetNo} Save Ho Gaya!`);
