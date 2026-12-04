@@ -110,7 +110,8 @@
 
     .stk-green { background: #dcfce7; color: #14532d; font-weight: bold; }
     .stk-white { background: #ffffff; color: #111111; }
-    .stk-neg { background: #fee2e2; color: #991b1b; font-weight: bold; }
+    .stk-neg { background: #fee2e2; color: #b91c1c; font-weight: bold; }
+    td.stk-neg { background: #fee2e2; color: #b91c1c; font-weight: bold; }
     .bar-badge { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 10px; background: #1d4ed8; color: #fff; font-size: 10.5px; font-weight: bold; cursor: pointer; vertical-align: middle; }
     .bar-badge:hover { background: #1e3a8a; }
     .extra-bar-chip { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 1px solid #cbd5e1; border-radius: 4px; padding: 5px 8px; font-family: monospace; font-size: 13px; font-weight: bold; }
@@ -153,10 +154,15 @@
     .tot-row input.big-num { font-size: 19px; height: 29px; width: 138px; text-align: right; padding: 2px 6px; border: 1px solid #8e96a2; font-family: monospace; font-weight: bold; }
 
     .act-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-    .btn { padding: 6px 9px; border: 1px solid #666; background: #fff; font-weight: bold; cursor: pointer; border-radius: 2px; font-size: 13px; }
-    .btn-save { background: #15803d; color: #fff; border-color: #14532d; }
-    .btn-update { background: #1d4ed8; color: #fff; border-color: #1e3a8a; }
-    .btn-del { background: #b91c1c; color: #fff; border-color: #7f1d1d; }
+    .btn { padding: 6px 9px; border: 1px solid #666; background: #fff; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 13px; transition: filter 0.12s, transform 0.08s; }
+    .btn:hover { filter: brightness(1.06); }
+    .btn:active { transform: translateY(1px); }
+    .btn-save { background: linear-gradient(180deg, #16a34a 0%, #15803d 100%); color: #fff; border-color: #14532d; }
+    .btn-update { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border-color: #1e3a8a; }
+    .btn-print-save { background: linear-gradient(180deg, #7c3aed 0%, #5b21b6 100%); color: #fff; border-color: #4c1d95; }
+    .btn-refresh { background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%); color: #fff; border-color: #b45309; text-shadow: 0 1px 1px rgba(0,0,0,0.2); }
+    .btn-del { background: linear-gradient(180deg, #dc2626 0%, #b91c1c 100%); color: #fff; border-color: #7f1d1d; }
+    .btn-today-rpt { background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%) !important; color: #fff !important; border: 1px solid #075985 !important; border-radius: 4px; }
 
     .set-form { display: flex; flex-wrap: wrap; gap: 6px; background: #dde2ea; border: 1px solid #8e96a2; padding: 7px; margin-bottom: 6px; align-items: center; flex-shrink: 0; }
     .set-form input, .set-form select { height: 26px; padding: 2px 6px; border: 1px solid #7e8692; font-size: 13px; }
@@ -436,31 +442,31 @@
     }
 
 
-    /* ===================== ENHANCED FANCY UI & THEMES ===================== */
+    /* ===================== ENHANCED FANCY UI & ADVANCED THEMES ===================== */
     .top-bar { background: linear-gradient(90deg, #0f2942 0%, #1d4ed8 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.16); }
     .tabs { background: #d6deea; padding: 5px 8px 0; gap: 4px; }
-    .tab-btn { transition: background 0.15s, color 0.15s; border-radius: 5px 5px 0 0; }
+    .tab-btn { transition: background 0.15s, color 0.15s, transform 0.12s, box-shadow 0.12s; border-radius: 6px 6px 0 0; }
     .tab-btn.active { background: #ffffff; color: #0f2942; border-top: 3px solid #1d4ed8; }
-    .s-card { border-left: 4px solid #1d4ed8; border-radius: 4px; box-shadow: 0 1px 3px rgba(15,23,42,0.06); }
-    .led { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); border: 1.5px solid #64748b; border-radius: 5px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.08); }
+    .s-card { border-left: 4px solid #1d4ed8; border-radius: 5px; box-shadow: 0 1px 4px rgba(15,23,42,0.08); }
+    .led { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); border: 1.5px solid #64748b; border-radius: 6px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.08); }
 
-    /* Page-specific colorful accents in Classic / Light fancy mode */
-    #salePage .top-hdr { background: linear-gradient(135deg, #eff6ff 0%, #ecfeff 100%); border-color: #93c5fd; border-left: 4px solid #0284c7; border-radius: 4px; }
-    #salePage .foot-box { background: linear-gradient(135deg, #f0f9ff 0%, #f0fdf4 100%); border-color: #86efac; border-left: 4px solid #15803d; border-radius: 4px; }
-    #salePage .slot-controls { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 4px; padding: 4px 7px; }
+    /* Page-specific colorful accents in Classic Colorful */
+    #salePage .top-hdr { background: linear-gradient(135deg, #eff6ff 0%, #ecfeff 100%); border-color: #93c5fd; border-left: 4px solid #0284c7; border-radius: 5px; }
+    #salePage .foot-box { background: linear-gradient(135deg, #f0f9ff 0%, #f0fdf4 100%); border-color: #86efac; border-left: 4px solid #15803d; border-radius: 5px; }
+    #salePage .slot-controls { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px; padding: 4px 7px; }
     #salePage thead th { background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%); color: #0f172a; }
     #salePage tbody tr:nth-child(even) { background: #f8fbff; }
 
-    #purPage .top-hdr { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-color: #fcd34d; border-left: 4px solid #d97706; border-radius: 4px; }
-    #purPage .foot-box { background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%); border-color: #fdba74; border-left: 4px solid #ea580c; border-radius: 4px; }
-    #purPage .slot-controls { background: #fffbeb; border: 1px solid #fde68a; border-radius: 4px; padding: 4px 7px; }
+    #purPage .top-hdr { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-color: #fcd34d; border-left: 4px solid #d97706; border-radius: 5px; }
+    #purPage .foot-box { background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%); border-color: #fdba74; border-left: 4px solid #ea580c; border-radius: 5px; }
+    #purPage .slot-controls { background: #fffbeb; border: 1px solid #fde68a; border-radius: 5px; padding: 4px 7px; }
     #purPage thead th { background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%); color: #451a03; }
 
-    #saleRetPage .top-hdr { background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%); border-color: #fda4af; border-left: 4px solid #e11d48; border-radius: 4px; }
-    #saleRetPage .foot-box { background: linear-gradient(135deg, #fff1f2 0%, #fef2f2 100%); border-color: #fca5a5; border-left: 4px solid #b91c1c; border-radius: 4px; }
+    #saleRetPage .top-hdr { background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%); border-color: #fda4af; border-left: 4px solid #e11d48; border-radius: 5px; }
+    #saleRetPage .foot-box { background: linear-gradient(135deg, #fff1f2 0%, #fef2f2 100%); border-color: #fca5a5; border-left: 4px solid #b91c1c; border-radius: 5px; }
     #saleRetPage thead th { background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%); color: #881337; }
 
-    #cashFlowPage .top-hdr { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-color: #6ee7b7; border-left: 4px solid #059669; border-radius: 4px; }
+    #cashFlowPage .top-hdr { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-color: #6ee7b7; border-left: 4px solid #059669; border-radius: 5px; }
     #cashFlowPage thead th { background: linear-gradient(180deg, #d1fae5 0%, #a7f3d0 100%); color: #064e3b; }
 
     #khataPage thead th { background: linear-gradient(180deg, #e0e7ff 0%, #c7d2fe 100%); color: #1e1b4b; }
@@ -470,17 +476,109 @@
 
     /* Theme Selector Grid in Settings */
     .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
-    .theme-card { border: 2px solid #94a3b8; border-radius: 6px; padding: 8px 9px; cursor: pointer; background: #fff; text-align: left; display: flex; flex-direction: column; gap: 5px; transition: transform 0.12s, border-color 0.12s; }
-    .theme-card:hover { transform: translateY(-1px); border-color: #1d4ed8; }
-    .theme-card.active { border-color: #15803d; box-shadow: 0 0 0 2px rgba(21,128,61,0.35); }
-    .theme-swatch { height: 18px; border-radius: 4px; width: 100%; border: 1px solid rgba(0,0,0,0.18); }
+    .theme-card { border: 2px solid #94a3b8; border-radius: 7px; padding: 8px 9px; cursor: pointer; background: #fff; text-align: left; display: flex; flex-direction: column; gap: 5px; transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s; }
+    .theme-card:hover { transform: translateY(-2px); border-color: #1d4ed8; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+    .theme-card.active { border-color: #15803d; box-shadow: 0 0 0 2px rgba(21,128,61,0.38); }
+    .theme-swatch { height: 20px; border-radius: 4px; width: 100%; border: 1px solid rgba(0,0,0,0.18); }
     .theme-card strong { font-size: 12px; display: block; color: #0f172a; }
-    .theme-card small { font-size: 10.5px; color: #475569; display: block; }
+    .theme-card small { font-size: 10.5px; color: #475569; display: block; line-height: 1.25; }
     .code-hint-pill { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 2px 8px; border-radius: 4px; font-family: monospace; font-size: 12px; font-weight: bold; }
     .arch-box { background: #fff7ed; border: 1.5px solid #f97316; border-radius: 5px; padding: 10px; margin-top: 6px; }
     .pin-toggle-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: #f1f5f9; border: 1px solid #94a3b8; border-radius: 5px; padding: 8px 10px; margin-bottom: 10px; }
 
-    /* THEME 2: ROYAL OCEAN */
+    /* =========================================================================
+       ADVANCED THEME 2: SPECTRUM TABS PRO (Har Top Tab ka Alag Vibrant Rang!)
+       ========================================================================= */
+    body[data-theme="spectrum"] .top-bar { background: linear-gradient(90deg, #0f172a 0%, #1d4ed8 35%, #7c3aed 70%, #e11d48 100%); }
+    body[data-theme="spectrum"] .tabs { background: #0f172a; padding: 6px 8px; gap: 5px; border-bottom: 2px solid #334155; }
+    body[data-theme="spectrum"] .tab-btn {
+      color: #ffffff !important; border: none !important; border-radius: 16px !important;
+      padding: 6px 12px !important; opacity: 0.84; box-shadow: 0 2px 4px rgba(0,0,0,0.22);
+    }
+    body[data-theme="spectrum"] .tab-btn:hover { opacity: 1; transform: translateY(-1px); }
+    body[data-theme="spectrum"] .tab-btn.active {
+      opacity: 1 !important; transform: translateY(-1px) scale(1.03);
+      box-shadow: 0 0 0 2px #ffffff, 0 4px 10px rgba(0,0,0,0.35) !important;
+      border-top: none !important;
+    }
+    body[data-theme="spectrum"] #tSale { background: linear-gradient(135deg, #0284c7, #2563eb) !important; }
+    body[data-theme="spectrum"] #tPur { background: linear-gradient(135deg, #d97706, #ea580c) !important; }
+    body[data-theme="spectrum"] #tSaleRet { background: linear-gradient(135deg, #e11d48, #be123c) !important; }
+    body[data-theme="spectrum"] #tCashFlow { background: linear-gradient(135deg, #059669, #10b981) !important; }
+    body[data-theme="spectrum"] #tKhata { background: linear-gradient(135deg, #4f46e5, #6366f1) !important; }
+    body[data-theme="spectrum"] #tLedger { background: linear-gradient(135deg, #0891b2, #06b6d4) !important; }
+    body[data-theme="spectrum"] #tProfit { background: linear-gradient(135deg, #7c3aed, #a855f7) !important; }
+    body[data-theme="spectrum"] #tIncomeExp { background: linear-gradient(135deg, #ca8a04, #eab308) !important; }
+    body[data-theme="spectrum"] #tSet { background: linear-gradient(135deg, #0f766e, #14b8a6) !important; }
+    body[data-theme="spectrum"] #tShopCfg { background: linear-gradient(135deg, #475569, #64748b) !important; }
+    body[data-theme="spectrum"] .page { background: #f8fafc; }
+    body[data-theme="spectrum"] .top-hdr, body[data-theme="spectrum"] .foot-box { border-radius: 8px; box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
+    body[data-theme="spectrum"] .grid-wrap { border-radius: 7px; border-color: #cbd5e1; box-shadow: 0 1px 4px rgba(15,23,42,0.05); }
+
+    /* =========================================================================
+       ADVANCED THEME 3: AURORA MIX RIBBON (Mixed Dual-Tone Gradients + Glass)
+       ========================================================================= */
+    body[data-theme="aurora"] .top-bar { background: linear-gradient(90deg, #1e1b4b 0%, #0e7490 50%, #059669 100%); }
+    body[data-theme="aurora"] .tabs { background: linear-gradient(90deg, #e0e7ff 0%, #cffafe 50%, #dcfce7 100%); padding: 6px 8px 4px; gap: 5px; border-bottom: 2px solid #94a3b8; }
+    body[data-theme="aurora"] .tab-btn {
+      border-radius: 7px !important; border: 1.5px solid rgba(255,255,255,0.85) !important;
+      color: #ffffff !important; text-shadow: 0 1px 2px rgba(0,0,0,0.28);
+      padding: 6px 11px !important; box-shadow: 0 2px 5px rgba(15,23,42,0.12);
+    }
+    body[data-theme="aurora"] .tab-btn.active {
+      transform: translateY(-2px);
+      border: 2px solid #0f172a !important;
+      box-shadow: 0 4px 12px rgba(15,23,42,0.25) !important;
+    }
+    body[data-theme="aurora"] #tSale { background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%) !important; }
+    body[data-theme="aurora"] #tPur { background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%) !important; }
+    body[data-theme="aurora"] #tSaleRet { background: linear-gradient(135deg, #be123c 0%, #ec4899 100%) !important; }
+    body[data-theme="aurora"] #tCashFlow { background: linear-gradient(135deg, #047857 0%, #22c55e 100%) !important; }
+    body[data-theme="aurora"] #tKhata { background: linear-gradient(135deg, #4338ca 0%, #8b5cf6 100%) !important; }
+    body[data-theme="aurora"] #tLedger { background: linear-gradient(135deg, #0369a1 0%, #14b8a6 100%) !important; }
+    body[data-theme="aurora"] #tProfit { background: linear-gradient(135deg, #7e22ce 0%, #f43f5e 100%) !important; }
+    body[data-theme="aurora"] #tIncomeExp { background: linear-gradient(135deg, #b45309 0%, #84cc16 100%) !important; }
+    body[data-theme="aurora"] #tSet { background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%) !important; }
+    body[data-theme="aurora"] #tShopCfg { background: linear-gradient(135deg, #334155 0%, #6366f1 100%) !important; }
+    body[data-theme="aurora"] .page { background: linear-gradient(180deg, #f0f9ff 0%, #fdf4ff 100%); }
+    body[data-theme="aurora"] .top-hdr { border-radius: 8px; box-shadow: 0 3px 10px rgba(30,58,138,0.09); }
+    body[data-theme="aurora"] .foot-box { border-radius: 8px; box-shadow: 0 3px 10px rgba(30,58,138,0.09); }
+    body[data-theme="aurora"] .s-card { border-radius: 7px; background: rgba(255,255,255,0.92); }
+    body[data-theme="aurora"] .grid-wrap { border-radius: 8px; border-color: #a5b4fc; }
+
+    /* =========================================================================
+       ADVANCED THEME 4: ROYAL NAVY & GOLD (Luxury Executive Design)
+       ========================================================================= */
+    body[data-theme="midnight_gold"] .top-bar { background: linear-gradient(90deg, #090d1e 0%, #172554 65%, #b45309 100%); border-bottom: 2px solid #f59e0b; }
+    body[data-theme="midnight_gold"] .tabs { background: #1e293b; border-bottom: 2px solid #d97706; padding: 5px 8px 0; }
+    body[data-theme="midnight_gold"] .tab-btn { background: #0f172a !important; color: #fde68a !important; border: 1px solid #475569 !important; border-bottom: none !important; }
+    body[data-theme="midnight_gold"] .tab-btn.active { background: linear-gradient(180deg, #fef3c7 0%, #ffffff 100%) !important; color: #0f172a !important; border-top: 3px solid #f59e0b !important; }
+    body[data-theme="midnight_gold"] .page { background: #faf8f3; }
+    body[data-theme="midnight_gold"] .top-hdr { background: linear-gradient(135deg, #fffbeb 0%, #f1f5f9 100%) !important; border: 1px solid #d97706 !important; border-left: 5px solid #1e3a8a !important; border-radius: 6px; }
+    body[data-theme="midnight_gold"] .foot-box { background: linear-gradient(135deg, #f8fafc 0%, #fef3c7 100%) !important; border: 1px solid #d97706 !important; border-left: 5px solid #b45309 !important; border-radius: 6px; }
+    body[data-theme="midnight_gold"] .set-form { background: #fef3c7; border-color: #f59e0b; }
+    body[data-theme="midnight_gold"] th { background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%) !important; color: #fde68a !important; border-color: #334155 !important; }
+    body[data-theme="midnight_gold"] .s-card { border-left: 4px solid #d97706; background: #ffffff; }
+    body[data-theme="midnight_gold"] .led { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important; border-color: #f59e0b !important; }
+    body[data-theme="midnight_gold"] .led-row { color: #fde68a !important; }
+    body[data-theme="midnight_gold"] .led span.led-num { color: #fbbf24 !important; }
+    body[data-theme="midnight_gold"] .mini-btn { background: #1e3a8a; }
+
+    /* =========================================================================
+       ADVANCED THEME 5: PEACOCK & CORAL (Modern Dual-Tone Retail)
+       ========================================================================= */
+    body[data-theme="peacock"] .top-bar { background: linear-gradient(90deg, #115e59 0%, #0d9488 55%, #f97316 100%); }
+    body[data-theme="peacock"] .tabs { background: #ccfbf1; border-bottom: 2px solid #0d9488; padding: 5px 8px 0; }
+    body[data-theme="peacock"] .tab-btn { background: #f0fdfa !important; color: #115e59 !important; border-color: #5eead4 !important; border-radius: 8px 8px 0 0; }
+    body[data-theme="peacock"] .tab-btn.active { background: linear-gradient(180deg, #ffedd5 0%, #ffffff 100%) !important; color: #9a3412 !important; border-top: 3px solid #f97316 !important; }
+    body[data-theme="peacock"] .top-hdr { background: linear-gradient(135deg, #f0fdfa 0%, #ffedd5 100%) !important; border-color: #2dd4bf !important; border-left: 5px solid #0d9488 !important; border-radius: 6px; }
+    body[data-theme="peacock"] .foot-box { background: linear-gradient(135deg, #fff7ed 0%, #f0fdfa 100%) !important; border-color: #fb923c !important; border-left: 5px solid #ea580c !important; border-radius: 6px; }
+    body[data-theme="peacock"] .set-form { background: #ccfbf1; border-color: #5eead4; }
+    body[data-theme="peacock"] th { background: linear-gradient(180deg, #99f6e4 0%, #5eead4 100%) !important; color: #134e4a !important; }
+    body[data-theme="peacock"] .s-card { border-left: 4px solid #f97316; background: #f0fdfa; }
+    body[data-theme="peacock"] .mini-btn { background: #0f766e; }
+
+    /* THEME 6: ROYAL OCEAN */
     body[data-theme="ocean"] .top-bar { background: linear-gradient(90deg, #082f49 0%, #0284c7 55%, #06b6d4 100%); }
     body[data-theme="ocean"] .tabs { background: #bae6fd; border-bottom-color: #0284c7; }
     body[data-theme="ocean"] .tab-btn { background: #e0f2fe; color: #0c4a6e; border-color: #7dd3fc; }
@@ -492,7 +590,7 @@
     body[data-theme="ocean"] .s-card { border-left-color: #0284c7; background: #f0f9ff; }
     body[data-theme="ocean"] .mini-btn { background: #0369a1; }
 
-    /* THEME 3: EMERALD GARDEN */
+    /* THEME 7: EMERALD GARDEN */
     body[data-theme="emerald"] .top-bar { background: linear-gradient(90deg, #064e3b 0%, #059669 60%, #10b981 100%); }
     body[data-theme="emerald"] .tabs { background: #a7f3d0; border-bottom-color: #059669; }
     body[data-theme="emerald"] .tab-btn { background: #d1fae5; color: #064e3b; border-color: #6ee7b7; }
@@ -504,7 +602,7 @@
     body[data-theme="emerald"] .s-card { border-left-color: #059669; background: #ecfdf5; }
     body[data-theme="emerald"] .mini-btn { background: #047857; }
 
-    /* THEME 4: ROYAL SUNSET (PURPLE & GOLD) */
+    /* THEME 8: ROYAL SUNSET (PURPLE & GOLD) */
     body[data-theme="sunset"] .top-bar { background: linear-gradient(90deg, #3b0764 0%, #6d28d9 55%, #d97706 100%); }
     body[data-theme="sunset"] .tabs { background: #ddd6fe; border-bottom-color: #7c3aed; }
     body[data-theme="sunset"] .tab-btn { background: #ede9fe; color: #4c1d95; border-color: #c4b5fd; }
@@ -516,19 +614,7 @@
     body[data-theme="sunset"] .s-card { border-left-color: #7c3aed; background: #faf5ff; }
     body[data-theme="sunset"] .mini-btn { background: #6d28d9; }
 
-    /* THEME 5: CRIMSON ROSE & GOLD */
-    body[data-theme="ruby"] .top-bar { background: linear-gradient(90deg, #4c0519 0%, #be123c 55%, #f59e0b 100%); }
-    body[data-theme="ruby"] .tabs { background: #fecdd3; border-bottom-color: #e11d48; }
-    body[data-theme="ruby"] .tab-btn { background: #ffe4e6; color: #881337; border-color: #fda4af; }
-    body[data-theme="ruby"] .tab-btn.active { background: #ffffff; color: #be123c; border-top: 3px solid #e11d48; }
-    body[data-theme="ruby"] .top-hdr { background: linear-gradient(135deg, #fff1f2 0%, #fef3c7 100%) !important; border-color: #fb7185 !important; border-left: 4px solid #e11d48 !important; }
-    body[data-theme="ruby"] .foot-box { background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%) !important; border-color: #fda4af !important; border-left: 4px solid #be123c !important; }
-    body[data-theme="ruby"] .set-form { background: #ffe4e6; border-color: #fda4af; }
-    body[data-theme="ruby"] th { background: linear-gradient(180deg, #fecdd3 0%, #fda4af 100%) !important; color: #4c0519 !important; }
-    body[data-theme="ruby"] .s-card { border-left-color: #e11d48; background: #fff1f2; }
-    body[data-theme="ruby"] .mini-btn { background: #be123c; }
-
-    /* THEME 6: PURE DARK MODE (PITCH BLACK #000000 + PURE WHITE #FFFFFF) */
+    /* THEME 9: PURE DARK MODE (PITCH BLACK #000000 + PURE WHITE #FFFFFF) */
     body[data-theme="dark"], body[data-theme="dark"] .page {
       background: #000000 !important;
       color: #ffffff !important;
@@ -635,9 +721,9 @@
       color: #ffffff !important;
     }
     body[data-theme="dark"] .led span.led-num { color: #ffffff !important; }
-    body[data-theme="dark"] .stk-green { background: #052e16 !important; color: #ffffff !important; }
+    body[data-theme="dark"] .stk-green, body[data-theme="dark"] tr.stk-green td { background: #052e16 !important; color: #ffffff !important; }
     body[data-theme="dark"] .stk-white { background: #000000 !important; color: #ffffff !important; }
-    body[data-theme="dark"] .stk-neg { background: #450a0a !important; color: #ffffff !important; }
+    body[data-theme="dark"] .stk-neg, body[data-theme="dark"] tr.stk-neg td { background: #7f1d1d !important; color: #ffffff !important; }
     body[data-theme="dark"] .btn,
     body[data-theme="dark"] .num-btn,
     body[data-theme="dark"] .view-toggle-btn,
@@ -655,6 +741,9 @@
     }
     body[data-theme="dark"] .btn-save { background: #14532d !important; color: #ffffff !important; border-color: #ffffff !important; }
     body[data-theme="dark"] .btn-update { background: #1e3a8a !important; color: #ffffff !important; border-color: #ffffff !important; }
+    body[data-theme="dark"] .btn-print-save { background: #4c1d95 !important; color: #ffffff !important; border-color: #ffffff !important; }
+    body[data-theme="dark"] .btn-refresh { background: #92400e !important; color: #ffffff !important; border-color: #ffffff !important; }
+    body[data-theme="dark"] .btn-today-rpt { background: #075985 !important; color: #ffffff !important; border-color: #ffffff !important; }
     body[data-theme="dark"] .btn-del { background: #7f1d1d !important; color: #ffffff !important; border-color: #ffffff !important; }
     body[data-theme="dark"] .mini-btn { background: #111111 !important; color: #ffffff !important; border: 1px solid #ffffff !important; }
     body[data-theme="dark"] .s-list tr:hover td,
@@ -845,7 +934,7 @@
           </select>
         </div>
         <div class="row-f"><label>Store</label><input type="text" id="storeName" value="Main" onchange="saveSlotMeta()" /></div>
-        <div class="row-f"><label></label><button type="button" class="mini-btn" style="flex:1;background:#0f766e;" onclick="openTodayReportModal('sale')">Today Total Sale</button></div>
+        <div class="row-f"><label></label><button type="button" class="mini-btn btn-today-rpt" style="flex:1;" onclick="openTodayReportModal('sale')">Today Total Sale</button></div>
       </div>
 
       <div class="led">
@@ -936,8 +1025,8 @@
 
       <div class="act-grid">
         <button type="button" class="btn btn-save" id="saveBillBtn" onclick="saveBill()">Save Bill [F1]</button>
-        <button type="button" class="btn" onclick="refreshSaleBill()">Refresh Bill [F2]</button>
-        <button type="button" class="btn" style="background:#0f766e;color:#fff;border-color:#115e59;" onclick="saveAndPrintSale()">Save & Print [F6]</button>
+        <button type="button" class="btn btn-refresh" onclick="refreshSaleBill()">Refresh Bill [F2]</button>
+        <button type="button" class="btn btn-print-save" onclick="saveAndPrintSale()">Save & Print [F6]</button>
         <button type="button" class="btn btn-del" onclick="deleteSaleBill()">Delete Bill</button>
       </div>
     </div>
@@ -971,7 +1060,7 @@
           <select id="purMode" onchange="savePurSlotMeta()"><option value="Cash">CASH</option><option value="Udhaar">KHATA</option></select>
         </div>
         <div class="row-f"><label>Store</label><input type="text" id="purStore" value="Main" onchange="savePurSlotMeta()" /></div>
-        <div class="row-f"><label></label><button type="button" class="mini-btn" style="flex:1;background:#0f766e;" onclick="openTodayReportModal('pur')">Today Total Purchase</button></div>
+        <div class="row-f"><label></label><button type="button" class="mini-btn btn-today-rpt" style="flex:1;" onclick="openTodayReportModal('pur')">Today Total Purchase</button></div>
       </div>
       <div class="led">
         <div class="led-row"><span>PUR NET</span><span class="led-num" id="ledPur">0.00</span></div>
@@ -1029,8 +1118,8 @@
       </div>
       <div class="act-grid">
         <button type="button" class="btn btn-save" id="savePurBtn" onclick="savePurchase()">Save Purchase [F1]</button>
-        <button type="button" class="btn" onclick="refreshPurBill()">Refresh Bill [F2]</button>
-        <button type="button" class="btn" style="background:#0f766e;color:#fff;border-color:#115e59;" onclick="saveAndPrintPur()">Save & Print [F6]</button>
+        <button type="button" class="btn btn-refresh" onclick="refreshPurBill()">Refresh Bill [F2]</button>
+        <button type="button" class="btn btn-print-save" onclick="saveAndPrintPur()">Save & Print [F6]</button>
         <button type="button" class="btn btn-del" onclick="deletePurBill()">Delete Bill</button>
       </div>
     </div>
@@ -1119,8 +1208,8 @@
       </div>
       <div class="act-grid">
         <button type="button" class="btn btn-save" id="saveRetBtn" onclick="saveSaleReturn()">Save Return [F1]</button>
-        <button type="button" class="btn" onclick="refreshSaleReturn()">Refresh Bill [F2]</button>
-        <button type="button" class="btn" style="background:#0f766e;color:#fff;border-color:#115e59;" onclick="saveAndPrintRet()">Save & Print [F6]</button>
+        <button type="button" class="btn btn-refresh" onclick="refreshSaleReturn()">Refresh Bill [F2]</button>
+        <button type="button" class="btn btn-print-save" onclick="saveAndPrintRet()">Save & Print [F6]</button>
         <button type="button" class="btn btn-del" onclick="deleteSaleReturn()">Delete Return</button>
       </div>
     </div>
@@ -1183,8 +1272,8 @@
       <div style="display:flex;flex-direction:column;justify-content:space-between;gap:5px;">
         <div class="act-grid">
           <button type="button" class="btn btn-save" id="saveCfBtn" onclick="saveCashFlow()">Save Cash [F1]</button>
-          <button type="button" class="btn" onclick="refreshCashFlow()">New / Clear [F2]</button>
-          <button type="button" class="btn" style="background:#0f766e;color:#fff;border-color:#115e59;" onclick="saveAndPrintCashFlow()">Save & Print [F6]</button>
+          <button type="button" class="btn btn-refresh" onclick="refreshCashFlow()">New / Clear [F2]</button>
+          <button type="button" class="btn btn-print-save" onclick="saveAndPrintCashFlow()">Save & Print [F6]</button>
           <button type="button" class="btn btn-del" onclick="deleteCurrentCashFlow()">Delete Slip</button>
         </div>
       </div>
@@ -1521,25 +1610,40 @@
             <strong>Classic Colorful</strong>
             <small>Sale / Pur / Return alag rang</small>
           </button>
+          <button type="button" class="theme-card" data-t="spectrum" onclick="applyAppTheme('spectrum')">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#2563eb 0%,#ea580c 25%,#e11d48 50%,#10b981 75%,#7c3aed 100%);"></div>
+            <strong>🌈 Rainbow Tabs Pro</strong>
+            <small>Har upar wale tab ka alag rang</small>
+          </button>
+          <button type="button" class="theme-card" data-t="aurora" onclick="applyAppTheme('aurora')">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#06b6d4 0%,#8b5cf6 35%,#ec4899 70%,#22c55e 100%);"></div>
+            <strong>✨ Aurora Mix Ribbon</strong>
+            <small>Mix dual-color tabs + glass look</small>
+          </button>
+          <button type="button" class="theme-card" data-t="midnight_gold" onclick="applyAppTheme('midnight_gold')">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#0f172a 55%,#d97706 80%,#fde68a 100%);"></div>
+            <strong>👑 Royal Navy & Gold</strong>
+            <small>Luxury dark navy + golden LED</small>
+          </button>
+          <button type="button" class="theme-card" data-t="peacock" onclick="applyAppTheme('peacock')">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#0f766e 0%,#14b8a6 50%,#f97316 100%);"></div>
+            <strong>🦚 Peacock & Coral</strong>
+            <small>Teal & warm coral fancy style</small>
+          </button>
           <button type="button" class="theme-card" data-t="ocean" onclick="applyAppTheme('ocean')">
             <div class="theme-swatch" style="background:linear-gradient(90deg,#082f49,#0284c7,#06b6d4);"></div>
-            <strong>Royal Ocean</strong>
+            <strong>🌊 Royal Ocean</strong>
             <small>Fancy Blue & Aqua</small>
           </button>
           <button type="button" class="theme-card" data-t="emerald" onclick="applyAppTheme('emerald')">
             <div class="theme-swatch" style="background:linear-gradient(90deg,#064e3b,#059669,#34d399);"></div>
-            <strong>Emerald Garden</strong>
+            <strong>🌿 Emerald Garden</strong>
             <small>Fresh Green & Mint</small>
           </button>
           <button type="button" class="theme-card" data-t="sunset" onclick="applyAppTheme('sunset')">
             <div class="theme-swatch" style="background:linear-gradient(90deg,#3b0764,#7c3aed,#f59e0b);"></div>
-            <strong>Royal Sunset</strong>
+            <strong>🌅 Royal Sunset</strong>
             <small>Fancy Purple & Gold</small>
-          </button>
-          <button type="button" class="theme-card" data-t="ruby" onclick="applyAppTheme('ruby')">
-            <div class="theme-swatch" style="background:linear-gradient(90deg,#4c0519,#e11d48,#f59e0b);"></div>
-            <strong>Crimson Rose</strong>
-            <small>Rich Ruby & Gold</small>
           </button>
           <button type="button" class="theme-card" data-t="dark" onclick="applyAppTheme('dark')">
             <div class="theme-swatch" style="background:linear-gradient(90deg,#000000 65%,#ffffff 65%);"></div>
@@ -2570,7 +2674,7 @@
     function trigger80mmPrint(mode, payload) { build80mmReceipt(mode, payload); window.print(); }
 
     function applyAppTheme(themeName) {
-      const valid = ['classic', 'ocean', 'emerald', 'sunset', 'ruby', 'dark'];
+      const valid = ['classic', 'spectrum', 'aurora', 'midnight_gold', 'peacock', 'ocean', 'emerald', 'sunset', 'dark'];
       const t = valid.includes(themeName) ? themeName : 'classic';
       if (t === 'classic') document.body.removeAttribute('data-theme');
       else document.body.setAttribute('data-theme', t);
@@ -4002,8 +4106,7 @@
     function stkClass(v) {
       const n = Number(v || 0);
       if (n > 0) return 'stk-green';
-      if (n < 0) return 'stk-neg';
-      return 'stk-white';
+      return 'stk-neg';
     }
 
     function getItemAllBarcodes(item) {
