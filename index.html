@@ -909,18 +909,19 @@
         <option value="Item">ITEM LEDGER</option>
       </select>
       <input type="text" id="ldgSearch" autocomplete="off" placeholder="Acc # ya Party Name..."
-        onfocus="openUniSearch('ldg_search',this)" oninput="openUniSearch('ldg_search',this);drawLedger()" onkeydown="onUniKey(event)" style="width:185px;" />
+        onfocus="openUniSearch('ldg_search',this)" oninput="openUniSearch('ldg_search',this);drawLedger()" onkeydown="onUniKey(event)" style="width:175px;" />
       <span id="ldgMetaFilters" style="display:none;gap:5px;align-items:center;flex-wrap:wrap;">
-        <input type="text" id="ldgComp" autocomplete="off" placeholder="Company..." style="width:105px;"
+        <input type="text" id="ldgComp" autocomplete="off" placeholder="Company..." style="width:100px;"
           onfocus="openUniSearch('meta_comp',this,drawLedger)" oninput="openUniSearch('meta_comp',this,drawLedger);drawLedger()" onkeydown="onUniKey(event)" />
-        <input type="text" id="ldgGrp" autocomplete="off" placeholder="Group..." style="width:95px;"
+        <input type="text" id="ldgGrp" autocomplete="off" placeholder="Group..." style="width:90px;"
           onfocus="openUniSearch('meta_grp',this,drawLedger)" oninput="openUniSearch('meta_grp',this,drawLedger);drawLedger()" onkeydown="onUniKey(event)" />
-        <input type="text" id="ldgCat" autocomplete="off" placeholder="Category..." style="width:105px;"
+        <input type="text" id="ldgCat" autocomplete="off" placeholder="Category..." style="width:100px;"
           onfocus="openUniSearch('meta_cat',this,drawLedger)" oninput="openUniSearch('meta_cat',this,drawLedger);drawLedger()" onkeydown="onUniKey(event)" />
       </span>
       <label><strong>Start:</strong></label><input type="date" id="ldgFromDate" onchange="drawLedger()" />
       <label><strong>End:</strong></label><input type="date" id="ldgToDate" onchange="drawLedger()" />
-      <button type="button" class="mini-btn" style="background:#555;" onclick="clearLedgerFilters()">Clear</button>
+      <button type="button" class="mini-btn" style="background:#0f766e;" onclick="setLedgerOneMonth()">1 Month</button>
+      <button type="button" class="mini-btn" style="background:#555;" onclick="clearLedgerFilters()">All Dates</button>
       <div class="view-toggle-group" id="ldgPartyToggle" style="margin-left:auto;">
         <button type="button" class="view-toggle-btn active" id="ldgBtnSlip" onclick="setLedgerMode('slip')">Slip-wise</button>
         <button type="button" class="view-toggle-btn" id="ldgBtnItem" onclick="setLedgerMode('item')">Item-wise</button>
@@ -931,10 +932,11 @@
         <button type="button" class="view-toggle-btn" id="ldgItemPur" onclick="setItemLedgerMode('pur')">Purchase-wise</button>
         <button type="button" class="view-toggle-btn" id="ldgItemCust" onclick="setItemLedgerMode('cust')">Customer-wise</button>
       </div>
+      <button type="button" class="mini-btn" style="background:#15803d;" onclick="printLedgerStatement()">Print [F6]</button>
       <button type="button" class="mini-btn" onclick="drawLedger()">Refresh</button>
     </div>
 
-    <div class="grid-wrap">
+    <div class="grid-wrap" id="ldgGridWrap">
       <table>
         <thead id="ldgHead"></thead>
         <tbody id="ldgBody"></tbody>
@@ -952,32 +954,37 @@
       <div class="s-card"><span>Range Total Purchase</span><strong id="stRangePur" style="color:#b45309;">🔒 Locked</strong></div>
       <div class="s-card"><span>Range Net Profit</span><strong id="stRangeProf" style="color:#15803d;">🔒 Locked</strong></div>
     </div>
-    <div class="set-form">
+    <div class="set-form" style="margin-bottom:4px;">
+      <div class="view-toggle-group">
+        <button type="button" class="view-toggle-btn active" id="pBtnInvoice" onclick="setProfitMode('invoice')">All Invoices</button>
+        <button type="button" class="view-toggle-btn" id="pBtnItem" onclick="setProfitMode('item')">Item-wise</button>
+        <button type="button" class="view-toggle-btn" id="pBtnCompany" onclick="setProfitMode('company')">Company-wise</button>
+        <button type="button" class="view-toggle-btn" id="pBtnGroup" onclick="setProfitMode('group')">Group-wise</button>
+        <button type="button" class="view-toggle-btn" id="pBtnCategory" onclick="setProfitMode('category')">Category-wise</button>
+      </div>
       <label><strong>From:</strong></label><input type="date" id="pFromDate" onchange="drawProfit()" />
       <label><strong>To:</strong></label><input type="date" id="pToDate" onchange="drawProfit()" />
-      <select id="pViewMode" onchange="drawProfit()">
-        <option value="invoice">Invoice-wise (Sale & Purchase)</option>
-        <option value="item">Item-wise Profit</option>
-        <option value="company">Company-wise Profit</option>
-        <option value="group">Group-wise Profit</option>
-        <option value="category">Category-wise Profit</option>
-      </select>
-      <input type="text" id="pSearchMain" autocomplete="off" placeholder="Search Inv # / Party / Item..." style="width:170px;"
-        onfocus="openUniSearch('prof_search',this,drawProfit)" oninput="openUniSearch('prof_search',this,drawProfit);drawProfit()" onkeydown="onUniKey(event)" />
-      <input type="text" id="pFilterComp" autocomplete="off" placeholder="Company..." style="width:100px;"
-        onfocus="openUniSearch('meta_comp',this,drawProfit)" oninput="openUniSearch('meta_comp',this,drawProfit);drawProfit()" onkeydown="onUniKey(event)" />
-      <input type="text" id="pFilterGrp" autocomplete="off" placeholder="Group..." style="width:90px;"
-        onfocus="openUniSearch('meta_grp',this,drawProfit)" oninput="openUniSearch('meta_grp',this,drawProfit);drawProfit()" onkeydown="onUniKey(event)" />
-      <input type="text" id="pFilterCat" autocomplete="off" placeholder="Category..." style="width:100px;"
-        onfocus="openUniSearch('meta_cat',this,drawProfit)" oninput="openUniSearch('meta_cat',this,drawProfit);drawProfit()" onkeydown="onUniKey(event)" />
-      <button type="button" class="mini-btn" style="background:#555;" onclick="clearProfitFilters()">Clear</button>
-      <button type="button" class="mini-btn" style="background:#0f766e;" onclick="exportProfitFile()">Export Profit File</button>
+      <button type="button" class="mini-btn" style="background:#0f766e;" onclick="setProfitDatePreset('today')">Today</button>
+      <button type="button" class="mini-btn" style="background:#1d4ed8;" onclick="setProfitDatePreset('month')">1 Month</button>
+      <button type="button" class="mini-btn" style="background:#555;" onclick="setProfitDatePreset('all')">All Dates</button>
       <span style="margin-left:auto;display:flex;align-items:center;gap:5px;">
         <strong id="profLockBadge" style="color:#b91c1c;font-size:12px;">Status: Locked</strong>
         <input type="password" id="profPinInput" placeholder="Enter Password" autocomplete="off" style="width:110px;" onkeydown="if(event.key==='Enter'){event.preventDefault();unlockProfitPage();}" />
         <button type="button" class="mini-btn" style="background:#15803d;" onclick="unlockProfitPage()">Unlock</button>
         <button type="button" class="mini-btn" style="background:#475569;" onclick="lockProfitPage()">Lock</button>
       </span>
+    </div>
+    <div class="set-form">
+      <input type="text" id="pSearchMain" autocomplete="off" placeholder="Search Inv # / Party / Item..." style="width:185px;"
+        onfocus="openUniSearch('prof_search',this,drawProfit)" oninput="openUniSearch('prof_search',this,drawProfit);drawProfit()" onkeydown="onUniKey(event)" />
+      <input type="text" id="pFilterComp" autocomplete="off" placeholder="Company..." style="width:125px;"
+        onfocus="openUniSearch('meta_comp',this,onProfitMetaSelect('company'))" oninput="openUniSearch('meta_comp',this,onProfitMetaSelect('company'));drawProfit()" onkeydown="onUniKey(event)" />
+      <input type="text" id="pFilterGrp" autocomplete="off" placeholder="Group..." style="width:115px;"
+        onfocus="openUniSearch('meta_grp',this,onProfitMetaSelect('group'))" oninput="openUniSearch('meta_grp',this,onProfitMetaSelect('group'));drawProfit()" onkeydown="onUniKey(event)" />
+      <input type="text" id="pFilterCat" autocomplete="off" placeholder="Category..." style="width:125px;"
+        onfocus="openUniSearch('meta_cat',this,onProfitMetaSelect('category'))" oninput="openUniSearch('meta_cat',this,onProfitMetaSelect('category'));drawProfit()" onkeydown="onUniKey(event)" />
+      <button type="button" class="mini-btn" style="background:#16324f;" onclick="drawProfit()">Show Data</button>
+      <button type="button" class="mini-btn" style="background:#555;" onclick="clearProfitFilters()">Reset Filters</button>
     </div>
 
     <div id="profInvSection" style="display:flex;flex-direction:column;flex:1;min-height:0;gap:5px;">
@@ -1312,6 +1319,37 @@
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
+    function getOneMonthAgoIso() {
+      const d = new Date();
+      d.setMonth(d.getMonth() - 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function scrollGridToBottom(elOrId) {
+      const el = typeof elOrId === 'string' ? document.getElementById(elOrId) : elOrId;
+      if (!el) return;
+      requestAnimationFrame(() => {
+        el.scrollTop = el.scrollHeight;
+        setTimeout(() => { el.scrollTop = el.scrollHeight; }, 30);
+      });
+    }
+
+    function extractTrailNum(str) {
+      const m = String(str || '').match(/(\d+)$/);
+      return m ? parseInt(m[1], 10) : 0;
+    }
+
+    function compareChronoAsc(a, b) {
+      if (a.isOpening && !b.isOpening) return -1;
+      if (!a.isOpening && b.isOpening) return 1;
+      const da = String(a.date || ''), db = String(b.date || '');
+      if (da !== db) return da.localeCompare(db);
+      const ta = Number(a.ts || 0), tb = Number(b.ts || 0);
+      if (ta && tb && ta !== tb) return ta - tb;
+      if (a.seq !== undefined && b.seq !== undefined && a.seq !== b.seq) return a.seq - b.seq;
+      return (a.ord || 0) - (b.ord || 0);
+    }
+
     function fmtNum(v) {
       const n = Number(v || 0);
       return Number.isInteger(n) ? String(n) : n.toFixed(2);
@@ -1541,6 +1579,11 @@
     let retViewIdx = -1;
     let cfViewIdx = -1;
     let ldgMode = 'slip';
+    let ldgDatesInited = false;
+    let profitDatesInited = false;
+    let profitViewMode = 'invoice';
+    let lastLedgerPrintData = null;
+    let lastPartyModalPrintData = null;
     let custModalState = { type: 'Customer', name: '', mode: 'slip', fromDate: '', toDate: '' };
     let profitUnlocked = false;
     let incomeExpUnlocked = false;
@@ -1764,6 +1807,111 @@
           <div class="tr-sum-row bold"><span>Remaining Balance</span><span>${fmtNum(curBal)}</span></div>
           <div class="tr-thanks-bw">${cfg.thanks}</div>
         `;
+        return;
+      }
+
+      if (mode === 'ledger') {
+        const d = arguments[1] || lastLedgerPrintData;
+        if (!d) return;
+        const rangeLbl = (d.fromD || d.toD) ? `${d.fromD || 'Start'} to ${d.toD || 'End'}` : 'All Dates';
+        let bodyHtml = '';
+        let tableHtml = '';
+
+        if (d.layout === 'slip') {
+          const rHtml = (d.rows || []).map(r => `
+            <tr>
+              <td style="font-size:8px;">${r.date === '-' ? 'Open' : String(r.date || '').slice(5)}</td>
+              <td class="tr-item-col" style="font-size:8px;">${r.shortRef || r.ref || ''}</td>
+              <td class="tr-r tr-num-big" style="font-size:8.5px;">${r.debit ? fmtNum(r.debit) : '-'}</td>
+              <td class="tr-r tr-num-big" style="font-size:8.5px;">${r.credit ? fmtNum(r.credit) : '-'}</td>
+              <td class="tr-r tr-num-big" style="font-size:8.5px;">${fmtNum(r.bal)}</td>
+            </tr>
+          `).join('');
+          tableHtml = `
+            <table class="tr-table">
+              <thead>
+                <tr>
+                  <th style="width:15%;">DATE</th>
+                  <th style="width:31%;">REF</th>
+                  <th class="tr-r" style="width:18%;">BILL</th>
+                  <th class="tr-r" style="width:17%;">PAID</th>
+                  <th class="tr-r" style="width:19%;">BAL</th>
+                </tr>
+              </thead>
+              <tbody>${rHtml || '<tr><td colspan="5" class="tr-c">No Entries</td></tr>'}</tbody>
+            </table>
+            <div class="tr-black-bar"></div>
+            ${d.prevBal ? `<div class="tr-sum-row"><span>Opening / Prev Bal</span><span>${fmtNum(d.prevBal)}</span></div>` : ''}
+            <div class="tr-sum-row"><span>Total Bill / Debit</span><span>${fmtNum(d.totDeb)}</span></div>
+            <div class="tr-sum-row"><span>Total Wasool / Credit</span><span>${fmtNum(d.totCred)}</span></div>
+            <div class="tr-sum-row bold"><span>Remaining Balance</span><span>${fmtNum(d.totBal)}</span></div>
+          `;
+        } else if (d.layout === 'item_cust') {
+          const rHtml = (d.rows || []).map(r => `
+            <tr>
+              <td class="tr-item-col" style="font-size:8px;">${r.party || '-'}</td>
+              <td class="tr-item-col" style="font-size:8px;">${r.item || '-'}</td>
+              <td class="tr-c tr-num-big" style="font-size:8.5px;">${fmtNum(r.qty)}</td>
+              <td class="tr-r tr-num-big" style="font-size:8.5px;">${fmtNum(r.amt)}</td>
+            </tr>
+          `).join('');
+          tableHtml = `
+            <table class="tr-table">
+              <thead>
+                <tr>
+                  <th style="width:30%;">CUSTOMER</th>
+                  <th style="width:36%;">ITEM</th>
+                  <th class="tr-c" style="width:13%;">QTY</th>
+                  <th class="tr-r" style="width:21%;">AMT</th>
+                </tr>
+              </thead>
+              <tbody>${rHtml || '<tr><td colspan="4" class="tr-c">No Entries</td></tr>'}</tbody>
+            </table>
+            <div class="tr-black-bar"></div>
+            <div class="tr-sum-row"><span>Total Qty</span><span>${fmtNum(d.totQty)}</span></div>
+            <div class="tr-sum-row bold"><span>Total Amount</span><span>${fmtNum(d.totAmt)}</span></div>
+          `;
+        } else {
+          const rHtml = (d.rows || []).map(r => `
+            <tr>
+              <td style="font-size:8px;">${String(r.date || '').slice(5)}</td>
+              <td class="tr-item-col" style="font-size:8px;">${r.name || ''}</td>
+              <td class="tr-c tr-num-big" style="font-size:8.5px;">${fmtNum(r.qty)}</td>
+              <td class="tr-r tr-num-big" style="font-size:8.5px;">${fmtNum(r.rate)}</td>
+              <td class="tr-r tr-num-big" style="font-size:8.5px;">${fmtNum(r.tot)}</td>
+            </tr>
+          `).join('');
+          tableHtml = `
+            <table class="tr-table">
+              <thead>
+                <tr>
+                  <th style="width:15%;">DATE</th>
+                  <th style="width:37%;">ITEM</th>
+                  <th class="tr-c" style="width:11%;">QTY</th>
+                  <th class="tr-r" style="width:16%;">RATE</th>
+                  <th class="tr-r" style="width:21%;">AMT</th>
+                </tr>
+              </thead>
+              <tbody>${rHtml || '<tr><td colspan="5" class="tr-c">No Entries</td></tr>'}</tbody>
+            </table>
+            <div class="tr-black-bar"></div>
+            <div class="tr-sum-row"><span>Total Qty / Pcs</span><span>${fmtNum(d.totQty)}</span></div>
+            ${d.totDisc ? `<div class="tr-sum-row"><span>Total Discount</span><span>${fmtNum(d.totDisc)}</span></div>` : ''}
+            <div class="tr-sum-row bold"><span>Total Amount</span><span>${fmtNum(d.totAmt)}</span></div>
+            ${d.overallBal !== undefined && d.overallBal !== null ? `<div class="tr-sum-row bold"><span>Overall Balance</span><span>${fmtNum(d.overallBal)}</span></div>` : ''}
+          `;
+        }
+
+        el.innerHTML = `
+          ${renderReceiptHeader(d.title || 'ACCOUNT LEDGER')}
+          <div class="tr-line"></div>
+          <div class="tr-meta-group">
+            <div class="tr-meta-row"><span><strong>${d.partyLabel || 'Account'}:</strong> ${d.partyName || 'All'}</span><span><strong>View:</strong> ${d.viewLabel || ''}</span></div>
+            <div class="tr-meta-row"><span><strong>Dates:</strong> ${rangeLbl}</span><span><strong>Time:</strong> ${nowTime}</span></div>
+          </div>
+          ${tableHtml}
+          <div class="tr-thanks-bw">${cfg.thanks}</div>
+        `;
       }
     }
 
@@ -1899,7 +2047,7 @@
       if (id === 'saleRetPage') { document.getElementById('tSaleRet').classList.add('active'); initSaleRetPage(); }
       if (id === 'cashFlowPage') { document.getElementById('tCashFlow').classList.add('active'); initCashFlowPage(); }
       if (id === 'khataPage') { document.getElementById('tKhata').classList.add('active'); drawKhata(); }
-      if (id === 'ledgerPage') { document.getElementById('tLedger').classList.add('active'); drawLedger(); }
+      if (id === 'ledgerPage') { document.getElementById('tLedger').classList.add('active'); initLedgerDates(); drawLedger(); }
       if (id !== 'profitPage') profitUnlocked = false;
       if (id !== 'incomeExpPage') incomeExpUnlocked = false;
       if (id === 'profitPage') { document.getElementById('tProfit').classList.add('active'); initProfitDates(); drawProfit(); }
@@ -2173,7 +2321,7 @@
             });
         }
       } else if (kind === 'prof_search') {
-        const pMode = document.getElementById('pViewMode')?.value || 'invoice';
+        const pMode = profitViewMode || 'invoice';
         if (pMode === 'invoice') {
           title = 'SEARCH INVOICE # / CUSTOMER / SUPPLIER (PC & Mobile)';
           headHtml = '<tr><th>Type</th><th>Inv #</th><th>Device</th><th>Date</th><th>Party</th><th class="r">Amount</th></tr>';
@@ -2424,7 +2572,7 @@
     function openCustomerModal(customType, customName) {
       const type = customType || 'Customer';
       const name = (customName || document.getElementById('custName').value || '1 * COUNTER SALE').trim();
-      custModalState = { type, name, mode: 'slip', fromDate: '', toDate: '' };
+      custModalState = { type, name, mode: 'slip', fromDate: getOneMonthAgoIso(), toDate: getLocalTodayIso() };
       renderPartyStatementModal();
       document.getElementById('custDataModal').classList.add('open');
     }
@@ -2434,15 +2582,47 @@
       renderPartyStatementModal();
     }
 
-    function updatePartyModalDates(clearAll = false) {
-      if (clearAll) {
+    function updatePartyModalDates(preset) {
+      if (preset === 'all' || preset === true) {
         custModalState.fromDate = '';
         custModalState.toDate = '';
+      } else if (preset === 'month') {
+        custModalState.fromDate = getOneMonthAgoIso();
+        custModalState.toDate = getLocalTodayIso();
       } else {
         custModalState.fromDate = document.getElementById('pmFromDate')?.value || '';
         custModalState.toDate = document.getElementById('pmToDate')?.value || '';
       }
       renderPartyStatementModal();
+    }
+
+    function getBroughtForwardBal(type, nameFilterLow, fromD) {
+      if (!fromD) return 0;
+      let bal = 0;
+      parties.filter(p => p.type === type && !(type === 'Customer' && isCounterSale(p.name)) && (!nameFilterLow || p.name.toLowerCase().includes(nameFilterLow) || String(p.accNo || '') === nameFilterLow))
+        .forEach(p => { bal += Number(p.openBal || 0); });
+      if (type === 'Customer') {
+        invs.filter(iv => !isCounterSale(iv.cust) && (!nameFilterLow || String(iv.cust || '').toLowerCase().includes(nameFilterLow)) && iv.date && iv.date < fromD)
+          .forEach(iv => { bal += Number(iv.grand || 0) - Number(iv.paid || 0); });
+        saleRets.filter(rt => !isCounterSale(rt.cust) && (!nameFilterLow || String(rt.cust || '').toLowerCase().includes(nameFilterLow)) && rt.date && rt.date < fromD)
+          .forEach(rt => { bal -= Number(rt.grand || 0); });
+      } else {
+        purs.filter(pr => (!nameFilterLow || String(pr.supp || '').toLowerCase().includes(nameFilterLow)) && pr.date && pr.date < fromD)
+          .forEach(pr => { bal += Number(pr.grand || 0) - Number(pr.paid || 0); });
+      }
+      kTxns.filter(t => t.type === type && !(type === 'Customer' && isCounterSale(t.name)) && (!nameFilterLow || String(t.name || '').toLowerCase().includes(nameFilterLow)) && t.date && t.date < fromD)
+        .forEach(t => {
+          const act = normalizeCfAction(t.action);
+          const a = Number(t.amt || 0);
+          if (type === 'Customer') bal += (act === 'Cash Receive' ? -a : a);
+          else bal += (act === 'Cash Pay' ? -a : a);
+        });
+      return bal;
+    }
+
+    function printPartyModalStatement() {
+      if (!lastPartyModalPrintData) return alert('Print ke liye koi record nahi.');
+      trigger80mmPrint('ledger', lastPartyModalPrintData);
     }
 
     function renderPartyStatementModal() {
@@ -2461,55 +2641,100 @@
 
       if (mode === 'slip') {
         const slipRows = [];
-        if (!hasRange && overall.partyObj && Number(overall.partyObj.openBal || 0) !== 0) {
-          slipRows.push({ date: '-', ref: 'Opening Balance', detail: 'Opening', debit: Number(overall.partyObj.openBal || 0), credit: 0 });
+        let prevBal = 0;
+        if (fromD) {
+          prevBal = getBroughtForwardBal(type, nLow, fromD);
+          if (Math.abs(prevBal) > 0.001) {
+            slipRows.push({
+              isOpening: true, date: '-', ref: 'Previous Balance', shortRef: 'Prev Bal',
+              detail: `Before ${fromD}`, debit: prevBal > 0 ? prevBal : 0, credit: prevBal < 0 ? Math.abs(prevBal) : 0, ts: 0, ord: 0
+            });
+          }
+        } else if (overall.partyObj && Number(overall.partyObj.openBal || 0) !== 0) {
+          prevBal = Number(overall.partyObj.openBal || 0);
+          slipRows.push({
+            isOpening: true, date: '-', ref: 'Opening Balance', shortRef: 'Opening',
+            detail: 'Opening', debit: prevBal > 0 ? prevBal : 0, credit: prevBal < 0 ? Math.abs(prevBal) : 0, ts: 0, ord: 0
+          });
         }
+
         if (type === 'Customer') {
-          invs.filter(iv => String(iv.cust || '').toLowerCase() === nLow && (!hasRange || isDateInRange(iv.date, fromD, toD)))
-            .forEach(iv => slipRows.push({ date: iv.date, ref: `Sale #${iv.invNo}`, detail: iv.mode, debit: Number(iv.grand || 0), credit: Number(iv.paid || 0) }));
-          saleRets.filter(rt => String(rt.cust || '').toLowerCase() === nLow && (!hasRange || isDateInRange(rt.date, fromD, toD)))
-            .forEach(rt => slipRows.push({ date: rt.date, ref: `Return #${rt.retNo}`, detail: 'Sale Return', debit: 0, credit: Number(rt.grand || 0) }));
+          invs.forEach((iv, idx) => {
+            if (String(iv.cust || '').toLowerCase() === nLow && (!hasRange || isDateInRange(iv.date, fromD, toD))) {
+              slipRows.push({ date: iv.date, ts: iv.ts || 0, seq: extractTrailNum(iv.invNo), ord: invs.length - idx, ref: `Sale #${iv.invNo}`, shortRef: `S#${iv.invNo}`, detail: iv.mode, debit: Number(iv.grand || 0), credit: Number(iv.paid || 0) });
+            }
+          });
+          saleRets.forEach((rt, idx) => {
+            if (String(rt.cust || '').toLowerCase() === nLow && (!hasRange || isDateInRange(rt.date, fromD, toD))) {
+              slipRows.push({ date: rt.date, ts: rt.ts || 0, seq: extractTrailNum(rt.retNo), ord: saleRets.length - idx, ref: `Return #${rt.retNo}`, shortRef: `R#${rt.retNo}`, detail: 'Sale Return', debit: 0, credit: Number(rt.grand || 0) });
+            }
+          });
         } else {
-          purs.filter(pr => String(pr.supp || '').toLowerCase() === nLow && (!hasRange || isDateInRange(pr.date, fromD, toD)))
-            .forEach(pr => slipRows.push({ date: pr.date, ref: `Pur #${pr.purNo}`, detail: pr.mode, debit: Number(pr.grand || 0), credit: Number(pr.paid || 0) }));
+          purs.forEach((pr, idx) => {
+            if (String(pr.supp || '').toLowerCase() === nLow && (!hasRange || isDateInRange(pr.date, fromD, toD))) {
+              slipRows.push({ date: pr.date, ts: pr.ts || 0, seq: extractTrailNum(pr.purNo), ord: purs.length - idx, ref: `Pur #${pr.purNo}`, shortRef: `P#${pr.purNo}`, detail: pr.mode, debit: Number(pr.grand || 0), credit: Number(pr.paid || 0) });
+            }
+          });
         }
-        kTxns.filter(t => t.type === type && String(t.name || '').toLowerCase() === nLow && (!hasRange || isDateInRange(t.date, fromD, toD)))
-          .forEach(t => {
+        kTxns.forEach((t, idx) => {
+          if (t.type === type && String(t.name || '').toLowerCase() === nLow && (!hasRange || isDateInRange(t.date, fromD, toD))) {
             const act = normalizeCfAction(t.action);
             const isDeb = (type === 'Customer') ? (act === 'Cash Pay') : (act === 'Cash Receive');
             slipRows.push({
-              date: t.date,
-              ref: `${t.cfNo || 'CF'} (${act})`,
+              date: t.date, ts: t.ts || 0, seq: extractTrailNum(t.cfNo), ord: kTxns.length - idx,
+              ref: `${t.cfNo || 'CF'} (${act})`, shortRef: `${t.cfNo || 'CF'}`,
               detail: t.note || (t.refInvNo ? `Ref #${t.refInvNo}` : act),
               debit: isDeb ? Number(t.amt || 0) : 0,
               credit: isDeb ? 0 : Number(t.amt || 0)
             });
-          });
+          }
+        });
+
+        slipRows.sort(compareChronoAsc);
+
+        let runB = 0;
+        const computedRows = slipRows.map(r => {
+          runB += (r.debit - r.credit);
+          return { ...r, bal: runB };
+        });
 
         const totDeb = slipRows.reduce((a, b) => a + b.debit, 0);
         const totCred = slipRows.reduce((a, b) => a + b.credit, 0);
-        const totBal = totDeb - totCred;
-        let runB = 0;
+        const totBal = runB;
+
+        lastPartyModalPrintData = {
+          title: `${type.toUpperCase()} LEDGER`,
+          partyLabel: type,
+          partyName: name,
+          viewLabel: 'Slip-wise',
+          fromD, toD,
+          layout: 'slip',
+          rows: computedRows,
+          prevBal: 0,
+          totDeb, totCred, totBal
+        };
 
         statCardsHtml = `
           <div class="k-summary-row">
-            <div class="k-stat"><span>${hasRange ? 'Filtered Bill' : 'Total Bill'}</span><strong>${totDeb.toFixed(2)}</strong></div>
-            <div class="k-stat"><span>${hasRange ? 'Filtered Wasool/Paid' : 'Total Wasool/Paid'}</span><strong style="color:#15803d;">${totCred.toFixed(2)}</strong></div>
-            <div class="k-stat"><span>${hasRange ? 'Filtered Net' : 'Net Balance'}</span><strong style="color:${totBal > 0 ? '#c81e1e' : '#15803d'};">${totBal.toFixed(2)}</strong></div>
+            <div class="k-stat"><span>${hasRange ? 'Period Bill' : 'Total Bill'}</span><strong>${totDeb.toFixed(2)}</strong></div>
+            <div class="k-stat"><span>${hasRange ? 'Period Wasool/Paid' : 'Total Wasool/Paid'}</span><strong style="color:#15803d;">${totCred.toFixed(2)}</strong></div>
+            <div class="k-stat"><span>Closing Balance</span><strong style="color:${totBal > 0 ? '#c81e1e' : '#15803d'};">${totBal.toFixed(2)}</strong></div>
             <div class="k-stat"><span>Overall Remaining</span><strong style="color:${overall.baqaya > 0 ? '#c81e1e' : '#15803d'};">${overall.baqaya.toFixed(2)}</strong></div>
           </div>`;
 
         tableHtml = `
-          <div class="grid-wrap" style="max-height:310px;">
+          <div class="grid-wrap" id="pmGridWrap" style="max-height:310px;">
             <table>
               <thead><tr><th>Date</th><th>Slip / Ref #</th><th>Detail</th><th class="r">Debit (Bill)</th><th class="r">Credit (Wasool/Paid)</th><th class="r">Balance</th></tr></thead>
               <tbody>
-                ${slipRows.length ? slipRows.map(r => {
-                  runB += (r.debit - r.credit);
-                  return `<tr><td>${r.date}</td><td><strong>${r.ref}</strong></td><td>${r.detail}</td><td class="r">${r.debit.toFixed(2)}</td><td class="r" style="color:#15803d;">${r.credit.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${runB > 0 ? '#c81e1e' : '#15803d'};">${runB.toFixed(2)}</td></tr>`;
-                }).join('') : '<tr><td colspan="6" style="text-align:center;">Is date range mein koi slip record nahi</td></tr>'}
+                ${computedRows.length ? computedRows.map(r => `
+                  <tr style="${r.isOpening ? 'background:#fef9c3;font-weight:bold;' : ''}">
+                    <td>${r.date}</td><td><strong>${r.ref}</strong></td><td>${r.detail}</td>
+                    <td class="r">${r.debit.toFixed(2)}</td><td class="r" style="color:#15803d;">${r.credit.toFixed(2)}</td>
+                    <td class="r" style="font-weight:bold;color:${r.bal > 0 ? '#c81e1e' : '#15803d'};">${r.bal.toFixed(2)}</td>
+                  </tr>`).join('') : '<tr><td colspan="6" style="text-align:center;">Is date range mein koi slip record nahi</td></tr>'}
                 <tr style="background:#e2e8f0;font-weight:bold;">
-                  <td colspan="3">TOTAL (${slipRows.length} Slips)</td>
+                  <td colspan="3">TOTAL (${computedRows.length} Entries)</td>
                   <td class="r">${totDeb.toFixed(2)}</td>
                   <td class="r" style="color:#15803d;">${totCred.toFixed(2)}</td>
                   <td class="r" style="color:${totBal > 0 ? '#c81e1e' : '#15803d'};">${totBal.toFixed(2)}</td>
@@ -2520,27 +2745,53 @@
       } else {
         const itemRows = [];
         if (type === 'Customer') {
-          invs.filter(iv => String(iv.cust || '').toLowerCase() === nLow && (!hasRange || isDateInRange(iv.date, fromD, toD)))
-            .forEach(iv => (iv.lines || []).forEach(l => itemRows.push({
-              date: iv.date, ref: `Sale #${iv.invNo}`, name: l.name, qty: Number(l.q1 || 0), u1: l.u1 || '',
-              rate: Number(l.sell || 0), disc: Number(l.disc || 0), tot: Number(l.tot || 0), isRet: false
-            })));
-          saleRets.filter(rt => String(rt.cust || '').toLowerCase() === nLow && (!hasRange || isDateInRange(rt.date, fromD, toD)))
-            .forEach(rt => (rt.lines || []).forEach(l => itemRows.push({
-              date: rt.date, ref: `Ret #${rt.retNo}`, name: `${l.name} (Return)`, qty: -Number(l.q1 || 0), u1: l.u1 || '',
-              rate: Number(l.sell || 0), disc: Number(l.disc || 0), tot: -Number(l.tot || 0), isRet: true
-            })));
+          invs.forEach((iv, idx) => {
+            if (String(iv.cust || '').toLowerCase() === nLow && (!hasRange || isDateInRange(iv.date, fromD, toD))) {
+              (iv.lines || []).forEach((l, li) => itemRows.push({
+                date: iv.date, ts: iv.ts || 0, seq: extractTrailNum(iv.invNo), ord: (invs.length - idx) * 1000 + li,
+                ref: `Sale #${iv.invNo}`, name: l.name, qty: Number(l.q1 || 0), u1: l.u1 || '',
+                rate: Number(l.sell || 0), disc: Number(l.disc || 0), tot: Number(l.tot || 0), isRet: false
+              }));
+            }
+          });
+          saleRets.forEach((rt, idx) => {
+            if (String(rt.cust || '').toLowerCase() === nLow && (!hasRange || isDateInRange(rt.date, fromD, toD))) {
+              (rt.lines || []).forEach((l, li) => itemRows.push({
+                date: rt.date, ts: rt.ts || 0, seq: extractTrailNum(rt.retNo), ord: (saleRets.length - idx) * 1000 + li,
+                ref: `Ret #${rt.retNo}`, name: `${l.name} (Return)`, qty: -Number(l.q1 || 0), u1: l.u1 || '',
+                rate: Number(l.sell || 0), disc: Number(l.disc || 0), tot: -Number(l.tot || 0), isRet: true
+              }));
+            }
+          });
         } else {
-          purs.filter(pr => String(pr.supp || '').toLowerCase() === nLow && (!hasRange || isDateInRange(pr.date, fromD, toD)))
-            .forEach(pr => (pr.lines || []).forEach(l => itemRows.push({
-              date: pr.date, ref: `Pur #${pr.purNo}`, name: l.name, qty: Number(l.q1 || 0), u1: l.u1 || '',
-              rate: Number(l.purRate || 0), disc: 0, tot: Number(l.tot || 0), isRet: false
-            })));
+          purs.forEach((pr, idx) => {
+            if (String(pr.supp || '').toLowerCase() === nLow && (!hasRange || isDateInRange(pr.date, fromD, toD))) {
+              (pr.lines || []).forEach((l, li) => itemRows.push({
+                date: pr.date, ts: pr.ts || 0, seq: extractTrailNum(pr.purNo), ord: (purs.length - idx) * 1000 + li,
+                ref: `Pur #${pr.purNo}`, name: l.name, qty: Number(l.q1 || 0), u1: l.u1 || '',
+                rate: Number(l.purRate || 0), disc: 0, tot: Number(l.tot || 0), isRet: false
+              }));
+            }
+          });
         }
+
+        itemRows.sort(compareChronoAsc);
 
         const totQty = itemRows.reduce((a, b) => a + b.qty, 0);
         const totDisc = itemRows.reduce((a, b) => a + b.disc, 0);
         const totAmt = itemRows.reduce((a, b) => a + b.tot, 0);
+
+        lastPartyModalPrintData = {
+          title: `${type.toUpperCase()} ITEM LEDGER`,
+          partyLabel: type,
+          partyName: name,
+          viewLabel: 'Item-wise',
+          fromD, toD,
+          layout: 'item',
+          rows: itemRows,
+          totQty, totDisc, totAmt,
+          overallBal: overall.baqaya
+        };
 
         statCardsHtml = `
           <div class="k-summary-row">
@@ -2551,7 +2802,7 @@
           </div>`;
 
         tableHtml = `
-          <div class="grid-wrap" style="max-height:310px;">
+          <div class="grid-wrap" id="pmGridWrap" style="max-height:310px;">
             <table>
               <thead><tr><th>Date</th><th>Inv #</th><th>Item Name</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Disc</th><th class="r">Net Amt</th></tr></thead>
               <tbody>
@@ -2576,19 +2827,24 @@
       document.getElementById('custModalBody').innerHTML = `
         <div style="background:#fff;border:1px solid #cbd5e1;padding:6px 8px;font-size:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
           <div><strong>Mobile:</strong> ${overall.partyObj?.phone || '-'} &nbsp;|&nbsp; <strong>Address:</strong> ${overall.partyObj?.addr || '-'} &nbsp;|&nbsp; <strong>Opening:</strong> ${Number(overall.partyObj?.openBal || 0).toFixed(2)}</div>
-          <div class="view-toggle-group">
-            <button type="button" class="view-toggle-btn ${mode === 'slip' ? 'active' : ''}" onclick="setPartyModalMode('slip')">Slip-wise</button>
-            <button type="button" class="view-toggle-btn ${mode === 'item' ? 'active' : ''}" onclick="setPartyModalMode('item')">Item-wise</button>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <div class="view-toggle-group">
+              <button type="button" class="view-toggle-btn ${mode === 'slip' ? 'active' : ''}" onclick="setPartyModalMode('slip')">Slip-wise</button>
+              <button type="button" class="view-toggle-btn ${mode === 'item' ? 'active' : ''}" onclick="setPartyModalMode('item')">Item-wise</button>
+            </div>
+            <button type="button" class="mini-btn" style="background:#15803d;" onclick="printPartyModalStatement()">Print</button>
           </div>
         </div>
         <div class="set-form" style="margin-bottom:0;">
-          <label><strong>Start Date:</strong></label><input type="date" id="pmFromDate" value="${fromD}" onchange="updatePartyModalDates(false)" />
-          <label><strong>End Date:</strong></label><input type="date" id="pmToDate" value="${toD}" onchange="updatePartyModalDates(false)" />
-          <button type="button" class="mini-btn" style="background:#555;" onclick="updatePartyModalDates(true)">All Dates</button>
+          <label><strong>Start Date:</strong></label><input type="date" id="pmFromDate" value="${fromD}" onchange="updatePartyModalDates('custom')" />
+          <label><strong>End Date:</strong></label><input type="date" id="pmToDate" value="${toD}" onchange="updatePartyModalDates('custom')" />
+          <button type="button" class="mini-btn" style="background:#0f766e;" onclick="updatePartyModalDates('month')">1 Month</button>
+          <button type="button" class="mini-btn" style="background:#555;" onclick="updatePartyModalDates('all')">All Dates</button>
         </div>
         ${statCardsHtml}
         ${tableHtml}
       `;
+      scrollGridToBottom('pmGridWrap');
     }
 
     function closeCustomerModal() { document.getElementById('custDataModal').classList.remove('open'); }
@@ -3573,6 +3829,23 @@
     /* ===================== LEDGER MODULE (CUSTOMER / SUPPLIER / ITEM LEDGER) ===================== */
     let itemLdgMode = 'all';
 
+    function initLedgerDates() {
+      if (ldgDatesInited) return;
+      ldgDatesInited = true;
+      const f = document.getElementById('ldgFromDate');
+      const t = document.getElementById('ldgToDate');
+      if (f && !f.value) f.value = getOneMonthAgoIso();
+      if (t && !t.value) t.value = getLocalTodayIso();
+    }
+
+    function setLedgerOneMonth() {
+      const f = document.getElementById('ldgFromDate');
+      const t = document.getElementById('ldgToDate');
+      if (f) f.value = getOneMonthAgoIso();
+      if (t) t.value = getLocalTodayIso();
+      drawLedger();
+    }
+
     function onLedgerTypeChange() {
       const type = document.getElementById('ldgType').value;
       const inp = document.getElementById('ldgSearch');
@@ -3596,7 +3869,7 @@
     }
 
     function clearLedgerFilters() {
-      ['ldgSearch','ldgComp','ldgGrp','ldgCat','ldgFromDate','ldgToDate'].forEach(id => {
+      ['ldgComp','ldgGrp','ldgCat','ldgFromDate','ldgToDate'].forEach(id => {
         const el = document.getElementById(id); if (el) el.value = '';
       });
       closeUniSearch();
@@ -3619,12 +3892,17 @@
       drawLedger();
     }
 
+    function printLedgerStatement() {
+      if (!lastLedgerPrintData) return alert('Print ke liye koi ledger data nahi.');
+      trigger80mmPrint('ledger', lastLedgerPrintData);
+    }
+
     function drawItemLedger(q, fromD, toD, hasRange) {
       const fComp = (document.getElementById('ldgComp')?.value || '').trim().toUpperCase();
       const fGrp = (document.getElementById('ldgGrp')?.value || '').trim().toUpperCase();
       const fCat = (document.getElementById('ldgCat')?.value || '').trim().toUpperCase();
       const matchItem = (line) => {
-        const meta = getItemMeta(line.bar);
+        const meta = getItemMeta(line.bar, line.name);
         if (fComp && !meta.company.includes(fComp)) return false;
         if (fGrp && !meta.group.includes(fGrp)) return false;
         if (fCat && !meta.category.includes(fCat)) return false;
@@ -3633,35 +3911,43 @@
       };
 
       const saleEvents = [];
-      invs.filter(iv => !hasRange || isDateInRange(iv.date, fromD, toD)).forEach(iv => {
-        (iv.lines || []).filter(matchItem).forEach(l => {
+      invs.forEach((iv, idx) => {
+        if (hasRange && !isDateInRange(iv.date, fromD, toD)) return;
+        (iv.lines || []).filter(matchItem).forEach((l, li) => {
           saleEvents.push({
-            date: iv.date || '-', ref: iv.invNo, dev: iv.device || 'PC1', party: iv.cust || '1 * COUNTER SALE',
+            date: iv.date || '-', ts: iv.ts || 0, seq: extractTrailNum(iv.invNo), ord: (invs.length - idx) * 1000 + li,
+            ref: iv.invNo, dev: iv.device || 'PC1', party: iv.cust || '1 * COUNTER SALE',
             item: l.name, bar: l.bar, type: 'Sale', qIn: 0, qOut: Number(l.q1 || 0), u1: l.u1 || '',
             rate: Number(l.sell || 0), disc: Number(l.disc || 0), amt: Number(l.tot || 0)
           });
         });
       });
-      saleRets.filter(rt => !hasRange || isDateInRange(rt.date, fromD, toD)).forEach(rt => {
-        (rt.lines || []).filter(matchItem).forEach(l => {
+      saleRets.forEach((rt, idx) => {
+        if (hasRange && !isDateInRange(rt.date, fromD, toD)) return;
+        (rt.lines || []).filter(matchItem).forEach((l, li) => {
           saleEvents.push({
-            date: rt.date || '-', ref: rt.retNo, dev: rt.device || 'PC1', party: rt.cust || '1 * COUNTER SALE',
+            date: rt.date || '-', ts: rt.ts || 0, seq: extractTrailNum(rt.retNo), ord: (saleRets.length - idx) * 1000 + li,
+            ref: rt.retNo, dev: rt.device || 'PC1', party: rt.cust || '1 * COUNTER SALE',
             item: l.name, bar: l.bar, type: 'Sale Return', qIn: Number(l.q1 || 0), qOut: 0, u1: l.u1 || '',
             rate: Number(l.sell || 0), disc: Number(l.disc || 0), amt: -Number(l.tot || 0)
           });
         });
       });
+      saleEvents.sort(compareChronoAsc);
 
       const purEvents = [];
-      purs.filter(pr => !hasRange || isDateInRange(pr.date, fromD, toD)).forEach(pr => {
-        (pr.lines || []).filter(matchItem).forEach(l => {
+      purs.forEach((pr, idx) => {
+        if (hasRange && !isDateInRange(pr.date, fromD, toD)) return;
+        (pr.lines || []).filter(matchItem).forEach((l, li) => {
           purEvents.push({
-            date: pr.date || '-', ref: pr.purNo, dev: pr.device || 'PC1', party: pr.supp || 'Supplier',
+            date: pr.date || '-', ts: pr.ts || 0, seq: extractTrailNum(pr.purNo), ord: (purs.length - idx) * 1000 + li,
+            ref: pr.purNo, dev: pr.device || 'PC1', party: pr.supp || 'Supplier',
             item: l.name, bar: l.bar, type: 'Purchase', qIn: Number(l.q1 || 0), qOut: 0, u1: l.u1 || '',
             rate: Number(l.purRate || 0), disc: 0, amt: Number(l.tot || 0)
           });
         });
       });
+      purEvents.sort(compareChronoAsc);
 
       const totSaleQty = saleEvents.reduce((a, b) => a + (b.qOut - b.qIn), 0);
       const totSaleAmt = saleEvents.reduce((a, b) => a + b.amt, 0);
@@ -3686,6 +3972,8 @@
       const bEl = document.getElementById('ldgTotBal');
       bEl.innerText = fmtNum(curStkSum); bEl.style.color = '#16324f';
 
+      const itemLabel = (document.getElementById('ldgSearch')?.value || '').trim() || 'All Items';
+
       if (itemLdgMode === 'sale') {
         document.getElementById('ldgTotCnt').innerText = String(saleEvents.length);
         document.getElementById('ldgHead').innerHTML = '<tr><th>Date</th><th>Inv #</th><th>Device</th><th>Customer</th><th>Item Name</th><th>Type</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Disc</th><th class="r">Net Amt</th></tr>';
@@ -3694,6 +3982,12 @@
           ? saleEvents.map(r => `<tr style="${r.type === 'Sale Return' ? 'color:#b91c1c;' : ''}"><td>${r.date}</td><td><strong>${r.ref}</strong></td><td>${renderDeviceBadge(r.dev)}</td><td>${r.party}</td><td><strong>${r.item}</strong></td><td>${r.type}</td><td class="r">${fmtNum(r.type === 'Sale Return' ? -r.qIn : r.qOut)} ${r.u1}</td><td class="r">${r.rate.toFixed(2)}</td><td class="r">${r.disc.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.amt.toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="6">TOTAL SALE (${saleEvents.length} Entries)</td><td class="r">${fmtNum(totSaleQty)}</td><td></td><td class="r">${tDisc.toFixed(2)}</td><td class="r">${totSaleAmt.toFixed(2)}</td></tr>`
           : '<tr><td colspan="10" style="text-align:center;">Koi item sale record nahi</td></tr>';
+        lastLedgerPrintData = {
+          title: 'ITEM SALE LEDGER', partyLabel: 'Item', partyName: itemLabel, viewLabel: 'Sale-wise', fromD, toD, layout: 'item',
+          rows: saleEvents.map(r => ({ date: r.date, name: `${r.item} (${r.party})`, qty: r.type === 'Sale Return' ? -r.qIn : r.qOut, rate: r.rate, tot: r.amt })),
+          totQty: totSaleQty, totDisc: tDisc, totAmt: totSaleAmt
+        };
+        scrollGridToBottom('ldgGridWrap');
         return;
       }
 
@@ -3704,6 +3998,12 @@
           ? purEvents.map(r => `<tr><td>${r.date}</td><td><strong>${r.ref}</strong></td><td>${renderDeviceBadge(r.dev)}</td><td>${r.party}</td><td><strong>${r.item}</strong></td><td class="r" style="color:#15803d;font-weight:bold;">${fmtNum(r.qIn)} ${r.u1}</td><td class="r">${r.rate.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.amt.toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="5">TOTAL PURCHASE (${purEvents.length} Entries)</td><td class="r">${fmtNum(totPurQty)}</td><td></td><td class="r">${totPurAmt.toFixed(2)}</td></tr>`
           : '<tr><td colspan="8" style="text-align:center;">Koi item purchase record nahi</td></tr>';
+        lastLedgerPrintData = {
+          title: 'ITEM PURCHASE LEDGER', partyLabel: 'Item', partyName: itemLabel, viewLabel: 'Purchase-wise', fromD, toD, layout: 'item',
+          rows: purEvents.map(r => ({ date: r.date, name: `${r.item} (${r.party})`, qty: r.qIn, rate: r.rate, tot: r.amt })),
+          totQty: totPurQty, totDisc: 0, totAmt: totPurAmt
+        };
+        scrollGridToBottom('ldgGridWrap');
         return;
       }
 
@@ -3723,22 +4023,35 @@
           ? list.map(c => `<tr><td><strong>${c.party}</strong></td><td>${c.item}</td><td style="font-size:11.5px;color:#334155;">${Array.from(c.invs).join(', ')}</td><td class="r" style="font-weight:bold;">${fmtNum(c.qty)} ${c.u1}</td><td class="r" style="color:#15803d;font-weight:bold;">${c.amt.toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="3">TOTAL (${list.length} Customer-Item Records)</td><td class="r">${fmtNum(totSaleQty)}</td><td class="r">${totSaleAmt.toFixed(2)}</td></tr>`
           : '<tr><td colspan="5" style="text-align:center;">Koi customer-wise item sale nahi</td></tr>';
+        lastLedgerPrintData = {
+          title: 'ITEM CUSTOMER LEDGER', partyLabel: 'Item', partyName: itemLabel, viewLabel: 'Customer-wise', fromD, toD, layout: 'item_cust',
+          rows: list, totQty: totSaleQty, totAmt: totSaleAmt
+        };
+        scrollGridToBottom('ldgGridWrap');
         return;
       }
 
-      // All (Sale + Return + Purchase combined chronologically)
-      const allEv = [...purEvents, ...saleEvents].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      // All (Sale + Return + Purchase combined chronologically ascending: oldest top -> latest bottom)
+      const allEv = [...purEvents, ...saleEvents].sort(compareChronoAsc);
       document.getElementById('ldgTotCnt').innerText = String(allEv.length);
       document.getElementById('ldgHead').innerHTML = '<tr><th>Date</th><th>Inv #</th><th>Device</th><th>Type</th><th>Party</th><th>Item Name</th><th class="r">Qty In</th><th class="r">Qty Out</th><th class="r">Rate</th><th class="r">Amount</th></tr>';
       document.getElementById('ldgBody').innerHTML = allEv.length
         ? allEv.map(r => `<tr><td>${r.date}</td><td><strong>${r.ref}</strong></td><td>${renderDeviceBadge(r.dev)}</td><td><span class="${r.type === 'Purchase' || r.type === 'Sale Return' ? 'cf-badge-in' : 'cf-badge-out'}">${r.type}</span></td><td>${r.party}</td><td><strong>${r.item}</strong></td><td class="r" style="color:#15803d;">${r.qIn ? fmtNum(r.qIn) : '-'}</td><td class="r" style="color:#b91c1c;">${r.qOut ? fmtNum(r.qOut) : '-'}</td><td class="r">${r.rate.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.amt.toFixed(2)}</td></tr>`).join('')
           + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="6">TOTAL (${allEv.length} Entries)</td><td class="r" style="color:#15803d;">${fmtNum(totPurQty + saleEvents.reduce((a,b)=>a+b.qIn,0))}</td><td class="r" style="color:#b91c1c;">${fmtNum(saleEvents.reduce((a,b)=>a+b.qOut,0))}</td><td></td><td class="r">${(totSaleAmt + totPurAmt).toFixed(2)}</td></tr>`
         : '<tr><td colspan="10" style="text-align:center;">Koi item ledger entry nahi</td></tr>';
+      lastLedgerPrintData = {
+        title: 'ITEM LEDGER (ALL)', partyLabel: 'Item', partyName: itemLabel, viewLabel: 'All', fromD, toD, layout: 'item',
+        rows: allEv.map(r => ({ date: r.date, name: `${r.type[0]}: ${r.item}`, qty: r.qOut ? -r.qOut : r.qIn, rate: r.rate, tot: r.amt })),
+        totQty: totPurQty - totSaleQty, totDisc: 0, totAmt: totSaleAmt + totPurAmt
+      };
+      scrollGridToBottom('ldgGridWrap');
     }
 
     function drawLedger() {
+      initLedgerDates();
       const type = document.getElementById('ldgType').value;
-      const q = (document.getElementById('ldgSearch').value || '').trim().toLowerCase();
+      const rawSearch = (document.getElementById('ldgSearch').value || '').trim();
+      const q = rawSearch.toLowerCase();
       let fromD = document.getElementById('ldgFromDate')?.value || '';
       let toD = document.getElementById('ldgToDate')?.value || '';
       if (fromD && toD && fromD > toD) { const x = fromD; fromD = toD; toD = x; }
@@ -3749,37 +4062,98 @@
         return;
       }
 
+      // Support searching by Acc # OR Name in Customer/Supplier Ledger
+      let resolvedNameLow = q;
+      if (q && /^\d+$/.test(q)) {
+        const byAcc = parties.find(p => p.type === type && String(p.accNo || '') === q);
+        if (byAcc) resolvedNameLow = byAcc.name.toLowerCase();
+      }
+      const matchParty = (partyName) => !resolvedNameLow || String(partyName || '').toLowerCase().includes(resolvedNameLow);
+
       if (ldgMode === 'slip') {
         document.getElementById('ldgHead').innerHTML = '<tr><th>Date</th><th>Device</th><th>Party Type</th><th>Party Name</th><th>Ref / Detail</th><th class="r">Debit (Bill)</th><th class="r">Credit (Wasool / Paid)</th><th class="r">Balance</th></tr>';
         const rows = [];
-        if (!hasRange) {
-          parties.filter(p => p.type === type && !(type === 'Customer' && isCounterSale(p.name)) && Number(p.openBal || 0) !== 0 && (!q || p.name.toLowerCase().includes(q)))
-            .forEach(p => rows.push({ date: '-', dev: '-', type, name: p.name, ref: 'Opening Balance', debit: Number(p.openBal || 0), credit: 0 }));
-        }
-        if (type === 'Customer') {
-          invs.filter(iv => !isCounterSale(iv.cust) && (!q || iv.cust.toLowerCase().includes(q)) && (!hasRange || isDateInRange(iv.date, fromD, toD)))
-            .forEach(iv => rows.push({ date: iv.date, dev: iv.device || 'PC1', type: 'Customer', name: iv.cust, ref: `Sale Inv #${iv.invNo}`, debit: Number(iv.grand || 0), credit: Number(iv.paid || 0) }));
-          saleRets.filter(rt => !isCounterSale(rt.cust) && (!q || rt.cust.toLowerCase().includes(q)) && (!hasRange || isDateInRange(rt.date, fromD, toD)))
-            .forEach(rt => rows.push({ date: rt.date, dev: rt.device || 'PC1', type: 'Customer', name: rt.cust, ref: `Sale Return #${rt.retNo}`, debit: 0, credit: Number(rt.grand || 0) }));
+
+        if (fromD) {
+          const bfBal = getBroughtForwardBal(type, resolvedNameLow, fromD);
+          if (Math.abs(bfBal) > 0.001) {
+            rows.push({
+              isOpening: true, date: '-', dev: '-', type, name: rawSearch || `All ${type}s`,
+              ref: `Previous Balance (Before ${fromD})`, shortRef: 'Prev Bal',
+              debit: bfBal > 0 ? bfBal : 0, credit: bfBal < 0 ? Math.abs(bfBal) : 0, ts: 0, ord: 0
+            });
+          }
         } else {
-          purs.filter(pr => (!q || pr.supp.toLowerCase().includes(q)) && (!hasRange || isDateInRange(pr.date, fromD, toD)))
-            .forEach(pr => rows.push({ date: pr.date, dev: pr.device || 'PC1', type: 'Supplier', name: pr.supp, ref: `Pur Inv #${pr.purNo}`, debit: Number(pr.grand || 0), credit: Number(pr.paid || 0) }));
+          parties.filter(p => p.type === type && !(type === 'Customer' && isCounterSale(p.name)) && Number(p.openBal || 0) !== 0 && matchParty(p.name))
+            .forEach((p, idx) => rows.push({
+              isOpening: true, date: '-', dev: '-', type, name: p.name,
+              ref: 'Opening Balance', shortRef: 'Opening',
+              debit: Number(p.openBal || 0), credit: 0, ts: 0, ord: idx
+            }));
         }
-        kTxns.filter(t => t.type === type && !(type === 'Customer' && isCounterSale(t.name)) && (!q || t.name.toLowerCase().includes(q)) && (!hasRange || isDateInRange(t.date, fromD, toD)))
-          .forEach(t => {
+
+        if (type === 'Customer') {
+          invs.forEach((iv, idx) => {
+            if (!isCounterSale(iv.cust) && matchParty(iv.cust) && (!hasRange || isDateInRange(iv.date, fromD, toD))) {
+              rows.push({
+                date: iv.date, ts: iv.ts || 0, seq: extractTrailNum(iv.invNo), ord: invs.length - idx,
+                dev: iv.device || 'PC1', type: 'Customer', name: iv.cust,
+                ref: `Sale Inv #${iv.invNo}`, shortRef: `S#${iv.invNo}`,
+                debit: Number(iv.grand || 0), credit: Number(iv.paid || 0)
+              });
+            }
+          });
+          saleRets.forEach((rt, idx) => {
+            if (!isCounterSale(rt.cust) && matchParty(rt.cust) && (!hasRange || isDateInRange(rt.date, fromD, toD))) {
+              rows.push({
+                date: rt.date, ts: rt.ts || 0, seq: extractTrailNum(rt.retNo), ord: saleRets.length - idx,
+                dev: rt.device || 'PC1', type: 'Customer', name: rt.cust,
+                ref: `Sale Return #${rt.retNo}`, shortRef: `R#${rt.retNo}`,
+                debit: 0, credit: Number(rt.grand || 0)
+              });
+            }
+          });
+        } else {
+          purs.forEach((pr, idx) => {
+            if (matchParty(pr.supp) && (!hasRange || isDateInRange(pr.date, fromD, toD))) {
+              rows.push({
+                date: pr.date, ts: pr.ts || 0, seq: extractTrailNum(pr.purNo), ord: purs.length - idx,
+                dev: pr.device || 'PC1', type: 'Supplier', name: pr.supp,
+                ref: `Pur Inv #${pr.purNo}`, shortRef: `P#${pr.purNo}`,
+                debit: Number(pr.grand || 0), credit: Number(pr.paid || 0)
+              });
+            }
+          });
+        }
+
+        kTxns.forEach((t, idx) => {
+          if (t.type === type && !(type === 'Customer' && isCounterSale(t.name)) && matchParty(t.name) && (!hasRange || isDateInRange(t.date, fromD, toD))) {
             const act = normalizeCfAction(t.action);
             const isDeb = (type === 'Customer') ? (act === 'Cash Pay') : (act === 'Cash Receive');
             rows.push({
-              date: t.date, dev: t.device || 'PC1', type: t.type, name: t.name,
+              date: t.date, ts: t.ts || 0, seq: extractTrailNum(t.cfNo), ord: kTxns.length - idx,
+              dev: t.device || 'PC1', type: t.type, name: t.name,
               ref: `${t.cfNo || 'CF'} — ${act}${t.refInvNo ? ' (Inv #' + t.refInvNo + ')' : ''}`,
+              shortRef: `${t.cfNo || 'CF'}`,
               debit: isDeb ? Number(t.amt || 0) : 0,
               credit: isDeb ? 0 : Number(t.amt || 0)
             });
-          });
+          }
+        });
+
+        // Oldest date/entry at TOP -> Latest sale at BOTTOM!
+        rows.sort(compareChronoAsc);
+
+        let runBal = 0;
+        const computedRows = rows.map(r => {
+          runBal += (r.debit - r.credit);
+          return { ...r, bal: runBal };
+        });
 
         const totDeb = rows.reduce((a, b) => a + b.debit, 0);
         const totCred = rows.reduce((a, b) => a + b.credit, 0);
-        const totBal = totDeb - totCred;
+        const totBal = runBal;
+
         document.getElementById('ldgCard1Lbl').innerText = 'Total Debit (Bill)';
         document.getElementById('ldgCard2Lbl').innerText = 'Total Credit (Wasool/Paid)';
         document.getElementById('ldgCard3Lbl').innerText = 'Remaining Balance';
@@ -3788,36 +4162,61 @@
         document.getElementById('ldgTotCred').innerText = totCred.toFixed(2);
         const bEl = document.getElementById('ldgTotBal');
         bEl.innerText = totBal.toFixed(2); bEl.style.color = totBal > 0 ? '#c81e1e' : '#15803d';
-        document.getElementById('ldgTotCnt').innerText = String(rows.length);
+        document.getElementById('ldgTotCnt').innerText = String(computedRows.length);
 
-        let runBal = 0;
-        document.getElementById('ldgBody').innerHTML = rows.length
-          ? rows.map(r => {
-              runBal += (r.debit - r.credit);
-              return `<tr><td>${r.date}</td><td>${r.dev === '-' ? '-' : renderDeviceBadge(r.dev)}</td><td>${r.type}</td><td><strong>${r.name}</strong></td><td>${r.ref}</td><td class="r">${r.debit.toFixed(2)}</td><td class="r" style="color:#15803d;">${r.credit.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${runBal > 0 ? '#c81e1e' : '#15803d'};">${runBal.toFixed(2)}</td></tr>`;
-            }).join('') + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="5">TOTAL (${rows.length} Slips)</td><td class="r">${totDeb.toFixed(2)}</td><td class="r" style="color:#15803d;">${totCred.toFixed(2)}</td><td class="r" style="color:${totBal > 0 ? '#c81e1e' : '#15803d'};">${totBal.toFixed(2)}</td></tr>`
+        document.getElementById('ldgBody').innerHTML = computedRows.length
+          ? computedRows.map(r => `<tr style="${r.isOpening ? 'background:#fef9c3;font-weight:bold;' : ''}"><td>${r.date}</td><td>${r.dev === '-' ? '-' : renderDeviceBadge(r.dev)}</td><td>${r.type}</td><td><strong>${r.name}</strong></td><td>${r.ref}</td><td class="r">${r.debit.toFixed(2)}</td><td class="r" style="color:#15803d;">${r.credit.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${r.bal > 0 ? '#c81e1e' : '#15803d'};">${r.bal.toFixed(2)}</td></tr>`).join('')
+            + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="5">TOTAL (${computedRows.length} Entries)</td><td class="r">${totDeb.toFixed(2)}</td><td class="r" style="color:#15803d;">${totCred.toFixed(2)}</td><td class="r" style="color:${totBal > 0 ? '#c81e1e' : '#15803d'};">${totBal.toFixed(2)}</td></tr>`
           : '<tr><td colspan="8" style="text-align:center;">Koi ledger entry nahi</td></tr>';
+
+        lastLedgerPrintData = {
+          title: `${type.toUpperCase()} LEDGER`,
+          partyLabel: type,
+          partyName: rawSearch || `All ${type}s`,
+          viewLabel: 'Slip-wise',
+          fromD, toD,
+          layout: 'slip',
+          rows: computedRows,
+          prevBal: 0,
+          totDeb, totCred, totBal
+        };
+        scrollGridToBottom('ldgGridWrap');
       } else {
         document.getElementById('ldgHead').innerHTML = '<tr><th>Date</th><th>Inv #</th><th>Device</th><th>Party Name</th><th>Item Name</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Disc</th><th class="r">Net Amt</th></tr>';
         const iRows = [];
         if (type === 'Customer') {
-          invs.filter(iv => !isCounterSale(iv.cust) && (!q || iv.cust.toLowerCase().includes(q)) && (!hasRange || isDateInRange(iv.date, fromD, toD)))
-            .forEach(iv => (iv.lines || []).forEach(l => iRows.push({
-              date: iv.date, ref: `Sale #${iv.invNo}`, dev: iv.device || 'PC1', party: iv.cust, name: l.name, qty: Number(l.q1 || 0), u1: l.u1 || '',
-              rate: Number(l.sell || 0), disc: Number(l.disc || 0), tot: Number(l.tot || 0), isRet: false
-            })));
-          saleRets.filter(rt => !isCounterSale(rt.cust) && (!q || rt.cust.toLowerCase().includes(q)) && (!hasRange || isDateInRange(rt.date, fromD, toD)))
-            .forEach(rt => (rt.lines || []).forEach(l => iRows.push({
-              date: rt.date, ref: `Ret #${rt.retNo}`, dev: rt.device || 'PC1', party: rt.cust, name: `${l.name} (Return)`, qty: -Number(l.q1 || 0), u1: l.u1 || '',
-              rate: Number(l.sell || 0), disc: Number(l.disc || 0), tot: -Number(l.tot || 0), isRet: true
-            })));
+          invs.forEach((iv, idx) => {
+            if (!isCounterSale(iv.cust) && matchParty(iv.cust) && (!hasRange || isDateInRange(iv.date, fromD, toD))) {
+              (iv.lines || []).forEach((l, li) => iRows.push({
+                date: iv.date, ts: iv.ts || 0, seq: extractTrailNum(iv.invNo), ord: (invs.length - idx) * 1000 + li,
+                ref: `Sale #${iv.invNo}`, dev: iv.device || 'PC1', party: iv.cust, name: l.name, qty: Number(l.q1 || 0), u1: l.u1 || '',
+                rate: Number(l.sell || 0), disc: Number(l.disc || 0), tot: Number(l.tot || 0), isRet: false
+              }));
+            }
+          });
+          saleRets.forEach((rt, idx) => {
+            if (!isCounterSale(rt.cust) && matchParty(rt.cust) && (!hasRange || isDateInRange(rt.date, fromD, toD))) {
+              (rt.lines || []).forEach((l, li) => iRows.push({
+                date: rt.date, ts: rt.ts || 0, seq: extractTrailNum(rt.retNo), ord: (saleRets.length - idx) * 1000 + li,
+                ref: `Ret #${rt.retNo}`, dev: rt.device || 'PC1', party: rt.cust, name: `${l.name} (Return)`, qty: -Number(l.q1 || 0), u1: l.u1 || '',
+                rate: Number(l.sell || 0), disc: Number(l.disc || 0), tot: -Number(l.tot || 0), isRet: true
+              }));
+            }
+          });
         } else {
-          purs.filter(pr => (!q || pr.supp.toLowerCase().includes(q)) && (!hasRange || isDateInRange(pr.date, fromD, toD)))
-            .forEach(pr => (pr.lines || []).forEach(l => iRows.push({
-              date: pr.date, ref: `Pur #${pr.purNo}`, dev: pr.device || 'PC1', party: pr.supp, name: l.name, qty: Number(l.q1 || 0), u1: l.u1 || '',
-              rate: Number(l.purRate || 0), disc: 0, tot: Number(l.tot || 0), isRet: false
-            })));
+          purs.forEach((pr, idx) => {
+            if (matchParty(pr.supp) && (!hasRange || isDateInRange(pr.date, fromD, toD))) {
+              (pr.lines || []).forEach((l, li) => iRows.push({
+                date: pr.date, ts: pr.ts || 0, seq: extractTrailNum(pr.purNo), ord: (purs.length - idx) * 1000 + li,
+                ref: `Pur #${pr.purNo}`, dev: pr.device || 'PC1', party: pr.supp, name: l.name, qty: Number(l.q1 || 0), u1: l.u1 || '',
+                rate: Number(l.purRate || 0), disc: 0, tot: Number(l.tot || 0), isRet: false
+              }));
+            }
+          });
         }
+
+        // Oldest date/item at TOP -> Latest sale at BOTTOM!
+        iRows.sort(compareChronoAsc);
 
         const totQty = iRows.reduce((a, b) => a + b.qty, 0);
         const totDisc = iRows.reduce((a, b) => a + b.disc, 0);
@@ -3837,6 +4236,20 @@
           ? iRows.map(r => `<tr style="${r.isRet ? 'color:#b91c1c;' : ''}"><td>${r.date}</td><td>${r.ref}</td><td>${renderDeviceBadge(r.dev)}</td><td>${r.party}</td><td><strong>${r.name}</strong></td><td class="r">${fmtNum(r.qty)} ${r.u1}</td><td class="r">${r.rate.toFixed(2)}</td><td class="r">${r.disc.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.tot.toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="5">TOTAL (${iRows.length} Items)</td><td class="r">${fmtNum(totQty)}</td><td></td><td class="r">${totDisc.toFixed(2)}</td><td class="r">${totAmt.toFixed(2)}</td></tr>`
           : '<tr><td colspan="9" style="text-align:center;">Koi item entry nahi mili</td></tr>';
+
+        const exactPartyBal = rawSearch ? getPartyStats(type, resolvedNameLow).baqaya : null;
+        lastLedgerPrintData = {
+          title: `${type.toUpperCase()} ITEM LEDGER`,
+          partyLabel: type,
+          partyName: rawSearch || `All ${type}s`,
+          viewLabel: 'Item-wise',
+          fromD, toD,
+          layout: 'item',
+          rows: iRows,
+          totQty, totDisc, totAmt,
+          overallBal: exactPartyBal
+        };
+        scrollGridToBottom('ldgGridWrap');
       }
     }
 
@@ -3898,7 +4311,51 @@
       }
     }
 
-    function initProfitDates() { const today = getLocalTodayIso(); if (!document.getElementById('pFromDate').value) document.getElementById('pFromDate').value = today; if (!document.getElementById('pToDate').value) document.getElementById('pToDate').value = today; }
+    function initProfitDates() {
+      if (profitDatesInited) return;
+      profitDatesInited = true;
+      const f = document.getElementById('pFromDate');
+      const t = document.getElementById('pToDate');
+      if (f && !f.value) f.value = getOneMonthAgoIso();
+      if (t && !t.value) t.value = getLocalTodayIso();
+    }
+
+    function setProfitDatePreset(preset) {
+      const f = document.getElementById('pFromDate');
+      const t = document.getElementById('pToDate');
+      if (preset === 'today') {
+        const td = getLocalTodayIso();
+        if (f) f.value = td; if (t) t.value = td;
+      } else if (preset === 'month') {
+        if (f) f.value = getOneMonthAgoIso(); if (t) t.value = getLocalTodayIso();
+      } else {
+        if (f) f.value = ''; if (t) t.value = '';
+      }
+      drawProfit();
+    }
+
+    function setProfitMode(mode) {
+      profitViewMode = mode || 'invoice';
+      const btnMap = { invoice: 'pBtnInvoice', item: 'pBtnItem', company: 'pBtnCompany', group: 'pBtnGroup', category: 'pBtnCategory' };
+      Object.keys(btnMap).forEach(k => {
+        document.getElementById(btnMap[k])?.classList.toggle('active', k === profitViewMode);
+      });
+      drawProfit();
+    }
+
+    function onProfitMetaSelect(targetMode) {
+      return () => {
+        if (profitViewMode === 'invoice') setProfitMode(targetMode);
+        else drawProfit();
+      };
+    }
+
+    function drillProfitGroup(mode, val) {
+      if (mode === 'company') document.getElementById('pFilterComp').value = val;
+      if (mode === 'group') document.getElementById('pFilterGrp').value = val;
+      if (mode === 'category') document.getElementById('pFilterCat').value = val;
+      setProfitMode('item');
+    }
     function initIncomeExpDates() { const today = getLocalTodayIso(); if (!document.getElementById('ieFromDate').value) document.getElementById('ieFromDate').value = today; if (!document.getElementById('ieToDate').value) document.getElementById('ieToDate').value = today; if (!document.getElementById('expDate').value) document.getElementById('expDate').value = today; }
     function isDateInRange(d, fromD, toD) { if (!d) return false; if (fromD && d < fromD) return false; if (toD && d > toD) return false; return true; }
     function getNetProfitByPredicate(predFn) { return invs.filter(predFn).reduce((a, b) => a + Number(b.profit || 0), 0) - saleRets.filter(predFn).reduce((a, b) => a + Number(b.profitMinus || 0), 0); }
@@ -3943,13 +4400,16 @@
       setOpts(catId, cats, 'All Categories');
     }
 
-    function getItemMeta(bar) {
-      const it = items.find(x => x.barcode === bar);
+    function getItemMeta(bar, nameHint = '') {
+      const bStr = String(bar || '').trim().toLowerCase();
+      const nStr = String(nameHint || '').trim().toLowerCase();
+      let it = bStr ? items.find(x => String(x.barcode || '').trim().toLowerCase() === bStr) : null;
+      if (!it && nStr) it = items.find(x => String(x.name || '').trim().toLowerCase() === nStr);
       return {
         company: ((it && it.company) || 'LOCAL').toUpperCase(),
         group: ((it && it.group) || 'NONE').toUpperCase(),
         category: ((it && it.category) || 'GENERAL').toUpperCase(),
-        name: (it && it.name) || ''
+        name: (it && it.name) || nameHint || ''
       };
     }
 
@@ -3962,9 +4422,11 @@
     }
 
     function buildProfitAggRows(mode, fromD, toD, fComp, fGrp, fCat, pSearch = '') {
+      const hasRange = !!(fromD || toD);
       const map = {};
       const addEntry = (key, meta, saleQty, saleAmt, costAmt, purQty, purAmt) => {
-        if (!map[key]) map[key] = { key, ...meta, saleQty: 0, saleAmt: 0, costAmt: 0, purQty: 0, purAmt: 0 };
+        if (!map[key]) map[key] = { key, ...meta, itemSet: new Set(), saleQty: 0, saleAmt: 0, costAmt: 0, purQty: 0, purAmt: 0 };
+        if (meta.bar || meta.name) map[key].itemSet.add(meta.bar || meta.name);
         map[key].saleQty += saleQty;
         map[key].saleAmt += saleAmt;
         map[key].costAmt += costAmt;
@@ -3983,12 +4445,12 @@
         return true;
       };
 
-      invs.filter(iv => isDateInRange(iv.date, fromD, toD)).forEach(iv => {
+      invs.filter(iv => !hasRange || isDateInRange(iv.date, fromD, toD)).forEach(iv => {
         const lines = iv.lines || [];
         const lineSum = lines.reduce((a, b) => a + Number(b.tot || 0), 0);
         const invDisc = Number(iv.dRs || 0);
         lines.forEach(l => {
-          const meta = getItemMeta(l.bar);
+          const meta = getItemMeta(l.bar, l.name);
           if (!passFilter(meta, l.name, l.bar)) return;
           const shareDisc = lineSum > 0 ? (Number(l.tot || 0) / lineSum) * invDisc : 0;
           const netSale = Math.max(0, Number(l.tot || 0) - shareDisc);
@@ -3998,9 +4460,9 @@
         });
       });
 
-      saleRets.filter(rt => isDateInRange(rt.date, fromD, toD)).forEach(rt => {
+      saleRets.filter(rt => !hasRange || isDateInRange(rt.date, fromD, toD)).forEach(rt => {
         (rt.lines || []).forEach(l => {
-          const meta = getItemMeta(l.bar);
+          const meta = getItemMeta(l.bar, l.name);
           if (!passFilter(meta, l.name, l.bar)) return;
           const netRet = Number(l.tot || 0);
           const cost = Number(l.q1 || 0) * Number(l.avg || 0);
@@ -4009,24 +4471,25 @@
         });
       });
 
-      purs.filter(pr => isDateInRange(pr.date, fromD, toD)).forEach(pr => {
+      purs.filter(pr => !hasRange || isDateInRange(pr.date, fromD, toD)).forEach(pr => {
         (pr.lines || []).forEach(l => {
-          const meta = getItemMeta(l.bar);
+          const meta = getItemMeta(l.bar, l.name);
           if (!passFilter(meta, l.name, l.bar)) return;
           const key = mode === 'item' ? `${l.bar} — ${l.name}` : (mode === 'company' ? meta.company : (mode === 'group' ? meta.group : meta.category));
           addEntry(key, { bar: l.bar, name: l.name, company: meta.company, group: meta.group, category: meta.category }, 0, 0, 0, Number(l.q1 || 0), Number(l.tot || 0));
         });
       });
 
-      return Object.values(map).map(r => ({ ...r, profit: r.saleAmt - r.costAmt })).sort((a, b) => b.profit - a.profit);
+      return Object.values(map).map(r => ({ ...r, itemCount: r.itemSet.size, profit: r.saleAmt - r.costAmt })).sort((a, b) => b.profit - a.profit);
     }
 
     function drawProfit() {
       initProfitDates();
       const today = getLocalTodayIso(); const curMonth = today.slice(0, 7); const curYear = today.slice(0, 4);
-      let fromD = document.getElementById('pFromDate').value; let toD = document.getElementById('pToDate').value;
+      let fromD = document.getElementById('pFromDate').value || ''; let toD = document.getElementById('pToDate').value || '';
       if (fromD && toD && fromD > toD) { const t = fromD; fromD = toD; toD = t; }
-      const mode = document.getElementById('pViewMode')?.value || 'invoice';
+      const hasRange = !!(fromD || toD);
+      const mode = profitViewMode || 'invoice';
       const pSearch = (document.getElementById('pSearchMain')?.value || '').trim().toLowerCase();
       const fComp = (document.getElementById('pFilterComp')?.value || '').trim().toUpperCase();
       const fGrp = (document.getElementById('pFilterGrp')?.value || '').trim().toUpperCase();
@@ -4045,11 +4508,19 @@
         ['stDailyProf','stMonthProf','stYearProf','stRangeSale','stRangePur','stRangeProf'].forEach(id => {
           const el = document.getElementById(id); if (el) el.innerText = '🔒 Locked';
         });
-        invSec.style.display = 'flex';
-        grpSec.style.display = 'none';
-        document.getElementById('pBody').innerHTML = '<tr><td colspan="7" style="text-align:center;color:#64748b;font-weight:bold;">🔒 Locked — Password darj kar ke Unlock karein</td></tr>';
-        document.getElementById('pPurBody').innerHTML = '<tr><td colspan="7" style="text-align:center;color:#64748b;font-weight:bold;">🔒 Locked — Password darj kar ke Unlock karein</td></tr>';
-        document.getElementById('pRetBody').innerHTML = '<tr><td colspan="7" style="text-align:center;color:#64748b;font-weight:bold;">🔒 Locked — Password darj kar ke Unlock karein</td></tr>';
+        if (mode === 'invoice') {
+          invSec.style.display = 'flex';
+          grpSec.style.display = 'none';
+          document.getElementById('pBody').innerHTML = '<tr><td colspan="7" style="text-align:center;color:#64748b;font-weight:bold;">🔒 Locked — Password darj kar ke Unlock karein</td></tr>';
+          document.getElementById('pPurBody').innerHTML = '<tr><td colspan="7" style="text-align:center;color:#64748b;font-weight:bold;">🔒 Locked — Password darj kar ke Unlock karein</td></tr>';
+          document.getElementById('pRetBody').innerHTML = '<tr><td colspan="7" style="text-align:center;color:#64748b;font-weight:bold;">🔒 Locked — Password darj kar ke Unlock karein</td></tr>';
+        } else {
+          invSec.style.display = 'none';
+          grpSec.style.display = 'flex';
+          document.getElementById('profGroupHdr').innerText = 'LOCKED';
+          document.getElementById('pGroupHead').innerHTML = '';
+          document.getElementById('pGroupBody').innerHTML = '<tr><td style="text-align:center;color:#64748b;font-weight:bold;padding:16px;">🔒 Locked — Password darj kar ke Unlock karein</td></tr>';
+        }
         return;
       }
 
@@ -4057,28 +4528,26 @@
       const matchDocSearch = (docNo, party, dev, lines) => {
         if (fComp || fGrp || fCat) {
           const anyLine = (lines || []).some(l => {
-            const m = getItemMeta(l.bar);
+            const m = getItemMeta(l.bar, l.name);
             return (!fComp || m.company.includes(fComp)) && (!fGrp || m.group.includes(fGrp)) && (!fCat || m.category.includes(fCat));
           });
           if (!anyLine) return false;
         }
         if (!pSearch) return true;
         if (String(docNo || '').toLowerCase().includes(pSearch) || String(party || '').toLowerCase().includes(pSearch) || String(dev || '').toLowerCase().includes(pSearch)) return true;
-        return (lines || []).some(l => String(l.name || '').toLowerCase().includes(pSearch) || String(l.bar || '').toLowerCase().includes(pSearch));
+        return (lines || []).some(l => {
+          const m = getItemMeta(l.bar, l.name);
+          return String(l.name || '').toLowerCase().includes(pSearch) || String(l.bar || '').toLowerCase().includes(pSearch) || m.company.toLowerCase().includes(pSearch) || m.group.toLowerCase().includes(pSearch) || m.category.toLowerCase().includes(pSearch);
+        });
       };
-      const filteredInvs = invs.filter(iv => isDateInRange(iv.date, fromD, toD) && matchDocSearch(iv.invNo, iv.cust, iv.device, iv.lines));
-      const filteredRets = saleRets.filter(rt => isDateInRange(rt.date, fromD, toD) && matchDocSearch(rt.retNo, rt.cust, rt.device, rt.lines));
-      const filteredPurs = purs.filter(pr => isDateInRange(pr.date, fromD, toD) && matchDocSearch(pr.purNo, pr.supp, pr.device, pr.lines));
 
-      const rangeSaleNet = filteredInvs.reduce((a, b) => a + Number(b.grand || 0), 0) - filteredRets.reduce((a, b) => a + Number(b.grand || 0), 0);
-      const rangePurTot = filteredPurs.reduce((a, b) => a + Number(b.grand || 0), 0);
+      const filteredInvs = invs.filter(iv => (!hasRange || isDateInRange(iv.date, fromD, toD)) && matchDocSearch(iv.invNo, iv.cust, iv.device, iv.lines));
+      const filteredRets = saleRets.filter(rt => (!hasRange || isDateInRange(rt.date, fromD, toD)) && matchDocSearch(rt.retNo, rt.cust, rt.device, rt.lines));
+      const filteredPurs = purs.filter(pr => (!hasRange || isDateInRange(pr.date, fromD, toD)) && matchDocSearch(pr.purNo, pr.supp, pr.device, pr.lines));
 
       document.getElementById('stDailyProf').innerText = getNetProfitByPredicate(x => x.date === today).toFixed(2);
       document.getElementById('stMonthProf').innerText = getNetProfitByPredicate(x => String(x.date || '').startsWith(curMonth)).toFixed(2);
       document.getElementById('stYearProf').innerText = getNetProfitByPredicate(x => String(x.date || '').startsWith(curYear)).toFixed(2);
-      document.getElementById('stRangeSale').innerText = rangeSaleNet.toFixed(2);
-      document.getElementById('stRangePur').innerText = rangePurTot.toFixed(2);
-      document.getElementById('stRangeProf').innerText = getNetProfitByPredicate(x => isDateInRange(x.date, fromD, toD)).toFixed(2);
 
       if (mode === 'invoice') {
         invSec.style.display = 'flex';
@@ -4086,21 +4555,26 @@
         const sSale = filteredInvs.reduce((a, b) => a + Number(b.grand || 0), 0);
         const sCost = filteredInvs.reduce((a, b) => a + Number(b.cost || 0), 0);
         const sProf = filteredInvs.reduce((a, b) => a + Number(b.profit || 0), 0);
+        const pGrand = filteredPurs.reduce((a, b) => a + Number(b.grand || 0), 0);
+        const pPaid = filteredPurs.reduce((a, b) => a + Number(b.paid || 0), 0);
+        const rGrand = filteredRets.reduce((a, b) => a + Number(b.grand || 0), 0);
+        const rCost = filteredRets.reduce((a, b) => a + Number(b.cost || 0), 0);
+        const rProf = filteredRets.reduce((a, b) => a + Number(b.profitMinus || 0), 0);
+
+        document.getElementById('stRangeSale').innerText = (sSale - rGrand).toFixed(2);
+        document.getElementById('stRangePur').innerText = pGrand.toFixed(2);
+        document.getElementById('stRangeProf').innerText = (sProf - rProf).toFixed(2);
+
         document.getElementById('pBody').innerHTML = filteredInvs.length
           ? filteredInvs.map(iv => `<tr><td><strong>${iv.invNo}</strong></td><td>${renderDeviceBadge(iv.device || 'PC1')}</td><td>${iv.date}</td><td>${iv.cust}</td><td class="r">${Number(iv.grand).toFixed(2)}</td><td class="r">${Number(iv.cost || 0).toFixed(2)}</td><td class="r" style="color:#15803d;font-weight:bold;">${Number(iv.profit).toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="4">TOTAL SALE (${filteredInvs.length} Bills)</td><td class="r">${sSale.toFixed(2)}</td><td class="r">${sCost.toFixed(2)}</td><td class="r" style="color:#15803d;">${sProf.toFixed(2)}</td></tr>`
           : '<tr><td colspan="7" style="text-align:center;">Is date range mein koi sale invoice nahi</td></tr>';
 
-        const pGrand = filteredPurs.reduce((a, b) => a + Number(b.grand || 0), 0);
-        const pPaid = filteredPurs.reduce((a, b) => a + Number(b.paid || 0), 0);
         document.getElementById('pPurBody').innerHTML = filteredPurs.length
           ? filteredPurs.map(pr => `<tr><td><strong>${pr.purNo}</strong></td><td>${renderDeviceBadge(pr.device || 'PC1')}</td><td>${pr.date}</td><td>${pr.supp}</td><td>${pr.mode}</td><td class="r" style="color:#b45309;font-weight:bold;">${Number(pr.grand || 0).toFixed(2)}</td><td class="r">${Number(pr.paid || 0).toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="5">TOTAL PURCHASE (${filteredPurs.length} Bills)</td><td class="r" style="color:#b45309;">${pGrand.toFixed(2)}</td><td class="r">${pPaid.toFixed(2)}</td></tr>`
           : '<tr><td colspan="7" style="text-align:center;">Is date range mein koi purchase invoice nahi</td></tr>';
 
-        const rGrand = filteredRets.reduce((a, b) => a + Number(b.grand || 0), 0);
-        const rCost = filteredRets.reduce((a, b) => a + Number(b.cost || 0), 0);
-        const rProf = filteredRets.reduce((a, b) => a + Number(b.profitMinus || 0), 0);
         document.getElementById('pRetBody').innerHTML = filteredRets.length
           ? filteredRets.map(rt => `<tr><td><strong>${rt.retNo}</strong></td><td>${renderDeviceBadge(rt.device || 'PC1')}</td><td>${rt.date}</td><td>${rt.cust}</td><td class="r">${Number(rt.grand).toFixed(2)}</td><td class="r">${Number(rt.cost || 0).toFixed(2)}</td><td class="r" style="color:#b91c1c;font-weight:bold;">-${Number(rt.profitMinus || 0).toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="4">TOTAL RETURNS (${filteredRets.length})</td><td class="r">${rGrand.toFixed(2)}</td><td class="r">${rCost.toFixed(2)}</td><td class="r" style="color:#b91c1c;">-${rProf.toFixed(2)}</td></tr>`
@@ -4110,7 +4584,8 @@
         grpSec.style.display = 'flex';
         const rows = buildProfitAggRows(mode, fromD, toD, fComp, fGrp, fCat, pSearch);
         const lblMap = { item: 'ITEM-WISE PROFIT REPORT', company: 'COMPANY-WISE PROFIT REPORT', group: 'GROUP-WISE PROFIT REPORT', category: 'CATEGORY-WISE PROFIT REPORT' };
-        document.getElementById('profGroupHdr').innerText = `${lblMap[mode]} (${fromD} to ${toD})`;
+        const dateLbl = hasRange ? `${fromD || 'Start'} to ${toD || 'End'}` : 'All Dates';
+        document.getElementById('profGroupHdr').innerText = `${lblMap[mode]} (${dateLbl})`;
 
         const tSQ = rows.reduce((a, b) => a + b.saleQty, 0);
         const tSA = rows.reduce((a, b) => a + b.saleAmt, 0);
@@ -4119,19 +4594,23 @@
         const tPA = rows.reduce((a, b) => a + b.purAmt, 0);
         const tPR = rows.reduce((a, b) => a + b.profit, 0);
 
+        document.getElementById('stRangeSale').innerText = tSA.toFixed(2);
+        document.getElementById('stRangePur').innerText = tPA.toFixed(2);
+        document.getElementById('stRangeProf').innerText = tPR.toFixed(2);
+
         if (mode === 'item') {
           document.getElementById('pGroupHead').innerHTML = '<tr><th>Barcode</th><th>Item Name</th><th>Company</th><th>Group</th><th>Category</th><th class="r">Pur Qty</th><th class="r">Pur Amt</th><th class="r">Sale Qty</th><th class="r">Sale Amt</th><th class="r">Cost Amt</th><th class="r">Net Profit</th></tr>';
           document.getElementById('pGroupBody').innerHTML = rows.length
             ? rows.map(r => `<tr><td>${r.bar}</td><td><strong>${r.name}</strong></td><td>${r.company}</td><td>${r.group}</td><td>${r.category}</td><td class="r">${fmtNum(r.purQty)}</td><td class="r" style="color:#b45309;">${r.purAmt.toFixed(2)}</td><td class="r">${fmtNum(r.saleQty)}</td><td class="r">${r.saleAmt.toFixed(2)}</td><td class="r">${r.costAmt.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${r.profit >= 0 ? '#15803d' : '#b91c1c'};">${r.profit.toFixed(2)}</td></tr>`).join('')
               + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="5">TOTAL (${rows.length} Items)</td><td class="r">${fmtNum(tPQ)}</td><td class="r" style="color:#b45309;">${tPA.toFixed(2)}</td><td class="r">${fmtNum(tSQ)}</td><td class="r">${tSA.toFixed(2)}</td><td class="r">${tCA.toFixed(2)}</td><td class="r" style="color:${tPR >= 0 ? '#15803d' : '#b91c1c'};">${tPR.toFixed(2)}</td></tr>`
-            : '<tr><td colspan="11" style="text-align:center;">Koi profit record nahi mila</td></tr>';
+            : '<tr><td colspan="11" style="text-align:center;">Is filter/date mein koi profit record nahi mila (All Dates button try karein)</td></tr>';
         } else {
           const colTitle = mode.charAt(0).toUpperCase() + mode.slice(1);
-          document.getElementById('pGroupHead').innerHTML = `<tr><th>${colTitle}</th><th class="r">Pur Qty</th><th class="r">Pur Amt</th><th class="r">Sale Qty</th><th class="r">Sale Amt</th><th class="r">Cost Amt</th><th class="r">Net Profit</th></tr>`;
+          document.getElementById('pGroupHead').innerHTML = `<tr><th>${colTitle} (Click for Items)</th><th class="r">Items</th><th class="r">Pur Qty</th><th class="r">Pur Amt</th><th class="r">Sale Qty</th><th class="r">Sale Amt</th><th class="r">Cost Amt</th><th class="r">Net Profit</th></tr>`;
           document.getElementById('pGroupBody').innerHTML = rows.length
-            ? rows.map(r => `<tr><td><strong>${r.key}</strong></td><td class="r">${fmtNum(r.purQty)}</td><td class="r" style="color:#b45309;">${r.purAmt.toFixed(2)}</td><td class="r">${fmtNum(r.saleQty)}</td><td class="r">${r.saleAmt.toFixed(2)}</td><td class="r">${r.costAmt.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${r.profit >= 0 ? '#15803d' : '#b91c1c'};">${r.profit.toFixed(2)}</td></tr>`).join('')
-              + `<tr style="background:#e2e8f0;font-weight:bold;"><td>TOTAL (${rows.length})</td><td class="r">${fmtNum(tPQ)}</td><td class="r" style="color:#b45309;">${tPA.toFixed(2)}</td><td class="r">${fmtNum(tSQ)}</td><td class="r">${tSA.toFixed(2)}</td><td class="r">${tCA.toFixed(2)}</td><td class="r" style="color:${tPR >= 0 ? '#15803d' : '#b91c1c'};">${tPR.toFixed(2)}</td></tr>`
-            : '<tr><td colspan="7" style="text-align:center;">Koi profit record nahi mila</td></tr>';
+            ? rows.map(r => `<tr style="cursor:pointer;" title="Click to view items in ${r.key}" onclick="drillProfitGroup('${mode}','${escJs(r.key)}')"><td><strong style="color:#1d4ed8;text-decoration:underline;">${r.key}</strong></td><td class="r">${r.itemCount}</td><td class="r">${fmtNum(r.purQty)}</td><td class="r" style="color:#b45309;">${r.purAmt.toFixed(2)}</td><td class="r">${fmtNum(r.saleQty)}</td><td class="r">${r.saleAmt.toFixed(2)}</td><td class="r">${r.costAmt.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${r.profit >= 0 ? '#15803d' : '#b91c1c'};">${r.profit.toFixed(2)}</td></tr>`).join('')
+              + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="2">TOTAL (${rows.length} ${colTitle}s)</td><td class="r">${fmtNum(tPQ)}</td><td class="r" style="color:#b45309;">${tPA.toFixed(2)}</td><td class="r">${fmtNum(tSQ)}</td><td class="r">${tSA.toFixed(2)}</td><td class="r">${tCA.toFixed(2)}</td><td class="r" style="color:${tPR >= 0 ? '#15803d' : '#b91c1c'};">${tPR.toFixed(2)}</td></tr>`
+            : '<tr><td colspan="8" style="text-align:center;">Is filter/date mein koi profit record nahi mila (All Dates button try karein)</td></tr>';
         }
       }
     }
@@ -4144,42 +4623,6 @@
       a.href = url; a.download = filename;
       document.body.appendChild(a); a.click(); a.remove();
       URL.revokeObjectURL(url);
-    }
-
-    function exportProfitFile() {
-      if (!profitUnlocked) return alert('Pehle Password darj kar ke Profit Unlock karein.');
-      let fromD = document.getElementById('pFromDate').value || getLocalTodayIso();
-      let toD = document.getElementById('pToDate').value || getLocalTodayIso();
-      if (fromD > toD) { const t = fromD; fromD = toD; toD = t; }
-      const mode = document.getElementById('pViewMode')?.value || 'invoice';
-      const pSearch = (document.getElementById('pSearchMain')?.value || '').trim().toLowerCase();
-      const fComp = (document.getElementById('pFilterComp')?.value || '').trim().toUpperCase();
-      const fGrp = (document.getElementById('pFilterGrp')?.value || '').trim().toUpperCase();
-      const fCat = (document.getElementById('pFilterCat')?.value || '').trim().toUpperCase();
-
-      const csvRows = [];
-      if (mode === 'invoice') {
-        csvRows.push(['Type', 'Inv #', 'Device', 'Date', 'Party', 'Amount', 'Cost', 'Profit']);
-        invs.filter(iv => isDateInRange(iv.date, fromD, toD)).forEach(iv =>
-          csvRows.push(['Sale', iv.invNo, iv.device || 'PC1', iv.date, iv.cust, Number(iv.grand || 0).toFixed(2), Number(iv.cost || 0).toFixed(2), Number(iv.profit || 0).toFixed(2)])
-        );
-        saleRets.filter(rt => isDateInRange(rt.date, fromD, toD)).forEach(rt =>
-          csvRows.push(['Sale Return', rt.retNo, rt.device || 'PC1', rt.date, rt.cust, (-Number(rt.grand || 0)).toFixed(2), (-Number(rt.cost || 0)).toFixed(2), (-Number(rt.profitMinus || 0)).toFixed(2)])
-        );
-        purs.filter(pr => isDateInRange(pr.date, fromD, toD)).forEach(pr =>
-          csvRows.push(['Purchase', pr.purNo, pr.device || 'PC1', pr.date, pr.supp, Number(pr.grand || 0).toFixed(2), '', ''])
-        );
-      } else {
-        const rows = buildProfitAggRows(mode, fromD, toD, fComp, fGrp, fCat, pSearch);
-        if (mode === 'item') {
-          csvRows.push(['Barcode', 'Item Name', 'Company', 'Group', 'Category', 'Pur Qty', 'Pur Amt', 'Sale Qty', 'Sale Amt', 'Cost Amt', 'Net Profit']);
-          rows.forEach(r => csvRows.push([r.bar, r.name, r.company, r.group, r.category, r.purQty, r.purAmt.toFixed(2), r.saleQty, r.saleAmt.toFixed(2), r.costAmt.toFixed(2), r.profit.toFixed(2)]));
-        } else {
-          csvRows.push([mode.toUpperCase(), 'Pur Qty', 'Pur Amt', 'Sale Qty', 'Sale Amt', 'Cost Amt', 'Net Profit']);
-          rows.forEach(r => csvRows.push([r.key, r.purQty, r.purAmt.toFixed(2), r.saleQty, r.saleAmt.toFixed(2), r.costAmt.toFixed(2), r.profit.toFixed(2)]));
-        }
-      }
-      downloadCsvFile(`qadri-profit-${mode}-${fromD}_to_${toD}.csv`, csvRows);
     }
 
     /* ===================== STOCK REPORT MODULE (INSIDE ITEM ADD) ===================== */
@@ -4426,7 +4869,7 @@
       const pageId = getActivePageId();
       if (e.key === 'F1') { if (pageId === 'salePage') { e.preventDefault(); saveBill(); } else if (pageId === 'purPage') { e.preventDefault(); savePurchase(); } else if (pageId === 'saleRetPage') { e.preventDefault(); saveSaleReturn(); } else if (pageId === 'cashFlowPage') { e.preventDefault(); saveCashFlow(); } }
       else if (e.key === 'F2') { if (pageId === 'salePage') { e.preventDefault(); refreshSaleBill(); } else if (pageId === 'purPage') { e.preventDefault(); refreshPurBill(); } else if (pageId === 'saleRetPage') { e.preventDefault(); refreshSaleReturn(); } else if (pageId === 'cashFlowPage') { e.preventDefault(); refreshCashFlow(); } }
-      else if (e.key === 'F6') { e.preventDefault(); if (pageId === 'cashFlowPage') printCurrentCashFlow(); else trigger80mmPrint(pageId === 'purPage' ? 'pur' : (pageId === 'saleRetPage' ? 'ret' : 'sale')); }
+      else if (e.key === 'F6') { e.preventDefault(); if (pageId === 'cashFlowPage') printCurrentCashFlow(); else if (pageId === 'ledgerPage') printLedgerStatement(); else trigger80mmPrint(pageId === 'purPage' ? 'pur' : (pageId === 'saleRetPage' ? 'ret' : 'sale')); }
     });
 
     document.addEventListener('click', (e) => {
