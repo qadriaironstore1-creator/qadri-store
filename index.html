@@ -435,6 +435,252 @@
       }
     }
 
+
+    /* ===================== ENHANCED FANCY UI & THEMES ===================== */
+    .top-bar { background: linear-gradient(90deg, #0f2942 0%, #1d4ed8 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.16); }
+    .tabs { background: #d6deea; padding: 5px 8px 0; gap: 4px; }
+    .tab-btn { transition: background 0.15s, color 0.15s; border-radius: 5px 5px 0 0; }
+    .tab-btn.active { background: #ffffff; color: #0f2942; border-top: 3px solid #1d4ed8; }
+    .s-card { border-left: 4px solid #1d4ed8; border-radius: 4px; box-shadow: 0 1px 3px rgba(15,23,42,0.06); }
+    .led { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); border: 1.5px solid #64748b; border-radius: 5px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.08); }
+
+    /* Page-specific colorful accents in Classic / Light fancy mode */
+    #salePage .top-hdr { background: linear-gradient(135deg, #eff6ff 0%, #ecfeff 100%); border-color: #93c5fd; border-left: 4px solid #0284c7; border-radius: 4px; }
+    #salePage .foot-box { background: linear-gradient(135deg, #f0f9ff 0%, #f0fdf4 100%); border-color: #86efac; border-left: 4px solid #15803d; border-radius: 4px; }
+    #salePage .slot-controls { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 4px; padding: 4px 7px; }
+    #salePage thead th { background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%); color: #0f172a; }
+    #salePage tbody tr:nth-child(even) { background: #f8fbff; }
+
+    #purPage .top-hdr { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-color: #fcd34d; border-left: 4px solid #d97706; border-radius: 4px; }
+    #purPage .foot-box { background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%); border-color: #fdba74; border-left: 4px solid #ea580c; border-radius: 4px; }
+    #purPage .slot-controls { background: #fffbeb; border: 1px solid #fde68a; border-radius: 4px; padding: 4px 7px; }
+    #purPage thead th { background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%); color: #451a03; }
+
+    #saleRetPage .top-hdr { background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%); border-color: #fda4af; border-left: 4px solid #e11d48; border-radius: 4px; }
+    #saleRetPage .foot-box { background: linear-gradient(135deg, #fff1f2 0%, #fef2f2 100%); border-color: #fca5a5; border-left: 4px solid #b91c1c; border-radius: 4px; }
+    #saleRetPage thead th { background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%); color: #881337; }
+
+    #cashFlowPage .top-hdr { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-color: #6ee7b7; border-left: 4px solid #059669; border-radius: 4px; }
+    #cashFlowPage thead th { background: linear-gradient(180deg, #d1fae5 0%, #a7f3d0 100%); color: #064e3b; }
+
+    #khataPage thead th { background: linear-gradient(180deg, #e0e7ff 0%, #c7d2fe 100%); color: #1e1b4b; }
+    #ledgerPage thead th { background: linear-gradient(180deg, #cffafe 0%, #a5f3fc 100%); color: #164e63; }
+    #profitPage thead th { background: linear-gradient(180deg, #f3e8ff 0%, #e9d5ff 100%); color: #3b0764; }
+    #incomeExpPage thead th { background: linear-gradient(180deg, #fef9c3 0%, #fef08a 100%); color: #422006; }
+
+    /* Theme Selector Grid in Settings */
+    .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+    .theme-card { border: 2px solid #94a3b8; border-radius: 6px; padding: 8px 9px; cursor: pointer; background: #fff; text-align: left; display: flex; flex-direction: column; gap: 5px; transition: transform 0.12s, border-color 0.12s; }
+    .theme-card:hover { transform: translateY(-1px); border-color: #1d4ed8; }
+    .theme-card.active { border-color: #15803d; box-shadow: 0 0 0 2px rgba(21,128,61,0.35); }
+    .theme-swatch { height: 18px; border-radius: 4px; width: 100%; border: 1px solid rgba(0,0,0,0.18); }
+    .theme-card strong { font-size: 12px; display: block; color: #0f172a; }
+    .theme-card small { font-size: 10.5px; color: #475569; display: block; }
+    .code-hint-pill { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 2px 8px; border-radius: 4px; font-family: monospace; font-size: 12px; font-weight: bold; }
+    .arch-box { background: #fff7ed; border: 1.5px solid #f97316; border-radius: 5px; padding: 10px; margin-top: 6px; }
+    .pin-toggle-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: #f1f5f9; border: 1px solid #94a3b8; border-radius: 5px; padding: 8px 10px; margin-bottom: 10px; }
+
+    /* THEME 2: ROYAL OCEAN */
+    body[data-theme="ocean"] .top-bar { background: linear-gradient(90deg, #082f49 0%, #0284c7 55%, #06b6d4 100%); }
+    body[data-theme="ocean"] .tabs { background: #bae6fd; border-bottom-color: #0284c7; }
+    body[data-theme="ocean"] .tab-btn { background: #e0f2fe; color: #0c4a6e; border-color: #7dd3fc; }
+    body[data-theme="ocean"] .tab-btn.active { background: #ffffff; color: #0369a1; border-top: 3px solid #0284c7; }
+    body[data-theme="ocean"] .top-hdr { background: linear-gradient(135deg, #e0f2fe 0%, #cffafe 100%) !important; border-color: #38bdf8 !important; border-left: 4px solid #0284c7 !important; }
+    body[data-theme="ocean"] .foot-box { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%) !important; border-color: #38bdf8 !important; border-left: 4px solid #0369a1 !important; }
+    body[data-theme="ocean"] .set-form { background: #e0f2fe; border-color: #7dd3fc; }
+    body[data-theme="ocean"] th { background: linear-gradient(180deg, #bae6fd 0%, #7dd3fc 100%) !important; color: #082f49 !important; }
+    body[data-theme="ocean"] .s-card { border-left-color: #0284c7; background: #f0f9ff; }
+    body[data-theme="ocean"] .mini-btn { background: #0369a1; }
+
+    /* THEME 3: EMERALD GARDEN */
+    body[data-theme="emerald"] .top-bar { background: linear-gradient(90deg, #064e3b 0%, #059669 60%, #10b981 100%); }
+    body[data-theme="emerald"] .tabs { background: #a7f3d0; border-bottom-color: #059669; }
+    body[data-theme="emerald"] .tab-btn { background: #d1fae5; color: #064e3b; border-color: #6ee7b7; }
+    body[data-theme="emerald"] .tab-btn.active { background: #ffffff; color: #047857; border-top: 3px solid #059669; }
+    body[data-theme="emerald"] .top-hdr { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important; border-color: #34d399 !important; border-left: 4px solid #059669 !important; }
+    body[data-theme="emerald"] .foot-box { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%) !important; border-color: #4ade80 !important; border-left: 4px solid #15803d !important; }
+    body[data-theme="emerald"] .set-form { background: #d1fae5; border-color: #6ee7b7; }
+    body[data-theme="emerald"] th { background: linear-gradient(180deg, #a7f3d0 0%, #6ee7b7 100%) !important; color: #064e3b !important; }
+    body[data-theme="emerald"] .s-card { border-left-color: #059669; background: #ecfdf5; }
+    body[data-theme="emerald"] .mini-btn { background: #047857; }
+
+    /* THEME 4: ROYAL SUNSET (PURPLE & GOLD) */
+    body[data-theme="sunset"] .top-bar { background: linear-gradient(90deg, #3b0764 0%, #6d28d9 55%, #d97706 100%); }
+    body[data-theme="sunset"] .tabs { background: #ddd6fe; border-bottom-color: #7c3aed; }
+    body[data-theme="sunset"] .tab-btn { background: #ede9fe; color: #4c1d95; border-color: #c4b5fd; }
+    body[data-theme="sunset"] .tab-btn.active { background: #ffffff; color: #6d28d9; border-top: 3px solid #f59e0b; }
+    body[data-theme="sunset"] .top-hdr { background: linear-gradient(135deg, #f5f3ff 0%, #fef3c7 100%) !important; border-color: #a78bfa !important; border-left: 4px solid #7c3aed !important; }
+    body[data-theme="sunset"] .foot-box { background: linear-gradient(135deg, #faf5ff 0%, #fffbeb 100%) !important; border-color: #f59e0b !important; border-left: 4px solid #d97706 !important; }
+    body[data-theme="sunset"] .set-form { background: #ede9fe; border-color: #c4b5fd; }
+    body[data-theme="sunset"] th { background: linear-gradient(180deg, #ddd6fe 0%, #c4b5fd 100%) !important; color: #2e1065 !important; }
+    body[data-theme="sunset"] .s-card { border-left-color: #7c3aed; background: #faf5ff; }
+    body[data-theme="sunset"] .mini-btn { background: #6d28d9; }
+
+    /* THEME 5: CRIMSON ROSE & GOLD */
+    body[data-theme="ruby"] .top-bar { background: linear-gradient(90deg, #4c0519 0%, #be123c 55%, #f59e0b 100%); }
+    body[data-theme="ruby"] .tabs { background: #fecdd3; border-bottom-color: #e11d48; }
+    body[data-theme="ruby"] .tab-btn { background: #ffe4e6; color: #881337; border-color: #fda4af; }
+    body[data-theme="ruby"] .tab-btn.active { background: #ffffff; color: #be123c; border-top: 3px solid #e11d48; }
+    body[data-theme="ruby"] .top-hdr { background: linear-gradient(135deg, #fff1f2 0%, #fef3c7 100%) !important; border-color: #fb7185 !important; border-left: 4px solid #e11d48 !important; }
+    body[data-theme="ruby"] .foot-box { background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%) !important; border-color: #fda4af !important; border-left: 4px solid #be123c !important; }
+    body[data-theme="ruby"] .set-form { background: #ffe4e6; border-color: #fda4af; }
+    body[data-theme="ruby"] th { background: linear-gradient(180deg, #fecdd3 0%, #fda4af 100%) !important; color: #4c0519 !important; }
+    body[data-theme="ruby"] .s-card { border-left-color: #e11d48; background: #fff1f2; }
+    body[data-theme="ruby"] .mini-btn { background: #be123c; }
+
+    /* THEME 6: PURE DARK MODE (PITCH BLACK #000000 + PURE WHITE #FFFFFF) */
+    body[data-theme="dark"], body[data-theme="dark"] .page {
+      background: #000000 !important;
+      color: #ffffff !important;
+    }
+    body[data-theme="dark"] .top-bar {
+      background: #000000 !important;
+      color: #ffffff !important;
+      border-bottom: 1.5px solid #555555 !important;
+    }
+    body[data-theme="dark"] .tabs {
+      background: #000000 !important;
+      border-bottom: 1.5px solid #555555 !important;
+    }
+    body[data-theme="dark"] .tab-btn {
+      background: #000000 !important;
+      color: #ffffff !important;
+      border: 1px solid #666666 !important;
+    }
+    body[data-theme="dark"] .tab-btn.active {
+      background: #ffffff !important;
+      color: #000000 !important;
+      border-color: #ffffff !important;
+      border-top: 3px solid #ffffff !important;
+    }
+    body[data-theme="dark"] .top-hdr,
+    body[data-theme="dark"] .foot-box,
+    body[data-theme="dark"] .set-form,
+    body[data-theme="dark"] .slot-controls,
+    body[data-theme="dark"] .grid-wrap,
+    body[data-theme="dark"] .s-card,
+    body[data-theme="dark"] .k-stat,
+    body[data-theme="dark"] .led,
+    body[data-theme="dark"] .cust-bal-strip,
+    body[data-theme="dark"] .cfg-panel,
+    body[data-theme="dark"] .modal-box,
+    body[data-theme="dark"] .pin-modal-box,
+    body[data-theme="dark"] .modal-body,
+    body[data-theme="dark"] .pin-modal-body,
+    body[data-theme="dark"] .profit-unified-box,
+    body[data-theme="dark"] .active-pur-strip,
+    body[data-theme="dark"] .pin-toggle-bar,
+    body[data-theme="dark"] .arch-box,
+    body[data-theme="dark"] .theme-card,
+    body[data-theme="dark"] .extra-bar-chip,
+    body[data-theme="dark"] .logo-box,
+    body[data-theme="dark"] .search-popup,
+    body[data-theme="dark"] .search-scroll-bar,
+    body[data-theme="dark"] .s-list,
+    body[data-theme="dark"] .cust-popup,
+    body[data-theme="dark"] .cust-pop-list,
+    body[data-theme="dark"] .uni-popup,
+    body[data-theme="dark"] .uni-pop-list,
+    body[data-theme="dark"] .tot-row {
+      background: #000000 !important;
+      color: #ffffff !important;
+      border-color: #555555 !important;
+    }
+    body[data-theme="dark"] .modal-hdr,
+    body[data-theme="dark"] .search-bar-info,
+    body[data-theme="dark"] .cust-pop-hdr,
+    body[data-theme="dark"] .uni-pop-hdr,
+    body[data-theme="dark"] .sec-hdr {
+      background: #111111 !important;
+      color: #ffffff !important;
+      border-color: #666666 !important;
+    }
+    body[data-theme="dark"] table,
+    body[data-theme="dark"] tbody tr,
+    body[data-theme="dark"] td {
+      background: #000000 !important;
+      color: #ffffff !important;
+      border-color: #444444 !important;
+    }
+    body[data-theme="dark"] th {
+      background: #111111 !important;
+      color: #ffffff !important;
+      border-color: #666666 !important;
+    }
+    body[data-theme="dark"] input,
+    body[data-theme="dark"] select,
+    body[data-theme="dark"] textarea {
+      background: #000000 !important;
+      color: #ffffff !important;
+      border: 1px solid #777777 !important;
+      color-scheme: dark;
+    }
+    body[data-theme="dark"] input::placeholder { color: #bbbbbb !important; }
+    body[data-theme="dark"] input:focus,
+    body[data-theme="dark"] select:focus {
+      outline: 2px solid #ffffff !important;
+      background: #111111 !important;
+      color: #ffffff !important;
+    }
+    body[data-theme="dark"] label,
+    body[data-theme="dark"] span,
+    body[data-theme="dark"] strong,
+    body[data-theme="dark"] h3,
+    body[data-theme="dark"] small,
+    body[data-theme="dark"] .led-row,
+    body[data-theme="dark"] .s-card span,
+    body[data-theme="dark"] .k-stat span,
+    body[data-theme="dark"] .theme-card strong,
+    body[data-theme="dark"] .theme-card small {
+      color: #ffffff !important;
+    }
+    body[data-theme="dark"] .led span.led-num { color: #ffffff !important; }
+    body[data-theme="dark"] .stk-green { background: #052e16 !important; color: #ffffff !important; }
+    body[data-theme="dark"] .stk-white { background: #000000 !important; color: #ffffff !important; }
+    body[data-theme="dark"] .stk-neg { background: #450a0a !important; color: #ffffff !important; }
+    body[data-theme="dark"] .btn,
+    body[data-theme="dark"] .num-btn,
+    body[data-theme="dark"] .view-toggle-btn,
+    body[data-theme="dark"] .item-dd-btn,
+    body[data-theme="dark"] .cam-zbtn {
+      background: #000000 !important;
+      color: #ffffff !important;
+      border: 1.5px solid #ffffff !important;
+    }
+    body[data-theme="dark"] .num-btn.active,
+    body[data-theme="dark"] .view-toggle-btn.active,
+    body[data-theme="dark"] .cam-zbtn.active {
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+    body[data-theme="dark"] .btn-save { background: #14532d !important; color: #ffffff !important; border-color: #ffffff !important; }
+    body[data-theme="dark"] .btn-update { background: #1e3a8a !important; color: #ffffff !important; border-color: #ffffff !important; }
+    body[data-theme="dark"] .btn-del { background: #7f1d1d !important; color: #ffffff !important; border-color: #ffffff !important; }
+    body[data-theme="dark"] .mini-btn { background: #111111 !important; color: #ffffff !important; border: 1px solid #ffffff !important; }
+    body[data-theme="dark"] .s-list tr:hover td,
+    body[data-theme="dark"] .s-list tr.active-row td,
+    body[data-theme="dark"] .cust-pop-list tr:hover td,
+    body[data-theme="dark"] .cust-pop-list tr.c-active td,
+    body[data-theme="dark"] .uni-pop-list tr:hover td,
+    body[data-theme="dark"] .uni-pop-list tr.u-active td {
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+    body[data-theme="dark"] .s-list tr.active-row td strong,
+    body[data-theme="dark"] .cust-pop-list tr.c-active td strong,
+    body[data-theme="dark"] .uni-pop-list tr.u-active td strong {
+      color: #000000 !important;
+    }
+    body[data-theme="dark"] .code-hint-pill { background: #111111 !important; color: #ffffff !important; border-color: #ffffff !important; }
+    body[data-theme="dark"] .cf-badge-in { background: #052e16 !important; color: #ffffff !important; border: 1px solid #4ade80; }
+    body[data-theme="dark"] .cf-badge-out { background: #450a0a !important; color: #ffffff !important; border: 1px solid #f87171; }
+    body[data-theme="dark"] .dev-tag { background: #111111 !important; color: #ffffff !important; border: 1px solid #ffffff !important; }
+    body[data-theme="dark"] .top-dev-pill { background: #ffffff !important; color: #000000 !important; }
+    body[data-theme="dark"] .theme-card.active { border-color: #ffffff !important; box-shadow: 0 0 0 2px #ffffff !important; }
+    @media (max-width: 900px) {
+      .theme-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    }
+
     @media print {
       @page { size: 80mm auto; margin: 0mm; }
       html, body {
@@ -445,6 +691,15 @@
         -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
       }
       body > *:not(#thermalReceipt) { display: none !important; }
+      body[data-theme="dark"] #thermalReceipt, body[data-theme="dark"] #thermalReceipt * {
+        color: #000000 !important; background: transparent !important; border-color: #000000 !important;
+      }
+      body[data-theme="dark"] #thermalReceipt .tr-badge,
+      body[data-theme="dark"] #thermalReceipt .tr-table th,
+      body[data-theme="dark"] #thermalReceipt .tr-thanks-bw {
+        background: #000000 !important; color: #ffffff !important;
+      }
+      body[data-theme="dark"] #thermalReceipt .tr-black-bar { background: #000000 !important; }
       #thermalReceipt {
         display: block !important; position: static !important;
         width: 74mm !important; max-width: 74mm !important;
@@ -1081,6 +1336,8 @@
         <button type="button" class="view-toggle-btn" id="pBtnCompany" onclick="setProfitMode('company')">Company-wise</button>
         <button type="button" class="view-toggle-btn" id="pBtnGroup" onclick="setProfitMode('group')">Group-wise</button>
         <button type="button" class="view-toggle-btn" id="pBtnCategory" onclick="setProfitMode('category')">Category-wise</button>
+        <button type="button" class="view-toggle-btn" id="pBtnMonthly" onclick="setProfitMode('monthly')">Monthly Profit</button>
+        <button type="button" class="view-toggle-btn" id="pBtnYearly" onclick="setProfitMode('yearly')">Yearly Profit</button>
       </div>
       <label><strong>From:</strong></label><input type="date" id="pFromDate" onchange="drawProfit()" />
       <label><strong>To:</strong></label><input type="date" id="pToDate" onchange="drawProfit()" />
@@ -1141,23 +1398,29 @@
       <div class="s-card"><span>Total Profit (Net Income)</span><strong id="ieNetInc" style="color:#16324f;">🔒 Locked</strong></div>
     </div>
     <div class="set-form">
-      <label><strong>From Date:</strong></label><input type="date" id="ieFromDate" onchange="drawIncomeExp()" />
-      <label><strong>To Date:</strong></label><input type="date" id="ieToDate" onchange="drawIncomeExp()" />
-      <button type="button" class="mini-btn" onclick="drawIncomeExp()">Apply Dates</button>
+      <div class="view-toggle-group">
+        <button type="button" class="view-toggle-btn active" id="ieBtnExp" onclick="setIncomeExpMode('expenses')">Expenses</button>
+        <button type="button" class="view-toggle-btn" id="ieBtnMonthly" onclick="setIncomeExpMode('monthly')">Monthly Income</button>
+        <button type="button" class="view-toggle-btn" id="ieBtnYearly" onclick="setIncomeExpMode('yearly')">Yearly Income</button>
+      </div>
+      <label><strong>From:</strong></label><input type="date" id="ieFromDate" onchange="drawIncomeExp()" />
+      <label><strong>To:</strong></label><input type="date" id="ieToDate" onchange="drawIncomeExp()" />
+      <button type="button" class="mini-btn" onclick="drawIncomeExp()">Apply</button>
+      <button type="button" class="mini-btn" style="background:#555;" onclick="document.getElementById('ieFromDate').value='';document.getElementById('ieToDate').value='';drawIncomeExp();">All Dates</button>
       <span style="border-left:1px solid #94a3b8;height:20px;margin:0 4px;"></span>
       <input type="date" id="expDate" />
-      <input type="text" id="expTitle" placeholder="Expense (e.g. Kiraya, Bijli)" style="width:170px;" />
-      <input type="number" id="expAmt" placeholder="Amount" step="0.01" style="width:100px;" />
+      <input type="text" id="expTitle" placeholder="Expense (e.g. Kiraya, Bijli)" style="width:155px;" />
+      <input type="number" id="expAmt" placeholder="Amount" step="0.01" style="width:95px;" />
       <button type="button" class="btn btn-save" onclick="addExpense()">+ Add Expense</button>
       <span style="margin-left:auto;display:flex;align-items:center;gap:5px;">
         <strong id="ieLockBadge" style="color:#b91c1c;font-size:12px;">Status: Locked</strong>
-        <input type="password" id="iePinInput" placeholder="Enter Password" autocomplete="off" style="width:115px;" onkeydown="if(event.key==='Enter'){event.preventDefault();unlockIncomeExpPage();}" />
+        <input type="password" id="iePinInput" placeholder="Enter Password" autocomplete="off" style="width:110px;" onkeydown="if(event.key==='Enter'){event.preventDefault();unlockIncomeExpPage();}" />
         <button type="button" class="mini-btn" style="background:#15803d;" onclick="unlockIncomeExpPage()">Unlock</button>
         <button type="button" class="mini-btn" style="background:#475569;" onclick="lockIncomeExpPage()">Lock</button>
       </span>
     </div>
     <div class="grid-wrap">
-      <table><thead><tr><th>Date</th><th>Expense</th><th class="r">Amount</th><th>Del</th></tr></thead><tbody id="expBody"></tbody></table>
+      <table><thead id="expHead"><tr><th>Date</th><th>Expense</th><th class="r">Amount</th><th>Del</th></tr></thead><tbody id="expBody"></tbody></table>
     </div>
   </div>
 
@@ -1250,6 +1513,43 @@
   <div id="shopCfgPage" class="page">
     <div class="cfg-grid">
       <div class="cfg-panel">
+        <h3 style="margin-bottom:8px;color:#16324f;">🎨 Themes & Pure Dark Mode (رنگ اور تھیم)</h3>
+        <div style="font-size:12px;color:#475569;margin-bottom:6px;">Apni pasand ki fancy theme ya Pure Black/White Dark Mode muntakhib karein:</div>
+        <div class="theme-grid" id="themeSelectorGrid">
+          <button type="button" class="theme-card" data-t="classic" onclick="applyAppTheme('classic')">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#0f2942,#0284c7,#15803d);"></div>
+            <strong>Classic Colorful</strong>
+            <small>Sale / Pur / Return alag rang</small>
+          </button>
+          <button type="button" class="theme-card" data-t="ocean" onclick="applyAppTheme('ocean')">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#082f49,#0284c7,#06b6d4);"></div>
+            <strong>Royal Ocean</strong>
+            <small>Fancy Blue & Aqua</small>
+          </button>
+          <button type="button" class="theme-card" data-t="emerald" onclick="applyAppTheme('emerald')">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#064e3b,#059669,#34d399);"></div>
+            <strong>Emerald Garden</strong>
+            <small>Fresh Green & Mint</small>
+          </button>
+          <button type="button" class="theme-card" data-t="sunset" onclick="applyAppTheme('sunset')">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#3b0764,#7c3aed,#f59e0b);"></div>
+            <strong>Royal Sunset</strong>
+            <small>Fancy Purple & Gold</small>
+          </button>
+          <button type="button" class="theme-card" data-t="ruby" onclick="applyAppTheme('ruby')">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#4c0519,#e11d48,#f59e0b);"></div>
+            <strong>Crimson Rose</strong>
+            <small>Rich Ruby & Gold</small>
+          </button>
+          <button type="button" class="theme-card" data-t="dark" onclick="applyAppTheme('dark')">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#000000 65%,#ffffff 65%);"></div>
+            <strong>🌙 Pure Dark Mode</strong>
+            <small>Pure Black BG + Pure White Text</small>
+          </button>
+        </div>
+
+        <hr class="cfg-divider" />
+
         <h3 style="margin-bottom:10px;color:#16324f;">Shop & 80mm Receipt Settings</h3>
         <div class="cfg-row"><label>Shop Name</label><input type="text" id="cfgName" /></div>
         <div class="cfg-row"><label>Address</label><input type="text" id="cfgAddr" /></div>
@@ -1298,42 +1598,127 @@
       </div>
 
       <div class="cfg-panel">
-        <h3 style="margin-bottom:10px;color:#16324f;">Password Update (Security)</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+          <h3 style="color:#16324f;">🔐 PC Master Password (5-Digit)</h3>
+          <span class="code-hint-pill">Default Code: 12345</span>
+        </div>
+
+        <div class="pin-toggle-bar">
+          <div>
+            <strong id="pinProtStatusTxt" style="font-size:12.5px;color:#15803d;">🔒 Password Protection: ON</strong>
+            <div style="font-size:11px;color:#475569;">Aarzi taur par password band karne ke liye button dabayein (1-Year Clear Code hamesha ON rahega)</div>
+          </div>
+          <button type="button" id="pinToggleBtn" class="btn btn-del" onclick="togglePinProtection()">Password Band Karein (OFF)</button>
+        </div>
+
         <div class="cfg-row">
-          <label>Current Password</label>
-          <input type="password" id="oldPinInp" placeholder="Current Password" autocomplete="off" />
+          <label>Current PC Password</label>
+          <input type="password" id="oldPinInp" placeholder="Current PC Password" autocomplete="off" />
         </div>
         <div class="cfg-row">
-          <label>New Password</label>
-          <input type="password" id="newPinInp" placeholder="New Password" autocomplete="off" />
+          <label>New PC Password (5 Digits ya zyada)</label>
+          <input type="password" id="newPinInp" placeholder="e.g. 12345" autocomplete="off" />
         </div>
         <div class="cfg-row">
-          <label>Confirm New Password</label>
+          <label>Confirm New PC Password</label>
           <input type="password" id="confPinInp" placeholder="Confirm New Password" autocomplete="off" />
         </div>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <button type="button" class="btn btn-save" onclick="updateLockPin()">Update Password</button>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-save" onclick="updateLockPin()">Update PC Password</button>
           <span id="pinUpdateMsg" style="font-weight:bold;font-size:12px;"></span>
         </div>
 
         <hr class="cfg-divider" />
 
-        <h3 style="margin-bottom:10px;color:#b91c1c;">Reset Password (Gmail Verification)</h3>
+        <h3 style="margin-bottom:8px;color:#b91c1c;">Reset PC Password (Gmail Verification)</h3>
         <div class="cfg-row">
           <label>Recovery Gmail</label>
           <input type="email" id="resetGmailInp" placeholder="Enter Recovery Gmail" autocomplete="off" />
         </div>
         <div class="cfg-row">
-          <label>New Password</label>
-          <input type="password" id="resetNewPinInp" placeholder="New Password" autocomplete="off" />
+          <label>New PC Password</label>
+          <input type="password" id="resetNewPinInp" placeholder="New PC Password" autocomplete="off" />
         </div>
         <div class="cfg-row">
-          <label>Confirm New Password</label>
+          <label>Confirm New PC Password</label>
           <input type="password" id="resetConfPinInp" placeholder="Confirm New Password" autocomplete="off" />
         </div>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <button type="button" class="btn btn-del" onclick="resetLockPinByGmail()">Reset Password</button>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-del" onclick="resetLockPinByGmail()">Reset PC Password</button>
           <span id="pinResetMsg" style="font-weight:bold;font-size:12px;"></span>
+        </div>
+
+        <hr class="cfg-divider" />
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+          <h3 style="color:#c2410c;">🗄️ Clear 1 Year+ Old Data (Safe Archive)</h3>
+          <span class="code-hint-pill">Default 6-Char Code: QSM786</span>
+        </div>
+        <div class="arch-box">
+          <div style="font-size:12px;line-height:1.45;margin-bottom:8px;">
+            <strong>Rules:</strong> Sirf <strong>1 saal (12 mahine) se purana</strong> data hi clear ho sakta hai (6 ya 8 mahine purana data koi nahi chhed sakta).<br/>
+            ✅ <strong>Items & Stock:</strong> 100% mehfooz rahenge.<br/>
+            ✅ <strong>Customer / Supplier Khata & Ledger:</strong> Purana hisab auto <strong>Opening Balance</strong> ban jayega (0 farq).<br/>
+            ✅ <strong>Profit & Income Statement:</strong> Har mahine aur har saal ka total Profit / Income save rahega.
+          </div>
+          <div class="cfg-row" style="margin-bottom:8px;">
+            <label>Clear Data Older Than Date (Max Allowed: <strong id="archMaxDateLbl">-</strong>):</label>
+            <input type="date" id="archCutoffDate" onchange="updateArchivePreview()" />
+          </div>
+          <div id="archPreviewInfo" style="font-size:12px;font-weight:bold;margin-bottom:8px;padding:6px 8px;background:#fff;border:1px solid #fdba74;border-radius:4px;"></div>
+          <div class="cfg-row" style="margin-bottom:8px;">
+            <label>6-Character 1-Year Clear Code darj karein:</label>
+            <input type="password" id="archClearPinInp" maxlength="6" placeholder="6-Char Code (e.g. QSM786)" autocomplete="off" />
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-del" onclick="executeOneYearArchive()">Clear 1 Year+ Old Data</button>
+            <span id="archActionMsg" style="font-weight:bold;font-size:12px;"></span>
+          </div>
+          <div id="archHistoryNote" style="font-size:11.5px;color:#475569;margin-top:6px;"></div>
+        </div>
+
+        <hr class="cfg-divider" />
+
+        <h3 style="margin-bottom:8px;color:#16324f;">Update 1-Year Clear Code (6-Char Numbers / Mix)</h3>
+        <div class="cfg-row">
+          <label>Current 6-Char Clear Code</label>
+          <input type="password" id="oldArchPinInp" maxlength="6" placeholder="Current 6-Char Code" autocomplete="off" />
+        </div>
+        <div class="cfg-row">
+          <label>New 6-Char Clear Code (Ginti ya Letters+Numbers Mix)</label>
+          <input type="password" id="newArchPinInp" maxlength="6" placeholder="Exactly 6 chars (e.g. QSM786)" autocomplete="off" />
+        </div>
+        <div class="cfg-row">
+          <label>Confirm New 6-Char Clear Code</label>
+          <input type="password" id="confArchPinInp" maxlength="6" placeholder="Confirm 6-Char Code" autocomplete="off" />
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-update" onclick="updateArchivePin()">Update 1-Year Code</button>
+          <span id="archPinUpdMsg" style="font-weight:bold;font-size:12px;"></span>
+        </div>
+
+        <hr class="cfg-divider" />
+
+        <h3 style="margin-bottom:8px;color:#b91c1c;">Reset 1-Year Clear Code (Gmail + PC Password)</h3>
+        <div class="cfg-row">
+          <label>Recovery Gmail</label>
+          <input type="email" id="resetArchGmailInp" placeholder="Enter Recovery Gmail" autocomplete="off" />
+        </div>
+        <div class="cfg-row">
+          <label>Current PC Master Password</label>
+          <input type="password" id="resetArchPcPinInp" placeholder="Current PC Password" autocomplete="off" />
+        </div>
+        <div class="cfg-row">
+          <label>New 6-Char Clear Code</label>
+          <input type="password" id="resetArchNewPinInp" maxlength="6" placeholder="Exactly 6 chars (e.g. QSM786)" autocomplete="off" />
+        </div>
+        <div class="cfg-row">
+          <label>Confirm New 6-Char Clear Code</label>
+          <input type="password" id="resetArchConfPinInp" maxlength="6" placeholder="Confirm 6-Char Code" autocomplete="off" />
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-del" onclick="resetArchivePinByGmailAndPcPin()">Reset 1-Year Code</button>
+          <span id="archPinResetMsg" style="font-weight:bold;font-size:12px;"></span>
         </div>
       </div>
     </div>
@@ -1492,9 +1877,15 @@
   <datalist id="itemDatalist"></datalist>
 
   <script>
-    const DEFAULT_LOCK_PIN = '7890';
+    const DEFAULT_LOCK_PIN = '12345';
+    const DEFAULT_ARCHIVE_PIN = 'QSM786';
     const RECOVERY_GMAIL = 'ahmadraza0339@gmail.com';
     const K_PIN = 'qsm_pin_fixed';
+    const K_PIN_OFF = 'qsm_pin_disabled_fixed';
+    const K_ARCH_PIN = 'qsm_archive_pin_fixed';
+    const K_THEME = 'qsm_theme_fixed';
+    const K_ARCH_PROF = 'qsm_archived_monthly_fixed';
+    const K_ARCH_LOG = 'qsm_archive_log_fixed';
 
     const K_ITEMS   = 'qsm_data_items_fixed';
     const K_INVS    = 'qsm_data_invs_fixed';
@@ -1537,6 +1928,12 @@
     function getOneMonthAgoIso() {
       const d = new Date();
       d.setMonth(d.getMonth() - 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getOneYearAgoIso() {
+      const d = new Date();
+      d.setFullYear(d.getFullYear() - 1);
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
@@ -1594,6 +1991,9 @@
       document.getElementById('cfgLogoSrc').value = cfg.logoSrc.startsWith('data:') ? '(Uploaded Image Saved)' : cfg.logoSrc;
       document.getElementById('logoPrev').src = cfg.logoSrc;
       loadDeviceCfgForm();
+      syncThemeCardsUi();
+      syncPinProtectionUi();
+      initArchiveSectionUi();
     }
 
     function handleLogoUpload(ev) {
@@ -1776,6 +2176,11 @@
     ['sale', 'pur', 'ret', 'cf'].forEach(k => { if (!seqCounters[k] || typeof seqCounters[k] !== 'object') seqCounters[k] = {}; });
     let kTxns = safeLoad(K_KTXNS, []);
     let exps = safeLoad(K_EXPS, []);
+    let archivedMonthly = safeLoad(K_ARCH_PROF, {});
+    if (!archivedMonthly || typeof archivedMonthly !== 'object' || Array.isArray(archivedMonthly)) archivedMonthly = {};
+    let archiveLog = safeLoad(K_ARCH_LOG, []);
+    if (!Array.isArray(archiveLog)) archiveLog = [];
+    let ieViewMode = 'expenses';
 
     function blankSlot() {
       return {
@@ -2164,6 +2569,28 @@
 
     function trigger80mmPrint(mode, payload) { build80mmReceipt(mode, payload); window.print(); }
 
+    function applyAppTheme(themeName) {
+      const valid = ['classic', 'ocean', 'emerald', 'sunset', 'ruby', 'dark'];
+      const t = valid.includes(themeName) ? themeName : 'classic';
+      if (t === 'classic') document.body.removeAttribute('data-theme');
+      else document.body.setAttribute('data-theme', t);
+      try { localStorage.setItem(K_THEME, t); } catch (e) {}
+      syncThemeCardsUi();
+    }
+
+    function loadSavedTheme() {
+      let saved = 'classic';
+      try { saved = localStorage.getItem(K_THEME) || 'classic'; } catch (e) {}
+      applyAppTheme(saved);
+    }
+
+    function syncThemeCardsUi() {
+      const cur = document.body.getAttribute('data-theme') || 'classic';
+      document.querySelectorAll('#themeSelectorGrid .theme-card').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-t') === cur);
+      });
+    }
+
     function getLockPin() {
       try {
         const saved = localStorage.getItem(K_PIN);
@@ -2171,7 +2598,59 @@
       } catch (e) { return DEFAULT_LOCK_PIN; }
     }
 
-    function requirePin(onSuccess) {
+    function getArchivePin() {
+      try {
+        const saved = localStorage.getItem(K_ARCH_PIN);
+        return (saved && saved.trim()) ? saved.trim() : DEFAULT_ARCHIVE_PIN;
+      } catch (e) { return DEFAULT_ARCHIVE_PIN; }
+    }
+
+    function isPinProtectionDisabled() {
+      try { return localStorage.getItem(K_PIN_OFF) === '1'; } catch (e) { return false; }
+    }
+
+    function syncPinProtectionUi() {
+      const off = isPinProtectionDisabled();
+      const st = document.getElementById('pinProtStatusTxt');
+      const btn = document.getElementById('pinToggleBtn');
+      if (st) {
+        st.innerText = off ? '🔓 Password Protection: OFF (عارضی طور پر بند)' : '🔒 Password Protection: ON (Active)';
+        st.style.color = off ? '#b91c1c' : '#15803d';
+      }
+      if (btn) {
+        if (off) {
+          btn.innerText = 'Password On Karein (ON)';
+          btn.classList.remove('btn-del'); btn.classList.add('btn-save');
+        } else {
+          btn.innerText = 'Password Band Karein (OFF)';
+          btn.classList.remove('btn-save'); btn.classList.add('btn-del');
+        }
+      }
+    }
+
+    function togglePinProtection() {
+      const off = isPinProtectionDisabled();
+      if (off) {
+        try { localStorage.setItem(K_PIN_OFF, '0'); } catch (e) {}
+        profitUnlocked = false;
+        incomeExpUnlocked = false;
+        stockUnlocked = false;
+        syncPinProtectionUi();
+        showBarcodeToast('Password Protection dobara ON ho gayi!');
+      } else {
+        requirePin(() => {
+          try { localStorage.setItem(K_PIN_OFF, '1'); } catch (e) {}
+          syncPinProtectionUi();
+          showBarcodeToast('Password Protection aarzi taur par OFF ho gayi!');
+        }, true);
+      }
+    }
+
+    function requirePin(onSuccess, forceAlways = false) {
+      if (!forceAlways && isPinProtectionDisabled()) {
+        if (typeof onSuccess === 'function') onSuccess();
+        return;
+      }
       pendingPinCallback = onSuccess;
       const modal = document.getElementById('pinModal');
       const inp = document.getElementById('pinModalInput');
@@ -2212,9 +2691,9 @@
         msg.innerText = 'Current password galat hai!';
         return;
       }
-      if (!newP || newP.length < 4) {
+      if (!newP || newP.length < 5) {
         msg.style.color = '#b91c1c';
-        msg.innerText = 'Naya password kam az kam 4 characters ka likhein.';
+        msg.innerText = 'Naya PC password kam az kam 5 characters ka likhein.';
         return;
       }
       if (newP !== confP) {
@@ -2227,7 +2706,7 @@
       document.getElementById('newPinInp').value = '';
       document.getElementById('confPinInp').value = '';
       msg.style.color = '#15803d';
-      msg.innerText = 'Password kamyabi se update ho gaya!';
+      msg.innerText = 'PC Password kamyabi se update ho gaya!';
     }
 
     function resetLockPinByGmail() {
@@ -2240,9 +2719,9 @@
         msg.innerText = 'Galat Gmail! Password reset nahi ho sakta.';
         return;
       }
-      if (!newP || newP.length < 4) {
+      if (!newP || newP.length < 5) {
         msg.style.color = '#b91c1c';
-        msg.innerText = 'Naya password kam az kam 4 characters ka likhein.';
+        msg.innerText = 'Naya PC password kam az kam 5 characters ka likhein.';
         return;
       }
       if (newP !== confP) {
@@ -2255,7 +2734,270 @@
       document.getElementById('resetNewPinInp').value = '';
       document.getElementById('resetConfPinInp').value = '';
       msg.style.color = '#15803d';
-      msg.innerText = 'Gmail verify ho gaya! Password reset ho gaya.';
+      msg.innerText = 'Gmail verify ho gaya! PC Password reset ho gaya.';
+    }
+
+    /* ===================== 1-YEAR OLD DATA ARCHIVE / CLEAR MODULE ===================== */
+    function isValidSixCharCode(code) {
+      return typeof code === 'string' && code.length === 6 && /^[A-Za-z0-9@#$_-]+$/.test(code);
+    }
+
+    function updateArchivePin() {
+      const oldC = (document.getElementById('oldArchPinInp').value || '').trim();
+      const newC = (document.getElementById('newArchPinInp').value || '').trim();
+      const confC = (document.getElementById('confArchPinInp').value || '').trim();
+      const msg = document.getElementById('archPinUpdMsg');
+      if (oldC !== getArchivePin()) {
+        msg.style.color = '#b91c1c';
+        msg.innerText = 'Current 1-Year Clear Code galat hai!';
+        return;
+      }
+      if (!isValidSixCharCode(newC)) {
+        msg.style.color = '#b91c1c';
+        msg.innerText = 'Code bilkul 6 characters ka hona chahiye (numbers ya letters mix, bina space)!';
+        return;
+      }
+      if (newC !== confC) {
+        msg.style.color = '#b91c1c';
+        msg.innerText = 'New code aur Confirm code match nahi karte!';
+        return;
+      }
+      try { localStorage.setItem(K_ARCH_PIN, newC); } catch (e) {}
+      ['oldArchPinInp','newArchPinInp','confArchPinInp'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      msg.style.color = '#15803d';
+      msg.innerText = '1-Year Clear Code update ho gaya!';
+    }
+
+    function resetArchivePinByGmailAndPcPin() {
+      const gmail = (document.getElementById('resetArchGmailInp').value || '').trim().toLowerCase();
+      const pcPin = (document.getElementById('resetArchPcPinInp').value || '').trim();
+      const newC = (document.getElementById('resetArchNewPinInp').value || '').trim();
+      const confC = (document.getElementById('resetArchConfPinInp').value || '').trim();
+      const msg = document.getElementById('archPinResetMsg');
+      if (gmail !== RECOVERY_GMAIL) {
+        msg.style.color = '#b91c1c';
+        msg.innerText = 'Galat Recovery Gmail!';
+        return;
+      }
+      if (pcPin !== getLockPin()) {
+        msg.style.color = '#b91c1c';
+        msg.innerText = 'PC Master Password galat hai! Dono (Gmail + PC Password) sahi darj karein.';
+        return;
+      }
+      if (!isValidSixCharCode(newC)) {
+        msg.style.color = '#b91c1c';
+        msg.innerText = 'Naya code bilkul 6 characters ka likhein (numbers / letters mix)!';
+        return;
+      }
+      if (newC !== confC) {
+        msg.style.color = '#b91c1c';
+        msg.innerText = 'New code aur Confirm code match nahi karte!';
+        return;
+      }
+      try { localStorage.setItem(K_ARCH_PIN, newC); } catch (e) {}
+      ['resetArchGmailInp','resetArchPcPinInp','resetArchNewPinInp','resetArchConfPinInp'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      msg.style.color = '#15803d';
+      msg.innerText = 'Gmail + PC Password verify! 1-Year Clear Code reset ho gaya.';
+    }
+
+    function initArchiveSectionUi() {
+      const maxD = getOneYearAgoIso();
+      const inp = document.getElementById('archCutoffDate');
+      const lbl = document.getElementById('archMaxDateLbl');
+      if (lbl) lbl.innerText = maxD;
+      if (inp) {
+        inp.max = maxD;
+        if (!inp.value || inp.value > maxD) inp.value = maxD;
+      }
+      updateArchivePreview();
+    }
+
+    function updateArchivePreview() {
+      const maxD = getOneYearAgoIso();
+      const inp = document.getElementById('archCutoffDate');
+      const info = document.getElementById('archPreviewInfo');
+      const hist = document.getElementById('archHistoryNote');
+      if (!inp || !info) return;
+      let cutoff = inp.value || maxD;
+      if (cutoff > maxD) {
+        cutoff = maxD;
+        inp.value = maxD;
+      }
+      const cInv = invs.filter(x => x.date && x.date < cutoff).length;
+      const cPur = purs.filter(x => x.date && x.date < cutoff).length;
+      const cRet = saleRets.filter(x => x.date && x.date < cutoff).length;
+      const cCf  = kTxns.filter(x => x.date && x.date < cutoff).length;
+      const cExp = exps.filter(x => x.date && x.date < cutoff).length;
+      const total = cInv + cPur + cRet + cCf + cExp;
+      info.innerHTML = total > 0
+        ? `Records before <strong>${cutoff}</strong> ready to archive: Sale(${cInv}), Pur(${cPur}), Ret(${cRet}), CashFlow(${cCf}), Exp(${cExp})`
+        : `<strong>${cutoff}</strong> se purana koi live record maujood nahi hai.`;
+      if (hist) {
+        const mCnt = Object.keys(archivedMonthly || {}).length;
+        const last = archiveLog.length ? archiveLog[0] : null;
+        hist.innerText = last
+          ? `Last Cleared: ${last.archivedOn} (Data before ${last.cutoffDate}) | Saved Archived Months: ${mCnt}`
+          : (mCnt ? `Saved Archived Months: ${mCnt}` : 'Abhi tak koi 1-Year archive run nahi kiya gaya.');
+      }
+    }
+
+    function executeOneYearArchive() {
+      const maxD = getOneYearAgoIso();
+      const inp = document.getElementById('archCutoffDate');
+      const pinEl = document.getElementById('archClearPinInp');
+      const msg = document.getElementById('archActionMsg');
+      const cutoff = (inp?.value || '').trim();
+      const enteredCode = (pinEl?.value || '').trim();
+
+      if (!cutoff || cutoff > maxD) {
+        if (inp) inp.value = maxD;
+        msg.style.color = '#b91c1c';
+        msg.innerText = `Sirf 1 saal (${maxD}) se purana data hi clear ho sakta hai!`;
+        return alert(`Sirf 1 saal (12 mahine) se purana data (${maxD} se pehle) hi clear ho sakta hai! 6 ya 8 mahine purana data clear karna allowed nahi hai.`);
+      }
+
+      if (enteredCode !== getArchivePin()) {
+        msg.style.color = '#b91c1c';
+        msg.innerText = 'Galat 6-Char Clear Code!';
+        if (pinEl) { pinEl.value = ''; pinEl.focus(); }
+        return;
+      }
+
+      const oldInvs = invs.filter(x => x.date && x.date < cutoff);
+      const oldPurs = purs.filter(x => x.date && x.date < cutoff);
+      const oldRets = saleRets.filter(x => x.date && x.date < cutoff);
+      const oldCf   = kTxns.filter(x => x.date && x.date < cutoff);
+      const oldExps = exps.filter(x => x.date && x.date < cutoff);
+      const totalOld = oldInvs.length + oldPurs.length + oldRets.length + oldCf.length + oldExps.length;
+
+      if (!totalOld) {
+        msg.style.color = '#0f766e';
+        msg.innerText = `${cutoff} se purana koi record nahi mila.`;
+        if (pinEl) pinEl.value = '';
+        return;
+      }
+
+      const ok = confirm(
+        `${cutoff} se purana data archive/clear kar rahe hain:
+` +
+        `• Sale Invoices: ${oldInvs.length}
+` +
+        `• Purchase Invoices: ${oldPurs.length}
+` +
+        `• Sale Returns: ${oldRets.length}
+` +
+        `• Cash Flow Vouchers: ${oldCf.length}
+` +
+        `• Expenses: ${oldExps.length}
+
+` +
+        `• Tamam Items & Stock 100% mehfooz rahenge.
+` +
+        `• Customer & Supplier ka purana balance unke Opening Balance mein jama ho jayega (Khata & Ledger balance par 0 farq).
+` +
+        `• Har mahine aur saal ka Profit & Income summary save rahega.
+
+` +
+        `Kya aap aage barhna chahte hain?`
+      );
+      if (!ok) return;
+
+      // Step 1: Ensure every named party appearing in old records exists in parties
+      oldInvs.forEach(iv => { if (!isCounterSale(iv.cust)) ensureParty('Customer', iv.cust, iv.phone || '', '', 0); });
+      oldRets.forEach(rt => { if (!isCounterSale(rt.cust)) ensureParty('Customer', rt.cust, rt.phone || '', '', 0); });
+      oldPurs.forEach(pr => { if (pr.supp) ensureParty('Supplier', pr.supp, pr.phone || '', '', 0); });
+      oldCf.forEach(t => { if (t.name && !(t.type === 'Customer' && isCounterSale(t.name))) ensureParty(t.type || 'Customer', t.name, '', '', 0); });
+
+      // Step 2: Roll exact net balance of cleared transactions into each party's Opening Balance
+      parties.forEach(p => {
+        const pLow = String(p.name || '').trim().toLowerCase();
+        let delta = 0;
+        if (p.type === 'Customer') {
+          oldInvs.forEach(iv => { if (String(iv.cust || '').trim().toLowerCase() === pLow) delta += (Number(iv.grand || 0) - Number(iv.paid || 0)); });
+          oldRets.forEach(rt => { if (String(rt.cust || '').trim().toLowerCase() === pLow) delta -= Number(rt.grand || 0); });
+          oldCf.forEach(t => {
+            if (t.type === 'Customer' && String(t.name || '').trim().toLowerCase() === pLow) {
+              const act = normalizeCfAction(t.action);
+              delta += (act === 'Cash Receive' ? -Number(t.amt || 0) : Number(t.amt || 0));
+            }
+          });
+        } else {
+          oldPurs.forEach(pr => { if (String(pr.supp || '').trim().toLowerCase() === pLow) delta += (Number(pr.grand || 0) - Number(pr.paid || 0)); });
+          oldCf.forEach(t => {
+            if (t.type === 'Supplier' && String(t.name || '').trim().toLowerCase() === pLow) {
+              const act = normalizeCfAction(t.action);
+              delta += (act === 'Cash Pay' ? -Number(t.amt || 0) : Number(t.amt || 0));
+            }
+          });
+        }
+        if (Math.abs(delta) > 0.0001) {
+          p.openBal = parseFloat((Number(p.openBal || 0) + delta).toFixed(2));
+        }
+      });
+
+      // Step 3: Preserve Monthly Profit & Income totals in archivedMonthly
+      const getBucket = (ym) => {
+        if (!archivedMonthly[ym]) {
+          archivedMonthly[ym] = {
+            month: ym, year: ym.slice(0, 4),
+            saleAmt: 0, costAmt: 0, purAmt: 0, retAmt: 0, retCost: 0,
+            netProfit: 0, expAmt: 0, netIncome: 0,
+            invCount: 0, purCount: 0, retCount: 0
+          };
+        }
+        return archivedMonthly[ym];
+      };
+      oldInvs.forEach(iv => {
+        const b = getBucket(String(iv.date).slice(0, 7));
+        const f = getInvFinancials(iv);
+        b.saleAmt += f.grand; b.costAmt += f.cost; b.netProfit += f.profit; b.invCount++;
+      });
+      oldRets.forEach(rt => {
+        const b = getBucket(String(rt.date).slice(0, 7));
+        const f = getRetFinancials(rt);
+        b.retAmt += f.grand; b.retCost += f.cost; b.netProfit -= f.profitMinus; b.retCount++;
+      });
+      oldPurs.forEach(pr => {
+        const b = getBucket(String(pr.date).slice(0, 7));
+        b.purAmt += Number(pr.grand || 0); b.purCount++;
+      });
+      oldExps.forEach(e => {
+        const b = getBucket(String(e.date).slice(0, 7));
+        b.expAmt += Number(e.amt || 0);
+      });
+      Object.values(archivedMonthly).forEach(b => {
+        b.netIncome = b.netProfit - b.expAmt;
+      });
+
+      // Step 4: Remove only records strictly older than cutoffDate
+      invs = invs.filter(x => !(x.date && x.date < cutoff));
+      purs = purs.filter(x => !(x.date && x.date < cutoff));
+      saleRets = saleRets.filter(x => !(x.date && x.date < cutoff));
+      kTxns = kTxns.filter(x => !(x.date && x.date < cutoff));
+      exps = exps.filter(x => !(x.date && x.date < cutoff));
+
+      // Reset any viewing indices so nothing points to removed array slots
+      slots.forEach(sl => { if (sl.viewIdx >= 0) { sl.viewIdx = -1; sl.editLines = []; sl.editManualCash = false; } });
+      purSlots.forEach(ps => { if (ps.viewIdx >= 0) { ps.viewIdx = -1; ps.editLines = []; } });
+      retViewIdx = -1;
+      cfViewIdx = -1;
+
+      archiveLog.unshift({
+        archivedOn: getLocalTodayIso(),
+        cutoffDate: cutoff,
+        invsCleared: oldInvs.length,
+        pursCleared: oldPurs.length,
+        retsCleared: oldRets.length,
+        cfCleared: oldCf.length,
+        expsCleared: oldExps.length
+      });
+
+      saveAll();
+      if (pinEl) pinEl.value = '';
+      msg.style.color = '#15803d';
+      msg.innerText = `${totalOld} purane records safely clear & archive ho gaye!`;
+      updateArchivePreview();
+      showBarcodeToast('1 Saal se purana data safely clear ho gaya — Khata & Profit mehfooz hain!');
     }
 
     function saveAll() {
@@ -2270,6 +3012,8 @@
         localStorage.setItem(K_KTXNS, JSON.stringify(kTxns));
         localStorage.setItem(K_EXPS, JSON.stringify(exps));
         localStorage.setItem(K_SEQ, JSON.stringify(seqCounters));
+        localStorage.setItem(K_ARCH_PROF, JSON.stringify(archivedMonthly));
+        localStorage.setItem(K_ARCH_LOG, JSON.stringify(archiveLog));
       } catch (e) {}
       syncDatalist();
     }
@@ -2298,8 +3042,8 @@
       if (id === 'ledgerPage') { document.getElementById('tLedger').classList.add('active'); initLedgerDates(); drawLedger(); }
       if (id !== 'profitPage') profitUnlocked = false;
       if (id !== 'incomeExpPage') incomeExpUnlocked = false;
-      if (id === 'profitPage') { document.getElementById('tProfit').classList.add('active'); initProfitDates(); drawProfit(); }
-      if (id === 'incomeExpPage') { document.getElementById('tIncomeExp').classList.add('active'); initIncomeExpDates(); drawIncomeExp(); }
+      if (id === 'profitPage') { if (isPinProtectionDisabled()) profitUnlocked = true; document.getElementById('tProfit').classList.add('active'); initProfitDates(); drawProfit(); }
+      if (id === 'incomeExpPage') { if (isPinProtectionDisabled()) incomeExpUnlocked = true; document.getElementById('tIncomeExp').classList.add('active'); initIncomeExpDates(); drawIncomeExp(); }
       if (id === 'setPage') { document.getElementById('tSet').classList.add('active'); closeStockView(); }
       if (id === 'shopCfgPage') { document.getElementById('tShopCfg').classList.add('active'); loadShopCfgForm(); }
     }
@@ -5821,11 +6565,128 @@
 
     function setProfitMode(mode) {
       profitViewMode = mode || 'invoice';
-      const btnMap = { invoice: 'pBtnInvoice', item: 'pBtnItem', company: 'pBtnCompany', group: 'pBtnGroup', category: 'pBtnCategory' };
+      if (profitViewMode === 'monthly' || profitViewMode === 'yearly') {
+        const f = document.getElementById('pFromDate');
+        const t = document.getElementById('pToDate');
+        if (f) f.value = '';
+        if (t) t.value = '';
+      }
+      const btnMap = { invoice: 'pBtnInvoice', item: 'pBtnItem', company: 'pBtnCompany', group: 'pBtnGroup', category: 'pBtnCategory', monthly: 'pBtnMonthly', yearly: 'pBtnYearly' };
       Object.keys(btnMap).forEach(k => {
         document.getElementById(btnMap[k])?.classList.toggle('active', k === profitViewMode);
       });
       drawProfit();
+    }
+
+    function setIncomeExpMode(mode) {
+      ieViewMode = mode || 'expenses';
+      if (ieViewMode === 'monthly' || ieViewMode === 'yearly') {
+        const f = document.getElementById('ieFromDate');
+        const t = document.getElementById('ieToDate');
+        if (f) f.value = '';
+        if (t) t.value = '';
+      }
+      const btnMap = { expenses: 'ieBtnExp', monthly: 'ieBtnMonthly', yearly: 'ieBtnYearly' };
+      Object.keys(btnMap).forEach(k => {
+        document.getElementById(btnMap[k])?.classList.toggle('active', k === ieViewMode);
+      });
+      drawIncomeExp();
+    }
+
+    function isMonthInDateRange(ym, fromD, toD) {
+      if (!ym) return false;
+      if (fromD && ym < String(fromD).slice(0, 7)) return false;
+      if (toD && ym > String(toD).slice(0, 7)) return false;
+      return true;
+    }
+
+    function getCombinedMonthlySummary(fromD = '', toD = '') {
+      const hasRange = !!(fromD || toD);
+      const map = {};
+      const ensureM = (ym) => {
+        if (!map[ym]) {
+          map[ym] = {
+            month: ym, year: ym.slice(0, 4),
+            saleNet: 0, costNet: 0, purAmt: 0, netProfit: 0, expAmt: 0, netIncome: 0,
+            hasArchived: false, hasLive: false, invCount: 0, purCount: 0, retCount: 0
+          };
+        }
+        return map[ym];
+      };
+      // 1) Add archived monthly summaries
+      Object.values(archivedMonthly || {}).forEach(b => {
+        if (!b || !b.month) return;
+        if (hasRange && !isMonthInDateRange(b.month, fromD, toD)) return;
+        const m = ensureM(b.month);
+        m.saleNet += (Number(b.saleAmt || 0) - Number(b.retAmt || 0));
+        m.costNet += (Number(b.costAmt || 0) - Number(b.retCost || 0));
+        m.purAmt += Number(b.purAmt || 0);
+        m.netProfit += Number(b.netProfit || 0);
+        m.expAmt += Number(b.expAmt || 0);
+        m.invCount += Number(b.invCount || 0);
+        m.purCount += Number(b.purCount || 0);
+        m.retCount += Number(b.retCount || 0);
+        m.hasArchived = true;
+      });
+      // 2) Add live records
+      invs.forEach(iv => {
+        if (!iv.date || (hasRange && !isDateInRange(iv.date, fromD, toD))) return;
+        const m = ensureM(String(iv.date).slice(0, 7));
+        const f = getInvFinancials(iv);
+        m.saleNet += f.grand; m.costNet += f.cost; m.netProfit += f.profit; m.invCount++; m.hasLive = true;
+      });
+      saleRets.forEach(rt => {
+        if (!rt.date || (hasRange && !isDateInRange(rt.date, fromD, toD))) return;
+        const m = ensureM(String(rt.date).slice(0, 7));
+        const f = getRetFinancials(rt);
+        m.saleNet -= f.grand; m.costNet -= f.cost; m.netProfit -= f.profitMinus; m.retCount++; m.hasLive = true;
+      });
+      purs.forEach(pr => {
+        if (!pr.date || (hasRange && !isDateInRange(pr.date, fromD, toD))) return;
+        const m = ensureM(String(pr.date).slice(0, 7));
+        m.purAmt += Number(pr.grand || 0); m.purCount++; m.hasLive = true;
+      });
+      exps.forEach(e => {
+        if (!e.date || (hasRange && !isDateInRange(e.date, fromD, toD))) return;
+        const m = ensureM(String(e.date).slice(0, 7));
+        m.expAmt += Number(e.amt || 0); m.hasLive = true;
+      });
+      return Object.values(map).map(m => ({ ...m, netIncome: m.netProfit - m.expAmt })).sort((a, b) => b.month.localeCompare(a.month));
+    }
+
+    function getCombinedYearlySummary(fromD = '', toD = '') {
+      const months = getCombinedMonthlySummary(fromD, toD);
+      const yMap = {};
+      months.forEach(m => {
+        if (!yMap[m.year]) {
+          yMap[m.year] = {
+            year: m.year, monthsCount: 0,
+            saleNet: 0, costNet: 0, purAmt: 0, netProfit: 0, expAmt: 0, netIncome: 0,
+            hasArchived: false, hasLive: false
+          };
+        }
+        const y = yMap[m.year];
+        y.monthsCount++;
+        y.saleNet += m.saleNet; y.costNet += m.costNet; y.purAmt += m.purAmt;
+        y.netProfit += m.netProfit; y.expAmt += m.expAmt;
+        if (m.hasArchived) y.hasArchived = true;
+        if (m.hasLive) y.hasLive = true;
+      });
+      return Object.values(yMap).map(y => ({ ...y, netIncome: y.netProfit - y.expAmt })).sort((a, b) => b.year.localeCompare(a.year));
+    }
+
+    function getArchivedRangeTotals(fromD, toD) {
+      const hasRange = !!(fromD || toD);
+      let saleNet = 0, purAmt = 0, netProfit = 0, expAmt = 0;
+      Object.values(archivedMonthly || {}).forEach(b => {
+        if (!b || !b.month) return;
+        if (hasRange && !isMonthInDateRange(b.month, fromD, toD)) return;
+        saleNet += (Number(b.saleAmt || 0) - Number(b.retAmt || 0));
+        purAmt += Number(b.purAmt || 0);
+        netProfit += Number(b.netProfit || 0);
+        expAmt += Number(b.expAmt || 0);
+      });
+      return { saleNet, purAmt, netProfit, expAmt };
     }
 
     function onProfitMetaSelect(targetMode) {
@@ -6030,9 +6891,57 @@
       const filteredRets = saleRets.filter(rt => (!hasRange || isDateInRange(rt.date, fromD, toD)) && matchDocSearch(rt.retNo, rt.cust, rt.device, rt.lines));
       const filteredPurs = purs.filter(pr => (!hasRange || isDateInRange(pr.date, fromD, toD)) && matchDocSearch(pr.purNo, pr.supp, pr.device, pr.lines));
 
+      const archCurMo = archivedMonthly[curMonth] ? Number(archivedMonthly[curMonth].netProfit || 0) : 0;
+      const archCurYr = Object.values(archivedMonthly || {}).filter(b => b && b.year === curYear).reduce((a, b) => a + Number(b.netProfit || 0), 0);
       document.getElementById('stDailyProf').innerText = getNetProfitByPredicate(x => x.date === today).toFixed(2);
-      document.getElementById('stMonthProf').innerText = getNetProfitByPredicate(x => String(x.date || '').startsWith(curMonth)).toFixed(2);
-      document.getElementById('stYearProf').innerText = getNetProfitByPredicate(x => String(x.date || '').startsWith(curYear)).toFixed(2);
+      document.getElementById('stMonthProf').innerText = (getNetProfitByPredicate(x => String(x.date || '').startsWith(curMonth)) + archCurMo).toFixed(2);
+      document.getElementById('stYearProf').innerText = (getNetProfitByPredicate(x => String(x.date || '').startsWith(curYear)) + archCurYr).toFixed(2);
+
+      if (mode === 'monthly' || mode === 'yearly') {
+        invSec.style.display = 'none';
+        grpSec.style.display = 'flex';
+        const dateLbl = hasRange ? `${fromD || 'Start'} to ${toD || 'End'}` : 'All Dates (Live + Archived)';
+        if (mode === 'monthly') {
+          const mRows = getCombinedMonthlySummary(fromD, toD);
+          document.getElementById('profGroupHdr').innerText = `MONTHLY PROFIT & INCOME SUMMARY (${dateLbl})`;
+          const tS = mRows.reduce((a, b) => a + b.saleNet, 0);
+          const tP = mRows.reduce((a, b) => a + b.purAmt, 0);
+          const tPr = mRows.reduce((a, b) => a + b.netProfit, 0);
+          const tEx = mRows.reduce((a, b) => a + b.expAmt, 0);
+          const tNi = mRows.reduce((a, b) => a + b.netIncome, 0);
+          document.getElementById('stRangeSale').innerText = tS.toFixed(2);
+          document.getElementById('stRangePur').innerText = tP.toFixed(2);
+          document.getElementById('stRangeProf').innerText = tPr.toFixed(2);
+          document.getElementById('pGroupHead').innerHTML = '<tr><th>Month</th><th>Data Type</th><th class="r">Net Sale</th><th class="r">Total Purchase</th><th class="r">Gross Profit</th><th class="r">Expense</th><th class="r">Net Income</th></tr>';
+          document.getElementById('pGroupBody').innerHTML = mRows.length
+            ? mRows.map(m => {
+                const src = m.hasArchived && m.hasLive ? 'Archived + Live' : (m.hasArchived ? 'Archived Summary' : 'Live');
+                return `<tr><td><strong>${m.month}</strong></td><td><span class="${m.hasArchived ? 'cf-badge-out' : 'cf-badge-in'}">${src}</span></td><td class="r">${m.saleNet.toFixed(2)}</td><td class="r" style="color:#b45309;">${m.purAmt.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${m.netProfit >= 0 ? '#15803d' : '#b91c1c'};">${m.netProfit.toFixed(2)}</td><td class="r" style="color:#b91c1c;">${m.expAmt.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${m.netIncome >= 0 ? '#15803d' : '#b91c1c'};">${m.netIncome.toFixed(2)}</td></tr>`;
+              }).join('')
+              + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="2">TOTAL (${mRows.length} Months)</td><td class="r">${tS.toFixed(2)}</td><td class="r" style="color:#b45309;">${tP.toFixed(2)}</td><td class="r" style="color:${tPr >= 0 ? '#15803d' : '#b91c1c'};">${tPr.toFixed(2)}</td><td class="r" style="color:#b91c1c;">${tEx.toFixed(2)}</td><td class="r" style="color:${tNi >= 0 ? '#15803d' : '#b91c1c'};">${tNi.toFixed(2)}</td></tr>`
+            : '<tr><td colspan="7" style="text-align:center;">Koi monthly profit data nahi mila (All Dates try karein)</td></tr>';
+        } else {
+          const yRows = getCombinedYearlySummary(fromD, toD);
+          document.getElementById('profGroupHdr').innerText = `YEARLY PROFIT & INCOME SUMMARY (${dateLbl})`;
+          const tS = yRows.reduce((a, b) => a + b.saleNet, 0);
+          const tP = yRows.reduce((a, b) => a + b.purAmt, 0);
+          const tPr = yRows.reduce((a, b) => a + b.netProfit, 0);
+          const tEx = yRows.reduce((a, b) => a + b.expAmt, 0);
+          const tNi = yRows.reduce((a, b) => a + b.netIncome, 0);
+          document.getElementById('stRangeSale').innerText = tS.toFixed(2);
+          document.getElementById('stRangePur').innerText = tP.toFixed(2);
+          document.getElementById('stRangeProf').innerText = tPr.toFixed(2);
+          document.getElementById('pGroupHead').innerHTML = '<tr><th>Year (Saal)</th><th class="r">Months</th><th>Data Type</th><th class="r">Net Sale</th><th class="r">Total Purchase</th><th class="r">Gross Profit</th><th class="r">Expense</th><th class="r">Net Income</th></tr>';
+          document.getElementById('pGroupBody').innerHTML = yRows.length
+            ? yRows.map(y => {
+                const src = y.hasArchived && y.hasLive ? 'Archived + Live' : (y.hasArchived ? 'Archived Summary' : 'Live');
+                return `<tr><td><strong>${y.year}</strong></td><td class="r">${y.monthsCount}</td><td><span class="${y.hasArchived ? 'cf-badge-out' : 'cf-badge-in'}">${src}</span></td><td class="r">${y.saleNet.toFixed(2)}</td><td class="r" style="color:#b45309;">${y.purAmt.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${y.netProfit >= 0 ? '#15803d' : '#b91c1c'};">${y.netProfit.toFixed(2)}</td><td class="r" style="color:#b91c1c;">${y.expAmt.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${y.netIncome >= 0 ? '#15803d' : '#b91c1c'};">${y.netIncome.toFixed(2)}</td></tr>`;
+              }).join('')
+              + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="3">TOTAL (${yRows.length} Years)</td><td class="r">${tS.toFixed(2)}</td><td class="r" style="color:#b45309;">${tP.toFixed(2)}</td><td class="r" style="color:${tPr >= 0 ? '#15803d' : '#b91c1c'};">${tPr.toFixed(2)}</td><td class="r" style="color:#b91c1c;">${tEx.toFixed(2)}</td><td class="r" style="color:${tNi >= 0 ? '#15803d' : '#b91c1c'};">${tNi.toFixed(2)}</td></tr>`
+            : '<tr><td colspan="8" style="text-align:center;">Koi yearly profit data nahi mila (All Dates try karein)</td></tr>';
+        }
+        return;
+      }
 
       if (mode === 'invoice') {
         invSec.style.display = 'flex';
@@ -6048,9 +6957,10 @@
         const rCost = retFins.reduce((a, b) => a + b.f.cost, 0);
         const rProf = retFins.reduce((a, b) => a + b.f.profitMinus, 0);
 
-        document.getElementById('stRangeSale').innerText = (sSale - rGrand).toFixed(2);
-        document.getElementById('stRangePur').innerText = pGrand.toFixed(2);
-        document.getElementById('stRangeProf').innerText = (sProf - rProf).toFixed(2);
+        const archInc = (!pSearch && !fComp && !fGrp && !fCat) ? getArchivedRangeTotals(fromD, toD) : { saleNet: 0, purAmt: 0, netProfit: 0 };
+        document.getElementById('stRangeSale').innerText = (sSale - rGrand + archInc.saleNet).toFixed(2);
+        document.getElementById('stRangePur').innerText = (pGrand + archInc.purAmt).toFixed(2);
+        document.getElementById('stRangeProf').innerText = (sProf - rProf + archInc.netProfit).toFixed(2);
 
         document.getElementById('pBody').innerHTML = invFins.length
           ? invFins.map(({ iv, f }) => `<tr><td><strong>${iv.invNo}</strong></td><td>${renderDeviceBadge(iv.device || 'PC1')}</td><td>${iv.date}</td><td>${iv.cust}</td><td class="r">${f.grand.toFixed(2)}</td><td class="r">${f.cost.toFixed(2)}</td><td class="r" style="color:${f.profit >= 0 ? '#15803d' : '#b91c1c'};font-weight:bold;">${f.profit.toFixed(2)}</td></tr>`).join('')
@@ -6283,25 +7193,73 @@
     }
 
     function drawIncomeExp() {
-      initIncomeExpDates(); let fromD = document.getElementById('ieFromDate').value; let toD = document.getElementById('ieToDate').value;
+      if (!document.getElementById('expDate').value) document.getElementById('expDate').value = getLocalTodayIso();
+      let fromD = document.getElementById('ieFromDate').value || '';
+      let toD = document.getElementById('ieToDate').value || '';
       if (fromD && toD && fromD > toD) { const t = fromD; fromD = toD; toD = t; }
+      const hasRange = !!(fromD || toD);
       const badge = document.getElementById('ieLockBadge');
+      const headEl = document.getElementById('expHead');
       if (!incomeExpUnlocked) {
         badge.innerText = 'Status: Locked'; badge.style.color = '#b91c1c';
         document.getElementById('ieGrossProf').innerText = '🔒 Locked';
         document.getElementById('ieTotalExp').innerText = '🔒 Locked';
         const netEl = document.getElementById('ieNetInc');
         netEl.innerText = '🔒 Locked'; netEl.style.color = '#16324f';
+        if (headEl) headEl.innerHTML = '<tr><th>Date</th><th>Expense</th><th class="r">Amount</th><th>Del</th></tr>';
         document.getElementById('expBody').innerHTML = '<tr><td colspan="4" style="text-align:center;color:#64748b;font-weight:bold;">🔒 Locked — Password darj kar ke Unlock karein</td></tr>';
         return;
       }
       badge.innerText = 'Status: Unlocked'; badge.style.color = '#15803d';
-      const netProfitIncome = getNetProfitByPredicate(x => isDateInRange(x.date, fromD, toD));
-      const filteredExps = exps.filter(e => isDateInRange(e.date, fromD, toD));
-      const expSum = filteredExps.reduce((a, b) => a + Number(b.amt || 0), 0); const netInc = netProfitIncome - expSum;
-      document.getElementById('ieGrossProf').innerText = netProfitIncome.toFixed(2); document.getElementById('ieTotalExp').innerText = expSum.toFixed(2);
-      const netEl = document.getElementById('ieNetInc'); netEl.innerText = netInc.toFixed(2); netEl.style.color = netInc >= 0 ? '#15803d' : '#c81e1e';
-      document.getElementById('expBody').innerHTML = filteredExps.length ? filteredExps.map(e => `<tr><td>${e.date}</td><td>${e.title}</td><td class="r" style="color:#b91c1c;">${Number(e.amt).toFixed(2)}</td><td><button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delExpense(${e.id})">X</button></td></tr>`).join('') : '<tr><td colspan="4" style="text-align:center;">Is date range mein koi expense record nahi</td></tr>';
+      const liveProf = getNetProfitByPredicate(x => !hasRange || isDateInRange(x.date, fromD, toD));
+      const filteredExps = exps.filter(e => !hasRange || isDateInRange(e.date, fromD, toD));
+      const liveExpSum = filteredExps.reduce((a, b) => a + Number(b.amt || 0), 0);
+      const archTot = getArchivedRangeTotals(fromD, toD);
+      const totalIncome = liveProf + archTot.netProfit;
+      const totalExp = liveExpSum + archTot.expAmt;
+      const netInc = totalIncome - totalExp;
+
+      document.getElementById('ieGrossProf').innerText = totalIncome.toFixed(2);
+      document.getElementById('ieTotalExp').innerText = totalExp.toFixed(2);
+      const netEl = document.getElementById('ieNetInc');
+      netEl.innerText = netInc.toFixed(2); netEl.style.color = netInc >= 0 ? '#15803d' : '#c81e1e';
+
+      if (ieViewMode === 'monthly') {
+        const mRows = getCombinedMonthlySummary(fromD, toD);
+        if (headEl) headEl.innerHTML = '<tr><th>Month</th><th>Data Type</th><th class="r">Total Income (Profit)</th><th class="r">Total Expense</th><th class="r">Net Income</th></tr>';
+        const tInc = mRows.reduce((a, b) => a + b.netProfit, 0);
+        const tExp = mRows.reduce((a, b) => a + b.expAmt, 0);
+        const tNet = mRows.reduce((a, b) => a + b.netIncome, 0);
+        document.getElementById('expBody').innerHTML = mRows.length
+          ? mRows.map(m => {
+              const src = m.hasArchived && m.hasLive ? 'Archived + Live' : (m.hasArchived ? 'Archived Summary' : 'Live');
+              return `<tr><td><strong>${m.month}</strong></td><td><span class="${m.hasArchived ? 'cf-badge-out' : 'cf-badge-in'}">${src}</span></td><td class="r" style="color:#15803d;font-weight:bold;">${m.netProfit.toFixed(2)}</td><td class="r" style="color:#b91c1c;">${m.expAmt.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${m.netIncome >= 0 ? '#15803d' : '#c81e1e'};">${m.netIncome.toFixed(2)}</td></tr>`;
+            }).join('')
+            + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="2">TOTAL (${mRows.length} Months)</td><td class="r" style="color:#15803d;">${tInc.toFixed(2)}</td><td class="r" style="color:#b91c1c;">${tExp.toFixed(2)}</td><td class="r" style="color:${tNet >= 0 ? '#15803d' : '#c81e1e'};">${tNet.toFixed(2)}</td></tr>`
+          : '<tr><td colspan="5" style="text-align:center;">Koi monthly income record nahi (All Dates click karein)</td></tr>';
+        return;
+      }
+
+      if (ieViewMode === 'yearly') {
+        const yRows = getCombinedYearlySummary(fromD, toD);
+        if (headEl) headEl.innerHTML = '<tr><th>Year (Saal)</th><th class="r">Months</th><th>Data Type</th><th class="r">Total Income (Profit)</th><th class="r">Total Expense</th><th class="r">Net Income</th></tr>';
+        const tInc = yRows.reduce((a, b) => a + b.netProfit, 0);
+        const tExp = yRows.reduce((a, b) => a + b.expAmt, 0);
+        const tNet = yRows.reduce((a, b) => a + b.netIncome, 0);
+        document.getElementById('expBody').innerHTML = yRows.length
+          ? yRows.map(y => {
+              const src = y.hasArchived && y.hasLive ? 'Archived + Live' : (y.hasArchived ? 'Archived Summary' : 'Live');
+              return `<tr><td><strong>${y.year}</strong></td><td class="r">${y.monthsCount}</td><td><span class="${y.hasArchived ? 'cf-badge-out' : 'cf-badge-in'}">${src}</span></td><td class="r" style="color:#15803d;font-weight:bold;">${y.netProfit.toFixed(2)}</td><td class="r" style="color:#b91c1c;">${y.expAmt.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${y.netIncome >= 0 ? '#15803d' : '#c81e1e'};">${y.netIncome.toFixed(2)}</td></tr>`;
+            }).join('')
+            + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="3">TOTAL (${yRows.length} Years)</td><td class="r" style="color:#15803d;">${tInc.toFixed(2)}</td><td class="r" style="color:#b91c1c;">${tExp.toFixed(2)}</td><td class="r" style="color:${tNet >= 0 ? '#15803d' : '#c81e1e'};">${tNet.toFixed(2)}</td></tr>`
+          : '<tr><td colspan="6" style="text-align:center;">Koi yearly income record nahi (All Dates click karein)</td></tr>';
+        return;
+      }
+
+      if (headEl) headEl.innerHTML = '<tr><th>Date</th><th>Expense</th><th class="r">Amount</th><th>Del</th></tr>';
+      document.getElementById('expBody').innerHTML = filteredExps.length
+        ? filteredExps.map(e => `<tr><td>${e.date}</td><td>${e.title}</td><td class="r" style="color:#b91c1c;">${Number(e.amt).toFixed(2)}</td><td><button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delExpense(${e.id})">X</button></td></tr>`).join('')
+        : '<tr><td colspan="4" style="text-align:center;">Is date range mein koi expense record nahi</td></tr>';
     }
 
     const MASTER_FIELD_ORDER = ['mBar','mName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mExp','mPur','mSell','mStk'];
@@ -6575,6 +7533,7 @@
 
     ensurePartyAccNos();
     ensureCashFlowNumbers();
+    loadSavedTheme();
     applyShopCfgToHeader();
     applyDeviceToTopBar();
     syncDatalist(); loadSlot(); updatePurSlotButtons();
