@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
@@ -168,6 +168,49 @@
 
     .set-form { display: flex; flex-wrap: wrap; gap: 6px; background: #dde2ea; border: 1px solid #8e96a2; padding: 7px; margin-bottom: 6px; align-items: center; flex-shrink: 0; }
     .set-form input, .set-form select { height: 26px; padding: 2px 6px; border: 1px solid #7e8692; font-size: 13px; }
+    .set-form input[type="date"] { width: 124px; }
+    input[type="date"] {
+      position: relative;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      cursor: pointer;
+    }
+    input[type="date"]::-webkit-datetime-edit,
+    input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+    input[type="date"]::-webkit-datetime-edit-text,
+    input[type="date"]::-webkit-datetime-edit-month-field,
+    input[type="date"]::-webkit-datetime-edit-day-field,
+    input[type="date"]::-webkit-datetime-edit-year-field {
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      background: transparent !important;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      opacity: 0.85;
+      position: relative;
+      z-index: 2;
+    }
+    input[type="date"]::before {
+      content: attr(data-dmy);
+      position: absolute;
+      left: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #111111;
+      -webkit-text-fill-color: #111111;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: bold;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 1;
+    }
+    input[type="date"][data-empty="1"]::before {
+      color: #64748b;
+      -webkit-text-fill-color: #64748b;
+      font-weight: normal;
+    }
 
     .stmt-box { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 6px; flex-shrink: 0; }
     .s-card { background: #fff; border: 1px solid #9ea6b2; padding: 7px 9px; border-radius: 2px; }
@@ -444,81 +487,54 @@
     }
 
 
-    /* ===================== ENHANCED FANCY UI & ADVANCED THEMES ===================== */
-    .top-bar { background: linear-gradient(90deg, #0f2942 0%, #1d4ed8 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.16); }
-    .tabs { background: #d6deea; padding: 5px 8px 0; gap: 4px; }
-    .tab-btn { transition: background 0.15s, color 0.15s, transform 0.12s, box-shadow 0.12s; border-radius: 6px 6px 0 0; }
-    .tab-btn.active { background: #ffffff; color: #0f2942; border-top: 3px solid #1d4ed8; }
-    .s-card { border-left: 4px solid #1d4ed8; border-radius: 5px; box-shadow: 0 1px 4px rgba(15,23,42,0.08); }
-    .led { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); border: 1.5px solid #64748b; border-radius: 6px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.08); }
+    /* ===================== ENHANCED FANCY UI & CURATED THEMES ===================== */
+    /* THEME 1 (DEFAULT): SIMPLE CLEAN BLUE (سادہ) */
+    .top-bar { background: linear-gradient(90deg, #1e3a5f 0%, #2563eb 100%); box-shadow: 0 2px 5px rgba(0,0,0,0.14); }
+    .tabs { background: #e2e8f0; padding: 5px 8px 0; gap: 4px; border-bottom: 1.5px solid #cbd5e1; }
+    .tab-btn { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; border-bottom: none; transition: background 0.15s, color 0.15s, transform 0.12s, box-shadow 0.12s; border-radius: 6px 6px 0 0; }
+    .tab-btn.active { background: #ffffff; color: #1e3a8a; border-top: 3px solid #2563eb; }
+    .page { background: #f8fafc; }
+    .top-hdr { background: #eef4fb; border-color: #cbd5e1; border-left: 4px solid #2563eb; border-radius: 5px; }
+    .foot-box { background: #eef4fb; border-color: #cbd5e1; border-left: 4px solid #1d4ed8; border-radius: 5px; }
+    .slot-controls { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 5px; padding: 4px 7px; }
+    .set-form { background: #eef4fb; border-color: #cbd5e1; border-radius: 5px; }
+    .s-card { border-left: 4px solid #2563eb; border-radius: 5px; box-shadow: 0 1px 3px rgba(15,23,42,0.06); }
+    .led { background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 6px; box-shadow: inset 0 1px 2px rgba(0,0,0,0.05); }
+    thead th { background: linear-gradient(180deg, #e2ecf7 0%, #d4e3f3 100%); color: #0f172a; }
+    tbody tr:nth-child(even) { background: #f8fbff; }
 
-    /* Page-specific colorful accents in Classic Colorful */
-    #salePage .top-hdr { background: linear-gradient(135deg, #eff6ff 0%, #ecfeff 100%); border-color: #93c5fd; border-left: 4px solid #0284c7; border-radius: 5px; }
-    #salePage .foot-box { background: linear-gradient(135deg, #f0f9ff 0%, #f0fdf4 100%); border-color: #86efac; border-left: 4px solid #15803d; border-radius: 5px; }
-    #salePage .slot-controls { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px; padding: 4px 7px; }
-    #salePage thead th { background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%); color: #0f172a; }
-    #salePage tbody tr:nth-child(even) { background: #f8fbff; }
-
-    #purPage .top-hdr { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-color: #fcd34d; border-left: 4px solid #d97706; border-radius: 5px; }
-    #purPage .foot-box { background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%); border-color: #fdba74; border-left: 4px solid #ea580c; border-radius: 5px; }
-    #purPage .slot-controls { background: #fffbeb; border: 1px solid #fde68a; border-radius: 5px; padding: 4px 7px; }
-    #purPage thead th { background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%); color: #451a03; }
-
-    #saleRetPage .top-hdr { background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%); border-color: #fda4af; border-left: 4px solid #e11d48; border-radius: 5px; }
-    #saleRetPage .foot-box { background: linear-gradient(135deg, #fff1f2 0%, #fef2f2 100%); border-color: #fca5a5; border-left: 4px solid #b91c1c; border-radius: 5px; }
-    #saleRetPage thead th { background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%); color: #881337; }
-
-    #cashFlowPage .top-hdr { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-color: #6ee7b7; border-left: 4px solid #059669; border-radius: 5px; }
-    #cashFlowPage thead th { background: linear-gradient(180deg, #d1fae5 0%, #a7f3d0 100%); color: #064e3b; }
-
-    #khataPage thead th { background: linear-gradient(180deg, #e0e7ff 0%, #c7d2fe 100%); color: #1e1b4b; }
-    #ledgerPage thead th { background: linear-gradient(180deg, #cffafe 0%, #a5f3fc 100%); color: #164e63; }
-    #profitPage thead th { background: linear-gradient(180deg, #f3e8ff 0%, #e9d5ff 100%); color: #3b0764; }
-    #incomeExpPage thead th { background: linear-gradient(180deg, #fef9c3 0%, #fef08a 100%); color: #422006; }
-
-    /* Theme Selector Grid in Settings */
-    .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
-    .theme-card { border: 2px solid #94a3b8; border-radius: 7px; padding: 8px 9px; cursor: pointer; background: #fff; text-align: left; display: flex; flex-direction: column; gap: 5px; transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s; }
-    .theme-card:hover { transform: translateY(-2px); border-color: #1d4ed8; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+    /* Theme Selector Grid in Settings (2-col wide cards) */
+    .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 6px; }
+    .theme-card { border: 2px solid #94a3b8; border-radius: 7px; padding: 8px 10px; cursor: pointer; background: #fff; text-align: left; display: flex; flex-direction: column; gap: 5px; transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s; }
+    .theme-card:hover { transform: translateY(-2px); border-color: #2563eb; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
     .theme-card.active { border-color: #15803d; box-shadow: 0 0 0 2px rgba(21,128,61,0.38); }
-    .theme-swatch { height: 20px; border-radius: 4px; width: 100%; border: 1px solid rgba(0,0,0,0.18); }
-    .theme-card strong { font-size: 12px; display: block; color: #0f172a; }
-    .theme-card small { font-size: 10.5px; color: #475569; display: block; line-height: 1.25; }
+    .theme-swatch { height: 22px; border-radius: 4px; width: 100%; border: 1px solid rgba(0,0,0,0.18); }
+    .theme-card strong { font-size: 12.5px; display: block; color: #0f172a; }
+    .theme-card small { font-size: 11px; color: #475569; display: block; line-height: 1.25; }
     .code-hint-pill { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 2px 8px; border-radius: 4px; font-family: monospace; font-size: 12px; font-weight: bold; }
     .arch-box { background: #fff7ed; border: 1.5px solid #f97316; border-radius: 5px; padding: 10px; margin-top: 6px; }
     .pin-toggle-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: #f1f5f9; border: 1px solid #94a3b8; border-radius: 5px; padding: 8px 10px; margin-bottom: 10px; }
 
     /* =========================================================================
-       ADVANCED THEME 2: SPECTRUM TABS PRO (Har Top Tab ka Alag Vibrant Rang!)
+       THEME 2: SIMPLE SOFT MINT (سادہ — Calm Ivory & Pastel Mint)
        ========================================================================= */
-    body[data-theme="spectrum"] .top-bar { background: linear-gradient(90deg, #0f172a 0%, #1d4ed8 35%, #7c3aed 70%, #e11d48 100%); }
-    body[data-theme="spectrum"] .tabs { background: #0f172a; padding: 6px 8px; gap: 5px; border-bottom: 2px solid #334155; }
-    body[data-theme="spectrum"] .tab-btn {
-      color: #ffffff !important; border: none !important; border-radius: 16px !important;
-      padding: 6px 12px !important; opacity: 0.84; box-shadow: 0 2px 4px rgba(0,0,0,0.22);
-    }
-    body[data-theme="spectrum"] .tab-btn:hover { opacity: 1; transform: translateY(-1px); }
-    body[data-theme="spectrum"] .tab-btn.active {
-      opacity: 1 !important; transform: translateY(-1px) scale(1.03);
-      box-shadow: 0 0 0 2px #ffffff, 0 4px 10px rgba(0,0,0,0.35) !important;
-      border-top: none !important;
-    }
-    body[data-theme="spectrum"] #tSale { background: linear-gradient(135deg, #0284c7, #2563eb) !important; }
-    body[data-theme="spectrum"] #tPur { background: linear-gradient(135deg, #d97706, #ea580c) !important; }
-    body[data-theme="spectrum"] #tSaleRet { background: linear-gradient(135deg, #e11d48, #be123c) !important; }
-    body[data-theme="spectrum"] #tCashFlow { background: linear-gradient(135deg, #059669, #10b981) !important; }
-    body[data-theme="spectrum"] #tKhata { background: linear-gradient(135deg, #4f46e5, #6366f1) !important; }
-    body[data-theme="spectrum"] #tLedger { background: linear-gradient(135deg, #0891b2, #06b6d4) !important; }
-    body[data-theme="spectrum"] #tProfit { background: linear-gradient(135deg, #7c3aed, #a855f7) !important; }
-    body[data-theme="spectrum"] #tIncomeExp { background: linear-gradient(135deg, #ca8a04, #eab308) !important; }
-    body[data-theme="spectrum"] #tSet { background: linear-gradient(135deg, #0f766e, #14b8a6) !important; }
-    body[data-theme="spectrum"] #tShopCfg { background: linear-gradient(135deg, #475569, #64748b) !important; }
-    body[data-theme="spectrum"] .page { background: #f8fafc; }
-    body[data-theme="spectrum"] .top-hdr, body[data-theme="spectrum"] .foot-box { border-radius: 8px; box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
-    body[data-theme="spectrum"] .grid-wrap { border-radius: 7px; border-color: #cbd5e1; box-shadow: 0 1px 4px rgba(15,23,42,0.05); }
+    body[data-theme="simple_mint"] .top-bar { background: linear-gradient(90deg, #115e59 0%, #0d9488 100%); }
+    body[data-theme="simple_mint"] .tabs { background: #e6f4f1; border-bottom: 1.5px solid #99f6e4; padding: 5px 8px 0; }
+    body[data-theme="simple_mint"] .tab-btn { background: #f0fdfa; color: #134e4a; border-color: #99f6e4; border-radius: 6px 6px 0 0; }
+    body[data-theme="simple_mint"] .tab-btn.active { background: #ffffff; color: #065f46; border-top: 3px solid #059669; }
+    body[data-theme="simple_mint"] .page { background: #f7fcf9 !important; }
+    body[data-theme="simple_mint"] .top-hdr { background: #eaf8f2 !important; border: 1px solid #86efac !important; border-left: 4px solid #059669 !important; border-radius: 6px; }
+    body[data-theme="simple_mint"] .cust-bal-strip { background: #f0fdf4 !important; border: 1px solid #86efac !important; }
+    body[data-theme="simple_mint"] .led { background: #f3fcf8 !important; border: 1.5px solid #6ee7b7 !important; border-radius: 6px; }
+    body[data-theme="simple_mint"] .slot-controls { background: #ffffff !important; border-color: #a7f3d0 !important; }
+    body[data-theme="simple_mint"] .foot-box { background: #eaf8f2 !important; border: 1px solid #86efac !important; border-left: 4px solid #0d9488 !important; border-radius: 6px; }
+    body[data-theme="simple_mint"] .set-form { background: #eaf8f2 !important; border-color: #86efac !important; }
+    body[data-theme="simple_mint"] thead th { background: linear-gradient(180deg, #d1fae5 0%, #bbf7d0 100%) !important; color: #064e3b !important; }
+    body[data-theme="simple_mint"] .s-card { border-left-color: #059669; background: #ffffff; }
+    body[data-theme="simple_mint"] .mini-btn { background: #0f766e; }
 
     /* =========================================================================
-       ADVANCED THEME 3: AURORA MIX RIBBON (Mixed Dual-Tone Gradients + Glass)
+       THEME 3: AURORA MIX RIBBON (Favorite — Unchanged!)
        ========================================================================= */
     body[data-theme="aurora"] .top-bar { background: linear-gradient(90deg, #1e1b4b 0%, #0e7490 50%, #059669 100%); }
     body[data-theme="aurora"] .tabs { background: linear-gradient(90deg, #e0e7ff 0%, #cffafe 50%, #dcfce7 100%); padding: 6px 8px 4px; gap: 5px; border-bottom: 2px solid #94a3b8; }
@@ -582,228 +598,386 @@
     body[data-theme="aurora"] .grid-wrap { border-radius: 8px; border-color: #7dd3fc; }
 
     /* =========================================================================
-       ADVANCED THEME 4: ROYAL NAVY & GOLD (Luxury Executive Design)
+       THEME 4: BLOSSOM & SKY MIX (فینسی — Capsule Pill Tabs + Lavender/Sky)
        ========================================================================= */
-    body[data-theme="midnight_gold"] .top-bar { background: linear-gradient(90deg, #090d1e 0%, #172554 65%, #b45309 100%); border-bottom: 2px solid #f59e0b; }
-    body[data-theme="midnight_gold"] .tabs { background: #1e293b; border-bottom: 2px solid #d97706; padding: 5px 8px 0; }
-    body[data-theme="midnight_gold"] .tab-btn { background: #0f172a !important; color: #fde68a !important; border: 1px solid #475569 !important; border-bottom: none !important; }
-    body[data-theme="midnight_gold"] .tab-btn.active { background: linear-gradient(180deg, #fef3c7 0%, #ffffff 100%) !important; color: #0f172a !important; border-top: 3px solid #f59e0b !important; }
-    body[data-theme="midnight_gold"] .page { background: #faf8f3; }
-    body[data-theme="midnight_gold"] .top-hdr { background: linear-gradient(135deg, #fffbeb 0%, #f1f5f9 100%) !important; border: 1px solid #d97706 !important; border-left: 5px solid #1e3a8a !important; border-radius: 6px; }
-    body[data-theme="midnight_gold"] .foot-box { background: linear-gradient(135deg, #f8fafc 0%, #fef3c7 100%) !important; border: 1px solid #d97706 !important; border-left: 5px solid #b45309 !important; border-radius: 6px; }
-    body[data-theme="midnight_gold"] .set-form { background: #fef3c7; border-color: #f59e0b; }
-    body[data-theme="midnight_gold"] th { background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%) !important; color: #fde68a !important; border-color: #334155 !important; }
-    body[data-theme="midnight_gold"] .s-card { border-left: 4px solid #d97706; background: #ffffff; }
-    body[data-theme="midnight_gold"] .led { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important; border-color: #f59e0b !important; }
-    body[data-theme="midnight_gold"] .led-row { color: #fde68a !important; }
-    body[data-theme="midnight_gold"] .led span.led-num { color: #fbbf24 !important; }
-    body[data-theme="midnight_gold"] .mini-btn { background: #1e3a8a; }
+    body[data-theme="blossom_sky"] .top-bar { background: linear-gradient(90deg, #312e81 0%, #9333ea 52%, #0284c7 100%); }
+    body[data-theme="blossom_sky"] .tabs { background: linear-gradient(90deg, #f3e8ff 0%, #fce7f3 50%, #e0f2fe 100%); padding: 6px 8px; gap: 5px; border-bottom: 2px solid #c4b5fd; }
+    body[data-theme="blossom_sky"] .tab-btn {
+      border-radius: 20px !important; border: 1.5px solid rgba(255,255,255,0.9) !important;
+      color: #ffffff !important; text-shadow: 0 1px 2px rgba(0,0,0,0.22);
+      padding: 5px 13px !important; box-shadow: 0 2px 5px rgba(91,33,182,0.18);
+    }
+    body[data-theme="blossom_sky"] .tab-btn.active {
+      transform: translateY(-1px) scale(1.03);
+      border: 2px solid #1e1b4b !important;
+      box-shadow: 0 0 0 2px #ffffff, 0 4px 12px rgba(91,33,182,0.32) !important;
+    }
+    body[data-theme="blossom_sky"] #tSale { background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%) !important; }
+    body[data-theme="blossom_sky"] #tPur { background: linear-gradient(135deg, #f97316 0%, #ec4899 100%) !important; }
+    body[data-theme="blossom_sky"] #tSaleRet { background: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%) !important; }
+    body[data-theme="blossom_sky"] #tCashFlow { background: linear-gradient(135deg, #0d9488 0%, #06b6d4 100%) !important; }
+    body[data-theme="blossom_sky"] #tKhata { background: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%) !important; }
+    body[data-theme="blossom_sky"] #tLedger { background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%) !important; }
+    body[data-theme="blossom_sky"] #tProfit { background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%) !important; }
+    body[data-theme="blossom_sky"] #tIncomeExp { background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%) !important; }
+    body[data-theme="blossom_sky"] #tSet { background: linear-gradient(135deg, #059669 0%, #14b8a6 100%) !important; }
+    body[data-theme="blossom_sky"] #tShopCfg { background: linear-gradient(135deg, #4338ca 0%, #64748b 100%) !important; }
+    body[data-theme="blossom_sky"] .page { background: linear-gradient(180deg, #f5f3ff 0%, #f0f9ff 100%) !important; }
+    body[data-theme="blossom_sky"] .top-hdr {
+      background: linear-gradient(135deg, #f3e8ff 0%, #e0f2fe 55%, #fce7f3 100%) !important;
+      border: 1.5px solid #c4b5fd !important; border-left: 4px solid #7c3aed !important;
+      border-radius: 10px; box-shadow: 0 3px 10px rgba(124,58,237,0.10);
+    }
+    body[data-theme="blossom_sky"] .cust-bal-strip { background: linear-gradient(90deg, #faf5ff 0%, #e0f2fe 100%) !important; border: 1px solid #c4b5fd !important; border-radius: 6px; }
+    body[data-theme="blossom_sky"] .led { background: linear-gradient(135deg, #ede9fe 0%, #dbeafe 55%, #fce7f3 100%) !important; border: 1.5px solid #a78bfa !important; border-radius: 8px; }
+    body[data-theme="blossom_sky"] .slot-controls { background: linear-gradient(90deg, #f3e8ff 0%, #e0f2fe 100%) !important; border: 1px solid #c4b5fd !important; border-radius: 8px; }
+    body[data-theme="blossom_sky"] .foot-box {
+      background: linear-gradient(135deg, #ede9fe 0%, #e0f2fe 100%) !important;
+      border: 1.5px solid #c4b5fd !important; border-left: 4px solid #9333ea !important; border-radius: 10px;
+    }
+    body[data-theme="blossom_sky"] .set-form { background: linear-gradient(90deg, #f3e8ff 0%, #e0f2fe 100%) !important; border-color: #c4b5fd !important; border-radius: 8px; }
+    body[data-theme="blossom_sky"] thead th { background: linear-gradient(180deg, #ede9fe 0%, #ddd6fe 100%) !important; color: #3b0764 !important; }
+    body[data-theme="blossom_sky"] .s-card { border-radius: 8px; border-left-color: #7c3aed; background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%); }
+    body[data-theme="blossom_sky"] .grid-wrap { border-radius: 9px; border-color: #c4b5fd; }
 
     /* =========================================================================
-       ADVANCED THEME 5: PEACOCK & CORAL (Modern Dual-Tone Retail)
+       THEME 5: APRICOT & AQUA MIX (فینسی — Warm Peach Cream & Sky Aqua)
        ========================================================================= */
-    body[data-theme="peacock"] .top-bar { background: linear-gradient(90deg, #115e59 0%, #0d9488 55%, #f97316 100%); }
-    body[data-theme="peacock"] .tabs { background: #ccfbf1; border-bottom: 2px solid #0d9488; padding: 5px 8px 0; }
-    body[data-theme="peacock"] .tab-btn { background: #f0fdfa !important; color: #115e59 !important; border-color: #5eead4 !important; border-radius: 8px 8px 0 0; }
-    body[data-theme="peacock"] .tab-btn.active { background: linear-gradient(180deg, #ffedd5 0%, #ffffff 100%) !important; color: #9a3412 !important; border-top: 3px solid #f97316 !important; }
-    body[data-theme="peacock"] .top-hdr { background: linear-gradient(135deg, #f0fdfa 0%, #ffedd5 100%) !important; border-color: #2dd4bf !important; border-left: 5px solid #0d9488 !important; border-radius: 6px; }
-    body[data-theme="peacock"] .foot-box { background: linear-gradient(135deg, #fff7ed 0%, #f0fdfa 100%) !important; border-color: #fb923c !important; border-left: 5px solid #ea580c !important; border-radius: 6px; }
-    body[data-theme="peacock"] .set-form { background: #ccfbf1; border-color: #5eead4; }
-    body[data-theme="peacock"] th { background: linear-gradient(180deg, #99f6e4 0%, #5eead4 100%) !important; color: #134e4a !important; }
-    body[data-theme="peacock"] .s-card { border-left: 4px solid #f97316; background: #f0fdfa; }
-    body[data-theme="peacock"] .mini-btn { background: #0f766e; }
+    body[data-theme="sunset_aqua"] .top-bar { background: linear-gradient(90deg, #9a3412 0%, #ea580c 45%, #0891b2 100%); }
+    body[data-theme="sunset_aqua"] .tabs { background: linear-gradient(90deg, #ffedd5 0%, #fef3c7 50%, #cffafe 100%); padding: 6px 8px 0; gap: 5px; border-bottom: 2px solid #fb923c; }
+    body[data-theme="sunset_aqua"] .tab-btn {
+      border-radius: 9px 9px 0 0 !important; border: 1.5px solid rgba(255,255,255,0.85) !important; border-bottom: none !important;
+      color: #ffffff !important; text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+      padding: 6px 12px !important; opacity: 0.9;
+    }
+    body[data-theme="sunset_aqua"] .tab-btn.active {
+      opacity: 1 !important; transform: translateY(-2px);
+      border: 2px solid #7c2d12 !important; border-bottom: none !important;
+      box-shadow: 0 -2px 8px rgba(234,88,12,0.28) !important;
+    }
+    body[data-theme="sunset_aqua"] #tSale { background: linear-gradient(135deg, #0284c7 0%, #0891b2 100%) !important; }
+    body[data-theme="sunset_aqua"] #tPur { background: linear-gradient(135deg, #ea580c 0%, #f97316 100%) !important; }
+    body[data-theme="sunset_aqua"] #tSaleRet { background: linear-gradient(135deg, #e11d48 0%, #fb7185 100%) !important; }
+    body[data-theme="sunset_aqua"] #tCashFlow { background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important; }
+    body[data-theme="sunset_aqua"] #tKhata { background: linear-gradient(135deg, #d97706 0%, #eab308 100%) !important; }
+    body[data-theme="sunset_aqua"] #tLedger { background: linear-gradient(135deg, #0e7490 0%, #06b6d4 100%) !important; }
+    body[data-theme="sunset_aqua"] #tProfit { background: linear-gradient(135deg, #9333ea 0%, #c084fc 100%) !important; }
+    body[data-theme="sunset_aqua"] #tIncomeExp { background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%) !important; }
+    body[data-theme="sunset_aqua"] #tSet { background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%) !important; }
+    body[data-theme="sunset_aqua"] #tShopCfg { background: linear-gradient(135deg, #475569 0%, #ea580c 100%) !important; }
+    body[data-theme="sunset_aqua"] .page { background: linear-gradient(180deg, #fffaf2 0%, #ecfeff 100%) !important; }
+    body[data-theme="sunset_aqua"] .top-hdr {
+      background: linear-gradient(135deg, #ffedd5 0%, #fef9c3 48%, #cffafe 100%) !important;
+      border: 1.5px solid #fdba74 !important; border-left: 4px solid #ea580c !important;
+      border-radius: 8px; box-shadow: 0 3px 10px rgba(234,88,12,0.10);
+    }
+    body[data-theme="sunset_aqua"] .cust-bal-strip { background: linear-gradient(90deg, #fff7ed 0%, #ecfeff 100%) !important; border: 1px solid #fdba74 !important; }
+    body[data-theme="sunset_aqua"] .led { background: linear-gradient(135deg, #ffedd5 0%, #e0f7fa 100%) !important; border: 1.5px solid #38bdf8 !important; border-radius: 7px; }
+    body[data-theme="sunset_aqua"] .slot-controls { background: linear-gradient(90deg, #fff7ed 0%, #e0f7fa 100%) !important; border: 1px solid #fdba74 !important; border-radius: 6px; }
+    body[data-theme="sunset_aqua"] .foot-box {
+      background: linear-gradient(135deg, #fff3e0 0%, #d9f9fa 100%) !important;
+      border: 1.5px solid #fdba74 !important; border-left: 4px solid #0891b2 !important; border-radius: 8px;
+    }
+    body[data-theme="sunset_aqua"] .set-form { background: linear-gradient(90deg, #ffedd5 0%, #cffafe 100%) !important; border-color: #fdba74 !important; border-radius: 6px; }
+    body[data-theme="sunset_aqua"] thead th { background: linear-gradient(180deg, #fed7aa 0%, #bae6fd 100%) !important; color: #0f172a !important; }
+    body[data-theme="sunset_aqua"] .s-card { border-radius: 7px; border-left-color: #ea580c; background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%); }
+    body[data-theme="sunset_aqua"] .grid-wrap { border-radius: 8px; border-color: #fdba74; }
 
-    /* THEME 6: ROYAL OCEAN */
-    body[data-theme="ocean"] .top-bar { background: linear-gradient(90deg, #082f49 0%, #0284c7 55%, #06b6d4 100%); }
-    body[data-theme="ocean"] .tabs { background: #bae6fd; border-bottom-color: #0284c7; }
-    body[data-theme="ocean"] .tab-btn { background: #e0f2fe; color: #0c4a6e; border-color: #7dd3fc; }
-    body[data-theme="ocean"] .tab-btn.active { background: #ffffff; color: #0369a1; border-top: 3px solid #0284c7; }
-    body[data-theme="ocean"] .top-hdr { background: linear-gradient(135deg, #e0f2fe 0%, #cffafe 100%) !important; border-color: #38bdf8 !important; border-left: 4px solid #0284c7 !important; }
-    body[data-theme="ocean"] .foot-box { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%) !important; border-color: #38bdf8 !important; border-left: 4px solid #0369a1 !important; }
-    body[data-theme="ocean"] .set-form { background: #e0f2fe; border-color: #7dd3fc; }
-    body[data-theme="ocean"] th { background: linear-gradient(180deg, #bae6fd 0%, #7dd3fc 100%) !important; color: #082f49 !important; }
-    body[data-theme="ocean"] .s-card { border-left-color: #0284c7; background: #f0f9ff; }
-    body[data-theme="ocean"] .mini-btn { background: #0369a1; }
+    /* =========================================================================
+       THEME 6: ROYAL INDIGO & MINT (فینسی — Dark Sleek Tab Strip + Periwinkle/Mint)
+       ========================================================================= */
+    body[data-theme="royal_mint"] .top-bar { background: linear-gradient(90deg, #0f172a 0%, #1d4ed8 52%, #0d9488 100%); }
+    body[data-theme="royal_mint"] .tabs { background: #1e293b; padding: 6px 8px; gap: 5px; border-bottom: 2px solid #38bdf8; }
+    body[data-theme="royal_mint"] .tab-btn {
+      border-radius: 6px !important; border: 1px solid rgba(255,255,255,0.22) !important;
+      color: #ffffff !important; padding: 6px 11px !important; opacity: 0.86;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    }
+    body[data-theme="royal_mint"] .tab-btn:hover { opacity: 1; }
+    body[data-theme="royal_mint"] .tab-btn.active {
+      opacity: 1 !important; transform: translateY(-1px);
+      box-shadow: 0 0 0 2px #ffffff, 0 4px 12px rgba(56,189,248,0.45) !important;
+    }
+    body[data-theme="royal_mint"] #tSale { background: linear-gradient(135deg, #0284c7, #2563eb) !important; }
+    body[data-theme="royal_mint"] #tPur { background: linear-gradient(135deg, #d97706, #ea580c) !important; }
+    body[data-theme="royal_mint"] #tSaleRet { background: linear-gradient(135deg, #e11d48, #be123c) !important; }
+    body[data-theme="royal_mint"] #tCashFlow { background: linear-gradient(135deg, #059669, #10b981) !important; }
+    body[data-theme="royal_mint"] #tKhata { background: linear-gradient(135deg, #4f46e5, #6366f1) !important; }
+    body[data-theme="royal_mint"] #tLedger { background: linear-gradient(135deg, #0891b2, #06b6d4) !important; }
+    body[data-theme="royal_mint"] #tProfit { background: linear-gradient(135deg, #7c3aed, #a855f7) !important; }
+    body[data-theme="royal_mint"] #tIncomeExp { background: linear-gradient(135deg, #ca8a04, #eab308) !important; }
+    body[data-theme="royal_mint"] #tSet { background: linear-gradient(135deg, #0f766e, #14b8a6) !important; }
+    body[data-theme="royal_mint"] #tShopCfg { background: linear-gradient(135deg, #475569, #64748b) !important; }
+    body[data-theme="royal_mint"] .page { background: linear-gradient(180deg, #eff6ff 0%, #ecfdf5 100%) !important; }
+    body[data-theme="royal_mint"] .top-hdr {
+      background: linear-gradient(135deg, #dbeafe 0%, #d5f5f6 52%, #dcfce7 100%) !important;
+      border: 1.5px solid #93c5fd !important; border-left: 5px solid #1d4ed8 !important;
+      border-radius: 7px; box-shadow: 0 3px 10px rgba(29,78,216,0.10);
+    }
+    body[data-theme="royal_mint"] .cust-bal-strip { background: linear-gradient(90deg, #eff6ff 0%, #ecfdf5 100%) !important; border: 1px solid #93c5fd !important; }
+    body[data-theme="royal_mint"] .led { background: linear-gradient(135deg, #dbeafe 0%, #ccfbf1 100%) !important; border: 1.5px solid #3b82f6 !important; border-radius: 7px; }
+    body[data-theme="royal_mint"] .slot-controls { background: linear-gradient(90deg, #e0ecff 0%, #dcfce7 100%) !important; border: 1px solid #93c5fd !important; border-radius: 6px; }
+    body[data-theme="royal_mint"] .foot-box {
+      background: linear-gradient(135deg, #dbeafe 0%, #d1fae5 100%) !important;
+      border: 1.5px solid #93c5fd !important; border-left: 5px solid #059669 !important; border-radius: 7px;
+    }
+    body[data-theme="royal_mint"] .set-form { background: linear-gradient(90deg, #dbeafe 0%, #d1fae5 100%) !important; border-color: #93c5fd !important; border-radius: 6px; }
+    body[data-theme="royal_mint"] thead th { background: linear-gradient(180deg, #bfdbfe 0%, #a7f3d0 100%) !important; color: #0f172a !important; }
+    body[data-theme="royal_mint"] .s-card { border-radius: 7px; border-left-color: #1d4ed8; background: #ffffff; }
+    body[data-theme="royal_mint"] .grid-wrap { border-radius: 7px; border-color: #93c5fd; }
 
-    /* THEME 7: EMERALD GARDEN */
-    body[data-theme="emerald"] .top-bar { background: linear-gradient(90deg, #064e3b 0%, #059669 60%, #10b981 100%); }
-    body[data-theme="emerald"] .tabs { background: #a7f3d0; border-bottom-color: #059669; }
-    body[data-theme="emerald"] .tab-btn { background: #d1fae5; color: #064e3b; border-color: #6ee7b7; }
-    body[data-theme="emerald"] .tab-btn.active { background: #ffffff; color: #047857; border-top: 3px solid #059669; }
-    body[data-theme="emerald"] .top-hdr { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important; border-color: #34d399 !important; border-left: 4px solid #059669 !important; }
-    body[data-theme="emerald"] .foot-box { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%) !important; border-color: #4ade80 !important; border-left: 4px solid #15803d !important; }
-    body[data-theme="emerald"] .set-form { background: #d1fae5; border-color: #6ee7b7; }
-    body[data-theme="emerald"] th { background: linear-gradient(180deg, #a7f3d0 0%, #6ee7b7 100%) !important; color: #064e3b !important; }
-    body[data-theme="emerald"] .s-card { border-left-color: #059669; background: #ecfdf5; }
-    body[data-theme="emerald"] .mini-btn { background: #047857; }
+    /* =========================================================================
+       THEME 7: CHAMPAGNE & SKY MIX (فینسی — Executive Gold Ivory & Sky Blue)
+       ========================================================================= */
+    body[data-theme="champagne_sky"] .top-bar { background: linear-gradient(90deg, #0f172a 0%, #1e40af 55%, #b45309 100%); border-bottom: 2px solid #f59e0b; }
+    body[data-theme="champagne_sky"] .tabs { background: linear-gradient(90deg, #fef9c3 0%, #e0f2fe 100%); padding: 6px 8px 4px; gap: 5px; border-bottom: 2px solid #d97706; }
+    body[data-theme="champagne_sky"] .tab-btn {
+      border-radius: 4px 12px 4px 12px !important; border: 1.5px solid rgba(255,255,255,0.85) !important;
+      color: #ffffff !important; text-shadow: 0 1px 2px rgba(0,0,0,0.28);
+      padding: 6px 11px !important; box-shadow: 0 2px 5px rgba(15,23,42,0.14);
+    }
+    body[data-theme="champagne_sky"] .tab-btn.active {
+      transform: translateY(-2px);
+      border: 2px solid #f59e0b !important;
+      box-shadow: 0 0 0 2px #0f172a, 0 4px 10px rgba(180,83,9,0.32) !important;
+    }
+    body[data-theme="champagne_sky"] #tSale { background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%) !important; }
+    body[data-theme="champagne_sky"] #tPur { background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%) !important; }
+    body[data-theme="champagne_sky"] #tSaleRet { background: linear-gradient(135deg, #9f1239 0%, #e11d48 100%) !important; }
+    body[data-theme="champagne_sky"] #tCashFlow { background: linear-gradient(135deg, #065f46 0%, #10b981 100%) !important; }
+    body[data-theme="champagne_sky"] #tKhata { background: linear-gradient(135deg, #3730a3 0%, #6366f1 100%) !important; }
+    body[data-theme="champagne_sky"] #tLedger { background: linear-gradient(135deg, #155e75 0%, #06b6d4 100%) !important; }
+    body[data-theme="champagne_sky"] #tProfit { background: linear-gradient(135deg, #6b21a8 0%, #a855f7 100%) !important; }
+    body[data-theme="champagne_sky"] #tIncomeExp { background: linear-gradient(135deg, #854d0e 0%, #eab308 100%) !important; }
+    body[data-theme="champagne_sky"] #tSet { background: linear-gradient(135deg, #115e59 0%, #14b8a6 100%) !important; }
+    body[data-theme="champagne_sky"] #tShopCfg { background: linear-gradient(135deg, #1e293b 0%, #475569 100%) !important; }
+    body[data-theme="champagne_sky"] .page { background: linear-gradient(180deg, #fffdf5 0%, #f0f9ff 100%) !important; }
+    body[data-theme="champagne_sky"] .top-hdr {
+      background: linear-gradient(135deg, #fef3c7 0%, #e0f4ff 58%, #e6f9f5 100%) !important;
+      border: 1.5px solid #fbbf24 !important; border-left: 4px solid #1e40af !important;
+      border-radius: 8px; box-shadow: 0 3px 10px rgba(180,83,9,0.10);
+    }
+    body[data-theme="champagne_sky"] .cust-bal-strip { background: linear-gradient(90deg, #fffbeb 0%, #e0f2fe 100%) !important; border: 1px solid #fbbf24 !important; }
+    body[data-theme="champagne_sky"] .led { background: linear-gradient(135deg, #fef3c7 0%, #dbeafe 100%) !important; border: 1.5px solid #f59e0b !important; border-radius: 7px; }
+    body[data-theme="champagne_sky"] .slot-controls { background: linear-gradient(90deg, #fef9c3 0%, #e0f2fe 100%) !important; border: 1px solid #fbbf24 !important; border-radius: 6px; }
+    body[data-theme="champagne_sky"] .foot-box {
+      background: linear-gradient(135deg, #e0f4ff 0%, #fef3c7 100%) !important;
+      border: 1.5px solid #fbbf24 !important; border-left: 4px solid #b45309 !important; border-radius: 8px;
+    }
+    body[data-theme="champagne_sky"] .set-form { background: linear-gradient(90deg, #fef3c7 0%, #e0f2fe 100%) !important; border-color: #fbbf24 !important; border-radius: 6px; }
+    body[data-theme="champagne_sky"] thead th { background: linear-gradient(180deg, #fde68a 0%, #bfdbfe 100%) !important; color: #0f172a !important; }
+    body[data-theme="champagne_sky"] .s-card { border-radius: 7px; border-left-color: #d97706; background: #ffffff; }
+    body[data-theme="champagne_sky"] .grid-wrap { border-radius: 8px; border-color: #fbbf24; }
 
-    /* THEME 8: ROYAL SUNSET (PURPLE & GOLD) */
-    body[data-theme="sunset"] .top-bar { background: linear-gradient(90deg, #3b0764 0%, #6d28d9 55%, #d97706 100%); }
-    body[data-theme="sunset"] .tabs { background: #ddd6fe; border-bottom-color: #7c3aed; }
-    body[data-theme="sunset"] .tab-btn { background: #ede9fe; color: #4c1d95; border-color: #c4b5fd; }
-    body[data-theme="sunset"] .tab-btn.active { background: #ffffff; color: #6d28d9; border-top: 3px solid #f59e0b; }
-    body[data-theme="sunset"] .top-hdr { background: linear-gradient(135deg, #f5f3ff 0%, #fef3c7 100%) !important; border-color: #a78bfa !important; border-left: 4px solid #7c3aed !important; }
-    body[data-theme="sunset"] .foot-box { background: linear-gradient(135deg, #faf5ff 0%, #fffbeb 100%) !important; border-color: #f59e0b !important; border-left: 4px solid #d97706 !important; }
-    body[data-theme="sunset"] .set-form { background: #ede9fe; border-color: #c4b5fd; }
-    body[data-theme="sunset"] th { background: linear-gradient(180deg, #ddd6fe 0%, #c4b5fd 100%) !important; color: #2e1065 !important; }
-    body[data-theme="sunset"] .s-card { border-left-color: #7c3aed; background: #faf5ff; }
-    body[data-theme="sunset"] .mini-btn { background: #6d28d9; }
-
-    /* THEME 9: PURE DARK MODE (PITCH BLACK #000000 + PURE WHITE #FFFFFF) */
+    /* =========================================================================
+       THEME 8: COLORFUL DARK PRO (رنگین ڈارک موڈ — Midnight Navy + Vibrant Colors!)
+       ========================================================================= */
     body[data-theme="dark"], body[data-theme="dark"] .page {
-      background: #000000 !important;
-      color: #ffffff !important;
+      background: #0b1120 !important;
+      color: #f1f5f9 !important;
     }
     body[data-theme="dark"] .top-bar {
-      background: #000000 !important;
+      background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 52%, #0e7490 100%) !important;
       color: #ffffff !important;
-      border-bottom: 1.5px solid #555555 !important;
+      border-bottom: 2px solid #38bdf8 !important;
     }
     body[data-theme="dark"] .tabs {
-      background: #000000 !important;
-      border-bottom: 1.5px solid #555555 !important;
+      background: #0f172a !important;
+      padding: 6px 8px !important;
+      gap: 5px !important;
+      border-bottom: 2px solid #1e3a5f !important;
     }
     body[data-theme="dark"] .tab-btn {
-      background: #000000 !important;
       color: #ffffff !important;
-      border: 1px solid #666666 !important;
+      border: 1px solid rgba(255,255,255,0.22) !important;
+      border-radius: 7px !important;
+      padding: 6px 11px !important;
+      opacity: 0.85;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.35);
     }
+    body[data-theme="dark"] .tab-btn:hover { opacity: 1; }
     body[data-theme="dark"] .tab-btn.active {
-      background: #ffffff !important;
-      color: #000000 !important;
-      border-color: #ffffff !important;
-      border-top: 3px solid #ffffff !important;
+      opacity: 1 !important;
+      transform: translateY(-1px);
+      border: 2px solid #38bdf8 !important;
+      box-shadow: 0 0 0 1px #ffffff, 0 0 12px rgba(56,189,248,0.48) !important;
     }
-    body[data-theme="dark"] .top-hdr,
-    body[data-theme="dark"] .foot-box,
+    body[data-theme="dark"] #tSale { background: linear-gradient(135deg, #0284c7, #1d4ed8) !important; }
+    body[data-theme="dark"] #tPur { background: linear-gradient(135deg, #c2410c, #d97706) !important; }
+    body[data-theme="dark"] #tSaleRet { background: linear-gradient(135deg, #be123c, #e11d48) !important; }
+    body[data-theme="dark"] #tCashFlow { background: linear-gradient(135deg, #047857, #10b981) !important; }
+    body[data-theme="dark"] #tKhata { background: linear-gradient(135deg, #4338ca, #6366f1) !important; }
+    body[data-theme="dark"] #tLedger { background: linear-gradient(135deg, #0e7490, #06b6d4) !important; }
+    body[data-theme="dark"] #tProfit { background: linear-gradient(135deg, #6d28d9, #a855f7) !important; }
+    body[data-theme="dark"] #tIncomeExp { background: linear-gradient(135deg, #a16207, #eab308) !important; }
+    body[data-theme="dark"] #tSet { background: linear-gradient(135deg, #0f766e, #14b8a6) !important; }
+    body[data-theme="dark"] #tShopCfg { background: linear-gradient(135deg, #334155, #6366f1) !important; }
+
+    body[data-theme="dark"] .top-hdr {
+      background: linear-gradient(135deg, #111f38 0%, #102a43 55%, #0d2b38 100%) !important;
+      border: 1.5px solid #2563eb !important;
+      border-left: 4px solid #38bdf8 !important;
+      border-radius: 8px;
+      color: #f1f5f9 !important;
+    }
+    body[data-theme="dark"] .foot-box {
+      background: linear-gradient(135deg, #111f38 0%, #0f2933 100%) !important;
+      border: 1.5px solid #0284c7 !important;
+      border-left: 4px solid #10b981 !important;
+      border-radius: 8px;
+      color: #f1f5f9 !important;
+    }
+    body[data-theme="dark"] .led {
+      background: linear-gradient(135deg, #071326 0%, #0d2238 100%) !important;
+      border: 1.5px solid #22d3ee !important;
+      border-radius: 7px;
+      box-shadow: inset 0 0 12px rgba(34,211,238,0.14);
+    }
+    body[data-theme="dark"] .led-row { color: #bae6fd !important; }
+    body[data-theme="dark"] #ledNet, body[data-theme="dark"] #ledPur, body[data-theme="dark"] #ledRet { color: #fb7185 !important; }
+    body[data-theme="dark"] #ledBal, body[data-theme="dark"] #ledPurPaid { color: #4ade80 !important; }
+    body[data-theme="dark"] #ledRetProf { color: #fbbf24 !important; }
+    body[data-theme="dark"] .cust-bal-strip {
+      background: #0f1e36 !important;
+      border: 1px solid #38bdf8 !important;
+      color: #e0f2fe !important;
+    }
+    body[data-theme="dark"] .cust-bal-strip strong.bal-val { color: #fb7185 !important; }
     body[data-theme="dark"] .set-form,
     body[data-theme="dark"] .slot-controls,
-    body[data-theme="dark"] .grid-wrap,
+    body[data-theme="dark"] .profit-unified-box,
+    body[data-theme="dark"] .pin-toggle-bar {
+      background: #132038 !important;
+      border-color: #334155 !important;
+      color: #e2e8f0 !important;
+    }
     body[data-theme="dark"] .s-card,
-    body[data-theme="dark"] .k-stat,
-    body[data-theme="dark"] .led,
-    body[data-theme="dark"] .cust-bal-strip,
+    body[data-theme="dark"] .k-stat {
+      background: linear-gradient(135deg, #132038 0%, #172845 100%) !important;
+      border-color: #334155 !important;
+      border-left: 4px solid #38bdf8 !important;
+      color: #f1f5f9 !important;
+    }
+    body[data-theme="dark"] .s-card span, body[data-theme="dark"] .k-stat span { color: #94a3b8 !important; }
+    body[data-theme="dark"] .grid-wrap,
     body[data-theme="dark"] .cfg-panel,
     body[data-theme="dark"] .modal-box,
     body[data-theme="dark"] .pin-modal-box,
     body[data-theme="dark"] .modal-body,
     body[data-theme="dark"] .pin-modal-body,
-    body[data-theme="dark"] .profit-unified-box,
-    body[data-theme="dark"] .active-pur-strip,
-    body[data-theme="dark"] .pin-toggle-bar,
-    body[data-theme="dark"] .arch-box,
     body[data-theme="dark"] .theme-card,
     body[data-theme="dark"] .extra-bar-chip,
     body[data-theme="dark"] .logo-box,
     body[data-theme="dark"] .search-popup,
-    body[data-theme="dark"] .search-scroll-bar,
     body[data-theme="dark"] .s-list,
     body[data-theme="dark"] .cust-popup,
     body[data-theme="dark"] .cust-pop-list,
     body[data-theme="dark"] .uni-popup,
-    body[data-theme="dark"] .uni-pop-list,
-    body[data-theme="dark"] .tot-row {
-      background: #000000 !important;
-      color: #ffffff !important;
-      border-color: #555555 !important;
+    body[data-theme="dark"] .uni-pop-list {
+      background: #111827 !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
     }
+    body[data-theme="dark"] .arch-box { background: #231815 !important; border-color: #f97316 !important; color: #ffedd5 !important; }
+    body[data-theme="dark"] .search-scroll-bar { background: #1e293b !important; border-color: #334155 !important; }
     body[data-theme="dark"] .modal-hdr,
     body[data-theme="dark"] .search-bar-info,
     body[data-theme="dark"] .cust-pop-hdr,
     body[data-theme="dark"] .uni-pop-hdr,
     body[data-theme="dark"] .sec-hdr {
-      background: #111111 !important;
+      background: linear-gradient(90deg, #1e3a8a 0%, #0e7490 100%) !important;
       color: #ffffff !important;
-      border-color: #666666 !important;
+      border-color: #38bdf8 !important;
     }
     body[data-theme="dark"] table,
     body[data-theme="dark"] tbody tr,
     body[data-theme="dark"] td {
-      background: #000000 !important;
-      color: #ffffff !important;
-      border-color: #444444 !important;
+      background: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #1e293b !important;
     }
+    body[data-theme="dark"] tbody tr:nth-child(even) td { background: #131f33 !important; }
     body[data-theme="dark"] th {
-      background: #111111 !important;
-      color: #ffffff !important;
-      border-color: #666666 !important;
+      background: linear-gradient(180deg, #172554 0%, #1e3a5f 100%) !important;
+      color: #bae6fd !important;
+      border-color: #334155 !important;
     }
     body[data-theme="dark"] input,
     body[data-theme="dark"] select,
     body[data-theme="dark"] textarea {
-      background: #000000 !important;
-      color: #ffffff !important;
-      border: 1px solid #777777 !important;
+      background: #0b1222 !important;
+      color: #f8fafc !important;
+      border: 1px solid #475569 !important;
       color-scheme: dark;
     }
-    body[data-theme="dark"] input::placeholder { color: #bbbbbb !important; }
+    body[data-theme="dark"] input[type="date"] {
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      color-scheme: dark;
+    }
+    body[data-theme="dark"] input[type="date"]::before {
+      color: #f8fafc !important;
+      -webkit-text-fill-color: #f8fafc !important;
+    }
+    body[data-theme="dark"] input[type="date"][data-empty="1"]::before {
+      color: #94a3b8 !important;
+      -webkit-text-fill-color: #94a3b8 !important;
+    }
+    body[data-theme="dark"] input::placeholder { color: #94a3b8 !important; }
     body[data-theme="dark"] input:focus,
     body[data-theme="dark"] select:focus {
-      outline: 2px solid #ffffff !important;
-      background: #111111 !important;
+      outline: 2px solid #38bdf8 !important;
+      background: #16233d !important;
       color: #ffffff !important;
     }
     body[data-theme="dark"] label,
-    body[data-theme="dark"] span,
-    body[data-theme="dark"] strong,
     body[data-theme="dark"] h3,
-    body[data-theme="dark"] small,
-    body[data-theme="dark"] .led-row,
-    body[data-theme="dark"] .s-card span,
-    body[data-theme="dark"] .k-stat span,
-    body[data-theme="dark"] .theme-card strong,
-    body[data-theme="dark"] .theme-card small {
-      color: #ffffff !important;
-    }
-    body[data-theme="dark"] .led span.led-num { color: #ffffff !important; }
-    body[data-theme="dark"] .stk-green, body[data-theme="dark"] tr.stk-green td { background: #052e16 !important; color: #ffffff !important; }
-    body[data-theme="dark"] .stk-white { background: #000000 !important; color: #ffffff !important; }
-    body[data-theme="dark"] .stk-neg, body[data-theme="dark"] tr.stk-neg td { background: #7f1d1d !important; color: #ffffff !important; }
+    body[data-theme="dark"] .tot-row,
+    body[data-theme="dark"] .theme-card strong { color: #e2e8f0 !important; }
+    body[data-theme="dark"] .theme-card small { color: #94a3b8 !important; }
+    body[data-theme="dark"] .active-pur-strip { color: #fcd34d !important; border-left-color: #475569 !important; }
+    body[data-theme="dark"] .active-pur-name { color: #e2e8f0 !important; }
+    body[data-theme="dark"] .active-pur-val { color: #fbbf24 !important; }
+    body[data-theme="dark"] .stk-green, body[data-theme="dark"] tr.stk-green td, body[data-theme="dark"] td.stk-green { background: #064e3b !important; color: #a7f3d0 !important; }
+    body[data-theme="dark"] .stk-neg, body[data-theme="dark"] tr.stk-neg td, body[data-theme="dark"] td.stk-neg { background: #7f1d1d !important; color: #fecaca !important; }
     body[data-theme="dark"] .btn,
     body[data-theme="dark"] .num-btn,
     body[data-theme="dark"] .view-toggle-btn,
     body[data-theme="dark"] .item-dd-btn,
     body[data-theme="dark"] .cam-zbtn {
-      background: #000000 !important;
-      color: #ffffff !important;
-      border: 1.5px solid #ffffff !important;
+      background: #1e293b !important;
+      color: #e2e8f0 !important;
+      border: 1px solid #475569 !important;
     }
     body[data-theme="dark"] .num-btn.active,
     body[data-theme="dark"] .view-toggle-btn.active,
     body[data-theme="dark"] .cam-zbtn.active {
-      background: #ffffff !important;
-      color: #000000 !important;
+      background: #0284c7 !important;
+      color: #ffffff !important;
+      border-color: #38bdf8 !important;
     }
-    body[data-theme="dark"] .btn-save { background: #14532d !important; color: #ffffff !important; border-color: #ffffff !important; }
-    body[data-theme="dark"] .btn-update { background: #1e3a8a !important; color: #ffffff !important; border-color: #ffffff !important; }
-    body[data-theme="dark"] .btn-print-save { background: #4c1d95 !important; color: #ffffff !important; border-color: #ffffff !important; }
-    body[data-theme="dark"] .btn-refresh { background: #92400e !important; color: #ffffff !important; border-color: #ffffff !important; }
-    body[data-theme="dark"] .btn-today-rpt { background: #075985 !important; color: #ffffff !important; border-color: #ffffff !important; }
-    body[data-theme="dark"] .btn-del { background: #7f1d1d !important; color: #ffffff !important; border-color: #ffffff !important; }
-    body[data-theme="dark"] .mini-btn { background: #111111 !important; color: #ffffff !important; border: 1px solid #ffffff !important; }
+    body[data-theme="dark"] .btn-save { background: linear-gradient(180deg, #16a34a 0%, #15803d 100%) !important; color: #ffffff !important; border-color: #22c55e !important; }
+    body[data-theme="dark"] .btn-update { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important; color: #ffffff !important; border-color: #60a5fa !important; }
+    body[data-theme="dark"] .btn-print-save { background: linear-gradient(180deg, #7c3aed 0%, #5b21b6 100%) !important; color: #ffffff !important; border-color: #a78bfa !important; }
+    body[data-theme="dark"] .btn-refresh { background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%) !important; color: #ffffff !important; border-color: #fbbf24 !important; }
+    body[data-theme="dark"] .btn-today-rpt { background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%) !important; color: #ffffff !important; border-color: #38bdf8 !important; }
+    body[data-theme="dark"] .btn-del { background: linear-gradient(180deg, #dc2626 0%, #b91c1c 100%) !important; color: #ffffff !important; border-color: #f87171 !important; }
+    body[data-theme="dark"] .mini-btn { background: #1d4ed8 !important; color: #ffffff !important; border: 1px solid #3b82f6 !important; }
     body[data-theme="dark"] .s-list tr:hover td,
     body[data-theme="dark"] .s-list tr.active-row td,
     body[data-theme="dark"] .cust-pop-list tr:hover td,
     body[data-theme="dark"] .cust-pop-list tr.c-active td,
     body[data-theme="dark"] .uni-pop-list tr:hover td,
     body[data-theme="dark"] .uni-pop-list tr.u-active td {
-      background: #ffffff !important;
-      color: #000000 !important;
+      background: #0284c7 !important;
+      color: #ffffff !important;
     }
-    body[data-theme="dark"] .s-list tr.active-row td strong,
-    body[data-theme="dark"] .cust-pop-list tr.c-active td strong,
-    body[data-theme="dark"] .uni-pop-list tr.u-active td strong {
-      color: #000000 !important;
-    }
-    body[data-theme="dark"] .code-hint-pill { background: #111111 !important; color: #ffffff !important; border-color: #ffffff !important; }
-    body[data-theme="dark"] .cf-badge-in { background: #052e16 !important; color: #ffffff !important; border: 1px solid #4ade80; }
-    body[data-theme="dark"] .cf-badge-out { background: #450a0a !important; color: #ffffff !important; border: 1px solid #f87171; }
-    body[data-theme="dark"] .dev-tag { background: #111111 !important; color: #ffffff !important; border: 1px solid #ffffff !important; }
-    body[data-theme="dark"] .top-dev-pill { background: #ffffff !important; color: #000000 !important; }
-    body[data-theme="dark"] .theme-card.active { border-color: #ffffff !important; box-shadow: 0 0 0 2px #ffffff !important; }
-    @media (max-width: 900px) {
-      .theme-grid { grid-template-columns: repeat(2, 1fr) !important; }
-    }
+    body[data-theme="dark"] .code-hint-pill { background: #1e293b !important; color: #fde68a !important; border-color: #f59e0b !important; }
+    body[data-theme="dark"] .cf-badge-in { background: #064e3b !important; color: #a7f3d0 !important; border: 1px solid #34d399; }
+    body[data-theme="dark"] .cf-badge-out { background: #7f1d1d !important; color: #fecaca !important; border: 1px solid #f87171; }
+    body[data-theme="dark"] .dev-pc { background: #1e3a8a !important; color: #bfdbfe !important; border-color: #60a5fa !important; }
+    body[data-theme="dark"] .dev-mob { background: #78350f !important; color: #fde68a !important; border-color: #fbbf24 !important; }
+    body[data-theme="dark"] .theme-card.active { border-color: #38bdf8 !important; box-shadow: 0 0 0 2px rgba(56,189,248,0.5) !important; }
 
     @media print {
       @page { size: 80mm auto; margin: 0mm; }
@@ -1640,50 +1814,45 @@
         <h3 style="margin-bottom:8px;color:#16324f;">🎨 Themes & Pure Dark Mode (رنگ اور تھیم)</h3>
         <div style="font-size:12px;color:#475569;margin-bottom:6px;">Apni pasand ki fancy theme ya Pure Black/White Dark Mode muntakhib karein:</div>
         <div class="theme-grid" id="themeSelectorGrid">
-          <button type="button" class="theme-card" data-t="classic" onclick="applyAppTheme('classic')">
-            <div class="theme-swatch" style="background:linear-gradient(90deg,#0f2942,#0284c7,#15803d);"></div>
-            <strong>Classic Colorful</strong>
-            <small>Sale / Pur / Return alag rang</small>
-          </button>
-          <button type="button" class="theme-card" data-t="spectrum" onclick="applyAppTheme('spectrum')">
-            <div class="theme-swatch" style="background:linear-gradient(90deg,#2563eb 0%,#ea580c 25%,#e11d48 50%,#10b981 75%,#7c3aed 100%);"></div>
-            <strong>🌈 Rainbow Tabs Pro</strong>
-            <small>Har upar wale tab ka alag rang</small>
-          </button>
           <button type="button" class="theme-card" data-t="aurora" onclick="applyAppTheme('aurora')">
-            <div class="theme-swatch" style="background:linear-gradient(90deg,#06b6d4 0%,#8b5cf6 35%,#ec4899 70%,#22c55e 100%);"></div>
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#2563eb 0%,#06b6d4 35%,#22c55e 70%,#c8f3f8 100%);"></div>
             <strong>✨ Aurora Mix Ribbon</strong>
-            <small>Mix dual-color tabs + glass look</small>
+            <small>Multi-color tabs + Light Sky-Blue & Mint</small>
           </button>
-          <button type="button" class="theme-card" data-t="midnight_gold" onclick="applyAppTheme('midnight_gold')">
-            <div class="theme-swatch" style="background:linear-gradient(90deg,#0f172a 55%,#d97706 80%,#fde68a 100%);"></div>
-            <strong>👑 Royal Navy & Gold</strong>
-            <small>Luxury dark navy + golden LED</small>
+          <button type="button" class="theme-card" data-t="classic" onclick="applyAppTheme('classic')">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#1e3a5f 0%,#2563eb 45%,#eef4fb 100%);"></div>
+            <strong>📄 Simple Clean Blue (سادہ)</strong>
+            <small>Saaf aur sada light blue design</small>
           </button>
-          <button type="button" class="theme-card" data-t="peacock" onclick="applyAppTheme('peacock')">
-            <div class="theme-swatch" style="background:linear-gradient(90deg,#0f766e 0%,#14b8a6 50%,#f97316 100%);"></div>
-            <strong>🦚 Peacock & Coral</strong>
-            <small>Teal & warm coral fancy style</small>
+          <button type="button" class="theme-card" data-t="simple_mint" onclick="applyAppTheme('simple_mint')">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#115e59 0%,#059669 45%,#eaf8f2 100%);"></div>
+            <strong>🍃 Simple Soft Mint (سادہ)</strong>
+            <small>Halka aur sada green ivory design</small>
           </button>
-          <button type="button" class="theme-card" data-t="ocean" onclick="applyAppTheme('ocean')">
-            <div class="theme-swatch" style="background:linear-gradient(90deg,#082f49,#0284c7,#06b6d4);"></div>
-            <strong>🌊 Royal Ocean</strong>
-            <small>Fancy Blue & Aqua</small>
+          <button type="button" class="theme-card" data-t="blossom_sky" onclick="applyAppTheme('blossom_sky')">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#6366f1 0%,#ec4899 35%,#38bdf8 70%,#f3e8ff 100%);"></div>
+            <strong>🌸 Blossom & Sky Mix</strong>
+            <small>Gol pill tabs + halka lavender & sky-blue</small>
           </button>
-          <button type="button" class="theme-card" data-t="emerald" onclick="applyAppTheme('emerald')">
-            <div class="theme-swatch" style="background:linear-gradient(90deg,#064e3b,#059669,#34d399);"></div>
-            <strong>🌿 Emerald Garden</strong>
-            <small>Fresh Green & Mint</small>
+          <button type="button" class="theme-card" data-t="sunset_aqua" onclick="applyAppTheme('sunset_aqua')">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#ea580c 0%,#f59e0b 35%,#0891b2 70%,#ffedd5 100%);"></div>
+            <strong>🌅 Apricot & Aqua Mix</strong>
+            <small>Alag floating tabs + halka peach & aqua</small>
           </button>
-          <button type="button" class="theme-card" data-t="sunset" onclick="applyAppTheme('sunset')">
-            <div class="theme-swatch" style="background:linear-gradient(90deg,#3b0764,#7c3aed,#f59e0b);"></div>
-            <strong>🌅 Royal Sunset</strong>
-            <small>Fancy Purple & Gold</small>
+          <button type="button" class="theme-card" data-t="royal_mint" onclick="applyAppTheme('royal_mint')">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#1e293b 0%,#2563eb 35%,#10b981 70%,#dbeafe 100%);"></div>
+            <strong>💎 Royal Indigo & Mint</strong>
+            <small>Dark ribbon tabs + halka blue & mint</small>
+          </button>
+          <button type="button" class="theme-card" data-t="champagne_sky" onclick="applyAppTheme('champagne_sky')">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#1e40af 0%,#d97706 40%,#06b6d4 75%,#fef3c7 100%);"></div>
+            <strong>👑 Champagne & Sky Mix</strong>
+            <small>Stylish corner tabs + halka gold & sky-blue</small>
           </button>
           <button type="button" class="theme-card" data-t="dark" onclick="applyAppTheme('dark')">
-            <div class="theme-swatch" style="background:linear-gradient(90deg,#000000 65%,#ffffff 65%);"></div>
-            <strong>🌙 Pure Dark Mode</strong>
-            <small>Pure Black BG + Pure White Text</small>
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#0b1120 0%,#1d4ed8 35%,#06b6d4 65%,#10b981 100%);"></div>
+            <strong>🌙 Colorful Dark Pro (رنگین ڈارک)</strong>
+            <small>Dark navy + rangeen tabs & glowing LED</small>
           </button>
         </div>
 
@@ -2058,6 +2227,81 @@
       { barcode: '107', name: 'SENSITIVE BABY WIPES', company: 'LOCAL', group: 'NONE', category: 'WIPES', exp: 0, pur: 80.00, avg: 80.00, sell: 140.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
       { barcode: '108', name: 'SENSODYNE C PROTECTION 30G', company: 'SENSODYNE', group: 'NONE', category: 'PASTE', exp: 0, pur: 143.00, avg: 143.00, sell: 165.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 4 }
     ];
+
+    function fmtDateDMY(iso, emptyVal = '-') {
+      const s = String(iso || '').trim();
+      if (!s || s === '-') return emptyVal;
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+      return s;
+    }
+
+    function fmtDateDM(iso) {
+      const s = String(iso || '').trim();
+      if (!s || s === '-') return 'Open';
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) return `${m[3]}-${m[2]}`;
+      return s;
+    }
+
+    function fmtMonthMY(ym) {
+      const s = String(ym || '').trim();
+      const m = s.match(/^(\d{4})-(\d{2})$/);
+      if (m) return `${m[2]}-${m[1]}`;
+      return s;
+    }
+
+    function updateSingleDmyAttr(el) {
+      if (!el || el.tagName !== 'INPUT' || el.type !== 'date') return;
+      const v = el.value || '';
+      el.setAttribute('data-dmy', v ? fmtDateDMY(v, '') : 'dd-mm-yyyy');
+      el.setAttribute('data-empty', v ? '0' : '1');
+    }
+
+    function syncAllDmyDates(root = document) {
+      if (!root || !root.querySelectorAll) return;
+      root.querySelectorAll('input[type="date"]').forEach(updateSingleDmyAttr);
+    }
+
+    (function installDmyDateSystem() {
+      try {
+        const desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+        if (desc && desc.get && desc.set) {
+          Object.defineProperty(HTMLInputElement.prototype, 'value', {
+            get() { return desc.get.call(this); },
+            set(v) {
+              desc.set.call(this, v);
+              if (this.type === 'date') updateSingleDmyAttr(this);
+            },
+            configurable: true
+          });
+        }
+      } catch (e) {}
+
+      document.addEventListener('input', (e) => {
+        if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'date') updateSingleDmyAttr(e.target);
+      }, true);
+      document.addEventListener('change', (e) => {
+        if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'date') updateSingleDmyAttr(e.target);
+      }, true);
+      document.addEventListener('click', (e) => {
+        const el = e.target;
+        if (el && el.tagName === 'INPUT' && el.type === 'date' && typeof el.showPicker === 'function') {
+          try { el.showPicker(); } catch (err) {}
+        }
+      });
+
+      const obs = new MutationObserver((muts) => {
+        muts.forEach(m => {
+          m.addedNodes.forEach(n => {
+            if (n.nodeType !== 1) return;
+            if (n.tagName === 'INPUT' && n.type === 'date') updateSingleDmyAttr(n);
+            else if (n.querySelectorAll) n.querySelectorAll('input[type="date"]').forEach(updateSingleDmyAttr);
+          });
+        });
+      });
+      if (document.body) obs.observe(document.body, { childList: true, subtree: true });
+    })();
 
     function getLocalTodayIso() {
       const now = new Date();
@@ -2450,7 +2694,7 @@
           ${renderReceiptHeader('INVOICE')}
           <div class="tr-line"></div>
           <div class="tr-meta-group">
-            <div class="tr-meta-row"><span><strong>Bill #:</strong> ${billNo}</span><span><strong>Date:</strong> ${dateVal}</span></div>
+            <div class="tr-meta-row"><span><strong>Bill #:</strong> ${billNo}</span><span><strong>Date:</strong> ${fmtDateDMY(dateVal)}</span></div>
             <div class="tr-meta-row"><span><strong>Customer:</strong> ${custLabel}</span><span><strong>Time:</strong> ${nowTime}</span></div>
           </div>
           <table class="tr-table">
@@ -2505,7 +2749,7 @@
           ${renderReceiptHeader('PURCHASE BILL')}
           <div class="tr-line"></div>
           <div class="tr-meta-group">
-            <div class="tr-meta-row"><span><strong>Bill #:</strong> ${billNo}</span><span><strong>Date:</strong> ${dateVal}</span></div>
+            <div class="tr-meta-row"><span><strong>Bill #:</strong> ${billNo}</span><span><strong>Date:</strong> ${fmtDateDMY(dateVal)}</span></div>
             <div class="tr-meta-row"><span><strong>Supplier:</strong> ${supp}</span><span><strong>Time:</strong> ${nowTime}</span></div>
           </div>
           <table class="tr-table">
@@ -2548,7 +2792,7 @@
           ${renderReceiptHeader('SALE RETURN')}
           <div class="tr-line"></div>
           <div class="tr-meta-group">
-            <div class="tr-meta-row"><span><strong>Ret #:</strong> ${billNo}</span><span><strong>Date:</strong> ${dateVal}</span></div>
+            <div class="tr-meta-row"><span><strong>Ret #:</strong> ${billNo}</span><span><strong>Date:</strong> ${fmtDateDMY(dateVal)}</span></div>
             <div class="tr-meta-row"><span><strong>Customer:</strong> ${custLabel}</span><span><strong>Time:</strong> ${nowTime}</span></div>
           </div>
           <table class="tr-table">
@@ -2585,7 +2829,7 @@
           ${renderReceiptHeader(badgeTxt)}
           <div class="tr-line"></div>
           <div class="tr-meta-group">
-            <div class="tr-meta-row"><span><strong>Voucher #:</strong> ${cf.cfNo || '-'}</span><span><strong>Date:</strong> ${cf.date || getLocalTodayIso()}</span></div>
+            <div class="tr-meta-row"><span><strong>Voucher #:</strong> ${cf.cfNo || '-'}</span><span><strong>Date:</strong> ${fmtDateDMY(cf.date || getLocalTodayIso())}</span></div>
             <div class="tr-meta-row"><span><strong>${cf.type || 'Customer'}:</strong> ${cf.name || '-'}</span><span><strong>Time:</strong> ${cf.time || nowTime}</span></div>
             ${cf.refInvNo ? `<div class="tr-meta-row"><span><strong>Ref Inv #:</strong> ${cf.refInvNo}</span><span></span></div>` : ''}
           </div>
@@ -2604,14 +2848,14 @@
       if (mode === 'ledger') {
         const d = arguments[1] || lastLedgerPrintData;
         if (!d) return;
-        const rangeLbl = (d.fromD || d.toD) ? `${d.fromD || 'Start'} to ${d.toD || 'End'}` : 'All Dates';
+        const rangeLbl = (d.fromD || d.toD) ? `${d.fromD ? fmtDateDMY(d.fromD) : 'Start'} to ${d.toD ? fmtDateDMY(d.toD) : 'End'}` : 'All Dates';
         let bodyHtml = '';
         let tableHtml = '';
 
         if (d.layout === 'slip') {
           const rHtml = (d.rows || []).map(r => `
             <tr>
-              <td style="font-size:8px;">${r.date === '-' ? 'Open' : String(r.date || '').slice(5)}</td>
+              <td style="font-size:8px;">${fmtDateDM(r.date)}</td>
               <td class="tr-item-col" style="font-size:8px;">${r.shortRef || r.ref || ''}</td>
               <td class="tr-r tr-num-big" style="font-size:8.5px;">${r.debit ? fmtNum(r.debit) : '-'}</td>
               <td class="tr-r tr-num-big" style="font-size:8.5px;">${r.credit ? fmtNum(r.credit) : '-'}</td>
@@ -2665,7 +2909,7 @@
         } else {
           const rHtml = (d.rows || []).map(r => `
             <tr>
-              <td style="font-size:8px;">${String(r.date || '').slice(5)}</td>
+              <td style="font-size:8px;">${fmtDateDM(r.date)}</td>
               <td class="tr-item-col" style="font-size:8px;">${r.name || ''}</td>
               <td class="tr-c tr-num-big" style="font-size:8.5px;">${fmtNum(r.qty)}</td>
               <td class="tr-r tr-num-big" style="font-size:8.5px;">${fmtNum(r.rate)}</td>
@@ -2709,8 +2953,8 @@
     function trigger80mmPrint(mode, payload) { build80mmReceipt(mode, payload); window.print(); }
 
     function applyAppTheme(themeName) {
-      const valid = ['classic', 'spectrum', 'aurora', 'midnight_gold', 'peacock', 'ocean', 'emerald', 'sunset', 'dark'];
-      const t = valid.includes(themeName) ? themeName : 'classic';
+      const valid = ['aurora', 'classic', 'simple_mint', 'blossom_sky', 'sunset_aqua', 'royal_mint', 'champagne_sky', 'dark'];
+      const t = valid.includes(themeName) ? themeName : 'aurora';
       if (t === 'classic') document.body.removeAttribute('data-theme');
       else document.body.setAttribute('data-theme', t);
       try { localStorage.setItem(K_THEME, t); } catch (e) {}
@@ -2943,7 +3187,7 @@
       const maxD = getOneYearAgoIso();
       const inp = document.getElementById('archCutoffDate');
       const lbl = document.getElementById('archMaxDateLbl');
-      if (lbl) lbl.innerText = maxD;
+      if (lbl) lbl.innerText = fmtDateDMY(maxD);
       if (inp) {
         inp.max = maxD;
         if (!inp.value || inp.value > maxD) inp.value = maxD;
@@ -2969,13 +3213,13 @@
       const cExp = exps.filter(x => x.date && x.date < cutoff).length;
       const total = cInv + cPur + cRet + cCf + cExp;
       info.innerHTML = total > 0
-        ? `Records before <strong>${cutoff}</strong> ready to archive: Sale(${cInv}), Pur(${cPur}), Ret(${cRet}), CashFlow(${cCf}), Exp(${cExp})`
-        : `<strong>${cutoff}</strong> se purana koi live record maujood nahi hai.`;
+        ? `Records before <strong>${fmtDateDMY(cutoff)}</strong> ready to archive: Sale(${cInv}), Pur(${cPur}), Ret(${cRet}), CashFlow(${cCf}), Exp(${cExp})`
+        : `<strong>${fmtDateDMY(cutoff)}</strong> se purana koi live record maujood nahi hai.`;
       if (hist) {
         const mCnt = Object.keys(archivedMonthly || {}).length;
         const last = archiveLog.length ? archiveLog[0] : null;
         hist.innerText = last
-          ? `Last Cleared: ${last.archivedOn} (Data before ${last.cutoffDate}) | Saved Archived Months: ${mCnt}`
+          ? `Last Cleared: ${fmtDateDMY(last.archivedOn)} (Data before ${fmtDateDMY(last.cutoffDate)}) | Saved Archived Months: ${mCnt}`
           : (mCnt ? `Saved Archived Months: ${mCnt}` : 'Abhi tak koi 1-Year archive run nahi kiya gaya.');
       }
     }
@@ -2991,8 +3235,8 @@
       if (!cutoff || cutoff > maxD) {
         if (inp) inp.value = maxD;
         msg.style.color = '#b91c1c';
-        msg.innerText = `Sirf 1 saal (${maxD}) se purana data hi clear ho sakta hai!`;
-        return alert(`Sirf 1 saal (12 mahine) se purana data (${maxD} se pehle) hi clear ho sakta hai! 6 ya 8 mahine purana data clear karna allowed nahi hai.`);
+        msg.innerText = `Sirf 1 saal (${fmtDateDMY(maxD)}) se purana data hi clear ho sakta hai!`;
+        return alert(`Sirf 1 saal (12 mahine) se purana data (${fmtDateDMY(maxD)} se pehle) hi clear ho sakta hai! 6 ya 8 mahine purana data clear karna allowed nahi hai.`);
       }
 
       if (enteredCode !== getArchivePin()) {
@@ -3011,13 +3255,13 @@
 
       if (!totalOld) {
         msg.style.color = '#0f766e';
-        msg.innerText = `${cutoff} se purana koi record nahi mila.`;
+        msg.innerText = `${fmtDateDMY(cutoff)} se purana koi record nahi mila.`;
         if (pinEl) pinEl.value = '';
         return;
       }
 
       const ok = confirm(
-        `${cutoff} se purana data archive/clear kar rahe hain:
+        `${fmtDateDMY(cutoff)} se purana data archive/clear kar rahe hain:
 ` +
         `• Sale Invoices: ${oldInvs.length}
 ` +
@@ -3385,9 +3629,9 @@
         const isDefaultNext = anchorEl && anchorEl.value.trim().toUpperCase() === peekNextDocNo('sale').toUpperCase();
         const mq = isDefaultNext ? '' : q;
         invs.forEach((iv, idx) => {
-          if (!mq || String(iv.invNo || '').toLowerCase().includes(mq) || String(iv.cust || '').toLowerCase().includes(mq) || String(iv.device || '').toLowerCase().includes(mq) || String(iv.date || '').includes(mq)) {
+          if (!mq || String(iv.invNo || '').toLowerCase().includes(mq) || String(iv.cust || '').toLowerCase().includes(mq) || String(iv.device || '').toLowerCase().includes(mq) || String(iv.date || '').includes(mq) || fmtDateDMY(iv.date).includes(mq)) {
             rows.push({
-              cells: `<td><strong>${iv.invNo}</strong></td><td>${renderDeviceBadge(iv.device || 'PC1')}</td><td>${iv.date || '-'}</td><td>${iv.cust || '-'}</td><td class="r"><strong>${Number(iv.grand || 0).toFixed(2)}</strong></td>`,
+              cells: `<td><strong>${iv.invNo}</strong></td><td>${renderDeviceBadge(iv.device || 'PC1')}</td><td>${fmtDateDMY(iv.date)}</td><td>${iv.cust || '-'}</td><td class="r"><strong>${Number(iv.grand || 0).toFixed(2)}</strong></td>`,
               apply: () => {
                 const s = slots[curSlot];
                 s.viewIdx = idx; s.editLines = []; s.editManualCash = false;
@@ -3402,9 +3646,9 @@
         const isDefaultNext = anchorEl && anchorEl.value.trim().toUpperCase() === peekNextDocNo('pur').toUpperCase();
         const mq = isDefaultNext ? '' : q;
         purs.forEach((pr, idx) => {
-          if (!mq || String(pr.purNo || '').toLowerCase().includes(mq) || String(pr.supp || '').toLowerCase().includes(mq) || String(pr.device || '').toLowerCase().includes(mq) || String(pr.date || '').includes(mq)) {
+          if (!mq || String(pr.purNo || '').toLowerCase().includes(mq) || String(pr.supp || '').toLowerCase().includes(mq) || String(pr.device || '').toLowerCase().includes(mq) || String(pr.date || '').includes(mq) || fmtDateDMY(pr.date).includes(mq)) {
             rows.push({
-              cells: `<td><strong>${pr.purNo}</strong></td><td>${renderDeviceBadge(pr.device || 'PC1')}</td><td>${pr.date || '-'}</td><td>${pr.supp || '-'}</td><td class="r"><strong>${Number(pr.grand || 0).toFixed(2)}</strong></td>`,
+              cells: `<td><strong>${pr.purNo}</strong></td><td>${renderDeviceBadge(pr.device || 'PC1')}</td><td>${fmtDateDMY(pr.date)}</td><td>${pr.supp || '-'}</td><td class="r"><strong>${Number(pr.grand || 0).toFixed(2)}</strong></td>`,
               apply: () => { const ps = purSlots[curPurSlot]; ps.viewIdx = idx; ps.editLines = []; initPurPage(); }
             });
           }
@@ -3415,9 +3659,9 @@
         const isDefaultNext = anchorEl && anchorEl.value.trim().toUpperCase() === peekNextDocNo('ret').toUpperCase();
         const mq = isDefaultNext ? '' : q;
         saleRets.forEach((rt, idx) => {
-          if (!mq || String(rt.retNo || '').toLowerCase().includes(mq) || String(rt.cust || '').toLowerCase().includes(mq) || String(rt.device || '').toLowerCase().includes(mq) || String(rt.date || '').includes(mq)) {
+          if (!mq || String(rt.retNo || '').toLowerCase().includes(mq) || String(rt.cust || '').toLowerCase().includes(mq) || String(rt.device || '').toLowerCase().includes(mq) || String(rt.date || '').includes(mq) || fmtDateDMY(rt.date).includes(mq)) {
             rows.push({
-              cells: `<td><strong>${rt.retNo}</strong></td><td>${renderDeviceBadge(rt.device || 'PC1')}</td><td>${rt.date || '-'}</td><td>${rt.cust || '-'}</td><td class="r"><strong>${Number(rt.grand || 0).toFixed(2)}</strong></td>`,
+              cells: `<td><strong>${rt.retNo}</strong></td><td>${renderDeviceBadge(rt.device || 'PC1')}</td><td>${fmtDateDMY(rt.date)}</td><td>${rt.cust || '-'}</td><td class="r"><strong>${Number(rt.grand || 0).toFixed(2)}</strong></td>`,
               apply: () => { retViewIdx = idx; initSaleRetPage(); }
             });
           }
@@ -3431,7 +3675,7 @@
           const act = normalizeCfAction(t.action);
           if (!mq || String(t.cfNo || '').toLowerCase().includes(mq) || String(t.name || '').toLowerCase().includes(mq) || String(t.refInvNo || '').toLowerCase().includes(mq)) {
             rows.push({
-              cells: `<td><strong>${t.cfNo || '-'}</strong></td><td>${renderDeviceBadge(t.device || 'PC1')}</td><td>${t.date || '-'}</td><td>${t.name || '-'}</td><td>${act}</td><td class="r"><strong>${Number(t.amt || 0).toFixed(2)}</strong></td>`,
+              cells: `<td><strong>${t.cfNo || '-'}</strong></td><td>${renderDeviceBadge(t.device || 'PC1')}</td><td>${fmtDateDMY(t.date)}</td><td>${t.name || '-'}</td><td>${act}</td><td class="r"><strong>${Number(t.amt || 0).toFixed(2)}</strong></td>`,
               apply: () => { cfViewIdx = idx; initCashFlowPage(); }
             });
           }
@@ -3488,17 +3732,17 @@
           headHtml = '<tr><th>Type</th><th>Inv #</th><th>Device</th><th>Date</th><th>Party</th><th class="r">Amount</th></tr>';
           invs.filter(iv => !q || String(iv.invNo || '').toLowerCase().includes(q) || String(iv.cust || '').toLowerCase().includes(q) || String(iv.device || '').toLowerCase().includes(q))
             .slice(0, 25).forEach(iv => rows.push({
-              cells: `<td>Sale</td><td><strong>${iv.invNo}</strong></td><td>${renderDeviceBadge(iv.device || 'PC1')}</td><td>${iv.date}</td><td>${iv.cust}</td><td class="r">${Number(iv.grand || 0).toFixed(2)}</td>`,
+              cells: `<td>Sale</td><td><strong>${iv.invNo}</strong></td><td>${renderDeviceBadge(iv.device || 'PC1')}</td><td>${fmtDateDMY(iv.date)}</td><td>${iv.cust}</td><td class="r">${Number(iv.grand || 0).toFixed(2)}</td>`,
               apply: () => { anchorEl.value = iv.invNo; drawProfit(); }
             }));
           purs.filter(pr => !q || String(pr.purNo || '').toLowerCase().includes(q) || String(pr.supp || '').toLowerCase().includes(q) || String(pr.device || '').toLowerCase().includes(q))
             .slice(0, 15).forEach(pr => rows.push({
-              cells: `<td>Purchase</td><td><strong>${pr.purNo}</strong></td><td>${renderDeviceBadge(pr.device || 'PC1')}</td><td>${pr.date}</td><td>${pr.supp}</td><td class="r">${Number(pr.grand || 0).toFixed(2)}</td>`,
+              cells: `<td>Purchase</td><td><strong>${pr.purNo}</strong></td><td>${renderDeviceBadge(pr.device || 'PC1')}</td><td>${fmtDateDMY(pr.date)}</td><td>${pr.supp}</td><td class="r">${Number(pr.grand || 0).toFixed(2)}</td>`,
               apply: () => { anchorEl.value = pr.purNo; drawProfit(); }
             }));
           saleRets.filter(rt => !q || String(rt.retNo || '').toLowerCase().includes(q) || String(rt.cust || '').toLowerCase().includes(q) || String(rt.device || '').toLowerCase().includes(q))
             .slice(0, 10).forEach(rt => rows.push({
-              cells: `<td>Return</td><td><strong>${rt.retNo}</strong></td><td>${renderDeviceBadge(rt.device || 'PC1')}</td><td>${rt.date}</td><td>${rt.cust}</td><td class="r">${Number(rt.grand || 0).toFixed(2)}</td>`,
+              cells: `<td>Return</td><td><strong>${rt.retNo}</strong></td><td>${renderDeviceBadge(rt.device || 'PC1')}</td><td>${fmtDateDMY(rt.date)}</td><td>${rt.cust}</td><td class="r">${Number(rt.grand || 0).toFixed(2)}</td>`,
               apply: () => { anchorEl.value = rt.retNo; drawProfit(); }
             }));
         } else {
@@ -3808,7 +4052,7 @@
           if (Math.abs(prevBal) > 0.001) {
             slipRows.push({
               isOpening: true, date: '-', ref: 'Previous Balance', shortRef: 'Prev Bal',
-              detail: `Before ${fromD}`, debit: prevBal > 0 ? prevBal : 0, credit: prevBal < 0 ? Math.abs(prevBal) : 0, ts: 0, ord: 0
+              detail: `Before ${fmtDateDMY(fromD)}`, debit: prevBal > 0 ? prevBal : 0, credit: prevBal < 0 ? Math.abs(prevBal) : 0, ts: 0, ord: 0
             });
           }
         } else if (overall.partyObj && Number(overall.partyObj.openBal || 0) !== 0) {
@@ -3890,7 +4134,7 @@
               <tbody>
                 ${computedRows.length ? computedRows.map(r => `
                   <tr style="${r.isOpening ? 'background:#fef9c3;font-weight:bold;' : ''}">
-                    <td>${r.date}</td><td><strong>${r.ref}</strong></td><td>${r.detail}</td>
+                    <td>${fmtDateDMY(r.date)}</td><td><strong>${r.ref}</strong></td><td>${r.detail}</td>
                     <td class="r">${r.debit.toFixed(2)}</td><td class="r" style="color:#15803d;">${r.credit.toFixed(2)}</td>
                     <td class="r" style="font-weight:bold;color:${r.bal > 0 ? '#c81e1e' : '#15803d'};">${r.bal.toFixed(2)}</td>
                   </tr>`).join('') : '<tr><td colspan="6" style="text-align:center;">Is date range mein koi slip record nahi</td></tr>'}
@@ -3969,7 +4213,7 @@
               <tbody>
                 ${itemRows.length ? itemRows.map(r => `
                   <tr style="${r.isRet ? 'color:#b91c1c;' : ''}">
-                    <td>${r.date}</td><td>${r.ref}</td><td><strong>${r.name}</strong></td>
+                    <td>${fmtDateDMY(r.date)}</td><td>${r.ref}</td><td><strong>${r.name}</strong></td>
                     <td class="r">${fmtNum(r.qty)} ${r.u1}</td><td class="r">${r.rate.toFixed(2)}</td>
                     <td class="r">${r.disc.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.tot.toFixed(2)}</td>
                   </tr>`).join('') : '<tr><td colspan="7" style="text-align:center;">Is date range mein koi item record nahi</td></tr>'}
@@ -3997,8 +4241,8 @@
           </div>
         </div>
         <div class="set-form" style="margin-bottom:0;">
-          <label><strong>Start Date:</strong></label><input type="date" id="pmFromDate" value="${fromD}" onchange="updatePartyModalDates('custom')" />
-          <label><strong>End Date:</strong></label><input type="date" id="pmToDate" value="${toD}" onchange="updatePartyModalDates('custom')" />
+          <label><strong>Start Date:</strong></label><input type="date" id="pmFromDate" value="${fromD}" data-dmy="${fromD ? fmtDateDMY(fromD) : 'dd-mm-yyyy'}" data-empty="${fromD ? '0' : '1'}" onchange="updatePartyModalDates('custom')" />
+          <label><strong>End Date:</strong></label><input type="date" id="pmToDate" value="${toD}" data-dmy="${toD ? fmtDateDMY(toD) : 'dd-mm-yyyy'}" data-empty="${toD ? '0' : '1'}" onchange="updatePartyModalDates('custom')" />
           <button type="button" class="mini-btn" style="background:#0f766e;" onclick="updatePartyModalDates('month')">1 Month</button>
           <button type="button" class="mini-btn" style="background:#555;" onclick="updatePartyModalDates('all')">All Dates</button>
         </div>
@@ -5442,7 +5686,7 @@
         const rawParty = isSale ? doc.cust : doc.supp;
         const partyDisplay = isSale && isCounterSale(rawParty) ? 'Counter Sale' : (rawParty || (isSale ? 'Counter Sale' : 'General Supplier'));
         if (q) {
-          const hay = `${docNo} ${partyDisplay} ${doc.date || ''} ${doc.device || ''}`.toLowerCase();
+          const hay = `${docNo} ${partyDisplay} ${doc.date || ''} ${fmtDateDMY(doc.date)} ${doc.device || ''}`.toLowerCase();
           if (!hay.includes(q)) return;
         }
         rows.push({
@@ -5467,9 +5711,9 @@
       bodyEl.innerHTML = `
         <div class="set-form" style="margin-bottom:0;">
           <label><strong>From:</strong></label>
-          <input type="date" id="trmFromDate" value="${fromD}" onchange="setTodayReportDates('custom')" />
+          <input type="date" id="trmFromDate" value="${fromD}" data-dmy="${fromD ? fmtDateDMY(fromD) : 'dd-mm-yyyy'}" data-empty="${fromD ? '0' : '1'}" onchange="setTodayReportDates('custom')" />
           <label><strong>To:</strong></label>
-          <input type="date" id="trmToDate" value="${toD}" onchange="setTodayReportDates('custom')" />
+          <input type="date" id="trmToDate" value="${toD}" data-dmy="${toD ? fmtDateDMY(toD) : 'dd-mm-yyyy'}" data-empty="${toD ? '0' : '1'}" onchange="setTodayReportDates('custom')" />
           <button type="button" class="mini-btn" style="background:#0f766e;" onclick="setTodayReportDates('today')">Today</button>
           <button type="button" class="mini-btn" style="background:#555;" onclick="setTodayReportDates('all')">All Dates</button>
           <input type="text" id="trmSearch" value="${todayModalState.search.replace(/"/g, '&quot;')}" placeholder="Search Inv # / Name..." oninput="onTodayReportSearch(this.value)" style="width:165px;margin-left:auto;" />
@@ -5497,7 +5741,7 @@
                   <td><strong>${r.docNo}</strong> ${renderDeviceBadge(r.dev)}</td>
                   <td><strong>${r.partyDisplay}</strong></td>
                   <td class="r" style="font-weight:bold;color:#15803d;">${r.grand.toFixed(2)}</td>
-                  <td>${r.date}</td>
+                  <td>${fmtDateDMY(r.date)}</td>
                   <td style="text-align:center;"><button type="button" class="mini-btn" style="background:#1d4ed8;" onclick="event.stopPropagation();openInvoiceFromTodayModal('${todayModalState.mode}',${r.origIdx})">Open</button></td>
                 </tr>`).join('') + `
                 <tr style="background:#e2e8f0;font-weight:bold;">
@@ -5778,7 +6022,7 @@
       document.getElementById('cfBody').innerHTML = filtered.length ? filtered.map(({ t, origIdx, act }) => `
         <tr>
           <td><strong>${t.cfNo || '-'}</strong></td>
-          <td>${t.date || '-'}</td>
+          <td>${fmtDateDMY(t.date)}</td>
           <td>${t.type || 'Customer'}</td>
           <td><strong>${t.name || '-'}</strong></td>
           <td><span class="${act === 'Cash Receive' ? 'cf-badge-in' : 'cf-badge-out'}">${act}</span></td>
@@ -6098,7 +6342,7 @@
         document.getElementById('ldgHead').innerHTML = '<tr><th>Date</th><th>Inv #</th><th>Device</th><th>Customer</th><th>Item Name</th><th>Type</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Disc</th><th class="r">Net Amt</th></tr>';
         const tDisc = saleEvents.reduce((a, b) => a + b.disc, 0);
         document.getElementById('ldgBody').innerHTML = saleEvents.length
-          ? saleEvents.map(r => `<tr style="${r.type === 'Sale Return' ? 'color:#b91c1c;' : ''}"><td>${r.date}</td><td><strong>${r.ref}</strong></td><td>${renderDeviceBadge(r.dev)}</td><td>${r.party}</td><td><strong>${r.item}</strong></td><td>${r.type}</td><td class="r">${fmtNum(r.type === 'Sale Return' ? -r.qIn : r.qOut)} ${r.u1}</td><td class="r">${r.rate.toFixed(2)}</td><td class="r">${r.disc.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.amt.toFixed(2)}</td></tr>`).join('')
+          ? saleEvents.map(r => `<tr style="${r.type === 'Sale Return' ? 'color:#b91c1c;' : ''}"><td>${fmtDateDMY(r.date)}</td><td><strong>${r.ref}</strong></td><td>${renderDeviceBadge(r.dev)}</td><td>${r.party}</td><td><strong>${r.item}</strong></td><td>${r.type}</td><td class="r">${fmtNum(r.type === 'Sale Return' ? -r.qIn : r.qOut)} ${r.u1}</td><td class="r">${r.rate.toFixed(2)}</td><td class="r">${r.disc.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.amt.toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="6">TOTAL SALE (${saleEvents.length} Entries)</td><td class="r">${fmtNum(totSaleQty)}</td><td></td><td class="r">${tDisc.toFixed(2)}</td><td class="r">${totSaleAmt.toFixed(2)}</td></tr>`
           : '<tr><td colspan="10" style="text-align:center;">Koi item sale record nahi</td></tr>';
         lastLedgerPrintData = {
@@ -6114,7 +6358,7 @@
         document.getElementById('ldgTotCnt').innerText = String(purEvents.length);
         document.getElementById('ldgHead').innerHTML = '<tr><th>Date</th><th>Pur Inv #</th><th>Device</th><th>Supplier</th><th>Item Name</th><th class="r">Qty In</th><th class="r">Pur Rate</th><th class="r">Total Cost</th></tr>';
         document.getElementById('ldgBody').innerHTML = purEvents.length
-          ? purEvents.map(r => `<tr><td>${r.date}</td><td><strong>${r.ref}</strong></td><td>${renderDeviceBadge(r.dev)}</td><td>${r.party}</td><td><strong>${r.item}</strong></td><td class="r" style="color:#15803d;font-weight:bold;">${fmtNum(r.qIn)} ${r.u1}</td><td class="r">${r.rate.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.amt.toFixed(2)}</td></tr>`).join('')
+          ? purEvents.map(r => `<tr><td>${fmtDateDMY(r.date)}</td><td><strong>${r.ref}</strong></td><td>${renderDeviceBadge(r.dev)}</td><td>${r.party}</td><td><strong>${r.item}</strong></td><td class="r" style="color:#15803d;font-weight:bold;">${fmtNum(r.qIn)} ${r.u1}</td><td class="r">${r.rate.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.amt.toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="5">TOTAL PURCHASE (${purEvents.length} Entries)</td><td class="r">${fmtNum(totPurQty)}</td><td></td><td class="r">${totPurAmt.toFixed(2)}</td></tr>`
           : '<tr><td colspan="8" style="text-align:center;">Koi item purchase record nahi</td></tr>';
         lastLedgerPrintData = {
@@ -6155,7 +6399,7 @@
       document.getElementById('ldgTotCnt').innerText = String(allEv.length);
       document.getElementById('ldgHead').innerHTML = '<tr><th>Date</th><th>Inv #</th><th>Device</th><th>Type</th><th>Party</th><th>Item Name</th><th class="r">Qty In</th><th class="r">Qty Out</th><th class="r">Rate</th><th class="r">Amount</th></tr>';
       document.getElementById('ldgBody').innerHTML = allEv.length
-        ? allEv.map(r => `<tr><td>${r.date}</td><td><strong>${r.ref}</strong></td><td>${renderDeviceBadge(r.dev)}</td><td><span class="${r.type === 'Purchase' || r.type === 'Sale Return' ? 'cf-badge-in' : 'cf-badge-out'}">${r.type}</span></td><td>${r.party}</td><td><strong>${r.item}</strong></td><td class="r" style="color:#15803d;">${r.qIn ? fmtNum(r.qIn) : '-'}</td><td class="r" style="color:#b91c1c;">${r.qOut ? fmtNum(r.qOut) : '-'}</td><td class="r">${r.rate.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.amt.toFixed(2)}</td></tr>`).join('')
+        ? allEv.map(r => `<tr><td>${fmtDateDMY(r.date)}</td><td><strong>${r.ref}</strong></td><td>${renderDeviceBadge(r.dev)}</td><td><span class="${r.type === 'Purchase' || r.type === 'Sale Return' ? 'cf-badge-in' : 'cf-badge-out'}">${r.type}</span></td><td>${r.party}</td><td><strong>${r.item}</strong></td><td class="r" style="color:#15803d;">${r.qIn ? fmtNum(r.qIn) : '-'}</td><td class="r" style="color:#b91c1c;">${r.qOut ? fmtNum(r.qOut) : '-'}</td><td class="r">${r.rate.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.amt.toFixed(2)}</td></tr>`).join('')
           + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="6">TOTAL (${allEv.length} Entries)</td><td class="r" style="color:#15803d;">${fmtNum(totPurQty + saleEvents.reduce((a,b)=>a+b.qIn,0))}</td><td class="r" style="color:#b91c1c;">${fmtNum(saleEvents.reduce((a,b)=>a+b.qOut,0))}</td><td></td><td class="r">${(totSaleAmt + totPurAmt).toFixed(2)}</td></tr>`
         : '<tr><td colspan="10" style="text-align:center;">Koi item ledger entry nahi</td></tr>';
       lastLedgerPrintData = {
@@ -6198,7 +6442,7 @@
           if (Math.abs(bfBal) > 0.001) {
             rows.push({
               isOpening: true, date: '-', dev: '-', type, name: rawSearch || `All ${type}s`,
-              ref: `Previous Balance (Before ${fromD})`, shortRef: 'Prev Bal',
+              ref: `Previous Balance (Before ${fmtDateDMY(fromD)})`, shortRef: 'Prev Bal',
               debit: bfBal > 0 ? bfBal : 0, credit: bfBal < 0 ? Math.abs(bfBal) : 0, ts: 0, ord: 0
             });
           }
@@ -6284,7 +6528,7 @@
         document.getElementById('ldgTotCnt').innerText = String(computedRows.length);
 
         document.getElementById('ldgBody').innerHTML = computedRows.length
-          ? computedRows.map(r => `<tr style="${r.isOpening ? 'background:#fef9c3;font-weight:bold;' : ''}"><td>${r.date}</td><td>${r.dev === '-' ? '-' : renderDeviceBadge(r.dev)}</td><td>${r.type}</td><td><strong>${r.name}</strong></td><td>${r.ref}</td><td class="r">${r.debit.toFixed(2)}</td><td class="r" style="color:#15803d;">${r.credit.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${r.bal > 0 ? '#c81e1e' : '#15803d'};">${r.bal.toFixed(2)}</td></tr>`).join('')
+          ? computedRows.map(r => `<tr style="${r.isOpening ? 'background:#fef9c3;font-weight:bold;' : ''}"><td>${fmtDateDMY(r.date)}</td><td>${r.dev === '-' ? '-' : renderDeviceBadge(r.dev)}</td><td>${r.type}</td><td><strong>${r.name}</strong></td><td>${r.ref}</td><td class="r">${r.debit.toFixed(2)}</td><td class="r" style="color:#15803d;">${r.credit.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${r.bal > 0 ? '#c81e1e' : '#15803d'};">${r.bal.toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="5">TOTAL (${computedRows.length} Entries)</td><td class="r">${totDeb.toFixed(2)}</td><td class="r" style="color:#15803d;">${totCred.toFixed(2)}</td><td class="r" style="color:${totBal > 0 ? '#c81e1e' : '#15803d'};">${totBal.toFixed(2)}</td></tr>`
           : '<tr><td colspan="8" style="text-align:center;">Koi ledger entry nahi</td></tr>';
 
@@ -6352,7 +6596,7 @@
         document.getElementById('ldgTotCnt').innerText = String(iRows.length);
 
         document.getElementById('ldgBody').innerHTML = iRows.length
-          ? iRows.map(r => `<tr style="${r.isRet ? 'color:#b91c1c;' : ''}"><td>${r.date}</td><td>${r.ref}</td><td>${renderDeviceBadge(r.dev)}</td><td>${r.party}</td><td><strong>${r.name}</strong></td><td class="r">${fmtNum(r.qty)} ${r.u1}</td><td class="r">${r.rate.toFixed(2)}</td><td class="r">${r.disc.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.tot.toFixed(2)}</td></tr>`).join('')
+          ? iRows.map(r => `<tr style="${r.isRet ? 'color:#b91c1c;' : ''}"><td>${fmtDateDMY(r.date)}</td><td>${r.ref}</td><td>${renderDeviceBadge(r.dev)}</td><td>${r.party}</td><td><strong>${r.name}</strong></td><td class="r">${fmtNum(r.qty)} ${r.u1}</td><td class="r">${r.rate.toFixed(2)}</td><td class="r">${r.disc.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.tot.toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="5">TOTAL (${iRows.length} Items)</td><td class="r">${fmtNum(totQty)}</td><td></td><td class="r">${totDisc.toFixed(2)}</td><td class="r">${totAmt.toFixed(2)}</td></tr>`
           : '<tr><td colspan="9" style="text-align:center;">Koi item entry nahi mili</td></tr>';
 
@@ -6681,10 +6925,11 @@
     function initProfitDates() {
       if (profitDatesInited) return;
       profitDatesInited = true;
+      const td = getLocalTodayIso();
       const f = document.getElementById('pFromDate');
       const t = document.getElementById('pToDate');
-      if (f && !f.value) f.value = getOneMonthAgoIso();
-      if (t && !t.value) t.value = getLocalTodayIso();
+      if (f && !f.value) f.value = td;
+      if (t && !t.value) t.value = td;
     }
 
     function setProfitDatePreset(preset) {
@@ -6979,8 +7224,8 @@
       const fGrp = (document.getElementById('pFilterGrp')?.value || '').trim().toUpperCase();
       const fCat = (document.getElementById('pFilterCat')?.value || '').trim().toUpperCase();
 
-      document.getElementById('dProfLabel').innerText = today;
-      document.getElementById('mProfLabel').innerText = curMonth;
+      document.getElementById('dProfLabel').innerText = fmtDateDMY(today);
+      document.getElementById('mProfLabel').innerText = fmtMonthMY(curMonth);
       document.getElementById('yProfLabel').innerText = curYear;
 
       const invSec = document.getElementById('profInvSection');
@@ -7038,7 +7283,7 @@
       if (mode === 'monthly' || mode === 'yearly') {
         invSec.style.display = 'none';
         grpSec.style.display = 'flex';
-        const dateLbl = hasRange ? `${fromD || 'Start'} to ${toD || 'End'}` : 'All Dates (Live + Archived)';
+        const dateLbl = hasRange ? `${fromD ? fmtDateDMY(fromD) : 'Start'} to ${toD ? fmtDateDMY(toD) : 'End'}` : 'All Dates (Live + Archived)';
         if (mode === 'monthly') {
           const mRows = getCombinedMonthlySummary(fromD, toD);
           document.getElementById('profGroupHdr').innerText = `MONTHLY PROFIT & INCOME SUMMARY (${dateLbl})`;
@@ -7054,7 +7299,7 @@
           document.getElementById('pGroupBody').innerHTML = mRows.length
             ? mRows.map(m => {
                 const src = m.hasArchived && m.hasLive ? 'Archived + Live' : (m.hasArchived ? 'Archived Summary' : 'Live');
-                return `<tr><td><strong>${m.month}</strong></td><td><span class="${m.hasArchived ? 'cf-badge-out' : 'cf-badge-in'}">${src}</span></td><td class="r">${m.saleNet.toFixed(2)}</td><td class="r" style="color:#b45309;">${m.purAmt.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${m.netProfit >= 0 ? '#15803d' : '#b91c1c'};">${m.netProfit.toFixed(2)}</td><td class="r" style="color:#b91c1c;">${m.expAmt.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${m.netIncome >= 0 ? '#15803d' : '#b91c1c'};">${m.netIncome.toFixed(2)}</td></tr>`;
+                return `<tr><td><strong>${fmtMonthMY(m.month)}</strong></td><td><span class="${m.hasArchived ? 'cf-badge-out' : 'cf-badge-in'}">${src}</span></td><td class="r">${m.saleNet.toFixed(2)}</td><td class="r" style="color:#b45309;">${m.purAmt.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${m.netProfit >= 0 ? '#15803d' : '#b91c1c'};">${m.netProfit.toFixed(2)}</td><td class="r" style="color:#b91c1c;">${m.expAmt.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${m.netIncome >= 0 ? '#15803d' : '#b91c1c'};">${m.netIncome.toFixed(2)}</td></tr>`;
               }).join('')
               + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="2">TOTAL (${mRows.length} Months)</td><td class="r">${tS.toFixed(2)}</td><td class="r" style="color:#b45309;">${tP.toFixed(2)}</td><td class="r" style="color:${tPr >= 0 ? '#15803d' : '#b91c1c'};">${tPr.toFixed(2)}</td><td class="r" style="color:#b91c1c;">${tEx.toFixed(2)}</td><td class="r" style="color:${tNi >= 0 ? '#15803d' : '#b91c1c'};">${tNi.toFixed(2)}</td></tr>`
             : '<tr><td colspan="7" style="text-align:center;">Koi monthly profit data nahi mila (All Dates try karein)</td></tr>';
@@ -7101,17 +7346,17 @@
         document.getElementById('stRangeProf').innerText = (sProf - rProf + archInc.netProfit).toFixed(2);
 
         document.getElementById('pBody').innerHTML = invFins.length
-          ? invFins.map(({ iv, f }) => `<tr><td><strong>${iv.invNo}</strong></td><td>${renderDeviceBadge(iv.device || 'PC1')}</td><td>${iv.date}</td><td>${iv.cust}</td><td class="r">${f.grand.toFixed(2)}</td><td class="r">${f.cost.toFixed(2)}</td><td class="r" style="color:${f.profit >= 0 ? '#15803d' : '#b91c1c'};font-weight:bold;">${f.profit.toFixed(2)}</td></tr>`).join('')
+          ? invFins.map(({ iv, f }) => `<tr><td><strong>${iv.invNo}</strong></td><td>${renderDeviceBadge(iv.device || 'PC1')}</td><td>${fmtDateDMY(iv.date)}</td><td>${iv.cust}</td><td class="r">${f.grand.toFixed(2)}</td><td class="r">${f.cost.toFixed(2)}</td><td class="r" style="color:${f.profit >= 0 ? '#15803d' : '#b91c1c'};font-weight:bold;">${f.profit.toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="4">TOTAL SALE (${invFins.length} Bills)</td><td class="r">${sSale.toFixed(2)}</td><td class="r">${sCost.toFixed(2)}</td><td class="r" style="color:${sProf >= 0 ? '#15803d' : '#b91c1c'};">${sProf.toFixed(2)}</td></tr>`
           : '<tr><td colspan="7" style="text-align:center;">Is date range mein koi sale invoice nahi</td></tr>';
 
         document.getElementById('pPurBody').innerHTML = filteredPurs.length
-          ? filteredPurs.map(pr => `<tr><td><strong>${pr.purNo}</strong></td><td>${renderDeviceBadge(pr.device || 'PC1')}</td><td>${pr.date}</td><td>${pr.supp}</td><td>${pr.mode}</td><td class="r" style="color:#b45309;font-weight:bold;">${Number(pr.grand || 0).toFixed(2)}</td><td class="r">${Number(pr.paid || 0).toFixed(2)}</td></tr>`).join('')
+          ? filteredPurs.map(pr => `<tr><td><strong>${pr.purNo}</strong></td><td>${renderDeviceBadge(pr.device || 'PC1')}</td><td>${fmtDateDMY(pr.date)}</td><td>${pr.supp}</td><td>${pr.mode}</td><td class="r" style="color:#b45309;font-weight:bold;">${Number(pr.grand || 0).toFixed(2)}</td><td class="r">${Number(pr.paid || 0).toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="5">TOTAL PURCHASE (${filteredPurs.length} Bills)</td><td class="r" style="color:#b45309;">${pGrand.toFixed(2)}</td><td class="r">${pPaid.toFixed(2)}</td></tr>`
           : '<tr><td colspan="7" style="text-align:center;">Is date range mein koi purchase invoice nahi</td></tr>';
 
         document.getElementById('pRetBody').innerHTML = retFins.length
-          ? retFins.map(({ rt, f }) => `<tr><td><strong>${rt.retNo}</strong></td><td>${renderDeviceBadge(rt.device || 'PC1')}</td><td>${rt.date}</td><td>${rt.cust}</td><td class="r">${f.grand.toFixed(2)}</td><td class="r">${f.cost.toFixed(2)}</td><td class="r" style="color:#b91c1c;font-weight:bold;">-${f.profitMinus.toFixed(2)}</td></tr>`).join('')
+          ? retFins.map(({ rt, f }) => `<tr><td><strong>${rt.retNo}</strong></td><td>${renderDeviceBadge(rt.device || 'PC1')}</td><td>${fmtDateDMY(rt.date)}</td><td>${rt.cust}</td><td class="r">${f.grand.toFixed(2)}</td><td class="r">${f.cost.toFixed(2)}</td><td class="r" style="color:#b91c1c;font-weight:bold;">-${f.profitMinus.toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="4">TOTAL RETURNS (${filteredRets.length})</td><td class="r">${rGrand.toFixed(2)}</td><td class="r">${rCost.toFixed(2)}</td><td class="r" style="color:#b91c1c;">-${rProf.toFixed(2)}</td></tr>`
           : '<tr><td colspan="7" style="text-align:center;">Is date range mein koi sale return invoice nahi</td></tr>';
       } else {
@@ -7119,7 +7364,7 @@
         grpSec.style.display = 'flex';
         const rows = buildProfitAggRows(mode, fromD, toD, fComp, fGrp, fCat, pSearch);
         const lblMap = { item: 'ITEM-WISE PROFIT REPORT', company: 'COMPANY-WISE PROFIT REPORT', group: 'GROUP-WISE PROFIT REPORT', category: 'CATEGORY-WISE PROFIT REPORT' };
-        const dateLbl = hasRange ? `${fromD || 'Start'} to ${toD || 'End'}` : 'All Dates';
+        const dateLbl = hasRange ? `${fromD ? fmtDateDMY(fromD) : 'Start'} to ${toD ? fmtDateDMY(toD) : 'End'}` : 'All Dates';
         document.getElementById('profGroupHdr').innerText = `${lblMap[mode]} (${dateLbl})`;
 
         const tSQ = rows.reduce((a, b) => a + b.saleQty, 0);
@@ -7327,7 +7572,7 @@
       const rows = computeStockRows();
       const csvRows = [['Barcode', 'Item Name', 'Company', 'Group', 'Category', 'Pur Qty', 'Pur Amt', 'Sale Qty', 'Sale Amt', 'Current Stock', 'Stock Cost Value', 'Stock Sale Value']];
       rows.forEach(r => csvRows.push([r.barcode, r.name, r.company, r.group, r.category, r.purQty, r.purAmt.toFixed(2), r.saleQty, r.saleAmt.toFixed(2), r.stk, r.stkCostVal.toFixed(2), r.stkSaleVal.toFixed(2)]));
-      downloadCsvFile(`qadri-stock-${mode}-${getLocalTodayIso()}.csv`, csvRows);
+      downloadCsvFile(`qadri-stock-${mode}-${fmtDateDMY(getLocalTodayIso())}.csv`, csvRows);
     }
 
     function drawIncomeExp() {
@@ -7371,7 +7616,7 @@
         document.getElementById('expBody').innerHTML = mRows.length
           ? mRows.map(m => {
               const src = m.hasArchived && m.hasLive ? 'Archived + Live' : (m.hasArchived ? 'Archived Summary' : 'Live');
-              return `<tr><td><strong>${m.month}</strong></td><td><span class="${m.hasArchived ? 'cf-badge-out' : 'cf-badge-in'}">${src}</span></td><td class="r" style="color:#15803d;font-weight:bold;">${m.netProfit.toFixed(2)}</td><td class="r" style="color:#b91c1c;">${m.expAmt.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${m.netIncome >= 0 ? '#15803d' : '#c81e1e'};">${m.netIncome.toFixed(2)}</td></tr>`;
+              return `<tr><td><strong>${fmtMonthMY(m.month)}</strong></td><td><span class="${m.hasArchived ? 'cf-badge-out' : 'cf-badge-in'}">${src}</span></td><td class="r" style="color:#15803d;font-weight:bold;">${m.netProfit.toFixed(2)}</td><td class="r" style="color:#b91c1c;">${m.expAmt.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${m.netIncome >= 0 ? '#15803d' : '#c81e1e'};">${m.netIncome.toFixed(2)}</td></tr>`;
             }).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="2">TOTAL (${mRows.length} Months)</td><td class="r" style="color:#15803d;">${tInc.toFixed(2)}</td><td class="r" style="color:#b91c1c;">${tExp.toFixed(2)}</td><td class="r" style="color:${tNet >= 0 ? '#15803d' : '#c81e1e'};">${tNet.toFixed(2)}</td></tr>`
           : '<tr><td colspan="5" style="text-align:center;">Koi monthly income record nahi (All Dates click karein)</td></tr>';
@@ -7396,7 +7641,7 @@
 
       if (headEl) headEl.innerHTML = '<tr><th>Date</th><th>Expense</th><th class="r">Amount</th><th>Del</th></tr>';
       document.getElementById('expBody').innerHTML = filteredExps.length
-        ? filteredExps.map(e => `<tr><td>${e.date}</td><td>${e.title}</td><td class="r" style="color:#b91c1c;">${Number(e.amt).toFixed(2)}</td><td><button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delExpense(${e.id})">X</button></td></tr>`).join('')
+        ? filteredExps.map(e => `<tr><td>${fmtDateDMY(e.date)}</td><td>${e.title}</td><td class="r" style="color:#b91c1c;">${Number(e.amt).toFixed(2)}</td><td><button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delExpense(${e.id})">X</button></td></tr>`).join('')
         : '<tr><td colspan="4" style="text-align:center;">Is date range mein koi expense record nahi</td></tr>';
     }
 
@@ -7674,8 +7919,10 @@
     loadSavedTheme();
     applyShopCfgToHeader();
     applyDeviceToTopBar();
-    syncDatalist(); loadSlot(); updatePurSlotButtons();
-    setInterval(() => { document.getElementById('clockTxt').innerText = new Date().toLocaleTimeString(); }, 1000);
+    syncDatalist(); loadSlot(); updatePurSlotButtons(); syncAllDmyDates();
+    const tickClock = () => { document.getElementById('clockTxt').innerText = fmtDateDMY(getLocalTodayIso()) + '  ' + new Date().toLocaleTimeString(); };
+    tickClock();
+    setInterval(tickClock, 1000);
   </script>
 </body>
 </html>
