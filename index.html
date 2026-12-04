@@ -8,11 +8,19 @@
   <style>
     * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; margin: 0; padding: 0; }
     html, body { height: 100vh; overflow: hidden; background: #ffffff; color: #111; font-size: 13px; display: flex; flex-direction: column; }
-    .profit-chk-wrap { display: inline-flex; align-items: center; gap: 6px; background: #f1f5f9; border: 1px solid #94a3b8; padding: 3px 9px; border-radius: 3px; font-weight: bold; font-size: 12px; cursor: pointer; user-select: none; color: #0f172a; }
+    .profit-unified-box { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #f1f5f9; border: 1px solid #94a3b8; padding: 3px 9px; border-radius: 3px; font-size: 12px; color: #0f172a; }
+    .profit-chk-wrap { display: inline-flex; align-items: center; gap: 5px; font-weight: bold; font-size: 12px; cursor: pointer; user-select: none; color: #0f172a; }
     .profit-chk-wrap input[type="checkbox"] { width: 15px; height: 15px; cursor: pointer; accent-color: #15803d; }
-    .active-pur-strip { display: inline-flex; align-items: center; gap: 6px; background: #fffbeb; border: 1px solid #f59e0b; padding: 3px 10px; border-radius: 3px; font-size: 12px; color: #78350f; max-width: 420px; }
-    .active-pur-name { max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: bold; color: #1e293b; }
-    .active-pur-val { font-family: monospace; font-size: 13.5px; font-weight: bold; color: #b45309; white-space: nowrap; }
+    .active-pur-strip { display: inline-flex; align-items: center; gap: 5px; border-left: 1px solid #94a3b8; padding-left: 8px; font-size: 12px; color: #78350f; max-width: 340px; }
+    .active-pur-name { max-width: 155px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: bold; color: #1e293b; }
+    .active-pur-val { font-family: monospace; font-size: 13px; font-weight: bold; color: #b45309; white-space: nowrap; }
+    .cam-ctrl-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; justify-content: space-between; }
+    .cam-zoom-group { display: inline-flex; gap: 4px; align-items: center; }
+    .cam-zbtn { height: 30px; padding: 0 10px; border: 1px solid #16324f; background: #fff; color: #16324f; font-weight: bold; border-radius: 4px; cursor: pointer; font-size: 12px; }
+    .cam-zbtn.active { background: #16324f; color: #fff; }
+    .cam-live-bar { background: #ecfdf5; border: 1px solid #10b981; color: #065f46; border-radius: 4px; padding: 6px 8px; font-size: 12.5px; font-weight: bold; text-align: center; min-height: 30px; }
+    .cam-live-bar.err { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+    .cam-tot-strip { display: flex; justify-content: space-between; align-items: center; background: #0f172a; color: #fff; padding: 5px 10px; border-radius: 4px; font-size: 12.5px; font-weight: bold; font-family: monospace; }
     .num-btn.has-items { border-color: #15803d; color: #14532d; background: #dcfce7; }
     .num-btn.active { background: #16324f !important; color: #fff !important; border-color: #16324f !important; }
 
@@ -28,7 +36,8 @@
     .view-toggle-btn.active { background: #16324f; color: #fff; }
     .cf-badge-in { display: inline-block; padding: 2px 7px; border-radius: 3px; background: #dcfce7; color: #14532d; font-weight: bold; font-size: 11px; }
     .cf-badge-out { display: inline-block; padding: 2px 7px; border-radius: 3px; background: #fee2e2; color: #991b1b; font-weight: bold; font-size: 11px; }
-    #camScanBox { width: 100%; min-height: 220px; background: #0f172a; border-radius: 4px; overflow: hidden; }
+    #camScanBox { width: 100%; min-height: 270px; background: #0f172a; border-radius: 4px; overflow: hidden; }
+    #camScanBox video { width: 100% !important; object-fit: cover !important; }
     .dev-tag { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 10px; font-weight: bold; font-family: monospace; vertical-align: middle; letter-spacing: 0.3px; }
     .dev-pc { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
     .dev-mob { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
@@ -238,6 +247,37 @@
         padding: 7px 8px;
         margin-bottom: 7px !important;
         font-size: 13px !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 6px !important;
+      }
+      .slot-controls .mob-scan-btn {
+        order: 1 !important;
+      }
+      .slot-controls .slot-btns {
+        order: 2 !important;
+        margin-left: auto !important;
+        gap: 4px !important;
+        flex-wrap: nowrap !important;
+      }
+      .slot-controls .slot-btns span {
+        font-size: 11.5px !important;
+      }
+      .slot-controls #slotLabel, .slot-controls #purSlotLabel {
+        display: none !important;
+      }
+      .slot-controls .profit-unified-box {
+        order: 3 !important;
+        width: 100% !important;
+        justify-content: space-between !important;
+        padding: 5px 8px !important;
+      }
+      .slot-controls .active-pur-strip {
+        border-left: none !important;
+        padding-left: 0 !important;
+        max-width: 100% !important;
       }
 
       .top-hdr {
@@ -555,6 +595,7 @@
     </div>
 
     <div class="slot-controls">
+      <button type="button" class="mob-scan-btn" onclick="openMobileScanner('sale')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h3v2H5v3H3V5zm18 0a2 2 0 0 0-2-2h-3v2h3v3h2V5zM3 19a2 2 0 0 0 2 2h3v-2H5v-3H3v3zm18 0a2 2 0 0 1-2 2h-3v-2h3v-3h2v3zM6 8h2v8H6V8zm3 0h1v8H9V8zm2 0h2v8h-2V8zm3 0h1v8h-1V8zm2 0h2v8h-2V8z"/></svg><span>Scan Barcode</span></button>
       <div class="slot-btns">
         <span>Hold Bill:</span>
         <button type="button" class="num-btn active" id="b1" onclick="pressNumBtn(1)">1</button>
@@ -562,23 +603,18 @@
         <button type="button" class="num-btn" id="b3" onclick="pressNumBtn(3)">3</button>
         <button type="button" class="num-btn" id="b4" onclick="pressNumBtn(4)">4</button>
         <strong id="slotLabel" style="margin-left:6px;color:#16324f;">Bill Slot 1</strong>
-        <button type="button" class="mob-scan-btn" onclick="openMobileScanner('sale')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h3v2H5v3H3V5zm18 0a2 2 0 0 0-2-2h-3v2h3v3h2V5zM3 19a2 2 0 0 0 2 2h3v-2H5v-3H3v3zm18 0a2 2 0 0 1-2 2h-3v-2h3v-3h2v3zM6 8h2v8H6V8zm3 0h1v8H9V8zm2 0h2v8h-2V8zm3 0h1v8h-1V8zm2 0h2v8h-2V8z"/></svg><span>Scan Barcode</span></button>
       </div>
-      <div id="activeItemPurBox" class="active-pur-strip" style="display:none;" title="Selected Item Purchase Price">
-        <span>Pur Price:</span>
-        <span id="activeItemPurName" class="active-pur-name">-</span>
-        <strong id="activeItemPurVal" class="active-pur-val">Rs 0.00</strong>
-      </div>
-      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-        <div class="grid-scroll-btns">
-          <button type="button" class="scroll-step-btn" title="Scroll Items Up" onclick="scrollInvoiceGrid('saleGridWrap', -1)">▲ Up</button>
-          <button type="button" class="scroll-step-btn" title="Scroll Items Down" onclick="scrollInvoiceGrid('saleGridWrap', 1)">▼ Down</button>
-        </div>
-        <label class="profit-chk-wrap" title="Tick to view Profit of this Sale Invoice">
+      <div class="profit-unified-box">
+        <label class="profit-chk-wrap" title="Tick to view Profit & Purchase Price">
           <input type="checkbox" id="showSaleProfitChk" onchange="updateSaleProfitDisplay()" />
           <span>Show Profit</span>
           <strong id="saleProfitVal" style="display:none;color:#15803d;font-family:monospace;font-size:13.5px;margin-left:3px;">0.00</strong>
         </label>
+        <div id="activeItemPurBox" class="active-pur-strip" style="display:none;" title="Selected Item Purchase Price">
+          <span>Pur:</span>
+          <span id="activeItemPurName" class="active-pur-name">-</span>
+          <strong id="activeItemPurVal" class="active-pur-val">Rs 0.00</strong>
+        </div>
       </div>
     </div>
 
@@ -684,17 +720,13 @@
     </div>
 
     <div class="slot-controls">
+      <button type="button" class="mob-scan-btn" onclick="openMobileScanner('pur')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h3v2H5v3H3V5zm18 0a2 2 0 0 0-2-2h-3v2h3v3h2V5zM3 19a2 2 0 0 0 2 2h3v-2H5v-3H3v3zm18 0a2 2 0 0 1-2 2h-3v-2h3v-3h2v3zM6 8h2v8H6V8zm3 0h1v8H9V8zm2 0h2v8h-2V8zm3 0h1v8h-1V8zm2 0h2v8h-2V8z"/></svg><span>Scan Barcode</span></button>
       <div class="slot-btns">
         <span>Hold Bill:</span>
         <button type="button" class="num-btn active" id="pb1" onclick="pressPurSlotBtn(1)">1</button>
         <button type="button" class="num-btn" id="pb2" onclick="pressPurSlotBtn(2)">2</button>
         <button type="button" class="num-btn" id="pb3" onclick="pressPurSlotBtn(3)">3</button>
         <strong id="purSlotLabel" style="margin-left:6px;color:#16324f;">Pur Slot 1</strong>
-        <button type="button" class="mob-scan-btn" onclick="openMobileScanner('pur')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h3v2H5v3H3V5zm18 0a2 2 0 0 0-2-2h-3v2h3v3h2V5zM3 19a2 2 0 0 0 2 2h3v-2H5v-3H3v3zm18 0a2 2 0 0 1-2 2h-3v-2h3v-3h2v3zM6 8h2v8H6V8zm3 0h1v8H9V8zm2 0h2v8h-2V8zm3 0h1v8h-1V8zm2 0h2v8h-2V8z"/></svg><span>Scan Barcode</span></button>
-      </div>
-      <div class="grid-scroll-btns">
-        <button type="button" class="scroll-step-btn" title="Scroll Items Up" onclick="scrollInvoiceGrid('purGridWrap', -1)">▲ Up</button>
-        <button type="button" class="scroll-step-btn" title="Scroll Items Down" onclick="scrollInvoiceGrid('purGridWrap', 1)">▼ Down</button>
       </div>
     </div>
     <div class="grid-wrap" id="purGridWrap" onscroll="positionSearchPopup('pur')">
@@ -779,14 +811,8 @@
       </div>
     </div>
 
-    <div class="slot-controls">
-      <div style="display:flex;align-items:center;gap:6px;">
-        <button type="button" class="mob-scan-btn" onclick="openMobileScanner('ret')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h3v2H5v3H3V5zm18 0a2 2 0 0 0-2-2h-3v2h3v3h2V5zM3 19a2 2 0 0 0 2 2h3v-2H5v-3H3v3zm18 0a2 2 0 0 1-2 2h-3v-2h3v-3h2v3zM6 8h2v8H6V8zm3 0h1v8H9V8zm2 0h2v8h-2V8zm3 0h1v8h-1V8zm2 0h2v8h-2V8z"/></svg><span>Scan Barcode</span></button>
-      </div>
-      <div class="grid-scroll-btns">
-        <button type="button" class="scroll-step-btn" title="Scroll Items Up" onclick="scrollInvoiceGrid('retGridWrap', -1)">▲ Up</button>
-        <button type="button" class="scroll-step-btn" title="Scroll Items Down" onclick="scrollInvoiceGrid('retGridWrap', 1)">▼ Down</button>
-      </div>
+    <div style="margin-bottom:4px;display:flex;justify-content:flex-start;">
+      <button type="button" class="mob-scan-btn" onclick="openMobileScanner('ret')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h3v2H5v3H3V5zm18 0a2 2 0 0 0-2-2h-3v2h3v3h2V5zM3 19a2 2 0 0 0 2 2h3v-2H5v-3H3v3zm18 0a2 2 0 0 1-2 2h-3v-2h3v-3h2v3zM6 8h2v8H6V8zm3 0h1v8H9V8zm2 0h2v8h-2V8zm3 0h1v8h-1V8zm2 0h2v8h-2V8z"/></svg><span>Scan Barcode</span></button>
     </div>
     <div class="grid-wrap" id="retGridWrap" onscroll="positionSearchPopup('ret')">
       <table>
@@ -1387,14 +1413,31 @@
   </div>
 
   <div class="modal-backdrop" id="camScanModal">
-    <div class="pin-modal-box" style="max-width:420px;">
+    <div class="pin-modal-box" style="max-width:460px;">
       <div class="modal-hdr">
         <span id="camScanTitle">Camera Barcode Scanner</span>
-        <button type="button" class="mini-btn" style="background:#b91c1c;" onclick="closeMobileScanner()">Close</button>
+        <button type="button" class="mini-btn" style="background:#b91c1c;" onclick="closeMobileScanner()">Done / Close</button>
       </div>
-      <div class="pin-modal-body">
+      <div class="pin-modal-body" style="padding:10px;gap:8px;">
+        <div class="cam-ctrl-row">
+          <div class="cam-zoom-group">
+            <span style="font-size:11.5px;font-weight:bold;color:#334155;">Zoom:</span>
+            <button type="button" class="cam-zbtn" id="camZ1" onclick="setCameraZoom(1)">1x</button>
+            <button type="button" class="cam-zbtn active" id="camZ2" onclick="setCameraZoom(2)">2x</button>
+            <button type="button" class="cam-zbtn" id="camZ3" onclick="setCameraZoom(3)">3x</button>
+          </div>
+          <div class="cam-zoom-group">
+            <button type="button" class="cam-zbtn" id="camLensBtn" style="background:#0f766e;color:#fff;border-color:#115e59;" onclick="switchScannerLens()">📷 Lens</button>
+            <button type="button" class="cam-zbtn" id="camTorchBtn" style="display:none;background:#f59e0b;color:#111;border-color:#d97706;" onclick="toggleScannerTorch()">🔦 Flash</button>
+          </div>
+        </div>
         <div id="camScanBox"></div>
-        <div id="camScanStatus" style="font-size:12px;font-weight:bold;color:#334155;text-align:center;">Camera ko barcode / QR code ke samne rakhein</div>
+        <div id="camLastScan" class="cam-live-bar">Barcode camera ke samne rakhein — lagatar scan hota rahega</div>
+        <div id="camBillTotStrip" class="cam-tot-strip">
+          <span id="camTotItems">Items: 0 | Pcs: 0</span>
+          <span id="camTotAmt">Total: 0.00</span>
+        </div>
+        <div id="camScanStatus" style="font-size:11.5px;font-weight:bold;color:#475569;text-align:center;">Ultra-Wide / 2x Zoom Ready</div>
       </div>
     </div>
   </div>
@@ -3398,6 +3441,7 @@
     }
 
     function focusBottomBarcode(mode, entryIdx) {
+      if (mobileScannerRunning) return;
       const el = document.getElementById(`${mode}_bar_${entryIdx}`);
       if (el) {
         el.value = '';
@@ -5160,43 +5204,264 @@
       }
     }
 
-    /* ===================== MOBILE CAMERA BARCODE SCANNER ===================== */
+    /* ===================== MOBILE CAMERA BARCODE SCANNER (ULTRA-WIDE + 2X/3X ZOOM + CONTINUOUS) ===================== */
+    const K_CAM_ID = 'qsm_pref_cam_id';
+    const K_CAM_ZOOM = 'qsm_pref_cam_zoom';
+    let camBackDevices = [];
+    let camCurIdx = 0;
+    let camDesiredZoom = parseFloat(localStorage.getItem(K_CAM_ZOOM) || '2') || 2;
+    let camTorchOn = false;
+    let camLastCode = '';
+    let camLastScanTime = 0;
+    let camAudioCtx = null;
+
+    function playScanBeep(ok = true) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!camAudioCtx) camAudioCtx = new AC();
+        if (camAudioCtx.state === 'suspended') camAudioCtx.resume();
+        const osc = camAudioCtx.createOscillator();
+        const gain = camAudioCtx.createGain();
+        osc.type = ok ? 'sine' : 'sawtooth';
+        osc.frequency.value = ok ? 1480 : 320;
+        gain.gain.setValueAtTime(0.18, camAudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, camAudioCtx.currentTime + (ok ? 0.11 : 0.22));
+        osc.connect(gain); gain.connect(camAudioCtx.destination);
+        osc.start();
+        osc.stop(camAudioCtx.currentTime + (ok ? 0.12 : 0.23));
+      } catch (e) {}
+      try { if (navigator.vibrate) navigator.vibrate(ok ? 55 : [70, 50, 70]); } catch (e) {}
+    }
+
+    function getActiveCameraTrack() {
+      try {
+        const video = document.querySelector('#camScanBox video');
+        if (video && video.srcObject) {
+          const tracks = video.srcObject.getVideoTracks();
+          if (tracks && tracks.length) return tracks[0];
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function paintCamZoomButtons() {
+      [1, 2, 3].forEach(z => {
+        const btn = document.getElementById('camZ' + z);
+        if (btn) btn.classList.toggle('active', Math.round(camDesiredZoom) === z);
+      });
+    }
+
+    function updateCamTotStrip() {
+      const strip = document.getElementById('camBillTotStrip');
+      const itEl = document.getElementById('camTotItems');
+      const amtEl = document.getElementById('camTotAmt');
+      if (!strip || !itEl || !amtEl) return;
+      if (mobileScanTarget === 'item') {
+        strip.style.display = 'none';
+        return;
+      }
+      strip.style.display = 'flex';
+      const lines = mobileScanTarget === 'sale'
+        ? getActiveSaleLines(slots[curSlot])
+        : (mobileScanTarget === 'pur' ? getActivePurLines(purSlots[curPurSlot]) : retLines);
+      const pcs = lines.reduce((a, b) => a + Number(b.q1 || 0), 0);
+      const sum = lines.reduce((a, b) => a + Number(b.tot || 0), 0);
+      itEl.innerText = `Items: ${lines.length} | Pcs: ${fmtNum(pcs)}`;
+      amtEl.innerText = `Total: Rs ${sum.toFixed(2)}`;
+    }
+
+    async function applyCameraEnhancements(targetZoom) {
+      const track = getActiveCameraTrack();
+      const stEl = document.getElementById('camScanStatus');
+      const torchBtn = document.getElementById('camTorchBtn');
+      if (!track || typeof track.getCapabilities !== 'function') return;
+      try {
+        const caps = track.getCapabilities() || {};
+        const adv = {};
+        if (Array.isArray(caps.focusMode) && caps.focusMode.includes('continuous')) {
+          adv.focusMode = 'continuous';
+        }
+        let appliedZoomTxt = '';
+        if (caps.zoom && typeof caps.zoom.min === 'number' && typeof caps.zoom.max === 'number') {
+          const z = Math.min(caps.zoom.max, Math.max(caps.zoom.min, Number(targetZoom || camDesiredZoom || 2)));
+          adv.zoom = z;
+          appliedZoomTxt = `Zoom: ${z.toFixed(1)}x`;
+        } else {
+          appliedZoomTxt = 'Auto Zoom (Lens)';
+        }
+        if (caps.torch && torchBtn) {
+          torchBtn.style.display = 'inline-block';
+          adv.torch = !!camTorchOn;
+        } else if (torchBtn) {
+          torchBtn.style.display = 'none';
+        }
+        if (Object.keys(adv).length) {
+          await track.applyConstraints({ advanced: [adv] });
+        }
+        const curCam = camBackDevices[camCurIdx];
+        const lensName = curCam ? (curCam.label || `Lens ${camCurIdx + 1}`) : 'Back Camera';
+        if (stEl) stEl.innerText = `${lensName} | ${appliedZoomTxt}`;
+      } catch (e) {}
+    }
+
+    async function setCameraZoom(z) {
+      camDesiredZoom = Number(z) || 2;
+      try { localStorage.setItem(K_CAM_ZOOM, String(camDesiredZoom)); } catch (e) {}
+      paintCamZoomButtons();
+      await applyCameraEnhancements(camDesiredZoom);
+    }
+
+    async function toggleScannerTorch() {
+      camTorchOn = !camTorchOn;
+      const btn = document.getElementById('camTorchBtn');
+      if (btn) btn.style.background = camTorchOn ? '#fde047' : '#f59e0b';
+      await applyCameraEnhancements(camDesiredZoom);
+    }
+
+    function pickPreferredRearCameraIndex(rearCams) {
+      if (!rearCams.length) return 0;
+      const savedId = (localStorage.getItem(K_CAM_ID) || '').trim();
+      if (savedId) {
+        const savedIdx = rearCams.findIndex(c => c.id === savedId);
+        if (savedIdx >= 0) return savedIdx;
+      }
+      // 1) Look for explicit Ultra-Wide / 0.5x / 0.6x / Wide-Angle / Macro rear lens label
+      const uwIdx = rearCams.findIndex(c => /ultra|0\.5|0\.6|wide[\s-]*angle|super\s*wide|macro/i.test(c.label || ''));
+      if (uwIdx >= 0) return uwIdx;
+      // 2) On many Android Chrome builds (Samsung/Xiaomi/Oppo/Vivo), rear lenses are camera2 0 (main) and camera2 2/3 (ultra-wide)
+      const cam2Secondary = rearCams.findIndex(c => /camera2\s*[2-9]/i.test(c.label || '') && /back/i.test(c.label || ''));
+      if (cam2Secondary >= 0) return cam2Secondary;
+      // 3) Fallback to main rear camera (which gets 2x/3x zoom automatically)
+      return 0;
+    }
+
+    function getScannerFormats() {
+      if (typeof Html5QrcodeSupportedFormats === 'undefined') return undefined;
+      const F = Html5QrcodeSupportedFormats;
+      return [
+        F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E,
+        F.CODE_128, F.CODE_39, F.CODE_93, F.ITF, F.CODABAR, F.QR_CODE
+      ].filter(x => x !== undefined);
+    }
+
+    async function startScannerWithCurrentLens() {
+      const stEl = document.getElementById('camScanStatus');
+      const lensBtn = document.getElementById('camLensBtn');
+      if (mobileQrScanner && mobileScannerRunning) {
+        try { await mobileQrScanner.stop(); await mobileQrScanner.clear(); } catch (e) {}
+        mobileScannerRunning = false;
+      }
+      const formats = getScannerFormats();
+      const ctorCfg = {
+        verbose: false,
+        experimentalFeatures: { useBarCodeDetectorIfSupported: true }
+      };
+      if (formats && formats.length) ctorCfg.formatsToSupport = formats;
+
+      mobileQrScanner = new Html5Qrcode('camScanBox', ctorCfg);
+      const chosenCam = camBackDevices[camCurIdx];
+      const cameraIdOrConfig = chosenCam ? chosenCam.id : { facingMode: 'environment' };
+      const scanConfig = {
+        fps: 15,
+        qrbox: (vw, vh) => ({
+          width: Math.max(220, Math.floor(vw * 0.88)),
+          height: Math.max(120, Math.floor(vh * 0.52))
+        }),
+        videoConstraints: chosenCam
+          ? { deviceId: { exact: chosenCam.id }, width: { ideal: 1920 }, height: { ideal: 1080 } }
+          : { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }
+      };
+
+      if (lensBtn) {
+        lensBtn.innerText = camBackDevices.length > 1
+          ? `📷 Lens ${camCurIdx + 1}/${camBackDevices.length}`
+          : '📷 Rear';
+      }
+
+      mobileScannerRunning = true;
+      await mobileQrScanner.start(
+        cameraIdOrConfig,
+        scanConfig,
+        (decodedText) => {
+          const code = String(decodedText || '').trim();
+          if (!code) return;
+          const now = Date.now();
+          if (code === camLastCode && (now - camLastScanTime) < 1400) return;
+          if (code !== camLastCode && (now - camLastScanTime) < 450) return;
+          camLastCode = code;
+          camLastScanTime = now;
+          handleScannedBarcode(code, mobileScanTarget);
+        },
+        () => {}
+      );
+      setTimeout(() => applyCameraEnhancements(camDesiredZoom), 250);
+    }
+
+    async function switchScannerLens() {
+      if (!camBackDevices.length) return;
+      camCurIdx = (camCurIdx + 1) % camBackDevices.length;
+      try { localStorage.setItem(K_CAM_ID, camBackDevices[camCurIdx].id); } catch (e) {}
+      const stEl = document.getElementById('camScanStatus');
+      if (stEl) stEl.innerText = 'Camera lens tabdeel ho raha hai...';
+      try {
+        await startScannerWithCurrentLens();
+      } catch (err) {
+        if (stEl) stEl.innerText = 'Is lens par camera open nahi hua, dobara try karein.';
+      }
+    }
+
     async function openMobileScanner(targetMode) {
       mobileScanTarget = targetMode || 'sale';
+      camLastCode = '';
+      camLastScanTime = 0;
+      camTorchOn = false;
       const modal = document.getElementById('camScanModal');
       const stEl = document.getElementById('camScanStatus');
+      const liveEl = document.getElementById('camLastScan');
+      const titleMap = { sale: 'Sale — Continuous Barcode Scanner', pur: 'Purchase — Continuous Barcode Scanner', ret: 'Return — Continuous Barcode Scanner', item: 'Item Add — Scan Barcode' };
+      const titleEl = document.getElementById('camScanTitle');
+      if (titleEl) titleEl.innerText = titleMap[mobileScanTarget] || 'Camera Barcode Scanner';
+      if (liveEl) {
+        liveEl.classList.remove('err');
+        liveEl.innerText = mobileScanTarget === 'item'
+          ? 'Naye item ka barcode camera ke samne rakhein'
+          : 'Barcode camera ke samne rakhein — lagatar scan hota rahega';
+      }
+      paintCamZoomButtons();
+      updateCamTotStrip();
       modal.classList.add('open');
+
       if (typeof Html5Qrcode === 'undefined') {
         stEl.innerText = 'Camera scanner library load nahi hui (internet check karein).';
         return;
       }
       if (mobileScannerRunning) return;
-      stEl.innerText = 'Camera start ho raha hai...';
+      stEl.innerText = 'Ultra-Wide / 2x Zoom camera start ho raha hai...';
+
       try {
-        mobileQrScanner = new Html5Qrcode('camScanBox');
-        mobileScannerRunning = true;
-        await mobileQrScanner.start(
-          { facingMode: 'environment' },
-          { fps: 10, qrbox: { width: 240, height: 140 } },
-          (decodedText) => {
-            const code = String(decodedText || '').trim();
-            if (code) {
-              closeMobileScanner();
-              handleScannedBarcode(code, mobileScanTarget);
-            }
-          },
-          () => {}
-        );
-        stEl.innerText = 'Barcode / QR Code camera ke samne rakhein...';
+        let allCams = [];
+        try { allCams = await Html5Qrcode.getCameras(); } catch (e) { allCams = []; }
+        const rear = (allCams || []).filter(c => !/front|user|selfie|face/i.test(c.label || ''));
+        camBackDevices = rear.length ? rear : (allCams || []);
+        camCurIdx = pickPreferredRearCameraIndex(camBackDevices);
+        await startScannerWithCurrentLens();
       } catch (err) {
-        mobileScannerRunning = false;
-        stEl.innerText = 'Camera open nahi ho saka. Browser ki Camera permission allow karein.';
+        // Fallback to basic environment facingMode if deviceId exact constraint fails
+        try {
+          camBackDevices = [];
+          await startScannerWithCurrentLens();
+        } catch (err2) {
+          mobileScannerRunning = false;
+          stEl.innerText = 'Camera open nahi ho saka. Browser ki Camera permission allow karein.';
+        }
       }
     }
 
     async function closeMobileScanner() {
       const modal = document.getElementById('camScanModal');
       if (modal) modal.classList.remove('open');
+      camTorchOn = false;
       if (mobileQrScanner && mobileScannerRunning) {
         try { await mobileQrScanner.stop(); await mobileQrScanner.clear(); } catch (e) {}
       }
@@ -5204,7 +5469,10 @@
     }
 
     function handleScannedBarcode(code, targetMode) {
+      const liveEl = document.getElementById('camLastScan');
       if (targetMode === 'item') {
+        playScanBeep(true);
+        closeMobileScanner();
         const inp = document.getElementById('mBar');
         if (inp) { inp.value = code; document.getElementById('mName')?.focus(); }
         showBarcodeToast(`Barcode scanned: ${code}`);
@@ -5212,8 +5480,25 @@
       }
       const exact = findExactBarcodeItem(code);
       if (exact) {
+        playScanBeep(true);
         selectItemByMode(targetMode, exact.barcode, true);
+        const lines = targetMode === 'sale'
+          ? getActiveSaleLines(slots[curSlot])
+          : (targetMode === 'pur' ? getActivePurLines(purSlots[curPurSlot]) : retLines);
+        const added = lines.find(x => String(x.bar || '').trim().toLowerCase() === String(exact.barcode || '').trim().toLowerCase());
+        const qtyTxt = added ? fmtNum(added.q1) : '1';
+        const priceTxt = targetMode === 'pur' ? fmtNum(exact.pur) : fmtNum(exact.sell);
+        if (liveEl) {
+          liveEl.classList.remove('err');
+          liveEl.innerText = `✅ ${exact.name} | Qty: ${qtyTxt} | Rs ${priceTxt}`;
+        }
+        updateCamTotStrip();
       } else {
+        playScanBeep(false);
+        if (liveEl) {
+          liveEl.classList.add('err');
+          liveEl.innerText = `❌ Barcode "${code}" save nahi hai!`;
+        }
         showBarcodeToast(`Barcode "${code}" موجود نہیں ہے`);
       }
     }
