@@ -1,3 +1,11 @@
+
+
+Keep in mind
+Gemini is AI and can make mistakes. Chats are reviewed and used to train generative AI models. Learn about your choices. Info about your location is also saved with your Gemini history. Our Terms and Privacy Notice apply.
+
+
+HTML icon
+index-v26-fixed
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -4718,14 +4726,12 @@ Kya aap waqai Restore karna chahte hain?`);
       const list = safeLoad(K_ERR_LOG, []);
       if (cnt) cnt.innerText = String(list.length);
       if (!box) return;
-      box.innerText = list.length ? list.join('
-') : '✅ Koi error record nahi — Software bilkul theek chal raha hai.';
+      box.innerText = list.length ? list.join('\n') : '✅ Koi error record nahi — Software bilkul theek chal raha hai.';
     }
 
     function copyErrorLog() {
       const list = safeLoad(K_ERR_LOG, []);
-      const txt = list.length ? list.join('
-') : 'No errors logged.';
+      const txt = list.length ? list.join('\n') : 'No errors logged.';
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(() => showBarcodeToast('Error Log copy ho gaya!')).catch(() => alert(txt));
       } else {
