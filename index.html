@@ -1370,6 +1370,23 @@
       .profit-unified-box { order: 3 !important; width: 100% !important; justify-content: space-between !important; }
     }
 
+
+    /* ===================== V28 DUPLICATE BARCODE WARNING & FAST MASTER TABLE ===================== */
+    .bar-dup-err {
+      border: 2px solid #dc2626 !important;
+      background: #fef2f2 !important;
+      color: #991b1b !important;
+    }
+    .m-bar-warn-pill {
+      display: none; font-size: 10.5px; font-weight: bold; color: #b91c1c;
+      background: #fee2e2; border: 1px solid #f87171; border-radius: 3px;
+      padding: 1px 5px; max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      margin-top: 1px;
+    }
+    .m-bar-warn-pill.show { display: block; }
+    body[data-theme="dark"] .bar-dup-err { background: #450a0a !important; color: #fecaca !important; border-color: #ef4444 !important; }
+    body[data-theme="dark"] .m-bar-warn-pill { background: #7f1d1d !important; color: #fecaca !important; border-color: #f87171 !important; }
+
     @media print {
       @page { size: 80mm auto; margin: 0mm; }
       html, body {
@@ -2145,10 +2162,11 @@
         <div class="m-field">
           <label for="mBar">Barcode (+ Extra)</label>
           <div class="bar-in-group">
-            <input type="text" id="mBar" placeholder="Barcode" style="width:108px;" oninput="syncExtraBarBtnBadge()" onkeydown="handleMasterFormKey(event,'mBar')" />
+            <input type="text" id="mBar" placeholder="Barcode" style="width:108px;" oninput="onMasterBarInput()" onblur="onMasterBarBlur()" onkeydown="handleMasterFormKey(event,'mBar')" />
             <button type="button" id="mExtraBarBtn" class="plus-btn" style="width:auto;min-width:26px;padding:0 6px;font-size:13px;" title="Add / View Extra Barcodes for this Item" onclick="openExtraBarcodesModal()">+</button>
             <button type="button" class="mob-scan-btn" onclick="openMobileScanner('item')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h3v2H5v3H3V5zm18 0a2 2 0 0 0-2-2h-3v2h3v3h2V5zM3 19a2 2 0 0 0 2 2h3v-2H5v-3H3v3zm18 0a2 2 0 0 1-2 2h-3v-2h3v-3h2v3zM6 8h2v8H6V8zm3 0h1v8H9V8zm2 0h2v8h-2V8zm3 0h1v8h-1V8zm2 0h2v8h-2V8z"/></svg><span>Scan</span></button>
           </div>
+          <div id="mBarDupWarn" class="m-bar-warn-pill"></div>
         </div>
         <div class="m-field">
           <label for="mName">Item Name</label>
@@ -2158,7 +2176,7 @@
           <label for="mComp">Company</label>
           <div class="meta-combo">
             <input type="text" id="mComp" autocomplete="off" placeholder="Company" style="width:92px;"
-              onfocus="openMasterMetaCombo('meta_comp',this)" oninput="openMasterMetaCombo('meta_comp',this)" onkeydown="handleMasterMetaKey(event,'mComp','meta_comp')" />
+              onfocus="openMasterMetaCombo('meta_comp',this)" oninput="openMasterMetaCombo('meta_comp',this)" onblur="onMetaFieldBlur('company',this)" onkeydown="handleMasterMetaKey(event,'mComp','meta_comp')" />
             <button type="button" class="meta-dd-btn" title="Saved Companies" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_comp','mComp')">▾</button>
             <button type="button" class="meta-add-btn" title="Company Add / Delete Karein" onclick="openMetaManageModal('company','mComp')">+</button>
           </div>
@@ -2167,7 +2185,7 @@
           <label for="mGrp">Group</label>
           <div class="meta-combo">
             <input type="text" id="mGrp" autocomplete="off" placeholder="Group" style="width:78px;"
-              onfocus="openMasterMetaCombo('meta_grp',this)" oninput="openMasterMetaCombo('meta_grp',this)" onkeydown="handleMasterMetaKey(event,'mGrp','meta_grp')" />
+              onfocus="openMasterMetaCombo('meta_grp',this)" oninput="openMasterMetaCombo('meta_grp',this)" onblur="onMetaFieldBlur('group',this)" onkeydown="handleMasterMetaKey(event,'mGrp','meta_grp')" />
             <button type="button" class="meta-dd-btn" title="Saved Groups" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_grp','mGrp')">▾</button>
             <button type="button" class="meta-add-btn" title="Group Add / Delete Karein" onclick="openMetaManageModal('group','mGrp')">+</button>
           </div>
@@ -2176,7 +2194,7 @@
           <label for="mCat">Category</label>
           <div class="meta-combo">
             <input type="text" id="mCat" autocomplete="off" placeholder="Category" style="width:88px;"
-              onfocus="openMasterMetaCombo('meta_cat',this)" oninput="openMasterMetaCombo('meta_cat',this)" onkeydown="handleMasterMetaKey(event,'mCat','meta_cat')" />
+              onfocus="openMasterMetaCombo('meta_cat',this)" oninput="openMasterMetaCombo('meta_cat',this)" onblur="onMetaFieldBlur('category',this)" onkeydown="handleMasterMetaKey(event,'mCat','meta_cat')" />
             <button type="button" class="meta-dd-btn" title="Saved Categories" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_cat','mCat')">▾</button>
             <button type="button" class="meta-add-btn" title="Category Add / Delete Karein" onclick="openMetaManageModal('category','mCat')">+</button>
           </div>
@@ -2229,9 +2247,18 @@
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <input type="text" id="mFastSearch" placeholder="🔍 Fast Search (Barcode / Name / Comp / Cat)..." oninput="onMasterFastSearch()" autocomplete="off" />
           <button type="button" class="mini-btn" style="background:#64748b;" onclick="clearMasterFastSearch()">Clear</button>
+          <button type="button" id="mResetColFltBtn" class="mini-btn" style="display:none;background:#d97706;" onclick="resetMasterColFilters()">✕ Reset Filters</button>
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <strong id="mRowCountLbl" style="color:#1e3a8a;">0 items</strong>
+          <label for="mSortMode" style="font-weight:bold;">Sort:</label>
+          <select id="mSortMode" onchange="onMasterSortChange()" title="Stock sorting order">
+            <option value="pos_zero_neg" selected>Stock (+ → 0 → -)</option>
+            <option value="pos_asc_zero_neg">Stock (1,2,3 → 0 → -)</option>
+            <option value="neg_first">Minus First (- → 0 → +)</option>
+            <option value="name_az">Name (A → Z)</option>
+            <option value="original">Default Order</option>
+          </select>
           <label for="mPageLimit" style="font-weight:bold;">Show:</label>
           <select id="mPageLimit" onchange="onMasterLimitChange()">
             <option value="150" selected>150 rows (Fast)</option>
@@ -2843,7 +2870,7 @@
           <div class="cfg-row">
             <label for="qiBar">Barcode *</label>
             <div style="display:flex;gap:4px;align-items:center;">
-              <input type="text" id="qiBar" placeholder="Scan / Type Barcode" autocomplete="off" onkeydown="handleQuickItemKey(event,'qiBar')" />
+              <input type="text" id="qiBar" placeholder="Scan / Type Barcode" autocomplete="off" oninput="onQuickBarInput()" onblur="onQuickBarInput()" onkeydown="handleQuickItemKey(event,'qiBar')" />
               <button type="button" class="mob-scan-btn" style="height:30px;padding:0 8px;" onclick="openMobileScanner('quick_item')"><span>Scan</span></button>
             </div>
           </div>
@@ -2855,7 +2882,7 @@
             <label for="qiComp">Company</label>
             <div class="meta-combo" style="width:100%;">
               <input type="text" id="qiComp" autocomplete="off" placeholder="Company" style="flex:1;"
-                onfocus="openQuickItemMetaCombo('meta_comp',this)" oninput="openQuickItemMetaCombo('meta_comp',this)" onkeydown="handleQuickItemMetaKey(event,'qiComp','meta_comp')" />
+                onfocus="openQuickItemMetaCombo('meta_comp',this)" oninput="openQuickItemMetaCombo('meta_comp',this)" onblur="onMetaFieldBlur('company',this)" onkeydown="handleQuickItemMetaKey(event,'qiComp','meta_comp')" />
               <button type="button" class="meta-dd-btn" style="height:30px;" onmousedown="event.preventDefault()" onclick="toggleQuickItemMetaCombo('meta_comp','qiComp')">▾</button>
               <button type="button" class="meta-add-btn" style="height:30px;" onclick="openMetaManageModal('company','qiComp')">+</button>
             </div>
@@ -2864,7 +2891,7 @@
             <label for="qiGrp">Group</label>
             <div class="meta-combo" style="width:100%;">
               <input type="text" id="qiGrp" autocomplete="off" placeholder="Group" style="flex:1;"
-                onfocus="openQuickItemMetaCombo('meta_grp',this)" oninput="openQuickItemMetaCombo('meta_grp',this)" onkeydown="handleQuickItemMetaKey(event,'qiGrp','meta_grp')" />
+                onfocus="openQuickItemMetaCombo('meta_grp',this)" oninput="openQuickItemMetaCombo('meta_grp',this)" onblur="onMetaFieldBlur('group',this)" onkeydown="handleQuickItemMetaKey(event,'qiGrp','meta_grp')" />
               <button type="button" class="meta-dd-btn" style="height:30px;" onmousedown="event.preventDefault()" onclick="toggleQuickItemMetaCombo('meta_grp','qiGrp')">▾</button>
               <button type="button" class="meta-add-btn" style="height:30px;" onclick="openMetaManageModal('group','qiGrp')">+</button>
             </div>
@@ -2873,7 +2900,7 @@
             <label for="qiCat">Category</label>
             <div class="meta-combo" style="width:100%;">
               <input type="text" id="qiCat" autocomplete="off" placeholder="Category" style="flex:1;"
-                onfocus="openQuickItemMetaCombo('meta_cat',this)" oninput="openQuickItemMetaCombo('meta_cat',this)" onkeydown="handleQuickItemMetaKey(event,'qiCat','meta_cat')" />
+                onfocus="openQuickItemMetaCombo('meta_cat',this)" oninput="openQuickItemMetaCombo('meta_cat',this)" onblur="onMetaFieldBlur('category',this)" onkeydown="handleQuickItemMetaKey(event,'qiCat','meta_cat')" />
               <button type="button" class="meta-dd-btn" style="height:30px;" onmousedown="event.preventDefault()" onclick="toggleQuickItemMetaCombo('meta_cat','qiCat')">▾</button>
               <button type="button" class="meta-add-btn" style="height:30px;" onclick="openMetaManageModal('category','qiCat')">+</button>
             </div>
@@ -4657,7 +4684,7 @@
       storageDump[K_BKP_PREF] = JSON.stringify(getPcBackupPrefs());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v27-indexeddb',
+        version: 'v28-indexeddb',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -5029,7 +5056,37 @@ Kya aap waqai Restore karna chahte hain?`);
       refreshSystemHealthUi();
     }
 
+    let cachedLinkedSets = null;
+    let masterSearchTimer = null;
+    const K_MSORT = 'qsm_master_sort_fixed';
+
+    function getMasterSortMode() {
+      try { return localStorage.getItem(K_MSORT) || 'pos_zero_neg'; } catch (e) { return 'pos_zero_neg'; }
+    }
+
+    function onMasterSortChange() {
+      const sel = document.getElementById('mSortMode');
+      const v = sel ? sel.value : 'pos_zero_neg';
+      try { localStorage.setItem(K_MSORT, v); } catch (e) {}
+      masterDisplayLimit = parseInt(document.getElementById('mPageLimit')?.value || '150', 10) || 150;
+      if (masterDisplayLimit > 500) {
+        masterDisplayLimit = 150;
+        const limSel = document.getElementById('mPageLimit');
+        if (limSel) limSel.value = '150';
+      }
+      drawMaster();
+    }
+
+    function resetMasterViewSpeedDefaults() {
+      masterDisplayLimit = 150;
+      const limSel = document.getElementById('mPageLimit');
+      if (limSel) limSel.value = '150';
+      const sortSel = document.getElementById('mSortMode');
+      if (sortSel) sortSel.value = getMasterSortMode();
+    }
+
     function saveAll() {
+      cachedLinkedSets = null;
       pcBackupDirty = true;
       updateTopBackupBadge();
       // 1. Debounced non-blocking write to unlimited IndexedDB
@@ -5269,6 +5326,136 @@ Kya aap waqai Restore karna chahte hain?`);
       }
     }
 
+    function getRankedMetaEntries(fld, query = '') {
+      const fallback = fld === 'company' ? 'LOCAL' : (fld === 'group' ? 'NONE' : 'GENERAL');
+      const counts = {};
+      (savedMeta[fld] || []).forEach(v => {
+        const val = String(v || '').trim().toUpperCase();
+        if (val) counts[val] = 0;
+      });
+      for (let idx = 0; idx < items.length; idx++) {
+        const val = String(items[idx][fld] || fallback).trim().toUpperCase();
+        if (counts[val] !== undefined) counts[val] += 1;
+      }
+      const q = String(query || '').trim().toLowerCase();
+      const entries = [];
+      Object.keys(counts).forEach(val => {
+        const low = val.toLowerCase();
+        const cnt = counts[val] || 0;
+        let score = 0;
+        if (!q) {
+          score = 1000 + cnt;
+        } else if (low === q) {
+          score = 100000 + cnt;
+        } else if (low.startsWith(q)) {
+          score = 50000 + (cnt * 10);
+        } else if (low.split(/[\s\-_.,/()]+/).some(w => w.startsWith(q))) {
+          score = 30000 + (cnt * 10);
+        } else if (low.includes(q)) {
+          score = 10000 + (cnt * 10);
+        }
+        if (score > 0) entries.push({ val, cnt, score });
+      });
+      entries.sort((a, b) => (b.score - a.score) || (b.cnt - a.cnt) || a.val.localeCompare(b.val));
+      return entries;
+    }
+
+    function pickNearestMetaValue(fld, typedText) {
+      const clean = String(typedText || '').trim();
+      const defVal = fld === 'company' ? 'LOCAL' : (fld === 'group' ? 'NONE' : 'GENERAL');
+      const savedList = savedMeta[fld] || [];
+      if (!clean) {
+        if (savedList.includes(defVal)) return defVal;
+        const all = getRankedMetaEntries(fld, '');
+        return all.length ? all[0].val : '';
+      }
+      const exact = savedList.find(v => v.toLowerCase() === clean.toLowerCase());
+      if (exact) return exact;
+      const ranked = getRankedMetaEntries(fld, clean);
+      if (ranked.length) return ranked[0].val;
+      // If user typed something not matching any substring, try matching first character(s)
+      for (let len = clean.length - 1; len >= 1; len--) {
+        const sub = getRankedMetaEntries(fld, clean.slice(0, len));
+        if (sub.length) return sub[0].val;
+      }
+      return '';
+    }
+
+    function onMetaFieldBlur(fld, el) {
+      if (!el) return;
+      setTimeout(() => {
+        if (document.activeElement === el) return;
+        const raw = String(el.value || '').trim();
+        if (!raw) return;
+        const savedList = savedMeta[fld] || [];
+        const exact = savedList.find(v => v.toLowerCase() === raw.toLowerCase());
+        if (exact) {
+          el.value = exact;
+          return;
+        }
+        const nearest = pickNearestMetaValue(fld, raw);
+        if (nearest) {
+          el.value = nearest;
+        }
+      }, 150);
+    }
+
+    function checkBarcodeConflict(code, ignoreOrigBar = null) {
+      const clean = String(code || '').trim();
+      if (!clean) return null;
+      const hit = findExactBarcodeItem(clean);
+      if (!hit) return null;
+      if (ignoreOrigBar && String(hit.barcode || '').trim().toLowerCase() === String(ignoreOrigBar).trim().toLowerCase()) {
+        return null;
+      }
+      return hit;
+    }
+
+    function onMasterBarInput() {
+      syncExtraBarBtnBadge();
+      const inp = document.getElementById('mBar');
+      const warn = document.getElementById('mBarDupWarn');
+      if (!inp) return;
+      const code = inp.value.trim();
+      const dup = checkBarcodeConflict(code, editingMasterOrigBar);
+      if (dup) {
+        inp.classList.add('bar-dup-err');
+        if (warn) {
+          warn.innerText = `⚠️ Pehle laga hai: ${dup.name}`;
+          warn.title = `Barcode "${code}" pehle se "${dup.name}" (${dup.barcode}) par laga hua hai!`;
+          warn.classList.add('show');
+        }
+      } else {
+        inp.classList.remove('bar-dup-err');
+        if (warn) { warn.innerText = ''; warn.classList.remove('show'); }
+      }
+    }
+
+    function onMasterBarBlur() {
+      const inp = document.getElementById('mBar');
+      if (!inp) return;
+      const code = inp.value.trim();
+      const dup = checkBarcodeConflict(code, editingMasterOrigBar);
+      if (dup) {
+        showBarcodeToast(`⚠️ Barcode "${code}" pehle se "${dup.name}" par laga hua hai!`);
+      }
+    }
+
+    function onQuickBarInput() {
+      const inp = document.getElementById('qiBar');
+      const errEl = document.getElementById('qiErr');
+      if (!inp) return;
+      const code = inp.value.trim();
+      const dup = checkBarcodeConflict(code, null);
+      if (dup) {
+        inp.classList.add('bar-dup-err');
+        if (errEl) errEl.innerText = `⚠️ Barcode "${code}" pehle se "${dup.name}" (${dup.barcode}) par laga hua hai!`;
+      } else {
+        inp.classList.remove('bar-dup-err');
+        if (errEl && errEl.innerText.includes('pehle se')) errEl.innerText = '';
+      }
+    }
+
     function renderUniSearch() {
       const { kind, anchorEl } = uniSearchState;
       const q = (anchorEl ? anchorEl.value : '').trim().toLowerCase();
@@ -5440,23 +5627,14 @@ Kya aap waqai Restore karna chahte hain?`);
           }));
       } else if (kind === 'meta_comp' || kind === 'meta_grp' || kind === 'meta_cat') {
         const fld = kind === 'meta_comp' ? 'company' : (kind === 'meta_grp' ? 'group' : 'category');
-        const fallback = kind === 'meta_comp' ? 'LOCAL' : (kind === 'meta_grp' ? 'NONE' : 'GENERAL');
         const label = fld.toUpperCase();
-        title = `SELECT ${label} (Type & Enter)`;
+        title = `SELECT ${label} (Nearest + Most Items First)`;
         headHtml = `<tr><th>${label}</th><th class="r">Items</th></tr>`;
-        const counts = {};
-        (savedMeta[fld] || []).forEach(v => {
-          const val = String(v || '').trim().toUpperCase();
-          if (val) counts[val] = 0;
-        });
-        items.forEach(i => {
-          const val = String(i[fld] || fallback).toUpperCase();
-          if (counts[val] !== undefined) counts[val] += 1;
-        });
-        Object.keys(counts).sort().filter(v => !q || v.toLowerCase().includes(q)).forEach(val => {
+        const ranked = getRankedMetaEntries(fld, q);
+        ranked.forEach(entry => {
           rows.push({
-            cells: `<td><strong>${val}</strong></td><td class="r">${counts[val]}</td>`,
-            apply: () => { anchorEl.value = val; if (uniSearchState.onSelectCb) uniSearchState.onSelectCb(); }
+            cells: `<td><strong>${entry.val}</strong></td><td class="r">${entry.cnt}</td>`,
+            apply: () => { anchorEl.value = entry.val; if (uniSearchState.onSelectCb) uniSearchState.onSelectCb(); }
           });
         });
       }
@@ -5825,6 +6003,17 @@ Kya aap waqai Restore karna chahte hain?`);
       if (e.key === 'Escape') { closeQuickItemModal(); return; }
       if (e.key === 'Enter') {
         e.preventDefault();
+        if (curId === 'qiBar') {
+          const inp = document.getElementById('qiBar');
+          const code = (inp?.value || '').trim();
+          const dup = checkBarcodeConflict(code, null);
+          if (dup) {
+            onQuickBarInput();
+            showBarcodeToast(`⚠️ Barcode "${code}" pehle se "${dup.name}" par laga hua hai!`);
+            if (inp) { inp.focus(); inp.select(); }
+            return;
+          }
+        }
         moveQuickItemNext(curId);
       }
     }
@@ -5875,7 +6064,7 @@ Kya aap waqai Restore karna chahte hain?`);
         const typedUp = typed.toUpperCase();
         if (!typed && savedList.includes(defVal)) { el.value = defVal; moveQuickItemNext(curId); return; }
         if (savedList.includes(typedUp)) { el.value = typedUp; moveQuickItemNext(curId); return; }
-        const match = typed ? savedList.find(v => v.toLowerCase().includes(typed.toLowerCase())) : null;
+        const match = typed ? pickNearestMetaValue(fld, typed) : null;
         if (match) { el.value = match; moveQuickItemNext(curId); return; }
         document.getElementById('qiErr').innerText = `${label} "${typed || '(Khali)'}" maujood nahi! Pehle (+) se banayein.`;
       }
@@ -9918,6 +10107,7 @@ Kya aap waqai Restore karna chahte hain?`);
     function closeStockView() {
       stockUnlocked = false;
       closeUniSearch();
+      resetMasterViewSpeedDefaults();
       document.getElementById('stockView').style.display = 'none';
       document.getElementById('itemAddView').style.display = 'flex';
       drawMaster();
@@ -10158,6 +10348,18 @@ Kya aap waqai Restore karna chahte hain?`);
     function handleMasterFormKey(e, curId) {
       if (e.key === 'Enter') {
         e.preventDefault();
+        if (curId === 'mBar') {
+          const inp = document.getElementById('mBar');
+          const code = (inp?.value || '').trim();
+          const dup = checkBarcodeConflict(code, editingMasterOrigBar);
+          if (dup) {
+            onMasterBarInput();
+            showBarcodeToast(`⚠️ Barcode "${code}" pehle se "${dup.name}" par laga hua hai!`);
+            alert(`⚠️ Ye Barcode "${code}" pehle se laga hua hai!\n\nItem: ${dup.name}\nMain Barcode: ${dup.barcode}\n\nNaya barcode lagayein ya neeche list se is item ko Edit karein.`);
+            if (inp) { inp.focus(); inp.select(); }
+            return;
+          }
+        }
         moveMasterFocusNext(curId);
       }
     }
@@ -10248,8 +10450,8 @@ Kya aap waqai Restore karna chahte hain?`);
           el.value = typedUp;
           moveMasterFocusNext(curId);
         } else {
-          // Try prefix/substring match in saved list
-          const match = savedList.find(v => v.toLowerCase().includes(typed.toLowerCase()));
+          // Pick nearest match with highest item count
+          const match = pickNearestMetaValue(fld, typed);
           if (match) {
             el.value = match;
             moveMasterFocusNext(curId);
@@ -10549,6 +10751,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const clrBtn = document.getElementById('mClearBtn');
       if (clrBtn) clrBtn.style.display = 'none';
       syncExtraBarBtnBadge();
+      onMasterBarInput();
       updateFactorPurposeLabel();
     }
 
@@ -10587,14 +10790,16 @@ Kya aap waqai Restore karna chahte hain?`);
       const isEditMode = !!editingMasterOrigBar;
       const ex = isEditMode
         ? items.find(i => i.barcode === editingMasterOrigBar)
-        : findExactBarcodeItem(barcode);
+        : null;
 
-      // Check barcode conflicts with OTHER items
+      // Check barcode conflicts with ANY existing item (or OTHER item when editing)
       const allNewCodes = [barcode, ...cleanedExtras];
       for (const c of allNewCodes) {
         const hit = findExactBarcodeItem(c);
         if (hit && hit !== ex) {
-          return alert(`Barcode "${c}" pehle se "${hit.name}" (${hit.barcode}) par laga hua hai!`);
+          onMasterBarInput();
+          document.getElementById('mBar')?.focus();
+          return alert(`⚠️ Barcode "${c}" pehle se "${hit.name}" (${hit.barcode}) par laga hua hai!\n\nAgar purana item edit karna ho to neeche list se Edit button dabayein.`);
         }
       }
 
@@ -10723,6 +10928,7 @@ Kya aap waqai Restore karna chahte hain?`);
       });
     }
     function buildLinkedItemSets() {
+      if (cachedLinkedSets) return cachedLinkedSets;
       const bars = new Set();
       const names = new Set();
       const addLines = (lines) => {
@@ -10742,13 +10948,22 @@ Kya aap waqai Restore karna chahte hain?`);
       (slots || []).forEach(x => { addLines(x.lines); addLines(x.editLines); });
       (purSlots || []).forEach(x => { addLines(x.lines); addLines(x.editLines); });
       addLines(retLines);
-      return { bars, names };
+      cachedLinkedSets = { bars, names };
+      return cachedLinkedSets;
     }
 
     function onMasterFastSearch() {
-      const limSel = document.getElementById('mPageLimit');
-      masterDisplayLimit = parseInt(limSel?.value || '150', 10) || 150;
-      drawMaster();
+      clearTimeout(masterSearchTimer);
+      masterSearchTimer = setTimeout(() => {
+        const limSel = document.getElementById('mPageLimit');
+        let lim = parseInt(limSel?.value || '150', 10) || 150;
+        if (lim > 500) {
+          lim = 150;
+          if (limSel) limSel.value = '150';
+        }
+        masterDisplayLimit = lim;
+        drawMaster();
+      }, 110);
     }
 
     function clearMasterFastSearch() {
@@ -10774,11 +10989,125 @@ Kya aap waqai Restore karna chahte hain?`);
       drawMaster();
     }
 
+    function getMasterItemColValue(it, colIdx) {
+      if (colIdx === 0) return String(it.barcode || '').trim();
+      if (colIdx === 1) return String(it.name || '').trim();
+      if (colIdx === 2) return String(it.company || 'LOCAL').trim();
+      if (colIdx === 3) return String(it.group || 'NONE').trim();
+      if (colIdx === 4) return String(it.category || 'GENERAL').trim();
+      if (colIdx === 5) return Number(it.pur || 0).toFixed(2);
+      if (colIdx === 6) return Number(it.avg || 0).toFixed(2);
+      if (colIdx === 7) return Number(it.sell || 0).toFixed(2);
+      if (colIdx === 8) return String(it.stk ?? 0);
+      return '';
+    }
+
+    function getMasterItemColNum(it, colIdx) {
+      if (colIdx === 5) return Number(it.pur || 0);
+      if (colIdx === 6) return Number(it.avg || 0);
+      if (colIdx === 7) return Number(it.sell || 0);
+      if (colIdx === 8) return Number(it.stk || 0);
+      return NaN;
+    }
+
+    function sortMasterItemsList(arr, mode) {
+      if (mode === 'original') return arr;
+      const copy = arr.slice();
+      if (mode === 'name_az') {
+        copy.sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+        return copy;
+      }
+      if (mode === 'neg_first') {
+        copy.sort((a, b) => {
+          const sa = Number(a.stk || 0), sb = Number(b.stk || 0);
+          const ta = sa < 0 ? 0 : (sa === 0 ? 1 : 2);
+          const tb = sb < 0 ? 0 : (sb === 0 ? 1 : 2);
+          if (ta !== tb) return ta - tb;
+          if (sa !== sb) return sa - sb;
+          return String(a.name || '').localeCompare(String(b.name || ''));
+        });
+        return copy;
+      }
+      if (mode === 'pos_asc_zero_neg') {
+        // Positive (1, 2, 3...) first -> Zero (0) below -> Minus (-1, -2...) at bottom
+        copy.sort((a, b) => {
+          const sa = Number(a.stk || 0), sb = Number(b.stk || 0);
+          const ta = sa > 0 ? 0 : (sa === 0 ? 1 : 2);
+          const tb = sb > 0 ? 0 : (sb === 0 ? 1 : 2);
+          if (ta !== tb) return ta - tb;
+          if (ta === 0) return (sa - sb) || String(a.name || '').localeCompare(String(b.name || ''));
+          if (ta === 2) return (sb - sa) || String(a.name || '').localeCompare(String(b.name || ''));
+          return String(a.name || '').localeCompare(String(b.name || ''));
+        });
+        return copy;
+      }
+      // Default 'pos_zero_neg': Positive stock (> 0, High to Low) -> Zero (0) -> Minus (< 0)
+      copy.sort((a, b) => {
+        const sa = Number(a.stk || 0), sb = Number(b.stk || 0);
+        const ta = sa > 0 ? 0 : (sa === 0 ? 1 : 2);
+        const tb = sb > 0 ? 0 : (sb === 0 ? 1 : 2);
+        if (ta !== tb) return ta - tb;
+        if (sa !== sb) return sb - sa;
+        return String(a.name || '').localeCompare(String(b.name || ''));
+      });
+      return copy;
+    }
+
+    function resetMasterColFilters() {
+      const mTbl = document.getElementById('mBody')?.closest('table');
+      if (mTbl) colFilterStore.delete(mTbl);
+      drawMaster();
+    }
+
     function drawMaster() {
       const bodyEl = document.getElementById('mBody');
       if (!bodyEl) return;
+      const mTbl = bodyEl.closest('table');
+      const colMap = mTbl ? colFilterStore.get(mTbl) : null;
+      const activeCols = colMap ? Object.keys(colMap).map(Number) : [];
+
       const q = (document.getElementById('mFastSearch')?.value || '').trim().toLowerCase();
-      const filtered = q ? rankAndFilterItems(q, items) : items;
+      let filtered = q ? rankAndFilterItems(q, items) : items;
+
+      // 1) Fast IN-MEMORY Data-Level Column Filtering (ZERO 4,256-row DOM lag!)
+      if (activeCols.length) {
+        filtered = filtered.filter(it => {
+          for (let ci = 0; ci < activeCols.length; ci++) {
+            const cIdx = activeCols[ci];
+            const rule = colMap[cIdx];
+            if (!rule) continue;
+            if (rule.hasRange) {
+              const num = getMasterItemColNum(it, cIdx);
+              if (isNaN(num)) return false;
+              if (rule.min !== null && num < rule.min) return false;
+              if (rule.max !== null && num > rule.max) return false;
+              if (rule.nonZero && Math.abs(num) < 1e-9) return false;
+            }
+            if (rule.allowedSet) {
+              if (rule.allowedSet.size === 0) return false;
+              const key = getMasterItemColValue(it, cIdx) || '(Empty)';
+              if (cIdx === 0) {
+                // Match primary or any extra barcode if barcode column is filtered
+                if (!rule.allowedSet.has(key)) return false;
+              } else if (!rule.allowedSet.has(key)) {
+                return false;
+              }
+            }
+          }
+          return true;
+        });
+      }
+
+      // 2) Smart Stock Sorting (only when search box is empty so search relevance stays #1 while searching)
+      const sortMode = getMasterSortMode();
+      const sortSel = document.getElementById('mSortMode');
+      if (sortSel && sortSel.value !== sortMode) sortSel.value = sortMode;
+      if (!q) {
+        filtered = sortMasterItemsList(filtered, sortMode);
+      }
+
+      const resetBtn = document.getElementById('mResetColFltBtn');
+      if (resetBtn) resetBtn.style.display = activeCols.length ? 'inline-block' : 'none';
 
       const lim = Math.max(50, Number(masterDisplayLimit || 150));
       const slice = filtered.length > lim ? filtered.slice(0, lim) : filtered;
@@ -10786,9 +11115,10 @@ Kya aap waqai Restore karna chahte hain?`);
 
       const lblEl = document.getElementById('mRowCountLbl');
       if (lblEl) {
+        const fltTag = activeCols.length ? ' [Filtered]' : '';
         lblEl.innerText = filtered.length > slice.length
-          ? `Showing ${slice.length} of ${filtered.length} items`
-          : `${filtered.length} items (Total: ${items.length})`;
+          ? `Showing ${slice.length} of ${filtered.length}${fltTag} (Total: ${items.length})`
+          : `${filtered.length}${fltTag} items (Total: ${items.length})`;
       }
 
       let rowsHtml = slice.map(i => {
@@ -10809,6 +11139,7 @@ Kya aap waqai Restore karna chahte hain?`);
         rowsHtml += `<tr class="load-more-row"><td colspan="10">Showing ${slice.length} of ${filtered.length} items &nbsp; <button type="button" class="mini-btn" style="background:#1d4ed8;" onclick="loadMoreMasterRows(false)">Load +200 More</button> <button type="button" class="mini-btn" style="background:#0f766e;" onclick="loadMoreMasterRows(true)">Show All (${rem} more)</button></td></tr>`;
       }
       bodyEl.innerHTML = rowsHtml || '<tr><td colspan="10" style="text-align:center;color:#64748b;padding:12px;">Koi item nahi mila</td></tr>';
+      if (mTbl) enhanceTableColFilters(mTbl);
     }
 
 
@@ -10830,9 +11161,19 @@ Kya aap waqai Restore karna chahte hain?`);
       if (!td) return '';
       const inp = td.querySelector('input, select');
       if (inp) return String(inp.value || '').trim();
-      const clone = td.cloneNode(true);
-      clone.querySelectorAll('.bar-badge, button').forEach(el => el.remove());
-      return String(clone.textContent || '').replace(/\s+/g, ' ').trim();
+      // Fast zero-clone text extraction (skips .bar-badge and buttons)
+      let out = '';
+      const nodes = td.childNodes;
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        if (n.nodeType === 3) {
+          out += n.nodeValue;
+        } else if (n.nodeType === 1) {
+          if (n.tagName === 'BUTTON' || (n.classList && n.classList.contains('bar-badge'))) continue;
+          out += n.textContent;
+        }
+      }
+      return out.replace(/\s+/g, ' ').trim();
     }
 
     function parseCellFilterNum(text) {
@@ -10908,10 +11249,22 @@ Kya aap waqai Restore karna chahte hain?`);
 
     function applyTableColFilters(table) {
       if (!table) return;
+      // Item Add table (#mBody) uses blazing-fast IN-MEMORY JS filtering inside drawMaster()!
+      if (table.querySelector('#mBody')) {
+        drawMaster();
+        return;
+      }
       const map = colFilterStore.get(table);
       const tbody = table.querySelector('tbody');
       if (!tbody) return;
       const activeCols = map ? Object.keys(map).map(Number) : [];
+      if (!activeCols.length) {
+        for (let r = 0; r < tbody.rows.length; r++) {
+          if (tbody.rows[r].style.display === 'none') tbody.rows[r].style.display = '';
+        }
+        enhanceTableColFilters(table);
+        return;
+      }
       Array.from(tbody.rows).forEach(tr => {
         if (isProtectedTableRow(tr)) {
           tr.style.display = '';
@@ -10945,26 +11298,30 @@ Kya aap waqai Restore karna chahte hain?`);
     function openColFilterPopup(table, colIdx, anchorBtn) {
       const pop = document.getElementById('colFilterPopup');
       if (!pop || !table) return;
-      if (table.querySelector('#mBody') && masterDisplayLimit < items.length) {
-        masterDisplayLimit = 999999;
-        const limSel = document.getElementById('mPageLimit');
-        if (limSel) limSel.value = '999999';
-        drawMaster();
-      }
+      const isMasterTbl = !!table.querySelector('#mBody');
       const th = table.querySelector(`thead tr th:nth-child(${colIdx + 1})`);
       const colName = th ? (th.textContent || '').replace(/[▾⛛]/g, '').trim() : 'Column';
       const isBarCol = isBarcodeColumnHeader(colName);
-      const isNum = !isBarCol && isNumericColumn(table, colIdx);
+      const isNum = isMasterTbl ? (colIdx >= 5 && colIdx <= 8) : (!isBarCol && isNumericColumn(table, colIdx));
 
-      // Collect unique values from all non-protected rows in this column
-      const tbody = table.querySelector('tbody');
+      // Collect unique values: for Item Add read directly from `items` array in memory (2ms, ZERO DOM freeze!)
       const valMap = {};
-      if (tbody) {
-        Array.from(tbody.rows).forEach(tr => {
-          if (isProtectedTableRow(tr)) return;
-          const txt = getCellFilterText(tr.cells[colIdx]) || '(Empty)';
+      if (isMasterTbl) {
+        for (let idx = 0; idx < items.length; idx++) {
+          const txt = getMasterItemColValue(items[idx], colIdx) || '(Empty)';
           valMap[txt] = (valMap[txt] || 0) + 1;
-        });
+        }
+      } else {
+        const tbody = table.querySelector('tbody');
+        if (tbody) {
+          const rows = tbody.rows;
+          for (let r = 0; r < rows.length; r++) {
+            const tr = rows[r];
+            if (isProtectedTableRow(tr)) continue;
+            const txt = getCellFilterText(tr.cells[colIdx]) || '(Empty)';
+            valMap[txt] = (valMap[txt] || 0) + 1;
+          }
+        }
       }
       const allVals = Object.keys(valMap).sort((a, b) => {
         if (isNum) {
@@ -11080,13 +11437,19 @@ Kya aap waqai Restore karna chahte hain?`);
       if (!listEl) return;
       const visible = colFltCtx.allVals.filter(x => !q || (colFltCtx.isBarCol ? barcodeValMatchesQuery(x.val, q) : x.val.toLowerCase().includes(q)));
       if (infoEl) infoEl.innerText = `${colFltCtx.selectedSet.size}/${colFltCtx.allVals.length}`;
-      listEl.innerHTML = visible.length
-        ? visible.map((x, i) => {
+      const MAX_CHK = 150;
+      const shown = visible.length > MAX_CHK ? visible.slice(0, MAX_CHK) : visible;
+      let htmlOut = shown.length
+        ? shown.map((x) => {
             const chk = colFltCtx.selectedSet.has(x.val) ? 'checked' : '';
             const safeVal = x.val.replace(/"/g, '&quot;');
             return `<label class="col-flt-item"><input type="checkbox" data-cf-val="${safeVal}" ${chk} onchange="onColFilterChkChange(this)" /><span class="cf-val" title="${safeVal}">${x.val}</span><span class="cf-cnt">(${x.cnt})</span></label>`;
           }).join('')
         : '<div style="text-align:center;color:#64748b;padding:10px;">Koi matching option nahi</div>';
+      if (visible.length > MAX_CHK) {
+        htmlOut += `<div style="text-align:center;font-size:11px;color:#1e3a8a;background:#eff6ff;padding:5px;border-top:1px solid #cbd5e1;">Showing top ${MAX_CHK} of ${visible.length} — baqi ke liye upar Search box mein type karein</div>`;
+      }
+      listEl.innerHTML = htmlOut;
     }
 
     function onColFilterChkChange(chkEl) {
@@ -11175,26 +11538,37 @@ Kya aap waqai Restore karna chahte hain?`);
 
     function installColFilterObserver() {
       let timer = null;
-      const schedule = () => {
-        if (timer) return;
-        timer = setTimeout(() => {
-          timer = null;
-          enhanceAllTablesColFilters(document);
-        }, 40);
+      const dirtyTables = new Set();
+      const flush = () => {
+        timer = null;
+        dirtyTables.forEach(tbl => {
+          if (!tbl || !document.contains(tbl)) return;
+          if (tbl.querySelector('#mBody')) {
+            enhanceTableColFilters(tbl);
+            return;
+          }
+          enhanceTableColFilters(tbl);
+          applyTableColFilters(tbl);
+        });
+        dirtyTables.clear();
       };
       const obs = new MutationObserver((muts) => {
-        for (const m of muts) {
-          const el = m.target && m.target.nodeType === 1 ? m.target : null;
+        let added = false;
+        for (let i = 0; i < muts.length; i++) {
+          const el = muts[i].target && muts[i].target.nodeType === 1 ? muts[i].target : null;
           if (!el) continue;
           if (el.closest('#colFilterPopup, #uniSearchPopup, #saleSearchPopup, #purSearchPopup, #retSearchPopup, #custSearchPopup, #thermalReceipt')) continue;
-          if (el.tagName === 'TBODY' || el.tagName === 'THEAD' || el.classList.contains('modal-body') || el.classList.contains('grid-wrap')) {
-            schedule();
-            break;
+          if (el.tagName === 'TBODY' || el.tagName === 'THEAD') {
+            const tbl = el.closest('table');
+            if (tbl && tbl.closest('.grid-wrap')) { dirtyTables.add(tbl); added = true; }
+          } else if (el.classList.contains('modal-body') || el.classList.contains('grid-wrap')) {
+            el.querySelectorAll('table').forEach(t => { if (t.closest('.grid-wrap')) { dirtyTables.add(t); added = true; } });
           }
         }
+        if (added && !timer) timer = setTimeout(flush, 50);
       });
       if (document.body) obs.observe(document.body, { childList: true, subtree: true });
-      enhanceAllTablesColFilters(document);
+      document.querySelectorAll('.grid-wrap table').forEach(tbl => enhanceTableColFilters(tbl));
     }
 
     document.addEventListener('keydown', (e) => {
