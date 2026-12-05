@@ -395,13 +395,17 @@
       }
 
       .grid-wrap {
-        max-height: 290px !important;
+        max-height: 320px !important;
         min-height: 180px !important;
         overflow-y: auto !important;
         overflow-x: auto !important;
         -webkit-overflow-scrolling: touch;
         border-radius: 6px;
         background: #ffffff !important;
+      }
+      #setPage .grid-wrap, #khataPage .grid-wrap, #ledgerPage .grid-wrap, #cashFlowPage .grid-wrap, #incomeExpPage .grid-wrap {
+        max-height: calc(100vh - 150px) !important;
+        min-height: 58vh !important;
       }
 
       th, td {
@@ -1040,9 +1044,49 @@
     }
     .col-flt-scan-btn:hover { background: #115e59; }
     .col-flt-list {
-      max-height: 196px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 4px;
+      max-height: min(46vh, 320px); overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 4px;
       background: #fff; padding: 2px 0;
     }
+    /* Item Add Labeled Form Fields & Full-Window PC Table */
+    .m-item-form {
+      display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: flex-end;
+    }
+    .m-field {
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .m-field > label {
+      font-size: 10.5px; font-weight: bold; color: #1e3a5f; line-height: 1.1; white-space: nowrap;
+      padding-left: 1px; letter-spacing: 0.1px;
+    }
+    .m-field > label.fact-lbl {
+      color: #b45309;
+    }
+    .m-form-acts {
+      display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto;
+    }
+    #itemAddView .grid-wrap {
+      flex: 1; min-height: 0; max-height: none; overflow-y: auto; overflow-x: auto;
+    }
+    #itemAddView .grid-wrap table {
+      width: 100%;
+    }
+    #itemAddView .grid-wrap th, #itemAddView .grid-wrap td {
+      padding: 4px 5px; font-size: 12.5px;
+    }
+    #itemAddView .grid-wrap th.cf-enabled {
+      padding-right: 19px !important;
+    }
+    #itemAddView .grid-wrap td.m-col-name {
+      white-space: normal; word-break: break-word; min-width: 155px; max-width: 260px; line-height: 1.2;
+    }
+    .m-act-cell {
+      display: inline-flex; gap: 4px; align-items: center;
+    }
+    .btn-del-locked {
+      background: #94a3b8 !important; color: #fff !important; opacity: 0.78; cursor: not-allowed !important;
+    }
+    body[data-theme="dark"] .m-field > label { color: #bae6fd !important; }
+    body[data-theme="dark"] .m-field > label.fact-lbl { color: #fcd34d !important; }
     .col-flt-list::-webkit-scrollbar { width: 10px; }
     .col-flt-list::-webkit-scrollbar-track { background: #e2e8f0; border-left: 1px solid #cbd5e1; }
     .col-flt-list::-webkit-scrollbar-thumb { background: #64748b; border-radius: 3px; border: 2px solid #e2e8f0; }
@@ -1849,62 +1893,96 @@
   <!-- ITEM ADD & STOCK PAGE -->
   <div id="setPage" class="page">
     <div id="itemAddView" class="sub-view">
-      <div class="set-form">
-        <div class="bar-in-group">
-          <input type="text" id="mBar" placeholder="Barcode" style="width:108px;" oninput="syncExtraBarBtnBadge()" onkeydown="handleMasterFormKey(event,'mBar')" />
-          <button type="button" id="mExtraBarBtn" class="plus-btn" style="width:auto;min-width:28px;padding:0 7px;font-size:13px;" title="Add / View Extra Barcodes for this Item" onclick="openExtraBarcodesModal()">+</button>
+      <div class="set-form m-item-form">
+        <div class="m-field">
+          <label for="mBar">Barcode (+ Extra)</label>
+          <div class="bar-in-group">
+            <input type="text" id="mBar" placeholder="Barcode" style="width:108px;" oninput="syncExtraBarBtnBadge()" onkeydown="handleMasterFormKey(event,'mBar')" />
+            <button type="button" id="mExtraBarBtn" class="plus-btn" style="width:auto;min-width:26px;padding:0 6px;font-size:13px;" title="Add / View Extra Barcodes for this Item" onclick="openExtraBarcodesModal()">+</button>
+            <button type="button" class="mob-scan-btn" onclick="openMobileScanner('item')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h3v2H5v3H3V5zm18 0a2 2 0 0 0-2-2h-3v2h3v3h2V5zM3 19a2 2 0 0 0 2 2h3v-2H5v-3H3v3zm18 0a2 2 0 0 1-2 2h-3v-2h3v-3h2v3zM6 8h2v8H6V8zm3 0h1v8H9V8zm2 0h2v8h-2V8zm3 0h1v8h-1V8zm2 0h2v8h-2V8z"/></svg><span>Scan</span></button>
+          </div>
         </div>
-        <button type="button" class="mob-scan-btn" onclick="openMobileScanner('item')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h3v2H5v3H3V5zm18 0a2 2 0 0 0-2-2h-3v2h3v3h2V5zM3 19a2 2 0 0 0 2 2h3v-2H5v-3H3v3zm18 0a2 2 0 0 1-2 2h-3v-2h3v-3h2v3zM6 8h2v8H6V8zm3 0h1v8H9V8zm2 0h2v8h-2V8zm3 0h1v8h-1V8zm2 0h2v8h-2V8z"/></svg><span>Scan</span></button>
-        <input type="text" id="mName" placeholder="Item Name" style="width:165px;" onkeydown="handleMasterFormKey(event,'mName')" />
-        <div class="meta-combo">
-          <input type="text" id="mComp" autocomplete="off" placeholder="Company" style="width:95px;"
-            onfocus="openMasterMetaCombo('meta_comp',this)" oninput="openMasterMetaCombo('meta_comp',this)" onkeydown="handleMasterMetaKey(event,'mComp','meta_comp')" />
-          <button type="button" class="meta-dd-btn" title="Saved Companies" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_comp','mComp')">▾</button>
-          <button type="button" class="meta-add-btn" title="Company Add / Delete Karein" onclick="openMetaManageModal('company','mComp')">+</button>
+        <div class="m-field">
+          <label for="mName">Item Name</label>
+          <input type="text" id="mName" placeholder="Item Name" style="width:165px;" onkeydown="handleMasterFormKey(event,'mName')" />
         </div>
-        <div class="meta-combo">
-          <input type="text" id="mGrp" autocomplete="off" placeholder="Group" style="width:82px;"
-            onfocus="openMasterMetaCombo('meta_grp',this)" oninput="openMasterMetaCombo('meta_grp',this)" onkeydown="handleMasterMetaKey(event,'mGrp','meta_grp')" />
-          <button type="button" class="meta-dd-btn" title="Saved Groups" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_grp','mGrp')">▾</button>
-          <button type="button" class="meta-add-btn" title="Group Add / Delete Karein" onclick="openMetaManageModal('group','mGrp')">+</button>
+        <div class="m-field">
+          <label for="mComp">Company</label>
+          <div class="meta-combo">
+            <input type="text" id="mComp" autocomplete="off" placeholder="Company" style="width:92px;"
+              onfocus="openMasterMetaCombo('meta_comp',this)" oninput="openMasterMetaCombo('meta_comp',this)" onkeydown="handleMasterMetaKey(event,'mComp','meta_comp')" />
+            <button type="button" class="meta-dd-btn" title="Saved Companies" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_comp','mComp')">▾</button>
+            <button type="button" class="meta-add-btn" title="Company Add / Delete Karein" onclick="openMetaManageModal('company','mComp')">+</button>
+          </div>
         </div>
-        <div class="meta-combo">
-          <input type="text" id="mCat" autocomplete="off" placeholder="Category" style="width:92px;"
-            onfocus="openMasterMetaCombo('meta_cat',this)" oninput="openMasterMetaCombo('meta_cat',this)" onkeydown="handleMasterMetaKey(event,'mCat','meta_cat')" />
-          <button type="button" class="meta-dd-btn" title="Saved Categories" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_cat','mCat')">▾</button>
-          <button type="button" class="meta-add-btn" title="Category Add / Delete Karein" onclick="openMetaManageModal('category','mCat')">+</button>
+        <div class="m-field">
+          <label for="mGrp">Group</label>
+          <div class="meta-combo">
+            <input type="text" id="mGrp" autocomplete="off" placeholder="Group" style="width:78px;"
+              onfocus="openMasterMetaCombo('meta_grp',this)" oninput="openMasterMetaCombo('meta_grp',this)" onkeydown="handleMasterMetaKey(event,'mGrp','meta_grp')" />
+            <button type="button" class="meta-dd-btn" title="Saved Groups" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_grp','mGrp')">▾</button>
+            <button type="button" class="meta-add-btn" title="Group Add / Delete Karein" onclick="openMetaManageModal('group','mGrp')">+</button>
+          </div>
         </div>
-        <div class="meta-combo">
-          <select id="mUnit1" onchange="setRatio()" onkeydown="handleMasterFormKey(event,'mUnit1')">
-            <option value="KG">KG</option><option value="DABBA">DABBA</option><option value="BOX">BOX</option>
-            <option value="PIECE">PIECE</option><option value="LTR">LTR</option><option value="BORI">BORI</option>
-            <option value="BAG">BAG</option><option value="CARTON">CARTON</option>
-          </select>
-          <button type="button" class="meta-add-btn" title="Main Unit (KG, BOX...) Add / Delete Karein" onclick="openMetaManageModal('unit1','mUnit1')">+</button>
+        <div class="m-field">
+          <label for="mCat">Category</label>
+          <div class="meta-combo">
+            <input type="text" id="mCat" autocomplete="off" placeholder="Category" style="width:88px;"
+              onfocus="openMasterMetaCombo('meta_cat',this)" oninput="openMasterMetaCombo('meta_cat',this)" onkeydown="handleMasterMetaKey(event,'mCat','meta_cat')" />
+            <button type="button" class="meta-dd-btn" title="Saved Categories" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_cat','mCat')">▾</button>
+            <button type="button" class="meta-add-btn" title="Category Add / Delete Karein" onclick="openMetaManageModal('category','mCat')">+</button>
+          </div>
         </div>
-        <div class="meta-combo">
-          <select id="mUnit2" onkeydown="handleMasterFormKey(event,'mUnit2')">
-            <option value="GRAM">GRAM</option><option value="PIECE">PIECE</option><option value="ML">ML</option>
-            <option value="KG">KG</option><option value="BOX">BOX</option><option value="CARTON">CARTON</option>
-            <option value="BORI">BORI</option><option value="BAG">BAG</option><option value="PRICE">PRICE</option>
-          </select>
-          <button type="button" class="meta-add-btn" title="2nd Unit (GRAM, PIECE...) Add / Delete Karein" onclick="openMetaManageModal('unit2','mUnit2')">+</button>
+        <div class="m-field">
+          <label for="mUnit1">Main Unit (1st)</label>
+          <div class="meta-combo">
+            <select id="mUnit1" onchange="setRatio()" onkeydown="handleMasterFormKey(event,'mUnit1')">
+              <option value="KG">KG</option><option value="DABBA">DABBA</option><option value="BOX">BOX</option>
+              <option value="PIECE">PIECE</option><option value="LTR">LTR</option><option value="BORI">BORI</option>
+              <option value="BAG">BAG</option><option value="CARTON">CARTON</option>
+            </select>
+            <button type="button" class="meta-add-btn" title="Main Unit (KG, BOX...) Add / Delete Karein" onclick="openMetaManageModal('unit1','mUnit1')">+</button>
+          </div>
         </div>
-        <input type="number" id="mFact" value="1000" step="0.01" placeholder="Factor" style="width:75px;" onkeydown="handleMasterFormKey(event,'mFact')" />
-        <input type="number" id="mExp" value="0" step="0.01" placeholder="Expenses" style="width:80px;" onkeydown="handleMasterFormKey(event,'mExp')" />
-        <input type="number" id="mPur" step="0.01" placeholder="Purchase" style="width:85px;" onkeydown="handleMasterFormKey(event,'mPur')" />
-        <input type="number" id="mSell" step="0.01" placeholder="Sale Price" style="width:85px;" onkeydown="handleMasterFormKey(event,'mSell')" />
-        <input type="number" id="mStk" step="0.001" placeholder="Stock Qty" style="width:80px;" onkeydown="handleMasterFormKey(event,'mStk')" />
-        <button type="button" id="mSaveBtn" class="btn btn-save" onclick="saveItem()">Save Item</button>
-        <button type="button" id="mClearBtn" class="btn" style="display:none;" onclick="resetMasterForm()">Cancel Edit</button>
-        <button type="button" class="btn btn-update" style="margin-left:auto;" onclick="openStockView()">🔒 Stock Report</button>
+        <div class="m-field">
+          <label for="mUnit2">2nd Unit (Sub)</label>
+          <div class="meta-combo">
+            <select id="mUnit2" onchange="updateFactorPurposeLabel()" onkeydown="handleMasterFormKey(event,'mUnit2')">
+              <option value="GRAM">GRAM</option><option value="PIECE">PIECE</option><option value="ML">ML</option>
+              <option value="KG">KG</option><option value="BOX">BOX</option><option value="CARTON">CARTON</option>
+              <option value="BORI">BORI</option><option value="BAG">BAG</option><option value="PRICE">PRICE</option>
+            </select>
+            <button type="button" class="meta-add-btn" title="2nd Unit (GRAM, PIECE...) Add / Delete Karein" onclick="openMetaManageModal('unit2','mUnit2')">+</button>
+          </div>
+        </div>
+        <div class="m-field">
+          <label for="mFact" id="mFactLbl" class="fact-lbl" title="1 Main Unit mein kitne 2nd Unit hote hain">1 KG = ? GRAM</label>
+          <input type="number" id="mFact" value="1000" step="0.01" placeholder="1000" title="1 Main Unit mein kitne 2nd Unit hote hain (Conversion)" style="width:82px;" onkeydown="handleMasterFormKey(event,'mFact')" />
+        </div>
+        <div class="m-field">
+          <label for="mPur">Purchase Price</label>
+          <input type="number" id="mPur" step="0.01" placeholder="Purchase" style="width:82px;" onkeydown="handleMasterFormKey(event,'mPur')" />
+        </div>
+        <div class="m-field">
+          <label for="mSell">Sale Price</label>
+          <input type="number" id="mSell" step="0.01" placeholder="Sale Price" style="width:82px;" onkeydown="handleMasterFormKey(event,'mSell')" />
+        </div>
+        <div class="m-field">
+          <label for="mStk">Stock Qty</label>
+          <input type="number" id="mStk" step="0.001" placeholder="Stock Qty" style="width:76px;" onkeydown="handleMasterFormKey(event,'mStk')" />
+        </div>
+        <div class="m-form-acts">
+          <button type="button" id="mSaveBtn" class="btn btn-save" onclick="saveItem()">Save Item</button>
+          <button type="button" id="mClearBtn" class="btn" style="display:none;" onclick="resetMasterForm()">Cancel Edit</button>
+          <button type="button" class="btn btn-update" onclick="openStockView()">🔒 Stock Report</button>
+        </div>
       </div>
       <div class="grid-wrap">
         <table>
           <thead>
             <tr>
               <th>Barcode</th><th>Item Name</th><th>Company</th><th>Group</th><th>Category</th>
-              <th class="r">Expenses</th><th class="r">Purchase</th><th class="r">Avg Pur</th>
+              <th class="r">Purchase</th><th class="r">Avg Pur</th>
               <th class="r">Sale</th><th class="r">Qty (Stock)</th><th>Action</th>
             </tr>
           </thead>
@@ -2338,7 +2416,7 @@
         </div>
         <div id="metaMgrErr" style="color:#b91c1c;font-size:12px;font-weight:bold;min-height:14px;"></div>
         <div style="font-size:12px;font-weight:bold;color:#334155;">Saved List (<span id="metaMgrCount">0</span>) — Click naam to select, ya X se delete karein:</div>
-        <div id="metaMgrList" style="display:flex;flex-direction:column;gap:5px;max-height:245px;overflow:auto;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:4px;padding:7px;"></div>
+        <div id="metaMgrList" style="display:flex;flex-direction:column;gap:5px;max-height:min(48vh,340px);overflow-y:auto;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:4px;padding:7px;"></div>
         <div style="display:flex;gap:8px;justify-content:flex-end;">
           <button type="button" class="btn btn-save" onclick="closeMetaManageModal()">Done</button>
         </div>
@@ -2429,15 +2507,15 @@
     };
 
     const defaultItems = [
-      { barcode: '614514060209', name: 'SECRET BODY SPRAY 200 ML', company: 'RASASI', group: 'NONE', category: 'BODY SPRAY', exp: 0, pur: 590.00, avg: 590.00, sell: 780.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
-      { barcode: '101', name: 'Seekh Kabab 50G Save 20', company: 'NATIONAL', group: 'NONE', category: 'MASALA', exp: 0, pur: 111.87, avg: 111.87, sell: 130.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
-      { barcode: '102', name: 'SEEKH KABAB MASALA 50 G', company: 'SHAN', group: 'NONE', category: 'MASALA', exp: 0, pur: 117.31, avg: 117.31, sell: 140.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 2 },
-      { barcode: '103', name: 'SEEL DESI ANDA', company: 'LOCAL', group: 'NONE', category: 'ANDA', exp: 0, pur: 33.33, avg: 33.33, sell: 40.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 2 },
-      { barcode: '104', name: 'Seezer Medium', company: 'LOCAL', group: 'NONE', category: 'Seezer', exp: 0, pur: 120.00, avg: 120.00, sell: 160.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 1 },
-      { barcode: '105', name: 'Seezer Small', company: 'LOCAL', group: 'NONE', category: 'Seezer', exp: 0, pur: 90.00, avg: 90.00, sell: 130.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 3 },
-      { barcode: '106', name: 'SEHAR ACHAAR 500G', company: 'PAKIZA', group: 'NONE', category: 'ACHAR', exp: 0, pur: 210.00, avg: 210.00, sell: 290.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
-      { barcode: '107', name: 'SENSITIVE BABY WIPES', company: 'LOCAL', group: 'NONE', category: 'WIPES', exp: 0, pur: 80.00, avg: 80.00, sell: 140.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
-      { barcode: '108', name: 'SENSODYNE C PROTECTION 30G', company: 'SENSODYNE', group: 'NONE', category: 'PASTE', exp: 0, pur: 143.00, avg: 143.00, sell: 165.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 4 }
+      { barcode: '614514060209', name: 'SECRET BODY SPRAY 200 ML', company: 'RASASI', group: 'NONE', category: 'BODY SPRAY', pur: 590.00, avg: 590.00, sell: 780.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
+      { barcode: '101', name: 'Seekh Kabab 50G Save 20', company: 'NATIONAL', group: 'NONE', category: 'MASALA', pur: 111.87, avg: 111.87, sell: 130.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
+      { barcode: '102', name: 'SEEKH KABAB MASALA 50 G', company: 'SHAN', group: 'NONE', category: 'MASALA', pur: 117.31, avg: 117.31, sell: 140.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 2 },
+      { barcode: '103', name: 'SEEL DESI ANDA', company: 'LOCAL', group: 'NONE', category: 'ANDA', pur: 33.33, avg: 33.33, sell: 40.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 2 },
+      { barcode: '104', name: 'Seezer Medium', company: 'LOCAL', group: 'NONE', category: 'Seezer', pur: 120.00, avg: 120.00, sell: 160.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 1 },
+      { barcode: '105', name: 'Seezer Small', company: 'LOCAL', group: 'NONE', category: 'Seezer', pur: 90.00, avg: 90.00, sell: 130.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 3 },
+      { barcode: '106', name: 'SEHAR ACHAAR 500G', company: 'PAKIZA', group: 'NONE', category: 'ACHAR', pur: 210.00, avg: 210.00, sell: 290.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
+      { barcode: '107', name: 'SENSITIVE BABY WIPES', company: 'LOCAL', group: 'NONE', category: 'WIPES', pur: 80.00, avg: 80.00, sell: 140.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 0 },
+      { barcode: '108', name: 'SENSODYNE C PROTECTION 30G', company: 'SENSODYNE', group: 'NONE', category: 'PASTE', pur: 143.00, avg: 143.00, sell: 165.00, u1: 'PIECE', u2: 'PIECE', fact: 1, stk: 4 }
     ];
 
     function fmtDateDMY(iso, emptyVal = '-') {
@@ -8052,7 +8130,7 @@
         : '<tr><td colspan="4" style="text-align:center;">Is date range mein koi expense record nahi</td></tr>';
     }
 
-    const MASTER_FIELD_ORDER = ['mBar','mName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mExp','mPur','mSell','mStk'];
+    const MASTER_FIELD_ORDER = ['mBar','mName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mPur','mSell','mStk'];
     function moveMasterFocusNext(curId) {
       const idx = MASTER_FIELD_ORDER.indexOf(curId);
       if (idx === -1) return;
@@ -8202,7 +8280,18 @@
     function countMetaUsage(fld, val) {
       const up = String(val || '').toUpperCase();
       const itemKey = fld === 'unit1' ? 'u1' : (fld === 'unit2' ? 'u2' : fld);
-      return items.filter(i => String(i[itemKey] || '').toUpperCase() === up).length;
+      let cnt = items.filter(i => String(i[itemKey] || '').toUpperCase() === up).length;
+      if (fld === 'unit1' || fld === 'unit2') {
+        const checkLines = (arr) => {
+          (arr || []).forEach(doc => {
+            (doc.lines || []).forEach(l => {
+              if (String(l[itemKey] || '').toUpperCase() === up) cnt++;
+            });
+          });
+        };
+        checkLines(invs); checkLines(purs); checkLines(saleRets);
+      }
+      return cnt;
     }
 
     function renderMetaManageList() {
@@ -8218,10 +8307,13 @@
       }
       listEl.innerHTML = list.map((val, idx) => {
         const used = countMetaUsage(fld, val);
+        const delBtn = used > 0
+          ? `<button type="button" class="mini-btn btn-del-locked" style="height:22px;padding:0 8px;font-size:11px;" title="Item ke sath link hai — delete nahi ho sakta" onclick="deleteMetaManageEntry(${idx})">🔒</button>`
+          : `<button type="button" class="mini-btn" style="background:#b91c1c;height:22px;padding:0 8px;font-size:11px;" title="Delete ${val}" onclick="deleteMetaManageEntry(${idx})">✕</button>`;
         return `<div class="meta-mgr-row">
           <span class="meta-mgr-name" title="Click to select" onclick="pickMetaManageEntry(${idx})">${val}</span>
-          <span class="meta-mgr-cnt">${used} items</span>
-          <button type="button" class="mini-btn" style="background:#b91c1c;height:22px;padding:0 8px;font-size:11px;" title="Delete ${val}" onclick="deleteMetaManageEntry(${idx})">✕</button>
+          <span class="meta-mgr-cnt">${used > 0 ? used + ' linked' : '0 items'}</span>
+          ${delBtn}
         </div>`;
       }).join('');
     }
@@ -8245,7 +8337,7 @@
       if (fld === 'unit1' || fld === 'unit2') syncUnitSelects(fld === 'unit1' ? val : undefined, fld === 'unit2' ? val : undefined);
       const targetEl = document.getElementById(inpId);
       if (targetEl) targetEl.value = val;
-      if (fld === 'unit1') setRatio();
+      if (fld === 'unit1') setRatio(); else if (fld === 'unit2') updateFactorPurposeLabel();
       errEl.innerText = '';
       if (inp) { inp.value = ''; inp.focus(); }
       renderMetaManageList();
@@ -8259,7 +8351,7 @@
       const targetEl = document.getElementById(inpId);
       if (targetEl) {
         targetEl.value = val;
-        if (fld === 'unit1') setRatio();
+        if (fld === 'unit1') setRatio(); else if (fld === 'unit2') updateFactorPurposeLabel();
         targetEl.focus();
       }
       closeMetaManageModal();
@@ -8277,7 +8369,10 @@
       }
       const used = countMetaUsage(fld, val);
       if (used > 0) {
-        if (!confirm(`"${val}" is waqt ${used} items par laga hua hai. Kya aap isay ${label} list se delete karna chahte hain?`)) return;
+        const msg = `"${val}" abhi ${used} items/records ke sath link hai — is liye delete nahi ho sakta!`;
+        document.getElementById('metaMgrErr').innerText = msg;
+        showBarcodeToast(msg);
+        return;
       }
       list.splice(idx, 1);
       saveMetaStore();
@@ -8292,7 +8387,29 @@
       showBarcodeToast(`${label} "${val}" delete ho gayi!`);
     }
 
-    function setRatio() { const u1 = document.getElementById('mUnit1').value; const u2 = document.getElementById('mUnit2'); const f = document.getElementById('mFact'); if (u1 === 'KG' || u1 === 'LTR') { u2.value = u1 === 'KG' ? 'GRAM' : 'ML'; f.value = 1000; } else { u2.value = 'PIECE'; f.value = 1; } }
+    function updateFactorPurposeLabel() {
+      const u1 = document.getElementById('mUnit1')?.value || 'MAIN';
+      const u2 = document.getElementById('mUnit2')?.value || 'SUB';
+      const lbl = document.getElementById('mFactLbl');
+      const inp = document.getElementById('mFact');
+      if (lbl) lbl.innerText = `1 ${u1} = ? ${u2}`;
+      if (inp) inp.title = `1 ${u1} mein kitne ${u2} hote hain (Conversion)`;
+    }
+
+    function setRatio() {
+      const u1 = document.getElementById('mUnit1').value;
+      const u2 = document.getElementById('mUnit2');
+      const f = document.getElementById('mFact');
+      if (u1 === 'KG' || u1 === 'LTR') {
+        const target2 = u1 === 'KG' ? 'GRAM' : 'ML';
+        if (Array.from(u2.options).some(o => o.value === target2)) u2.value = target2;
+        f.value = 1000;
+      } else {
+        if (Array.from(u2.options).some(o => o.value === 'PIECE')) u2.value = 'PIECE';
+        f.value = 1;
+      }
+      updateFactorPurposeLabel();
+    }
     function syncExtraBarBtnBadge() {
       const btn = document.getElementById('mExtraBarBtn');
       if (!btn) return;
@@ -8414,12 +8531,12 @@
       editingMasterOrigBar = null;
       extraBarDraft = [];
       ['mBar','mName','mComp','mGrp','mCat','mPur','mSell','mStk'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-      document.getElementById('mExp').value = 0;
       const saveBtn = document.getElementById('mSaveBtn');
       if (saveBtn) { saveBtn.innerText = 'Save Item'; saveBtn.classList.remove('btn-update'); saveBtn.classList.add('btn-save'); }
       const clrBtn = document.getElementById('mClearBtn');
       if (clrBtn) clrBtn.style.display = 'none';
       syncExtraBarBtnBadge();
+      updateFactorPurposeLabel();
     }
 
     function saveItem() {
@@ -8431,7 +8548,7 @@
       const group = rawGrp || ((savedMeta.group || []).includes('NONE') ? 'NONE' : '');
       const category = rawCat || ((savedMeta.category || []).includes('GENERAL') ? 'GENERAL' : '');
       const u1 = document.getElementById('mUnit1').value; const u2 = document.getElementById('mUnit2').value;
-      const fact = parseFloat(document.getElementById('mFact').value) || 1; const exp = parseFloat(document.getElementById('mExp').value) || 0;
+      const fact = parseFloat(document.getElementById('mFact').value) || 1;
       const pur = parseFloat(document.getElementById('mPur').value); const sell = parseFloat(document.getElementById('mSell').value); const stk = parseFloat(document.getElementById('mStk').value);
       if (!barcode || !name || isNaN(pur) || isNaN(sell) || isNaN(stk)) return alert('Sari zaroori fields bharein.');
       if (!company || !(savedMeta.company || []).includes(company)) {
@@ -8475,7 +8592,7 @@
           ex.extraBarcodes = cleanedExtras;
           ex.pur = pur;
           ex.sell = sell;
-          ex.exp = exp;
+          delete ex.exp;
           ex.company = company;
           ex.group = group;
           ex.category = category;
@@ -8494,7 +8611,7 @@
             const totVal = (oldStk * Number(ex.avg || ex.pur || 0)) + (stk * pur);
             ex.avg = totStk > 0 ? totVal / totStk : pur;
           }
-          ex.pur = pur; ex.sell = sell; ex.exp = exp; ex.company = company; ex.group = group; ex.category = category;
+          ex.pur = pur; ex.sell = sell; delete ex.exp; ex.company = company; ex.group = group; ex.category = category;
           ex.u1 = u1; ex.u2 = u2; ex.fact = fact; ex.name = name; ex.stk = totStk;
           const mergedExtras = Array.isArray(ex.extraBarcodes) ? [...ex.extraBarcodes] : [];
           cleanedExtras.forEach(c => {
@@ -8503,7 +8620,7 @@
           ex.extraBarcodes = mergedExtras;
         }
       } else {
-        items.push({ barcode, extraBarcodes: cleanedExtras, name, company, group, category, exp, pur, avg: pur, sell, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
+        items.push({ barcode, extraBarcodes: cleanedExtras, name, company, group, category, pur, avg: pur, sell, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
       }
       saveAll(); drawMaster();
       resetMasterForm();
@@ -8511,6 +8628,61 @@
       const barEl = document.getElementById('mBar');
       if (barEl) barEl.focus();
     }
+
+    function getItemLinkUsage(item) {
+      if (!item) return { sale: 0, pur: 0, ret: 0, hold: 0, total: 0 };
+      const allBars = new Set(getItemAllBarcodes(item).map(b => b.toLowerCase()));
+      const nameLow = String(item.name || '').trim().toLowerCase();
+      const lineMatches = (l) => {
+        if (!l) return false;
+        const lb = String(l.bar || '').trim().toLowerCase();
+        if (lb && allBars.has(lb)) return true;
+        const ln = String(l.name || '').trim().toLowerCase();
+        return !!(nameLow && ln && ln === nameLow);
+      };
+      let sale = 0, pur = 0, ret = 0, hold = 0;
+      (invs || []).forEach(iv => { if ((iv.lines || []).some(lineMatches)) sale++; });
+      (purs || []).forEach(pr => { if ((pr.lines || []).some(lineMatches)) pur++; });
+      (saleRets || []).forEach(rt => { if ((rt.lines || []).some(lineMatches)) ret++; });
+      (slots || []).forEach(sl => {
+        if ((sl.lines || []).some(lineMatches) || (sl.editLines || []).some(lineMatches)) hold++;
+      });
+      (purSlots || []).forEach(ps => {
+        if ((ps.lines || []).some(lineMatches) || (ps.editLines || []).some(lineMatches)) hold++;
+      });
+      if ((retLines || []).some(lineMatches)) hold++;
+      return { sale, pur, ret, hold, total: sale + pur + ret + hold };
+    }
+
+    function deleteMasterRow(bar) {
+      const idx = items.findIndex(i => String(i.barcode || '') === String(bar || ''));
+      if (idx === -1) return;
+      const it = items[idx];
+      const u = getItemLinkUsage(it);
+      if (u.total > 0) {
+        const parts = [];
+        if (u.sale) parts.push(`Sale (${u.sale})`);
+        if (u.pur) parts.push(`Purchase (${u.pur})`);
+        if (u.ret) parts.push(`Return (${u.ret})`);
+        if (u.hold) parts.push(`Hold Bill (${u.hold})`);
+        const msg = `"${it.name}" pehle se ${parts.join(', ')} mein istemal ho chuka hai — is liye delete nahi ho sakta!`;
+        showBarcodeToast(msg);
+        alert(msg);
+        return;
+      }
+      requirePin(() => {
+        const curIdx = items.findIndex(i => String(i.barcode || '') === String(bar || ''));
+        if (curIdx === -1) return;
+        const curIt = items[curIdx];
+        if (!confirm(`Kya aap unused item "${curIt.name}" (${curIt.barcode}) ko hamesha ke liye delete karna chahte hain?`)) return;
+        items.splice(curIdx, 1);
+        if (editingMasterOrigBar === curIt.barcode) resetMasterForm();
+        saveAll();
+        drawMaster();
+        showBarcodeToast(`Item "${curIt.name}" delete ho gaya!`);
+      });
+    }
+
     function editMasterRow(bar) {
       requirePin(() => {
         const it = findExactBarcodeItem(bar); if (!it) return;
@@ -8523,8 +8695,8 @@
         if (it.u2 && !Array.from(document.getElementById('mUnit2').options).some(o => o.value === it.u2)) {
           document.getElementById('mUnit2').insertAdjacentHTML('beforeend', `<option value="${it.u2}">${it.u2}</option>`);
         }
-        ['mBar','mName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mExp','mPur','mSell','mStk'].forEach(id => {
-          const keyMap = { mBar:'barcode', mName:'name', mComp:'company', mGrp:'group', mCat:'category', mUnit1:'u1', mUnit2:'u2', mFact:'fact', mExp:'exp', mPur:'pur', mSell:'sell', mStk:'stk' };
+        ['mBar','mName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mPur','mSell','mStk'].forEach(id => {
+          const keyMap = { mBar:'barcode', mName:'name', mComp:'company', mGrp:'group', mCat:'category', mUnit1:'u1', mUnit2:'u2', mFact:'fact', mPur:'pur', mSell:'sell', mStk:'stk' };
           document.getElementById(id).value = it[keyMap[id]] ?? '';
         });
         const saveBtn = document.getElementById('mSaveBtn');
@@ -8532,6 +8704,7 @@
         const clrBtn = document.getElementById('mClearBtn');
         if (clrBtn) clrBtn.style.display = 'inline-block';
         syncExtraBarBtnBadge();
+        updateFactorPurposeLabel();
         const barEl = document.getElementById('mBar');
         if (barEl) barEl.focus();
       });
@@ -8542,7 +8715,11 @@
         const badgeHtml = exCnt > 0
           ? `<span class="bar-badge" title="View/Add Extra Barcodes (${i.extraBarcodes.join(', ')})" onclick="openItemBarcodesDirect('${escJs(i.barcode)}')">+${exCnt}</span>`
           : `<span class="bar-badge" style="background:#64748b;" title="Add Extra Barcode" onclick="openItemBarcodesDirect('${escJs(i.barcode)}')">+</span>`;
-        return `<tr><td><strong>${i.barcode}</strong>${badgeHtml}</td><td><strong>${i.name}</strong></td><td>${i.company || 'LOCAL'}</td><td>${i.group || 'NONE'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${Number(i.exp || 0).toFixed(2)}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r">${Number(i.avg || 0).toFixed(2)}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r ${stkClass(i.stk)}">${i.stk}</td><td><button type="button" class="mini-btn" onclick="editMasterRow('${escJs(i.barcode)}')">Edit</button></td></tr>`;
+        const linked = getItemLinkUsage(i).total > 0;
+        const delBtn = linked
+          ? `<button type="button" class="mini-btn btn-del-locked" title="Invoice mein istemal ho chuka hai — delete nahi ho sakta" onclick="deleteMasterRow('${escJs(i.barcode)}')">🔒</button>`
+          : `<button type="button" class="mini-btn" style="background:#b91c1c;" title="Unused item delete karein" onclick="deleteMasterRow('${escJs(i.barcode)}')">Del</button>`;
+        return `<tr><td><strong>${i.barcode}</strong>${badgeHtml}</td><td class="m-col-name"><strong>${i.name}</strong></td><td>${i.company || 'LOCAL'}</td><td>${i.group || 'NONE'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r">${Number(i.avg || 0).toFixed(2)}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r ${stkClass(i.stk)}">${i.stk}</td><td><div class="m-act-cell"><button type="button" class="mini-btn" onclick="editMasterRow('${escJs(i.barcode)}')">Edit</button>${delBtn}</div></td></tr>`;
       }).join('');
     }
 
@@ -8956,7 +9133,7 @@
     loadSavedTheme();
     applyShopCfgToHeader();
     applyDeviceToTopBar();
-    syncUnitSelects(); syncDatalist(); loadSlot(); updatePurSlotButtons(); syncAllDmyDates(); installColFilterObserver();
+    syncUnitSelects(); updateFactorPurposeLabel(); syncDatalist(); loadSlot(); updatePurSlotButtons(); syncAllDmyDates(); installColFilterObserver();
     const tickClock = () => { document.getElementById('clockTxt').innerText = fmtDateDMY(getLocalTodayIso()) + '  ' + new Date().toLocaleTimeString(); };
     tickClock();
     setInterval(tickClock, 1000);
