@@ -1432,6 +1432,75 @@
     #metaManageModal { z-index: 2700 !important; }
     #camScanModal { z-index: 2800 !important; }
 
+
+    /* ===================== V30 COMPACT THEMES & COLLAPSIBLE SETTINGS FOLDERS ===================== */
+    .cfg-folders-wrap {
+      max-width: 1140px; width: 100%; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 8px; padding-bottom: 16px;
+    }
+    .cfg-theme-bar {
+      background: #f8fafc; border: 1px solid #94a3b8; border-radius: 6px; padding: 7px 10px;
+    }
+    .cfg-theme-bar-hdr {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 5px; font-size: 12px; font-weight: bold; color: #16324f;
+    }
+    .theme-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 2px;
+    }
+    .theme-card {
+      border: 1.5px solid #94a3b8; border-radius: 5px; padding: 4px 6px; cursor: pointer;
+      background: #fff; text-align: left; display: flex; flex-direction: column; gap: 2px;
+    }
+    .theme-swatch { height: 11px; border-radius: 3px; width: 100%; border: 1px solid rgba(0,0,0,0.16); }
+    .theme-card strong { font-size: 11px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .theme-card small { display: none; }
+
+    .cfg-folder {
+      border: 1.5px solid #94a3b8; border-radius: 7px; background: #f8fafc; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.06);
+    }
+    .cfg-folder-btn {
+      width: 100%; border: none; background: linear-gradient(90deg, #eef4fb 0%, #e2ecf7 100%);
+      color: #0f172a; padding: 10px 13px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      text-align: left; font-weight: bold; font-size: 13.5px; transition: filter 0.12s;
+    }
+    .cfg-folder-btn:hover { filter: brightness(0.97); }
+    .cfg-folder.open .cfg-folder-btn {
+      background: linear-gradient(90deg, #16324f 0%, #1d4ed8 100%); color: #ffffff;
+    }
+    .cfg-folder-sub {
+      display: block; font-size: 11px; font-weight: normal; opacity: 0.85; margin-top: 1px;
+    }
+    .cfg-folder-arrow {
+      font-size: 13px; font-weight: bold; flex-shrink: 0; transition: transform 0.15s;
+    }
+    .cfg-folder.open .cfg-folder-arrow { transform: rotate(180deg); }
+    .cfg-folder-body {
+      display: none; padding: 11px 12px; border-top: 1px solid #cbd5e1;
+    }
+    .cfg-folder.open .cfg-folder-body { display: block; }
+    .cfg-folder-cols {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start;
+    }
+    @media (max-width: 900px) {
+      .theme-grid { grid-template-columns: repeat(2, 1fr) !important; }
+      .cfg-folder-cols { grid-template-columns: 1fr !important; }
+    }
+    body[data-theme="dark"] .cfg-theme-bar,
+    body[data-theme="dark"] .cfg-folder {
+      background: #111827 !important; border-color: #334155 !important;
+    }
+    body[data-theme="dark"] .cfg-theme-bar-hdr { color: #bae6fd !important; }
+    body[data-theme="dark"] .cfg-folder-btn {
+      background: linear-gradient(90deg, #132038 0%, #1e293b 100%) !important; color: #f1f5f9 !important;
+    }
+    body[data-theme="dark"] .cfg-folder.open .cfg-folder-btn {
+      background: linear-gradient(90deg, #1e3a8a 0%, #0e7490 100%) !important; color: #ffffff !important;
+    }
+    body[data-theme="dark"] .cfg-folder-body { border-top-color: #334155 !important; }
+
     @media print {
       @page { size: 80mm auto; margin: 0mm; }
       html, body {
@@ -1555,7 +1624,7 @@
     <strong id="appHeaderTitle">Qadri Super Mart — POS & ERP</strong>
     <div class="top-bar-right">
       <button type="button" id="topBackupBtn" class="top-bkp-btn top-bkp-ok" title="PC Backup File mein data copy/save karein (Shop band karne se pehle click karein)" onclick="runPcBackupNow(true)">💾 Backup</button>
-      <span id="topDevBadge" class="top-dev-pill" title="Device / Terminal ID (Click to change in Settings)" onclick="showPage('shopCfgPage')">PC1</span>
+      <span id="topDevBadge" class="top-dev-pill" title="Device / Terminal ID (Click to change in Settings)" onclick="openSettingsFolder('shop')">PC1</span>
       <span id="clockTxt"></span>
     </div>
   </div>
@@ -2199,6 +2268,7 @@
       <label><strong>From:</strong></label><input type="date" id="ieFromDate" onchange="drawIncomeExp()" />
       <label><strong>To:</strong></label><input type="date" id="ieToDate" onchange="drawIncomeExp()" />
       <button type="button" class="mini-btn" onclick="drawIncomeExp()">Apply</button>
+      <button type="button" class="mini-btn" style="background:#0f766e;" onclick="setIncomeExpToday()">Today</button>
       <button type="button" class="mini-btn" style="background:#555;" onclick="document.getElementById('ieFromDate').value='';document.getElementById('ieToDate').value='';drawIncomeExp();">All Dates</button>
       <span style="border-left:1px solid #94a3b8;height:20px;margin:0 4px;"></span>
       <input type="date" id="expDate" />
@@ -2385,377 +2455,378 @@
 
   <!-- SHOP & RECEIPT SETTINGS PAGE -->
   <div id="shopCfgPage" class="page">
-    <div class="cfg-grid">
-      <div class="cfg-panel">
-        <h3 style="margin-bottom:8px;color:#16324f;">🎨 Themes & Pure Dark Mode (رنگ اور تھیم)</h3>
-        <div style="font-size:12px;color:#475569;margin-bottom:6px;">Apni pasand ki fancy theme ya Pure Black/White Dark Mode muntakhib karein:</div>
+    <div class="cfg-folders-wrap">
+
+      <!-- COMPACT THEMES BAR -->
+      <div class="cfg-theme-bar">
+        <div class="cfg-theme-bar-hdr">
+          <span>🎨 Themes & Dark Mode (رنگ اور تھیم)</span>
+          <span style="font-size:11px;font-weight:normal;opacity:0.8;">Click to switch theme</span>
+        </div>
         <div class="theme-grid" id="themeSelectorGrid">
           <button type="button" class="theme-card" data-t="aurora" onclick="applyAppTheme('aurora')">
             <div class="theme-swatch" style="background:linear-gradient(90deg,#2563eb 0%,#06b6d4 35%,#22c55e 70%,#c8f3f8 100%);"></div>
-            <strong>✨ Aurora Mix Ribbon</strong>
-            <small>Multi-color tabs + Light Sky-Blue & Mint</small>
+            <strong>✨ Aurora Mix</strong>
           </button>
           <button type="button" class="theme-card" data-t="classic" onclick="applyAppTheme('classic')">
             <div class="theme-swatch" style="background:linear-gradient(90deg,#1e3a5f 0%,#2563eb 45%,#eef4fb 100%);"></div>
-            <strong>📄 Simple Clean Blue (سادہ)</strong>
-            <small>Saaf aur sada light blue design</small>
+            <strong>📄 Simple Blue (سادہ)</strong>
           </button>
           <button type="button" class="theme-card" data-t="simple_mint" onclick="applyAppTheme('simple_mint')">
             <div class="theme-swatch" style="background:linear-gradient(90deg,#115e59 0%,#059669 45%,#eaf8f2 100%);"></div>
-            <strong>🍃 Simple Soft Mint (سادہ)</strong>
-            <small>Halka aur sada green ivory design</small>
+            <strong>🍃 Simple Mint (سادہ)</strong>
           </button>
           <button type="button" class="theme-card" data-t="blossom_sky" onclick="applyAppTheme('blossom_sky')">
             <div class="theme-swatch" style="background:linear-gradient(90deg,#6366f1 0%,#ec4899 35%,#38bdf8 70%,#f3e8ff 100%);"></div>
-            <strong>🌸 Blossom & Sky Mix</strong>
-            <small>Gol pill tabs + halka lavender & sky-blue</small>
+            <strong>🌸 Blossom & Sky</strong>
           </button>
           <button type="button" class="theme-card" data-t="sunset_aqua" onclick="applyAppTheme('sunset_aqua')">
             <div class="theme-swatch" style="background:linear-gradient(90deg,#ea580c 0%,#f59e0b 35%,#0891b2 70%,#ffedd5 100%);"></div>
-            <strong>🌅 Apricot & Aqua Mix</strong>
-            <small>Alag floating tabs + halka peach & aqua</small>
+            <strong>🌅 Apricot & Aqua</strong>
           </button>
           <button type="button" class="theme-card" data-t="royal_mint" onclick="applyAppTheme('royal_mint')">
             <div class="theme-swatch" style="background:linear-gradient(90deg,#1e293b 0%,#2563eb 35%,#10b981 70%,#dbeafe 100%);"></div>
-            <strong>💎 Royal Indigo & Mint</strong>
-            <small>Dark ribbon tabs + halka blue & mint</small>
+            <strong>💎 Royal Indigo</strong>
           </button>
           <button type="button" class="theme-card" data-t="champagne_sky" onclick="applyAppTheme('champagne_sky')">
             <div class="theme-swatch" style="background:linear-gradient(90deg,#1e40af 0%,#d97706 40%,#06b6d4 75%,#fef3c7 100%);"></div>
-            <strong>👑 Champagne & Sky Mix</strong>
-            <small>Stylish corner tabs + halka gold & sky-blue</small>
+            <strong>👑 Champagne Gold</strong>
           </button>
           <button type="button" class="theme-card" data-t="dark" onclick="applyAppTheme('dark')">
             <div class="theme-swatch" style="background:linear-gradient(90deg,#0b1120 0%,#1d4ed8 35%,#06b6d4 65%,#10b981 100%);"></div>
-            <strong>🌙 Colorful Dark Pro (رنگین ڈارک)</strong>
-            <small>Dark navy + rangeen tabs & glowing LED</small>
+            <strong>🌙 Dark Pro (ڈارک)</strong>
           </button>
         </div>
-
-        <hr class="cfg-divider" />
-
-        <h3 style="margin-bottom:6px;color:#16324f;">🖥️ Screen Resolution Fit & Item Font Size (اسکرین اور آئٹم سائز — ہر PC کے لیے الگ)</h3>
-        <div class="inv-cfg-box" style="margin-bottom:10px;">
-          <div class="inv-cfg-flow-row">
-            <label for="cfgItemFontSize">Item & Table Text Size (آئٹم کا سائز):</label>
-            <select id="cfgItemFontSize" onchange="saveDisplayPrefsFromUi()">
-              <option value="12">Small (12px)</option>
-              <option value="13">Normal (13px — Default)</option>
-              <option value="14.5">Medium (14.5px)</option>
-              <option value="16">Large (16px — Bada Size)</option>
-              <option value="17.5">Extra Large (17.5px)</option>
-            </select>
-          </div>
-          <div class="inv-cfg-flow-row">
-            <label for="cfgScreenDensity">PC Resolution / Scaling Fit (اسکرین فٹ):</label>
-            <select id="cfgScreenDensity" onchange="saveDisplayPrefsFromUi()">
-              <option value="normal">Auto Fit — 100% Single Screen</option>
-              <option value="compact">Compact Fit (150% Windows Scale PCs)</option>
-            </select>
-          </div>
-          <div style="font-size:11.5px;color:#475569;">
-            ✅ Ye setting sirf isi PC par save hoti hai. Item ka size bada karne se bhi <strong>Left-Right Scroll nahi aayega</strong> — sab columns aik hi screen mein fit rahenge.
-          </div>
-        </div>
-
-        <hr class="cfg-divider" />
-
-        <h3 style="margin-bottom:6px;color:#16324f;">⚙️ Invoice, Discount & Cursor Flow Settings (سیل / پرچیز / ریٹرن سیٹنگ)</h3>
-        <div class="inv-cfg-grid">
-          <div class="inv-cfg-box">
-            <h4>⌨️ Barcode & Item Name Cursor Flow (انٹر / اسکرول سیٹنگ)</h4>
-            <div class="inv-cfg-flow-row">
-              <label for="cfgBarFlow">Barcode Scan / Enter ke baad:</label>
-              <select id="cfgBarFlow" onchange="saveInvCfgFromUi()">
-                <option value="next_bar">Direct Next Barcode (Lagatar Scan)</option>
-                <option value="qty_then_bar">Main Qty → Enter → Wapas Barcode</option>
-              </select>
-            </div>
-            <div class="inv-cfg-flow-row">
-              <label for="cfgNameFlow">Item Name Select ke baad:</label>
-              <select id="cfgNameFlow" onchange="saveInvCfgFromUi()">
-                <option value="flow_to_bar">Main Qty → 2nd Qty → Price → Wapas Barcode (Khali Barcode + Enter → Item Name)</option>
-                <option value="stay_name">Standard Step-by-Step (Har Column)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="inv-cfg-box">
-            <h4>🧾 Sale Invoice Settings (سیل انوائس)</h4>
-            <div class="inv-cfg-checks">
-              <label class="inv-cfg-chk"><input type="checkbox" id="cfgSaleShowSupp" onchange="saveInvCfgFromUi()" /> Show Suppliers</label>
-              <label class="inv-cfg-chk"><input type="checkbox" id="cfgSaleDiscPc" onchange="saveInvCfgFromUi()" /> Disc / Piece</label>
-              <label class="inv-cfg-chk"><input type="checkbox" id="cfgSaleDiscLine" onchange="saveInvCfgFromUi()" /> Line Discount</label>
-              <label class="inv-cfg-chk"><input type="checkbox" id="cfgSaleDiscTot" onchange="saveInvCfgFromUi()" /> Total Bill Discount</label>
-            </div>
-          </div>
-
-          <div class="inv-cfg-box">
-            <h4>📦 Purchase Invoice Settings (پرچیز انوائس)</h4>
-            <div class="inv-cfg-checks">
-              <label class="inv-cfg-chk"><input type="checkbox" id="cfgPurShowCust" onchange="saveInvCfgFromUi()" /> Show Customers</label>
-              <label class="inv-cfg-chk"><input type="checkbox" id="cfgPurDiscPc" onchange="saveInvCfgFromUi()" /> Disc / Piece</label>
-              <label class="inv-cfg-chk"><input type="checkbox" id="cfgPurDiscLine" onchange="saveInvCfgFromUi()" /> Line Discount</label>
-              <label class="inv-cfg-chk"><input type="checkbox" id="cfgPurDiscTot" onchange="saveInvCfgFromUi()" /> Total Bill Discount</label>
-            </div>
-          </div>
-
-          <div class="inv-cfg-box">
-            <h4>↩️ Sale Return Settings (سیل ریٹرن)</h4>
-            <div class="inv-cfg-checks">
-              <label class="inv-cfg-chk"><input type="checkbox" id="cfgRetShowCust" onchange="onRetPartyToggleChange('cust')" /> Show Customers</label>
-              <label class="inv-cfg-chk"><input type="checkbox" id="cfgRetShowSupp" onchange="onRetPartyToggleChange('supp')" /> Show Suppliers</label>
-              <label class="inv-cfg-chk"><input type="checkbox" id="cfgRetDiscPc" onchange="saveInvCfgFromUi()" /> Disc / Piece</label>
-              <label class="inv-cfg-chk"><input type="checkbox" id="cfgRetDiscLine" onchange="saveInvCfgFromUi()" /> Line Discount</label>
-              <label class="inv-cfg-chk"><input type="checkbox" id="cfgRetDiscTot" onchange="saveInvCfgFromUi()" /> Total Bill Discount</label>
-            </div>
-          </div>
-        </div>
-
-        <hr class="cfg-divider" />
-
-        <h3 style="margin-bottom:10px;color:#16324f;">Shop & 80mm Receipt Settings</h3>
-        <div class="cfg-row"><label>Shop Name</label><input type="text" id="cfgName" /></div>
-        <div class="cfg-row"><label>Address</label><input type="text" id="cfgAddr" /></div>
-        <div class="cfg-row"><label>Phone Numbers</label><input type="text" id="cfgPhone" /></div>
-        <div class="cfg-row"><label>Thank You Note (Black BG / White Text)</label><input type="text" id="cfgThanks" /></div>
-        <div class="cfg-row">
-          <label>Optional Policy / Return Note (اردو یا انگریزی — خالی چھوڑیں تو پرنٹ نہیں ہوگا):</label>
-          <input type="text" id="cfgExtraNote" dir="auto" placeholder="مثال: پرانا آئٹم یا بل کے بغیر واپسی/تبدیلی نہیں ہوگی" />
-        </div>
-        <div class="inv-cfg-box" style="margin-bottom:10px;">
-          <h4>🖨️ 80mm Receipt Print Layout Options (پرنٹ سیٹنگ)</h4>
-          <div class="inv-cfg-flow-row">
-            <label for="cfgPrintFont">Print Text Size (پرنٹ سائز):</label>
-            <select id="cfgPrintFont">
-              <option value="small">Small (Chhota — Zyada Item Name)</option>
-              <option value="normal">Normal (Default — Saaf)</option>
-              <option value="large">Large (Bada)</option>
-            </select>
-          </div>
-          <div class="inv-cfg-flow-row">
-            <label for="cfgPrintWidth">Receipt Printable Width (سائیڈ کٹنے سے بچاؤ):</label>
-            <select id="cfgPrintWidth">
-              <option value="68">68mm (Extra Safe Margin)</option>
-              <option value="70">70mm (Safe Margin)</option>
-              <option value="72">72mm (Standard 80mm — Recommended)</option>
-              <option value="74">74mm (Wide)</option>
-            </select>
-          </div>
-          <div class="inv-cfg-checks">
-            <label class="inv-cfg-chk"><input type="checkbox" id="cfgPrintShowDiscCol" /> Show DIS Column</label>
-            <label class="inv-cfg-chk"><input type="checkbox" id="cfgPrintShowBillDisc" /> Show Bill Discount</label>
-            <label class="inv-cfg-chk"><input type="checkbox" id="cfgPrintShowPartyBal" /> Show Prev/Curr Balance</label>
-          </div>
-        </div>
-        <div class="cfg-row"><label>Logo Image Path / Name</label><input type="text" id="cfgLogoSrc" placeholder="242629_2.png" /></div>
-        <div class="cfg-row">
-          <label>Ya apni Logo Image (242629_2.png) yahan se choose karein (Landscape save hogi):</label>
-          <input type="file" id="logoFileInput" accept="image/*" onchange="handleLogoUpload(event)" />
-        </div>
-        <div class="logo-box"><img id="logoPrev" src="" alt="Logo Preview" /></div>
-        <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <button type="button" class="btn btn-save" onclick="saveShopCfg()">Save Settings</button>
-          <button type="button" class="btn" onclick="resetShopCfg()">Reset Default</button>
-          <span id="cfgSaveMsg" style="font-weight:bold;color:#15803d;font-size:12px;"></span>
-        </div>
-
-        <hr class="cfg-divider" />
-
-        <h3 style="margin-bottom:8px;color:#16324f;">Device / Terminal ID (PC & Mobile Invoice Prefix)</h3>
-        <div class="cfg-row">
-          <label>Select Device (Har PC / Mobile ka alag ID rakhein taake invoice number kabhi match na ho):</label>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <select id="cfgDevPreset" style="height:28px;padding:2px 6px;border:1px solid #8e96a2;" onchange="onDevPresetChange()">
-              <option value="PC1">PC1 (Desktop 1)</option>
-              <option value="PC2">PC2 (Desktop 2)</option>
-              <option value="PC3">PC3 (Desktop 3)</option>
-              <option value="M1">M1 (Mobile 1)</option>
-              <option value="M2">M2 (Mobile 2)</option>
-              <option value="M3">M3 (Mobile 3)</option>
-              <option value="CUSTOM">Custom...</option>
-            </select>
-            <input type="text" id="cfgDevCustom" placeholder="e.g. PC1 or M1" style="max-width:140px;text-transform:uppercase;" />
-            <button type="button" class="btn btn-update" onclick="saveDeviceId()">Save Device ID</button>
-          </div>
-          <span id="devSaveMsg" style="font-weight:bold;color:#15803d;font-size:12px;display:block;margin-top:4px;"></span>
-        </div>
-
-        <hr class="cfg-divider" />
-
-        <h3 style="margin-bottom:8px;color:#15803d;">💾 PC Daily Auto-Backup File & Restore (بیک اپ لوکیشن)</h3>
-        <div class="bkp-panel-box">
-          <div class="bkp-status-strip" id="pcBackupStatusTxt">
-            PC Backup File: <strong>Abhi koi location set nahi</strong> — "Set PC Backup Location" daba kar apni file/folder muntakhib karein.
-          </div>
-          <div class="inv-cfg-checks">
-            <label class="inv-cfg-chk"><input type="checkbox" id="cfgAutoPcBackup" onchange="savePcBackupPrefsFromUi()" /> Auto-Copy to PC File (Har save par auto copy)</label>
-            <label class="inv-cfg-chk"><input type="checkbox" id="cfgCloseWarnBackup" onchange="savePcBackupPrefsFromUi()" /> Software band karne se pehle Backup Reminder</label>
-          </div>
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-            <button type="button" class="btn btn-update" onclick="pickPcBackupFileLocation()">📁 Set PC Backup Location</button>
-            <button type="button" class="btn btn-save" onclick="runPcBackupNow(true)">💾 Save Backup Now (Shop Close)</button>
-            <button type="button" class="btn" onclick="downloadManualJsonBackup()">⬇️ Download Copy (.json)</button>
-            <button type="button" class="btn btn-refresh" onclick="document.getElementById('restoreJsonInput').click()">📂 Restore (.json)</button>
-            <input type="file" id="restoreJsonInput" accept=".json,application/json" style="display:none;" onchange="handleInlineRestoreFile(event)" />
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;font-size:11.5px;color:#475569;">
-            <span>PC Chrome/Edge mein aik baar file set kar dein — phir rozana usi file mein sara data copy ho kar update hota rahega.</span>
-            <a href="qadri-backup.html" style="color:#1d4ed8;font-weight:bold;">Backup Utility ↗</a>
-          </div>
-        </div>
       </div>
 
-      <div class="cfg-panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-          <h3 style="color:#16324f;">🔐 PC Master Password (5-Digit)</h3>
-          <span class="code-hint-pill">Default Code: 12345</span>
-        </div>
-
-        <div class="pin-toggle-bar">
+      <!-- FOLDER 1: INVOICE, DISCOUNT & SCREEN DISPLAY SETTINGS -->
+      <div class="cfg-folder" id="cfgFldInv">
+        <button type="button" class="cfg-folder-btn" onclick="toggleSettingsFolder('inv')">
           <div>
-            <strong id="pinProtStatusTxt" style="font-size:12.5px;color:#15803d;">🔒 Password Protection: ON</strong>
-            <div style="font-size:11px;color:#475569;">Aarzi taur par password band karne ke liye button dabayein (1-Year Clear Code hamesha ON rahega)</div>
+            <span>⚙️ Invoice, Discount & Screen Settings (انوائس، ڈسکاؤنٹ اور اسکرین سیٹنگ)</span>
+            <span class="cfg-folder-sub">Screen Resolution Fit, Item Font Size, Barcode/Enter Cursor Flow, Sale / Purchase / Return Discounts</span>
           </div>
-          <button type="button" id="pinToggleBtn" class="btn btn-del" onclick="togglePinProtection()">Password Band Karein (OFF)</button>
-        </div>
+          <span class="cfg-folder-arrow">▼</span>
+        </button>
+        <div class="cfg-folder-body">
+          <div class="cfg-folder-cols">
+            <div>
+              <h3 style="margin-bottom:6px;color:#16324f;">🖥️ Screen Resolution Fit & Item Font Size (اسکرین اور آئٹم سائز — ہر PC کے لیے الگ)</h3>
+              <div class="inv-cfg-box" style="margin-bottom:10px;">
+                <div class="inv-cfg-flow-row">
+                  <label for="cfgItemFontSize">Item & Table Text Size (آئٹم کا سائز):</label>
+                  <select id="cfgItemFontSize" onchange="saveDisplayPrefsFromUi()">
+                    <option value="12">Small (12px)</option>
+                    <option value="13">Normal (13px — Default)</option>
+                    <option value="14.5">Medium (14.5px)</option>
+                    <option value="16">Large (16px — Bada Size)</option>
+                    <option value="17.5">Extra Large (17.5px)</option>
+                  </select>
+                </div>
+                <div class="inv-cfg-flow-row">
+                  <label for="cfgScreenDensity">PC Resolution / Scaling Fit (اسکرین فٹ):</label>
+                  <select id="cfgScreenDensity" onchange="saveDisplayPrefsFromUi()">
+                    <option value="normal">Auto Fit — 100% Single Screen</option>
+                    <option value="compact">Compact Fit (150% Windows Scale PCs)</option>
+                  </select>
+                </div>
+                <div style="font-size:11.5px;color:#475569;">
+                  ✅ Ye setting sirf isi PC par save hoti hai. Item ka size bada karne se bhi <strong>Left-Right Scroll nahi aayega</strong> — sab columns aik hi screen mein fit rahenge.
+                </div>
+              </div>
 
-        <div class="cfg-row">
-          <label>Current PC Password</label>
-          <input type="password" id="oldPinInp" placeholder="Current PC Password" autocomplete="off" />
-        </div>
-        <div class="cfg-row">
-          <label>New PC Password (5 Digits ya zyada)</label>
-          <input type="password" id="newPinInp" placeholder="e.g. 12345" autocomplete="off" />
-        </div>
-        <div class="cfg-row">
-          <label>Confirm New PC Password</label>
-          <input type="password" id="confPinInp" placeholder="Confirm New Password" autocomplete="off" />
-        </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <button type="button" class="btn btn-save" onclick="updateLockPin()">Update PC Password</button>
-          <span id="pinUpdateMsg" style="font-weight:bold;font-size:12px;"></span>
-        </div>
+              <div class="inv-cfg-box">
+                <h4>⌨️ Barcode & Item Name Cursor Flow (انٹر / اسکرول سیٹنگ)</h4>
+                <div class="inv-cfg-flow-row">
+                  <label for="cfgBarFlow">Barcode Scan / Enter ke baad:</label>
+                  <select id="cfgBarFlow" onchange="saveInvCfgFromUi()">
+                    <option value="next_bar">Direct Next Barcode (Lagatar Scan)</option>
+                    <option value="qty_then_bar">Main Qty → Enter → Wapas Barcode</option>
+                  </select>
+                </div>
+                <div class="inv-cfg-flow-row">
+                  <label for="cfgNameFlow">Item Name Select ke baad:</label>
+                  <select id="cfgNameFlow" onchange="saveInvCfgFromUi()">
+                    <option value="flow_to_bar">Main Qty → 2nd Qty → Price → Wapas Barcode (Khali Barcode + Enter → Item Name)</option>
+                    <option value="stay_name">Standard Step-by-Step (Har Column)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
 
-        <hr class="cfg-divider" />
+            <div class="inv-cfg-grid" style="margin-top:0;">
+              <div class="inv-cfg-box">
+                <h4>🧾 Sale Invoice Settings (سیل انوائس)</h4>
+                <div class="inv-cfg-checks">
+                  <label class="inv-cfg-chk"><input type="checkbox" id="cfgSaleShowSupp" onchange="saveInvCfgFromUi()" /> Show Suppliers</label>
+                  <label class="inv-cfg-chk"><input type="checkbox" id="cfgSaleDiscPc" onchange="saveInvCfgFromUi()" /> Disc / Piece</label>
+                  <label class="inv-cfg-chk"><input type="checkbox" id="cfgSaleDiscLine" onchange="saveInvCfgFromUi()" /> Line Discount</label>
+                  <label class="inv-cfg-chk"><input type="checkbox" id="cfgSaleDiscTot" onchange="saveInvCfgFromUi()" /> Total Bill Discount</label>
+                </div>
+              </div>
 
-        <h3 style="margin-bottom:8px;color:#b91c1c;">Reset PC Password (Gmail Verification)</h3>
-        <div class="cfg-row">
-          <label>Recovery Gmail</label>
-          <input type="email" id="resetGmailInp" placeholder="Enter Recovery Gmail" autocomplete="off" />
-        </div>
-        <div class="cfg-row">
-          <label>New PC Password</label>
-          <input type="password" id="resetNewPinInp" placeholder="New PC Password" autocomplete="off" />
-        </div>
-        <div class="cfg-row">
-          <label>Confirm New PC Password</label>
-          <input type="password" id="resetConfPinInp" placeholder="Confirm New Password" autocomplete="off" />
-        </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <button type="button" class="btn btn-del" onclick="resetLockPinByGmail()">Reset PC Password</button>
-          <span id="pinResetMsg" style="font-weight:bold;font-size:12px;"></span>
-        </div>
+              <div class="inv-cfg-box">
+                <h4>📦 Purchase Invoice Settings (پرچیز انوائس)</h4>
+                <div class="inv-cfg-checks">
+                  <label class="inv-cfg-chk"><input type="checkbox" id="cfgPurShowCust" onchange="saveInvCfgFromUi()" /> Show Customers</label>
+                  <label class="inv-cfg-chk"><input type="checkbox" id="cfgPurDiscPc" onchange="saveInvCfgFromUi()" /> Disc / Piece</label>
+                  <label class="inv-cfg-chk"><input type="checkbox" id="cfgPurDiscLine" onchange="saveInvCfgFromUi()" /> Line Discount</label>
+                  <label class="inv-cfg-chk"><input type="checkbox" id="cfgPurDiscTot" onchange="saveInvCfgFromUi()" /> Total Bill Discount</label>
+                </div>
+              </div>
 
-        <hr class="cfg-divider" />
-
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-          <h3 style="color:#c2410c;">🗄️ Clear 1 Year+ Old Data (Safe Archive)</h3>
-          <span class="code-hint-pill">Default 6-Char Code: QSM786</span>
-        </div>
-        <div class="arch-box">
-          <div style="font-size:12px;line-height:1.45;margin-bottom:8px;">
-            <strong>Rules:</strong> Sirf <strong>1 saal (12 mahine) se purana</strong> data hi clear ho sakta hai (6 ya 8 mahine purana data koi nahi chhed sakta).<br/>
-            ✅ <strong>Items & Stock:</strong> 100% mehfooz rahenge.<br/>
-            ✅ <strong>Customer / Supplier Khata & Ledger:</strong> Purana hisab auto <strong>Opening Balance</strong> ban jayega (0 farq).<br/>
-            ✅ <strong>Profit & Income Statement:</strong> Har mahine aur har saal ka total Profit / Income save rahega.
-          </div>
-          <div class="cfg-row" style="margin-bottom:8px;">
-            <label>Clear Data Older Than Date (Max Allowed: <strong id="archMaxDateLbl">-</strong>):</label>
-            <input type="date" id="archCutoffDate" onchange="updateArchivePreview()" />
-          </div>
-          <div id="archPreviewInfo" style="font-size:12px;font-weight:bold;margin-bottom:8px;padding:6px 8px;background:#fff;border:1px solid #fdba74;border-radius:4px;"></div>
-          <div class="cfg-row" style="margin-bottom:8px;">
-            <label>6-Character 1-Year Clear Code darj karein:</label>
-            <input type="password" id="archClearPinInp" maxlength="6" placeholder="6-Char Code (e.g. QSM786)" autocomplete="off" />
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <button type="button" class="btn btn-del" onclick="executeOneYearArchive()">Clear 1 Year+ Old Data</button>
-            <span id="archActionMsg" style="font-weight:bold;font-size:12px;"></span>
-          </div>
-          <div id="archHistoryNote" style="font-size:11.5px;color:#475569;margin-top:6px;"></div>
-        </div>
-
-        <hr class="cfg-divider" />
-
-        <h3 style="margin-bottom:8px;color:#16324f;">Update 1-Year Clear Code (6-Char Numbers / Mix)</h3>
-        <div class="cfg-row">
-          <label>Current 6-Char Clear Code</label>
-          <input type="password" id="oldArchPinInp" maxlength="6" placeholder="Current 6-Char Code" autocomplete="off" />
-        </div>
-        <div class="cfg-row">
-          <label>New 6-Char Clear Code (Ginti ya Letters+Numbers Mix)</label>
-          <input type="password" id="newArchPinInp" maxlength="6" placeholder="Exactly 6 chars (e.g. QSM786)" autocomplete="off" />
-        </div>
-        <div class="cfg-row">
-          <label>Confirm New 6-Char Clear Code</label>
-          <input type="password" id="confArchPinInp" maxlength="6" placeholder="Confirm 6-Char Code" autocomplete="off" />
-        </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <button type="button" class="btn btn-update" onclick="updateArchivePin()">Update 1-Year Code</button>
-          <span id="archPinUpdMsg" style="font-weight:bold;font-size:12px;"></span>
-        </div>
-
-        <hr class="cfg-divider" />
-
-        <h3 style="margin-bottom:8px;color:#b91c1c;">Reset 1-Year Clear Code (Gmail + PC Password)</h3>
-        <div class="cfg-row">
-          <label>Recovery Gmail</label>
-          <input type="email" id="resetArchGmailInp" placeholder="Enter Recovery Gmail" autocomplete="off" />
-        </div>
-        <div class="cfg-row">
-          <label>Current PC Master Password</label>
-          <input type="password" id="resetArchPcPinInp" placeholder="Current PC Password" autocomplete="off" />
-        </div>
-        <div class="cfg-row">
-          <label>New 6-Char Clear Code</label>
-          <input type="password" id="resetArchNewPinInp" maxlength="6" placeholder="Exactly 6 chars (e.g. QSM786)" autocomplete="off" />
-        </div>
-        <div class="cfg-row">
-          <label>Confirm New 6-Char Clear Code</label>
-          <input type="password" id="resetArchConfPinInp" maxlength="6" placeholder="Confirm 6-Char Code" autocomplete="off" />
-        </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <button type="button" class="btn btn-del" onclick="resetArchivePinByGmailAndPcPin()">Reset 1-Year Code</button>
-          <span id="archPinResetMsg" style="font-weight:bold;font-size:12px;"></span>
-        </div>
-
-        <hr class="cfg-divider" />
-
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-          <h3 style="color:#1e3a8a;">⚡ Storage Health (IndexedDB) & Error Log</h3>
-          <button type="button" class="mini-btn" style="background:#1d4ed8;" onclick="refreshSystemHealthUi()">🔄 Refresh</button>
-        </div>
-        <div class="sys-health-box">
-          <div class="sys-health-grid">
-            <div class="sys-h-card"><span>Storage Engine</span><strong id="shEngineVal">IndexedDB (Checking...)</strong></div>
-            <div class="sys-h-card"><span>Total Data Size</span><strong id="shSizeVal">0 KB</strong></div>
-            <div class="sys-h-card"><span>Browser Storage Protection</span><strong id="shPersistVal">Checking...</strong></div>
-            <div class="sys-h-card"><span>Records Count</span><strong id="shRecordsVal">0 Items | 0 Bills</strong></div>
-          </div>
-          <div style="font-size:11.5px;color:#334155;">
-            ✅ <strong>IndexedDB</strong> software ke andar khudkar chalta hai — browser mein alag setting ki zaroorat nahi (5 MB limit khatam). Bas browser ki <em>Site Data / Cookies</em> delete na karein aur rozana PC Backup button dabayein.
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:2px;">
-            <strong style="font-size:12px;color:#0f172a;">🛠️ Built-in Error Log (<span id="errLogCount">0</span>)</strong>
-            <div style="display:flex;gap:5px;">
-              <button type="button" class="mini-btn" style="background:#0f766e;" onclick="copyErrorLog()">📋 Copy Log</button>
-              <button type="button" class="mini-btn" style="background:#64748b;" onclick="clearErrorLog()">Clear</button>
+              <div class="inv-cfg-box">
+                <h4>↩️ Sale Return Settings (سیل ریٹرن)</h4>
+                <div class="inv-cfg-checks">
+                  <label class="inv-cfg-chk"><input type="checkbox" id="cfgRetShowCust" onchange="onRetPartyToggleChange('cust')" /> Show Customers</label>
+                  <label class="inv-cfg-chk"><input type="checkbox" id="cfgRetShowSupp" onchange="onRetPartyToggleChange('supp')" /> Show Suppliers</label>
+                  <label class="inv-cfg-chk"><input type="checkbox" id="cfgRetDiscPc" onchange="saveInvCfgFromUi()" /> Disc / Piece</label>
+                  <label class="inv-cfg-chk"><input type="checkbox" id="cfgRetDiscLine" onchange="saveInvCfgFromUi()" /> Line Discount</label>
+                  <label class="inv-cfg-chk"><input type="checkbox" id="cfgRetDiscTot" onchange="saveInvCfgFromUi()" /> Total Bill Discount</label>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="err-log-box" id="errLogBox">✅ Koi error record nahi — Software bilkul theek chal raha hai.</div>
         </div>
       </div>
+
+      <!-- FOLDER 2: SHOP, 80MM PRINTER LAYOUT & DEVICE SETTINGS -->
+      <div class="cfg-folder" id="cfgFldShop">
+        <button type="button" class="cfg-folder-btn" onclick="toggleSettingsFolder('shop')">
+          <div>
+            <span>🏪 Shop Name, 80mm Printer Layout & Device Settings (شاپ، پرنٹر اور ڈیوائس)</span>
+            <span class="cfg-folder-sub">Shop Name, Address, Phone, Logo, 80mm Print Width/Size/Urdu Note, Device Terminal ID (PC1 / M1)</span>
+          </div>
+          <span class="cfg-folder-arrow">▼</span>
+        </button>
+        <div class="cfg-folder-body">
+          <div class="cfg-folder-cols">
+            <div>
+              <h3 style="margin-bottom:8px;color:#16324f;">🏪 Shop Details & Receipt Notes</h3>
+              <div class="cfg-row"><label>Shop Name</label><input type="text" id="cfgName" /></div>
+              <div class="cfg-row"><label>Address</label><input type="text" id="cfgAddr" /></div>
+              <div class="cfg-row"><label>Phone Numbers</label><input type="text" id="cfgPhone" /></div>
+              <div class="cfg-row"><label>Thank You Note (Black BG / White Text)</label><input type="text" id="cfgThanks" /></div>
+              <div class="cfg-row">
+                <label>Optional Policy / Return Note (اردو یا انگریزی — خالی چھوڑیں تو پرنٹ نہیں ہوگا):</label>
+                <input type="text" id="cfgExtraNote" dir="auto" placeholder="مثال: پرانا آئٹم یا بل کے بغیر واپسی/تبدیلی نہیں ہوگی" />
+              </div>
+              <div class="cfg-row"><label>Logo Image Path / Name</label><input type="text" id="cfgLogoSrc" placeholder="242629_2.png" /></div>
+              <div class="cfg-row">
+                <label>Ya apni Logo Image (242629_2.png) yahan se choose karein (Landscape save hogi):</label>
+                <input type="file" id="logoFileInput" accept="image/*" onchange="handleLogoUpload(event)" />
+              </div>
+              <div class="logo-box"><img id="logoPrev" src="" alt="Logo Preview" /></div>
+            </div>
+
+            <div>
+              <div class="inv-cfg-box" style="margin-bottom:10px;">
+                <h4>🖨️ 80mm Receipt Print Layout Options (پرنٹر لے آؤٹ سیٹنگ)</h4>
+                <div class="inv-cfg-flow-row">
+                  <label for="cfgPrintFont">Print Text Size (پرنٹ سائز):</label>
+                  <select id="cfgPrintFont">
+                    <option value="small">Small (Chhota — Zyada Item Name)</option>
+                    <option value="normal">Normal (Default — Saaf)</option>
+                    <option value="large">Large (Bada)</option>
+                  </select>
+                </div>
+                <div class="inv-cfg-flow-row">
+                  <label for="cfgPrintWidth">Receipt Printable Width (سائیڈ کٹنے سے بچاؤ):</label>
+                  <select id="cfgPrintWidth">
+                    <option value="68">68mm (Extra Safe Margin)</option>
+                    <option value="70">70mm (Safe Margin)</option>
+                    <option value="72">72mm (Standard 80mm — Recommended)</option>
+                    <option value="74">74mm (Wide)</option>
+                  </select>
+                </div>
+                <div class="inv-cfg-checks">
+                  <label class="inv-cfg-chk"><input type="checkbox" id="cfgPrintShowDiscCol" /> Show DIS Column</label>
+                  <label class="inv-cfg-chk"><input type="checkbox" id="cfgPrintShowBillDisc" /> Show Bill Discount</label>
+                  <label class="inv-cfg-chk"><input type="checkbox" id="cfgPrintShowPartyBal" /> Show Prev/Curr Balance</label>
+                </div>
+              </div>
+
+              <div style="margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <button type="button" class="btn btn-save" onclick="saveShopCfg()">Save Shop & Print Settings</button>
+                <button type="button" class="btn" onclick="resetShopCfg()">Reset Default</button>
+                <span id="cfgSaveMsg" style="font-weight:bold;color:#15803d;font-size:12px;"></span>
+              </div>
+
+              <hr class="cfg-divider" />
+
+              <h3 style="margin-bottom:8px;color:#16324f;">💻 Device / Terminal ID (PC & Mobile Invoice Prefix)</h3>
+              <div class="cfg-row">
+                <label>Select Device (Har PC / Mobile ka alag ID rakhein taake invoice number kabhi match na ho):</label>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <select id="cfgDevPreset" style="height:28px;padding:2px 6px;border:1px solid #8e96a2;" onchange="onDevPresetChange()">
+                    <option value="PC1">PC1 (Desktop 1)</option>
+                    <option value="PC2">PC2 (Desktop 2)</option>
+                    <option value="PC3">PC3 (Desktop 3)</option>
+                    <option value="M1">M1 (Mobile 1)</option>
+                    <option value="M2">M2 (Mobile 2)</option>
+                    <option value="M3">M3 (Mobile 3)</option>
+                    <option value="CUSTOM">Custom...</option>
+                  </select>
+                  <input type="text" id="cfgDevCustom" placeholder="e.g. PC1 or M1" style="max-width:140px;text-transform:uppercase;" />
+                  <button type="button" class="btn btn-update" onclick="saveDeviceId()">Save Device ID</button>
+                </div>
+                <span id="devSaveMsg" style="font-weight:bold;color:#15803d;font-size:12px;display:block;margin-top:4px;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOLDER 3: SECURITY VAULT — PASSWORDS, PC BACKUP, CLEAR 1-YEAR DATA & STORAGE HEALTH -->
+      <div class="cfg-folder" id="cfgFldVault">
+        <button type="button" class="cfg-folder-btn" onclick="toggleSettingsFolder('vault')">
+          <div>
+            <span>🔐 Password, PC Backup & Clear Data Vault (پاسورڈ، بیک اپ اور ڈیٹا کلین)</span>
+            <span class="cfg-folder-sub">PC Master Password, PC Auto-Backup & Restore (.json), Clear 1-Year+ Old Data & Codes, Storage Health & Error Log</span>
+          </div>
+          <span class="cfg-folder-arrow">▼</span>
+        </button>
+        <div class="cfg-folder-body">
+          <div class="cfg-folder-cols">
+            <div>
+              <h3 style="margin-bottom:8px;color:#15803d;">💾 PC Daily Auto-Backup File & Restore (بیک اپ لوکیشن)</h3>
+              <div class="bkp-panel-box">
+                <div class="bkp-status-strip" id="pcBackupStatusTxt">
+                  PC Backup File: <strong>Abhi koi location set nahi</strong> — "Set PC Backup Location" daba kar apni file/folder muntakhib karein.
+                </div>
+                <div class="inv-cfg-checks">
+                  <label class="inv-cfg-chk"><input type="checkbox" id="cfgAutoPcBackup" onchange="savePcBackupPrefsFromUi()" /> Auto-Copy to PC File (Har save par auto copy)</label>
+                  <label class="inv-cfg-chk"><input type="checkbox" id="cfgCloseWarnBackup" onchange="savePcBackupPrefsFromUi()" /> Software band karne se pehle Backup Reminder</label>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-update" onclick="pickPcBackupFileLocation()">📁 Set PC Backup Location</button>
+                  <button type="button" class="btn btn-save" onclick="runPcBackupNow(true)">💾 Save Backup Now (Shop Close)</button>
+                  <button type="button" class="btn" onclick="downloadManualJsonBackup()">⬇️ Download Copy (.json)</button>
+                  <button type="button" class="btn btn-refresh" onclick="document.getElementById('restoreJsonInput').click()">📂 Restore (.json)</button>
+                  <input type="file" id="restoreJsonInput" accept=".json,application/json" style="display:none;" onchange="handleInlineRestoreFile(event)" />
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;font-size:11.5px;color:#475569;">
+                  <span>PC Chrome/Edge mein aik baar file set kar dein — phir rozana usi file mein sara data copy ho kar update hota rahega.</span>
+                  <a href="qadri-backup.html" style="color:#1d4ed8;font-weight:bold;">Backup Utility ↗</a>
+                </div>
+              </div>
+
+              <hr class="cfg-divider" />
+
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+                <h3 style="color:#16324f;">🔐 PC Master Password (5-Digit)</h3>
+                <span class="code-hint-pill">Default Code: 12345</span>
+              </div>
+
+              <div class="pin-toggle-bar">
+                <div>
+                  <strong id="pinProtStatusTxt" style="font-size:12.5px;color:#15803d;">🔒 Password Protection: ON</strong>
+                  <div style="font-size:11px;color:#475569;">Aarzi taur par password band karne ke liye button dabayein (1-Year Clear Code hamesha ON rahega)</div>
+                </div>
+                <button type="button" id="pinToggleBtn" class="btn btn-del" onclick="togglePinProtection()">Password Band Karein (OFF)</button>
+              </div>
+
+              <div class="cfg-row"><label>Current PC Password</label><input type="password" id="oldPinInp" placeholder="Current PC Password" autocomplete="off" /></div>
+              <div class="cfg-row"><label>New PC Password (5 Digits ya zyada)</label><input type="password" id="newPinInp" placeholder="e.g. 12345" autocomplete="off" /></div>
+              <div class="cfg-row"><label>Confirm New PC Password</label><input type="password" id="confPinInp" placeholder="Confirm New Password" autocomplete="off" /></div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <button type="button" class="btn btn-save" onclick="updateLockPin()">Update PC Password</button>
+                <span id="pinUpdateMsg" style="font-weight:bold;font-size:12px;"></span>
+              </div>
+
+              <hr class="cfg-divider" />
+
+              <h3 style="margin-bottom:8px;color:#b91c1c;">Reset PC Password (Gmail Verification)</h3>
+              <div class="cfg-row"><label>Recovery Gmail</label><input type="email" id="resetGmailInp" placeholder="Enter Recovery Gmail" autocomplete="off" /></div>
+              <div class="cfg-row"><label>New PC Password</label><input type="password" id="resetNewPinInp" placeholder="New PC Password" autocomplete="off" /></div>
+              <div class="cfg-row"><label>Confirm New PC Password</label><input type="password" id="resetConfPinInp" placeholder="Confirm New Password" autocomplete="off" /></div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <button type="button" class="btn btn-del" onclick="resetLockPinByGmail()">Reset PC Password</button>
+                <span id="pinResetMsg" style="font-weight:bold;font-size:12px;"></span>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+                <h3 style="color:#c2410c;">🗄️ Clear 1 Year+ Old Data (Safe Archive)</h3>
+                <span class="code-hint-pill">Default 6-Char Code: QSM786</span>
+              </div>
+              <div class="arch-box">
+                <div style="font-size:12px;line-height:1.45;margin-bottom:8px;">
+                  <strong>Rules:</strong> Sirf <strong>1 saal (12 mahine) se purana</strong> data hi clear ho sakta hai (6 ya 8 mahine purana data koi nahi chhed sakta).<br/>
+                  ✅ <strong>Items & Stock:</strong> 100% mehfooz rahenge.<br/>
+                  ✅ <strong>Customer / Supplier Khata & Ledger:</strong> Purana hisab auto <strong>Opening Balance</strong> ban jayega (0 farq).<br/>
+                  ✅ <strong>Profit & Income Statement:</strong> Har mahine aur har saal ka total Profit / Income save rahega.
+                </div>
+                <div class="cfg-row" style="margin-bottom:8px;">
+                  <label>Clear Data Older Than Date (Max Allowed: <strong id="archMaxDateLbl">-</strong>):</label>
+                  <input type="date" id="archCutoffDate" onchange="updateArchivePreview()" />
+                </div>
+                <div id="archPreviewInfo" style="font-size:12px;font-weight:bold;margin-bottom:8px;padding:6px 8px;background:#fff;border:1px solid #fdba74;border-radius:4px;"></div>
+                <div class="cfg-row" style="margin-bottom:8px;">
+                  <label>6-Character 1-Year Clear Code darj karein:</label>
+                  <input type="password" id="archClearPinInp" maxlength="6" placeholder="6-Char Code (e.g. QSM786)" autocomplete="off" />
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-del" onclick="executeOneYearArchive()">Clear 1 Year+ Old Data</button>
+                  <span id="archActionMsg" style="font-weight:bold;font-size:12px;"></span>
+                </div>
+                <div id="archHistoryNote" style="font-size:11.5px;color:#475569;margin-top:6px;"></div>
+              </div>
+
+              <hr class="cfg-divider" />
+
+              <h3 style="margin-bottom:8px;color:#16324f;">Update 1-Year Clear Code (6-Char Numbers / Mix)</h3>
+              <div class="cfg-row"><label>Current 6-Char Clear Code</label><input type="password" id="oldArchPinInp" maxlength="6" placeholder="Current 6-Char Code" autocomplete="off" /></div>
+              <div class="cfg-row"><label>New 6-Char Clear Code (Ginti ya Letters+Numbers Mix)</label><input type="password" id="newArchPinInp" maxlength="6" placeholder="Exactly 6 chars (e.g. QSM786)" autocomplete="off" /></div>
+              <div class="cfg-row"><label>Confirm New 6-Char Clear Code</label><input type="password" id="confArchPinInp" maxlength="6" placeholder="Confirm 6-Char Code" autocomplete="off" /></div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <button type="button" class="btn btn-update" onclick="updateArchivePin()">Update 1-Year Code</button>
+                <span id="archPinUpdMsg" style="font-weight:bold;font-size:12px;"></span>
+              </div>
+
+              <hr class="cfg-divider" />
+
+              <h3 style="margin-bottom:8px;color:#b91c1c;">Reset 1-Year Clear Code (Gmail + PC Password)</h3>
+              <div class="cfg-row"><label>Recovery Gmail</label><input type="email" id="resetArchGmailInp" placeholder="Enter Recovery Gmail" autocomplete="off" /></div>
+              <div class="cfg-row"><label>Current PC Master Password</label><input type="password" id="resetArchPcPinInp" placeholder="Current PC Password" autocomplete="off" /></div>
+              <div class="cfg-row"><label>New 6-Char Clear Code</label><input type="password" id="resetArchNewPinInp" maxlength="6" placeholder="Exactly 6 chars (e.g. QSM786)" autocomplete="off" /></div>
+              <div class="cfg-row"><label>Confirm New 6-Char Clear Code</label><input type="password" id="resetArchConfPinInp" maxlength="6" placeholder="Confirm 6-Char Code" autocomplete="off" /></div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <button type="button" class="btn btn-del" onclick="resetArchivePinByGmailAndPcPin()">Reset 1-Year Code</button>
+                <span id="archPinResetMsg" style="font-weight:bold;font-size:12px;"></span>
+              </div>
+
+              <hr class="cfg-divider" />
+
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+                <h3 style="color:#1e3a8a;">⚡ Storage Health (IndexedDB) & Error Log</h3>
+                <button type="button" class="mini-btn" style="background:#1d4ed8;" onclick="refreshSystemHealthUi()">🔄 Refresh</button>
+              </div>
+              <div class="sys-health-box">
+                <div class="sys-health-grid">
+                  <div class="sys-h-card"><span>Storage Engine</span><strong id="shEngineVal">IndexedDB (Checking...)</strong></div>
+                  <div class="sys-h-card"><span>Total Data Size</span><strong id="shSizeVal">0 KB</strong></div>
+                  <div class="sys-h-card"><span>Browser Storage Protection</span><strong id="shPersistVal">Checking...</strong></div>
+                  <div class="sys-h-card"><span>Records Count</span><strong id="shRecordsVal">0 Items | 0 Bills</strong></div>
+                </div>
+                <div style="font-size:11.5px;color:#334155;">
+                  ✅ <strong>IndexedDB</strong> software ke andar khudkar chalta hai — browser mein alag setting ki zaroorat nahi (5 MB limit khatam). Bas browser ki <em>Site Data / Cookies</em> delete na karein aur rozana PC Backup button dabayein.
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:2px;">
+                  <strong style="font-size:12px;color:#0f172a;">🛠️ Built-in Error Log (<span id="errLogCount">0</span>)</strong>
+                  <div style="display:flex;gap:5px;">
+                    <button type="button" class="mini-btn" style="background:#0f766e;" onclick="copyErrorLog()">📋 Copy Log</button>
+                    <button type="button" class="mini-btn" style="background:#64748b;" onclick="clearErrorLog()">Clear</button>
+                  </div>
+                </div>
+                <div class="err-log-box" id="errLogBox">✅ Koi error record nahi — Software bilkul theek chal raha hai.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -3118,9 +3189,6 @@
 
   <div class="barcode-toast" id="barcodeToast"></div>
   <div id="thermalReceipt"></div>
-  <datalist id="partyDatalist"></datalist>
-  <datalist id="cfPartyDatalist"></datalist>
-  <datalist id="itemDatalist"></datalist>
 
   <script>
     const DEFAULT_LOCK_PIN = '12345';
@@ -3338,6 +3406,26 @@
     function applyShopCfgToHeader() {
       const cfg = getShopCfg();
       document.getElementById('appHeaderTitle').innerText = `${cfg.name} — POS & ERP`;
+    }
+
+    function toggleSettingsFolder(key) {
+      const map = { inv: 'cfgFldInv', shop: 'cfgFldShop', vault: 'cfgFldVault' };
+      const targetId = map[key];
+      Object.values(map).forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === targetId) el.classList.toggle('open');
+        else el.classList.remove('open');
+      });
+    }
+
+    function openSettingsFolder(key) {
+      showPage('shopCfgPage');
+      const map = { inv: 'cfgFldInv', shop: 'cfgFldShop', vault: 'cfgFldVault' };
+      Object.keys(map).forEach(k => {
+        const el = document.getElementById(map[k]);
+        if (el) el.classList.toggle('open', k === key);
+      });
     }
 
     function loadShopCfgForm() {
@@ -4817,7 +4905,7 @@
       storageDump[K_BKP_PREF] = JSON.stringify(getPcBackupPrefs());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v29-indexeddb',
+        version: 'v30-indexeddb',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -5249,10 +5337,6 @@ Kya aap waqai Restore karna chahte hain?`);
       scheduleSilentPcAutoBackup();
     }
 
-    function syncDatalist() {
-      // Custom live search popups handle all item & party searches instantaneously without heavy DOM datalists
-    }
-
     function showPage(id) {
       closeMobileScanner();
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -5268,8 +5352,8 @@ Kya aap waqai Restore karna chahte hain?`);
       if (id === 'ledgerPage') { document.getElementById('tLedger').classList.add('active'); initLedgerDates(); drawLedger(); }
       if (id !== 'profitPage') profitUnlocked = false;
       if (id !== 'incomeExpPage') incomeExpUnlocked = false;
-      if (id === 'profitPage') { if (isPinProtectionDisabled()) profitUnlocked = true; document.getElementById('tProfit').classList.add('active'); initProfitDates(); drawProfit(); }
-      if (id === 'incomeExpPage') { if (isPinProtectionDisabled()) incomeExpUnlocked = true; document.getElementById('tIncomeExp').classList.add('active'); initIncomeExpDates(); drawIncomeExp(); }
+      if (id === 'profitPage') { if (isPinProtectionDisabled()) profitUnlocked = true; document.getElementById('tProfit').classList.add('active'); resetProfitToToday(); drawProfit(); }
+      if (id === 'incomeExpPage') { if (isPinProtectionDisabled()) incomeExpUnlocked = true; document.getElementById('tIncomeExp').classList.add('active'); resetIncomeExpToToday(); drawIncomeExp(); }
       if (id === 'setPage') { document.getElementById('tSet').classList.add('active'); closeStockView(); }
       if (id === 'shopCfgPage') { document.getElementById('tShopCfg').classList.add('active'); loadShopCfgForm(); }
     }
@@ -6789,12 +6873,6 @@ Kya aap waqai Restore karna chahte hain?`);
           alert('Bill Delete Ho Gaya aur Stock wapas aa gaya!');
         });
       } else refreshSaleBill();
-    }
-
-    function scrollInvoiceGrid(wrapId, dir) {
-      const el = document.getElementById(wrapId);
-      if (!el) return;
-      el.scrollBy({ top: dir * 95, behavior: 'smooth' });
     }
 
     function positionSearchPopup(mode) {
@@ -8642,13 +8720,6 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     /* ===================== CASH FLOW MODULE ===================== */
-    function syncCfPartyDatalist() {
-      const pType = document.getElementById('cfPartyType')?.value || 'Customer';
-      const list = parties.filter(p => p.type === pType && !isCounterSale(p.name));
-      const dl = document.getElementById('cfPartyDatalist');
-      if (dl) dl.innerHTML = list.map(p => `<option value="${p.name}"></option>`).join('');
-    }
-
     function handleCfKey(e, curId) {
       if (e.key !== 'Enter') return;
       e.preventDefault();
@@ -8690,7 +8761,6 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function onCfPartyTypeChange() {
-      syncCfPartyDatalist();
       const pType = document.getElementById('cfPartyType').value;
       if (cfViewIdx < 0) {
         document.getElementById('cfAction').value = pType === 'Supplier' ? 'Cash Pay' : 'Cash Receive';
@@ -8732,8 +8802,7 @@ Kya aap waqai Restore karna chahte hain?`);
         const t = kTxns[cfViewIdx];
         document.getElementById('cfNo').value = t.cfNo || '';
         document.getElementById('cfPartyType').value = t.type || 'Customer';
-        syncCfPartyDatalist();
-        document.getElementById('cfPartyName').value = t.name || '';
+          document.getElementById('cfPartyName').value = t.name || '';
         document.getElementById('cfDate').value = t.date || getLocalTodayIso();
         document.getElementById('cfAction').value = normalizeCfAction(t.action);
         document.getElementById('cfRefInv').value = t.refInvNo || '';
@@ -8744,8 +8813,7 @@ Kya aap waqai Restore karna chahte hain?`);
         cfViewIdx = -1;
         document.getElementById('cfNo').value = peekNextDocNo('cf');
         if (!document.getElementById('cfDate').value) document.getElementById('cfDate').value = getLocalTodayIso();
-        syncCfPartyDatalist();
-        applyDeviceBadge('cfDevBadge', getDeviceId());
+          applyDeviceBadge('cfDevBadge', getDeviceId());
       }
       syncCfSaveBtn();
       updateCfPartyBal();
@@ -8781,7 +8849,6 @@ Kya aap waqai Restore karna chahte hain?`);
       cfViewIdx = -1;
       showPage('cashFlowPage');
       document.getElementById('cfPartyType').value = partyType;
-      syncCfPartyDatalist();
       document.getElementById('cfPartyName').value = partyName;
       document.getElementById('cfAction').value = partyType === 'Supplier' ? 'Cash Pay' : 'Cash Receive';
       document.getElementById('cfAmt').value = '';
@@ -8864,12 +8931,6 @@ Kya aap waqai Restore karna chahte hain?`);
       if (!kTxns[idx]) return;
       cfViewIdx = idx;
       initCashFlowPage();
-    }
-
-    function printCurrentCashFlow() {
-      const obj = getCurrentCfPreviewObj();
-      if (!obj) return alert('Print ke liye pehle Voucher select karein ya Party aur Amount darj karein.');
-      trigger80mmPrint('cashflow', obj);
     }
 
     function printCashFlowRow(idx) {
@@ -10004,7 +10065,7 @@ Kya aap waqai Restore karna chahte hain?`);
         playScanBeep(true);
         closeMobileScanner();
         const inp = document.getElementById('mBar');
-        if (inp) { inp.value = code; syncExtraBarBtnBadge(); document.getElementById('mName')?.focus(); }
+        if (inp) { inp.value = code; onMasterBarInput(); const dup = checkBarcodeConflict(code, editingMasterOrigBar); if (dup) { showBarcodeToast(`⚠️ Barcode "${code}" pehle se "${dup.name}" par laga hua hai!`); inp.focus(); inp.select(); } else document.getElementById('mName')?.focus(); }
         showBarcodeToast(`Barcode scanned: ${code}`);
         return;
       }
@@ -10012,7 +10073,7 @@ Kya aap waqai Restore karna chahte hain?`);
         playScanBeep(true);
         closeMobileScanner();
         const inp = document.getElementById('qiBar');
-        if (inp) { inp.value = code; document.getElementById('qiName')?.focus(); }
+        if (inp) { inp.value = code; onQuickBarInput(); const dup = checkBarcodeConflict(code, null); if (dup) { showBarcodeToast(`⚠️ Barcode "${code}" pehle se "${dup.name}" par laga hua hai!`); inp.focus(); inp.select(); } else document.getElementById('qiName')?.focus(); }
         showBarcodeToast(`Barcode scanned: ${code}`);
         return;
       }
@@ -10059,14 +10120,21 @@ Kya aap waqai Restore karna chahte hain?`);
       }
     }
 
-    function initProfitDates() {
-      if (profitDatesInited) return;
+    function resetProfitToToday() {
       profitDatesInited = true;
+      profitViewMode = 'invoice';
       const td = getLocalTodayIso();
       const f = document.getElementById('pFromDate');
       const t = document.getElementById('pToDate');
-      if (f && !f.value) f.value = td;
-      if (t && !t.value) t.value = td;
+      if (f) f.value = td;
+      if (t) t.value = td;
+      const btnMap = { invoice: 'pBtnInvoice', item: 'pBtnItem', company: 'pBtnCompany', group: 'pBtnGroup', category: 'pBtnCategory', monthly: 'pBtnMonthly', yearly: 'pBtnYearly' };
+      Object.keys(btnMap).forEach(k => document.getElementById(btnMap[k])?.classList.toggle('active', k === 'invoice'));
+    }
+
+    function initProfitDates() {
+      if (profitDatesInited) return;
+      resetProfitToToday();
     }
 
     function setProfitDatePreset(preset) {
@@ -10085,11 +10153,14 @@ Kya aap waqai Restore karna chahte hain?`);
 
     function setProfitMode(mode) {
       profitViewMode = mode || 'invoice';
+      const f = document.getElementById('pFromDate');
+      const t = document.getElementById('pToDate');
       if (profitViewMode === 'monthly' || profitViewMode === 'yearly') {
-        const f = document.getElementById('pFromDate');
-        const t = document.getElementById('pToDate');
         if (f) f.value = '';
         if (t) t.value = '';
+      } else if (f && t && !f.value && !t.value) {
+        const td = getLocalTodayIso();
+        f.value = td; t.value = td;
       }
       const btnMap = { invoice: 'pBtnInvoice', item: 'pBtnItem', company: 'pBtnCompany', group: 'pBtnGroup', category: 'pBtnCategory', monthly: 'pBtnMonthly', yearly: 'pBtnYearly' };
       Object.keys(btnMap).forEach(k => {
@@ -10100,11 +10171,14 @@ Kya aap waqai Restore karna chahte hain?`);
 
     function setIncomeExpMode(mode) {
       ieViewMode = mode || 'expenses';
+      const f = document.getElementById('ieFromDate');
+      const t = document.getElementById('ieToDate');
       if (ieViewMode === 'monthly' || ieViewMode === 'yearly') {
-        const f = document.getElementById('ieFromDate');
-        const t = document.getElementById('ieToDate');
         if (f) f.value = '';
         if (t) t.value = '';
+      } else if (f && t && !f.value && !t.value) {
+        const td = getLocalTodayIso();
+        f.value = td; t.value = td;
       }
       const btnMap = { expenses: 'ieBtnExp', monthly: 'ieBtnMonthly', yearly: 'ieBtnYearly' };
       Object.keys(btnMap).forEach(k => {
@@ -10222,6 +10296,26 @@ Kya aap waqai Restore karna chahte hain?`);
       if (mode === 'category') document.getElementById('pFilterCat').value = val;
       setProfitMode('item');
     }
+    function resetIncomeExpToToday() {
+      ieViewMode = 'expenses';
+      const today = getLocalTodayIso();
+      const f = document.getElementById('ieFromDate');
+      const t = document.getElementById('ieToDate');
+      const e = document.getElementById('expDate');
+      if (f) f.value = today;
+      if (t) t.value = today;
+      if (e) e.value = today;
+      const btnMap = { expenses: 'ieBtnExp', monthly: 'ieBtnMonthly', yearly: 'ieBtnYearly' };
+      Object.keys(btnMap).forEach(k => document.getElementById(btnMap[k])?.classList.toggle('active', k === 'expenses'));
+    }
+    function setIncomeExpToday() {
+      const today = getLocalTodayIso();
+      const f = document.getElementById('ieFromDate');
+      const t = document.getElementById('ieToDate');
+      if (f) f.value = today;
+      if (t) t.value = today;
+      drawIncomeExp();
+    }
     function initIncomeExpDates() { const today = getLocalTodayIso(); if (!document.getElementById('ieFromDate').value) document.getElementById('ieFromDate').value = today; if (!document.getElementById('ieToDate').value) document.getElementById('ieToDate').value = today; if (!document.getElementById('expDate').value) document.getElementById('expDate').value = today; }
     function isDateInRange(d, fromD, toD) { if (!d) return false; if (fromD && d < fromD) return false; if (toD && d > toD) return false; return true; }
     function getNetProfitByPredicate(predFn) { return invs.filter(predFn).reduce((a, b) => a + getInvFinancials(b).profit, 0) - saleRets.filter(predFn).reduce((a, b) => a + getRetFinancials(b).profitMinus, 0); }
@@ -10249,22 +10343,6 @@ Kya aap waqai Restore karna chahte hain?`);
       exps.unshift({ id: Date.now(), date, title, amt }); document.getElementById('expTitle').value = ''; document.getElementById('expAmt').value = ''; saveAll(); drawIncomeExp();
     }
     function delExpense(id) { requirePin(() => { exps = exps.filter(e => e.id !== id); saveAll(); drawIncomeExp(); }); }
-
-    function populateCategoryFilters(compId, grpId, catId) {
-      const comps = [...new Set(items.map(i => (i.company || 'LOCAL').toUpperCase()))].sort();
-      const grps = [...new Set(items.map(i => (i.group || 'NONE').toUpperCase()))].sort();
-      const cats = [...new Set(items.map(i => (i.category || 'GENERAL').toUpperCase()))].sort();
-      const setOpts = (id, arr, label) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const cur = el.value;
-        el.innerHTML = `<option value="">${label}</option>` + arr.map(v => `<option value="${v}">${v}</option>`).join('');
-        if (arr.includes(cur)) el.value = cur;
-      };
-      setOpts(compId, comps, 'All Companies');
-      setOpts(grpId, grps, 'All Groups');
-      setOpts(catId, cats, 'All Categories');
-    }
 
     function getItemMeta(bar, nameHint = '') {
       const bStr = String(bar || '').trim().toLowerCase();
@@ -11286,40 +11364,22 @@ Kya aap waqai Restore karna chahte hain?`);
         }
       }
 
-      if (ex) {
-        if (isEditMode) {
-          const oldStk = Number(ex.stk || 0);
-          ex.barcode = barcode;
-          ex.extraBarcodes = cleanedExtras;
-          ex.pur = pur;
-          ex.sell = sell;
-          delete ex.exp;
-          ex.company = company;
-          ex.group = group;
-          ex.category = category;
-          ex.u1 = u1;
-          ex.u2 = u2;
-          ex.fact = fact;
-          ex.name = name;
-          ex.stk = parseFloat(stk.toFixed(4));
-          if (oldStk <= 0 || ex.stk <= 0 || !Number(ex.avg || 0)) ex.avg = pur;
-        } else {
-          const oldStk = Number(ex.stk || 0);
-          const totStk = parseFloat((oldStk + stk).toFixed(4));
-          if (oldStk <= 0) {
-            ex.avg = pur;
-          } else {
-            const totVal = (oldStk * Number(ex.avg || ex.pur || 0)) + (stk * pur);
-            ex.avg = totStk > 0 ? totVal / totStk : pur;
-          }
-          ex.pur = pur; ex.sell = sell; delete ex.exp; ex.company = company; ex.group = group; ex.category = category;
-          ex.u1 = u1; ex.u2 = u2; ex.fact = fact; ex.name = name; ex.stk = totStk;
-          const mergedExtras = Array.isArray(ex.extraBarcodes) ? [...ex.extraBarcodes] : [];
-          cleanedExtras.forEach(c => {
-            if (!itemHasBarcode(ex, c)) mergedExtras.push(c);
-          });
-          ex.extraBarcodes = mergedExtras;
-        }
+      if (ex && isEditMode) {
+        const oldStk = Number(ex.stk || 0);
+        ex.barcode = barcode;
+        ex.extraBarcodes = cleanedExtras;
+        ex.pur = pur;
+        ex.sell = sell;
+        delete ex.exp;
+        ex.company = company;
+        ex.group = group;
+        ex.category = category;
+        ex.u1 = u1;
+        ex.u2 = u2;
+        ex.fact = fact;
+        ex.name = name;
+        ex.stk = parseFloat(stk.toFixed(4));
+        if (oldStk <= 0 || ex.stk <= 0 || !Number(ex.avg || 0)) ex.avg = pur;
       } else {
         items.push({ barcode, extraBarcodes: cleanedExtras, name, company, group, category, pur, avg: pur, sell, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
       }
@@ -11722,14 +11782,6 @@ Kya aap waqai Restore karna chahte hain?`);
       });
     }
 
-    function enhanceAllTablesColFilters(root = document) {
-      if (!root || !root.querySelectorAll) return;
-      root.querySelectorAll('.grid-wrap table').forEach(tbl => {
-        enhanceTableColFilters(tbl);
-        applyTableColFilters(tbl);
-      });
-    }
-
     function applyTableColFilters(table) {
       if (!table) return;
       // Item Add table (#mBody) uses blazing-fast IN-MEMORY JS filtering inside drawMaster()!
@@ -12115,7 +12167,7 @@ Kya aap waqai Restore karna chahte hain?`);
     installAutoUppercaseSystem();
     applyShopCfgToHeader();
     applyDeviceToTopBar();
-    syncUnitSelects(); updateFactorPurposeLabel(); syncDatalist(); applyInvoiceSettingsUI(); loadSlot(); updatePurSlotButtons(); syncAllDmyDates(); installColFilterObserver(); hydrateFromIndexedDb();
+    syncUnitSelects(); updateFactorPurposeLabel(); applyInvoiceSettingsUI(); loadSlot(); updatePurSlotButtons(); syncAllDmyDates(); installColFilterObserver(); hydrateFromIndexedDb();
     const tickClock = () => { document.getElementById('clockTxt').innerText = fmtDateDMY(getLocalTodayIso()) + '  ' + new Date().toLocaleTimeString(); };
     tickClock();
     setInterval(tickClock, 1000);
