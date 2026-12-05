@@ -1387,6 +1387,51 @@
     body[data-theme="dark"] .bar-dup-err { background: #450a0a !important; color: #fecaca !important; border-color: #ef4444 !important; }
     body[data-theme="dark"] .m-bar-warn-pill { background: #7f1d1d !important; color: #fecaca !important; border-color: #f87171 !important; }
 
+
+    /* ===================== V29 POPUP Z-INDEX, SINGLE-WINDOW NO-SCROLL SEARCH & 80MM PRINT FIX ===================== */
+    .uni-popup { z-index: 2600 !important; min-width: 300px; max-width: calc(100vw - 16px); }
+    .uni-pop-list { max-height: 230px; overflow-y: auto; overflow-x: hidden; background: #fff; }
+    .uni-pop-list table { width: 100%; table-layout: fixed; }
+    .uni-pop-list th, .uni-pop-list td { padding: 3px 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Customer Popup: Same compact size, ZERO horizontal scroll, short address, full mobile & balance visible */
+    .cust-popup { z-index: 2550 !important; width: 575px; min-width: 480px; max-width: calc(100vw - 16px); }
+    .cust-pop-hdr { align-items: center; gap: 8px; }
+    .cust-pop-list { max-height: 225px; overflow-y: auto; overflow-x: hidden; }
+    .cust-pop-list table { width: 100%; table-layout: fixed; }
+    .cust-pop-list th, .cust-pop-list td { padding: 3px 5px; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cust-pop-list th:nth-child(1), .cust-pop-list td:nth-child(1) { width: 10%; }
+    .cust-pop-list th:nth-child(2), .cust-pop-list td:nth-child(2) { width: 34%; }
+    .cust-pop-list th:nth-child(3), .cust-pop-list td:nth-child(3) { width: 22%; }
+    .cust-pop-list th:nth-child(4), .cust-pop-list td:nth-child(4) { width: 16%; }
+    .cust-pop-list th:nth-child(5), .cust-pop-list td:nth-child(5) { width: 18%; }
+
+    /* Party search inside uni-popup (Purchase, Return, CashFlow, Khata): identical compact single-window fit */
+    .uni-popup.uni-party-pop { width: 585px; max-width: calc(100vw - 16px); }
+    .uni-popup.uni-party-pop th:nth-child(1), .uni-popup.uni-party-pop td:nth-child(1) { width: 10%; }
+    .uni-popup.uni-party-pop th:nth-child(2), .uni-popup.uni-party-pop td:nth-child(2) { width: 34%; }
+    .uni-popup.uni-party-pop th:nth-child(3), .uni-popup.uni-party-pop td:nth-child(3) { width: 22%; }
+    .uni-popup.uni-party-pop th:nth-child(4), .uni-popup.uni-party-pop td:nth-child(4) { width: 16%; }
+    .uni-popup.uni-party-pop th:nth-child(5), .uni-popup.uni-party-pop td:nth-child(5) { width: 18%; }
+
+    /* Item Search Popup (Sale / Pur / Ret): Wider single-window, ZERO bottom horizontal scroll */
+    .search-popup { max-width: calc(100vw - 16px); }
+    .s-list { max-height: 225px; overflow-y: auto; overflow-x: hidden !important; background: #fff; }
+    .s-list table { width: 100%; table-layout: fixed; }
+    .s-list th, .s-list td { padding: 3px 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .s-list th:nth-child(1), .s-list td:nth-child(1) { width: 15%; font-size: 11.5px; }
+    .s-list th:nth-child(2), .s-list td:nth-child(2) { width: 35%; }
+    .s-list th:nth-child(3), .s-list td:nth-child(3) { width: 11%; max-width: none; }
+    .s-list th:nth-child(4), .s-list td:nth-child(4) { width: 7%; font-size: 11px; }
+    .s-list th:nth-child(5), .s-list td:nth-child(5) { width: 10%; max-width: none; }
+    .s-list th:nth-child(6), .s-list td:nth-child(6) { width: 7%; }
+    .s-list th:nth-child(7), .s-list td:nth-child(7) { width: 8%; }
+    .s-list th:nth-child(8), .s-list td:nth-child(8) { width: 7%; }
+
+    #extraBarModal { z-index: 2700 !important; }
+    #metaManageModal { z-index: 2700 !important; }
+    #camScanModal { z-index: 2800 !important; }
+
     @media print {
       @page { size: 80mm auto; margin: 0mm; }
       html, body {
@@ -1446,22 +1491,38 @@
         display: flex; justify-content: space-between; align-items: center; gap: 4px;
         font-size: 9.5px; font-weight: 700; margin: 2px 0;
       }
+      #thermalReceipt.tr-fs-small .tr-table th { font-size: 7px; }
+      #thermalReceipt.tr-fs-small .tr-table td, #thermalReceipt.tr-fs-small .tr-table td.tr-item-col { font-size: 8px; }
+      #thermalReceipt.tr-fs-small .tr-table td.tr-num-big { font-size: 8.5px; }
+      #thermalReceipt.tr-fs-small .tr-sum-row { font-size: 9.5px; }
+      #thermalReceipt.tr-fs-large .tr-table th { font-size: 8.2px; }
+      #thermalReceipt.tr-fs-large .tr-table td, #thermalReceipt.tr-fs-large .tr-table td.tr-item-col { font-size: 9.8px; }
+      #thermalReceipt.tr-fs-large .tr-table td.tr-num-big { font-size: 10px; }
+      #thermalReceipt.tr-fs-large .tr-sum-row { font-size: 11px; }
       .tr-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 3px; }
       .tr-table th {
         position: static; background: #000000 !important; color: #ffffff !important;
-        border: 1px solid #000000; padding: 3px 1px; font-size: 8px; font-weight: 900;
-        letter-spacing: 0px; white-space: nowrap;
+        border: 1px solid #000000; padding: 2.5px 1.5px; font-size: 7.5px; font-weight: 900;
+        letter-spacing: 0px; white-space: nowrap; overflow: hidden; text-overflow: clip; box-sizing: border-box;
       }
       .tr-table td {
-        border: none; border-bottom: 1px dashed #666; padding: 2.5px 1px; font-size: 9px;
-        font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: clip;
-        vertical-align: middle;
+        border: none; border-bottom: 1px dashed #666; padding: 2.5px 1.5px; font-size: 8.8px;
+        font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        vertical-align: middle; box-sizing: border-box;
       }
       .tr-table td.tr-item-col {
-        font-size: 9px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        font-size: 8.8px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        padding-right: 3px;
       }
       .tr-table td.tr-num-big {
-        font-family: "Courier New", Courier, monospace; font-size: 9.5px; font-weight: 900;
+        font-family: "Courier New", Courier, monospace; font-size: 9px; font-weight: 900;
+        text-overflow: clip;
+      }
+      .tr-extra-note {
+        display: block; width: 100%; text-align: center; direction: auto;
+        font-size: 9.5px; font-weight: 800; line-height: 1.35;
+        border-top: 1px dashed #000; padding-top: 3px; margin-top: 4px;
+        white-space: pre-wrap; word-break: break-word;
       }
       .tr-r { text-align: right; }
       .tr-c { text-align: center; }
@@ -1876,7 +1937,7 @@
         </div>
         <div class="row-f">
           <label>Party Type</label>
-          <select id="cfPartyType" onchange="onCfPartyTypeChange()">
+          <select id="cfPartyType" onchange="onCfPartyTypeChange()" onkeydown="handleCfKey(event,'cfPartyType')">
             <option value="Customer">CUSTOMER</option>
             <option value="Supplier">SUPPLIER</option>
           </select>
@@ -1884,7 +1945,7 @@
         <div class="row-f">
           <label>Party Name</label>
           <input type="text" id="cfPartyName" autocomplete="off" placeholder="Acc # ya Party Name..."
-            onfocus="openUniSearch('party_cf',this)" oninput="openUniSearch('party_cf',this);updateCfPartyBal()" onkeydown="onUniKey(event)" onchange="updateCfPartyBal()" />
+            onfocus="openUniSearch('party_cf',this)" oninput="openUniSearch('party_cf',this);updateCfPartyBal()" onkeydown="handleCfPartyNameKey(event)" onchange="updateCfPartyBal()" />
         </div>
       </div>
 
@@ -1901,7 +1962,7 @@
       </div>
 
       <div>
-        <div class="row-f"><label>Amount</label><input type="number" id="cfAmt" step="0.01" placeholder="0.00" oninput="updateCfPartyBal()" onkeydown="if(event.key==='Enter'){event.preventDefault();saveCashFlow();}" /></div>
+        <div class="row-f"><label>Amount</label><input type="number" id="cfAmt" step="0.01" placeholder="0.00" oninput="updateCfPartyBal()" onkeydown="handleCfKey(event,'cfAmt')" /></div>
         <div class="row-f"><label>Note</label><input type="text" id="cfNote" placeholder="Detail / Remarks" onkeydown="if(event.key==='Enter'){event.preventDefault();saveCashFlow();}" /></div>
         <div class="cust-bal-strip">
           <span>Party Baqaya:</span>
@@ -1980,6 +2041,7 @@
       <label><strong>Start:</strong></label><input type="date" id="kFromDate" onchange="drawKhata()" />
       <label><strong>End:</strong></label><input type="date" id="kToDate" onchange="drawKhata()" />
       <button type="button" class="mini-btn" style="background:#555;" onclick="document.getElementById('kFromDate').value='';document.getElementById('kToDate').value='';drawKhata();">All Dates</button>
+      <label class="inv-cfg-chk" style="font-size:12px;margin-left:3px;" title="Zero (0.00) balance wale accounts bhi dikhayein"><input type="checkbox" id="kShowZeroChk" onchange="drawKhata()" /> Show Zero Balance</label>
       <button type="button" class="mini-btn" style="background:#7c3aed;" onclick="openBaqayaSummaryFromKhata()">All Baqaya List</button>
     </div>
 
@@ -2162,7 +2224,7 @@
         <div class="m-field">
           <label for="mBar">Barcode (+ Extra)</label>
           <div class="bar-in-group">
-            <input type="text" id="mBar" placeholder="Barcode" style="width:108px;" oninput="onMasterBarInput()" onblur="onMasterBarBlur()" onkeydown="handleMasterFormKey(event,'mBar')" />
+            <input type="text" id="mBar" placeholder="Barcode / Auto 99" style="width:112px;" oninput="onMasterBarInput()" onblur="onMasterBarBlur()" onkeydown="handleMasterFormKey(event,'mBar')" />
             <button type="button" id="mExtraBarBtn" class="plus-btn" style="width:auto;min-width:26px;padding:0 6px;font-size:13px;" title="Add / View Extra Barcodes for this Item" onclick="openExtraBarcodesModal()">+</button>
             <button type="button" class="mob-scan-btn" onclick="openMobileScanner('item')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h3v2H5v3H3V5zm18 0a2 2 0 0 0-2-2h-3v2h3v3h2V5zM3 19a2 2 0 0 0 2 2h3v-2H5v-3H3v3zm18 0a2 2 0 0 1-2 2h-3v-2h3v-3h2v3zM6 8h2v8H6V8zm3 0h1v8H9V8zm2 0h2v8h-2V8zm3 0h1v8h-1V8zm2 0h2v8h-2V8z"/></svg><span>Scan</span></button>
           </div>
@@ -2457,6 +2519,35 @@
         <div class="cfg-row"><label>Address</label><input type="text" id="cfgAddr" /></div>
         <div class="cfg-row"><label>Phone Numbers</label><input type="text" id="cfgPhone" /></div>
         <div class="cfg-row"><label>Thank You Note (Black BG / White Text)</label><input type="text" id="cfgThanks" /></div>
+        <div class="cfg-row">
+          <label>Optional Policy / Return Note (اردو یا انگریزی — خالی چھوڑیں تو پرنٹ نہیں ہوگا):</label>
+          <input type="text" id="cfgExtraNote" dir="auto" placeholder="مثال: پرانا آئٹم یا بل کے بغیر واپسی/تبدیلی نہیں ہوگی" />
+        </div>
+        <div class="inv-cfg-box" style="margin-bottom:10px;">
+          <h4>🖨️ 80mm Receipt Print Layout Options (پرنٹ سیٹنگ)</h4>
+          <div class="inv-cfg-flow-row">
+            <label for="cfgPrintFont">Print Text Size (پرنٹ سائز):</label>
+            <select id="cfgPrintFont">
+              <option value="small">Small (Chhota — Zyada Item Name)</option>
+              <option value="normal">Normal (Default — Saaf)</option>
+              <option value="large">Large (Bada)</option>
+            </select>
+          </div>
+          <div class="inv-cfg-flow-row">
+            <label for="cfgPrintWidth">Receipt Printable Width (سائیڈ کٹنے سے بچاؤ):</label>
+            <select id="cfgPrintWidth">
+              <option value="68">68mm (Extra Safe Margin)</option>
+              <option value="70">70mm (Safe Margin)</option>
+              <option value="72">72mm (Standard 80mm — Recommended)</option>
+              <option value="74">74mm (Wide)</option>
+            </select>
+          </div>
+          <div class="inv-cfg-checks">
+            <label class="inv-cfg-chk"><input type="checkbox" id="cfgPrintShowDiscCol" /> Show DIS Column</label>
+            <label class="inv-cfg-chk"><input type="checkbox" id="cfgPrintShowBillDisc" /> Show Bill Discount</label>
+            <label class="inv-cfg-chk"><input type="checkbox" id="cfgPrintShowPartyBal" /> Show Prev/Curr Balance</label>
+          </div>
+        </div>
         <div class="cfg-row"><label>Logo Image Path / Name</label><input type="text" id="cfgLogoSrc" placeholder="242629_2.png" /></div>
         <div class="cfg-row">
           <label>Ya apni Logo Image (242629_2.png) yahan se choose karein (Landscape save hogi):</label>
@@ -2669,7 +2760,15 @@
   </div>
 
   <div class="cust-popup" id="custSearchPopup">
-    <div class="cust-pop-hdr"><span>CUSTOMER LIST (Acc # + Name + Balance)</span><span id="custSearchCount">0</span></div>
+    <div class="cust-pop-hdr">
+      <span>CUSTOMER LIST (Remaining Balance)</span>
+      <span style="display:inline-flex;align-items:center;gap:8px;">
+        <label style="display:inline-flex;align-items:center;gap:3px;font-size:11px;cursor:pointer;font-weight:bold;" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
+          <input type="checkbox" id="custShowZeroChk" onchange="drawCustSearch()" style="width:13px;height:13px;accent-color:#f59e0b;cursor:pointer;" /> Show 0 Bal
+        </label>
+        <span id="custSearchCount">0</span>
+      </span>
+    </div>
     <div class="cust-pop-list">
       <table><thead><tr><th>Acc #</th><th>Name</th><th>Mobile #</th><th>Address</th><th class="r">Balance</th></tr></thead><tbody id="custSearchBody"></tbody></table>
     </div>
@@ -2853,7 +2952,7 @@
         <div id="qpErr" style="color:#b91c1c;font-size:12px;font-weight:bold;min-height:14px;"></div>
         <div style="display:flex;gap:8px;justify-content:flex-end;">
           <button type="button" class="btn" onclick="closeQuickPartyModal()">Cancel</button>
-          <button type="button" class="btn btn-save" onclick="saveQuickPartyModal()">Save & Select [Enter]</button>
+          <button type="button" class="btn btn-save" onclick="saveQuickPartyModal()">Save [F1]</button>
         </div>
       </div>
     </div>
@@ -2870,7 +2969,8 @@
           <div class="cfg-row">
             <label for="qiBar">Barcode *</label>
             <div style="display:flex;gap:4px;align-items:center;">
-              <input type="text" id="qiBar" placeholder="Scan / Type Barcode" autocomplete="off" oninput="onQuickBarInput()" onblur="onQuickBarInput()" onkeydown="handleQuickItemKey(event,'qiBar')" />
+              <input type="text" id="qiBar" placeholder="Khali + Enter = Auto 99..." autocomplete="off" oninput="onQuickBarInput()" onblur="onQuickBarInput()" onkeydown="handleQuickItemKey(event,'qiBar')" />
+              <button type="button" id="qiExtraBarBtn" class="plus-btn" style="height:30px;width:auto;min-width:28px;padding:0 7px;font-size:13px;" title="Add / View Multiple Barcodes" onclick="openQuickExtraBarcodesModal()">+</button>
               <button type="button" class="mob-scan-btn" style="height:30px;padding:0 8px;" onclick="openMobileScanner('quick_item')"><span>Scan</span></button>
             </div>
           </div>
@@ -2944,7 +3044,7 @@
         <div id="qiErr" style="color:#b91c1c;font-size:12px;font-weight:bold;min-height:14px;"></div>
         <div style="display:flex;gap:8px;justify-content:flex-end;">
           <button type="button" class="btn" onclick="closeQuickItemModal()">Cancel</button>
-          <button type="button" class="btn btn-save" onclick="saveQuickItemModal()">Save Item</button>
+          <button type="button" class="btn btn-save" onclick="saveQuickItemModal()">Save Item [F1]</button>
         </div>
       </div>
     </div>
@@ -3076,6 +3176,12 @@
       addr: 'Bahadarpur / Shahbazpur Road',
       phone: '0305-6953093 (JazzCash) | 0304-7860392',
       thanks: 'Thank You For Shopping!',
+      extraNote: '',
+      printFontSize: 'normal',
+      printWidthMm: '72',
+      printShowDiscCol: true,
+      printShowBillDisc: true,
+      printShowPartyBal: true,
       logoSrc: '242629_2.png'
     };
 
@@ -3240,6 +3346,12 @@
       document.getElementById('cfgAddr').value = cfg.addr;
       document.getElementById('cfgPhone').value = cfg.phone;
       document.getElementById('cfgThanks').value = cfg.thanks;
+      const exNoteEl = document.getElementById('cfgExtraNote'); if (exNoteEl) exNoteEl.value = cfg.extraNote || '';
+      const pfEl = document.getElementById('cfgPrintFont'); if (pfEl) pfEl.value = cfg.printFontSize || 'normal';
+      const pwEl = document.getElementById('cfgPrintWidth'); if (pwEl) pwEl.value = String(cfg.printWidthMm || '72');
+      const pdcEl = document.getElementById('cfgPrintShowDiscCol'); if (pdcEl) pdcEl.checked = cfg.printShowDiscCol !== false;
+      const pbdEl = document.getElementById('cfgPrintShowBillDisc'); if (pbdEl) pbdEl.checked = cfg.printShowBillDisc !== false;
+      const ppbEl = document.getElementById('cfgPrintShowPartyBal'); if (ppbEl) ppbEl.checked = cfg.printShowPartyBal !== false;
       document.getElementById('cfgLogoSrc').value = cfg.logoSrc.startsWith('data:') ? '(Uploaded Image Saved)' : cfg.logoSrc;
       document.getElementById('logoPrev').src = cfg.logoSrc;
       loadDeviceCfgForm();
@@ -3387,6 +3499,12 @@
         addr: document.getElementById('cfgAddr').value.trim() || DEFAULT_CFG.addr,
         phone: document.getElementById('cfgPhone').value.trim() || DEFAULT_CFG.phone,
         thanks: document.getElementById('cfgThanks').value.trim() || DEFAULT_CFG.thanks,
+        extraNote: (document.getElementById('cfgExtraNote')?.value || '').trim(),
+        printFontSize: document.getElementById('cfgPrintFont')?.value || 'normal',
+        printWidthMm: document.getElementById('cfgPrintWidth')?.value || '72',
+        printShowDiscCol: document.getElementById('cfgPrintShowDiscCol') ? !!document.getElementById('cfgPrintShowDiscCol').checked : true,
+        printShowBillDisc: document.getElementById('cfgPrintShowBillDisc') ? !!document.getElementById('cfgPrintShowBillDisc').checked : true,
+        printShowPartyBal: document.getElementById('cfgPrintShowPartyBal') ? !!document.getElementById('cfgPrintShowPartyBal').checked : true,
         logoSrc: (typedLogo && !typedLogo.startsWith('(Uploaded')) ? typedLogo : cur.logoSrc
       };
       localStorage.setItem(K_CFG, JSON.stringify(next));
@@ -3691,7 +3809,7 @@
     }
     function isGeneralSupplier(suppName) {
       const n = String(suppName || '').trim().toLowerCase();
-      return !n || n === 'general supplier' || n === 'cash' || n === 'cash purchase';
+      return !n || n === 'general supplier' || n === 'cash' || n === 'cash purchase' || n === '1 * local purchase' || n === 'local purchase';
     }
     function detectPartyTypeByName(name, preferredType = 'Customer') {
       const nLow = String(name || '').trim().toLowerCase();
@@ -3727,6 +3845,16 @@
       const cfg = getShopCfg();
       const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       const el = document.getElementById('thermalReceipt');
+      const wMm = Math.min(76, Math.max(66, parseInt(cfg.printWidthMm || '72', 10) || 72));
+      el.style.setProperty('width', wMm + 'mm', 'important');
+      el.style.setProperty('max-width', wMm + 'mm', 'important');
+      el.className = cfg.printFontSize === 'small' ? 'tr-fs-small' : (cfg.printFontSize === 'large' ? 'tr-fs-large' : '');
+      const showDiscCol = cfg.printShowDiscCol !== false;
+      const showBillDisc = cfg.printShowBillDisc !== false;
+      const showPartyBal = cfg.printShowPartyBal !== false;
+      const extraNoteHtml = (cfg.extraNote && cfg.extraNote.trim())
+        ? `<div class="tr-extra-note">${cfg.extraNote.trim().replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>`
+        : '';
 
       if (mode === 'sale') {
         const snap = arguments[1] || null;
@@ -3749,11 +3877,11 @@
         const totalPcs = lines.reduce((a, b) => a + Number(b.q1 || 0), 0);
         const rowsHtml = lines.map((l, idx) => `
           <tr>
-            <td class="tr-c" style="font-size:8.5px;font-weight:700;">${idx + 1}</td>
+            <td class="tr-c">${idx + 1}</td>
             <td class="tr-item-col">${l.name}</td>
             <td class="tr-c tr-num-big">${fmtNum(l.q1)}</td>
             <td class="tr-r tr-num-big">${fmtNum(l.sell)}</td>
-            <td class="tr-r tr-num-big">${fmtNum(l.disc)}</td>
+            ${showDiscCol ? `<td class="tr-r tr-num-big">${fmtNum(l.disc)}</td>` : ''}
             <td class="tr-r tr-num-big">${fmtNum(l.tot)}</td>
           </tr>
         `).join('');
@@ -3768,28 +3896,29 @@
           <table class="tr-table">
             <thead>
               <tr>
-                <th class="tr-c" style="width:7%;">#</th>
-                <th style="width:39%;">ITEM NAME</th>
-                <th class="tr-c" style="width:10%;">QTY</th>
-                <th class="tr-r" style="width:15%;">PRICE</th>
-                <th class="tr-r" style="width:10%;">DIS</th>
-                <th class="tr-r" style="width:19%;">AMOUNT</th>
+                <th class="tr-c" style="width:6%;">#</th>
+                <th style="width:${showDiscCol ? '38%' : '48%'};">ITEM</th>
+                <th class="tr-c" style="width:${showDiscCol ? '10%' : '11%'};">QTY</th>
+                <th class="tr-r" style="width:15%;">RATE</th>
+                ${showDiscCol ? '<th class="tr-r" style="width:11%;">DIS</th>' : ''}
+                <th class="tr-r" style="width:20%;">AMT</th>
               </tr>
             </thead>
-            <tbody>${rowsHtml || '<tr><td colspan="6" class="tr-c">No Items</td></tr>'}</tbody>
+            <tbody>${rowsHtml || `<tr><td colspan="${showDiscCol ? 6 : 5}" class="tr-c">No Items</td></tr>`}</tbody>
           </table>
           <div class="tr-black-bar"></div>
           <div class="tr-sum-row"><span>Total</span><span class="tr-pcs-inline">Pcs: ${fmtNum(totalPcs)}</span><span>${fmtNum(subTotal)}</span></div>
-          <div class="tr-sum-row"><span>Bill Discount</span><span>${fmtNum(billDisc)}</span></div>
+          ${showBillDisc ? `<div class="tr-sum-row"><span>Bill Discount</span><span>${fmtNum(billDisc)}</span></div>` : ''}
           <div class="tr-sum-row bold"><span>Net Total</span><span>${fmtNum(netTotal)}</span></div>
           <div class="tr-sum-row"><span>Cash Received</span><span>${fmtNum(cashRecv)}</span></div>
           <div class="tr-sum-row"><span>Balance</span><span>${fmtNum(billBal)}</span></div>
-          ${!counter ? `
+          ${!counter && showPartyBal ? `
             <div class="tr-line"></div>
             <div class="tr-sum-row"><span>Previous Balance</span><span>${fmtNum(prevBal)}</span></div>
             <div class="tr-sum-row bold"><span>Current Balance</span><span>${fmtNum(curBal)}</span></div>
           ` : ''}
           <div class="tr-thanks-bw">${cfg.thanks}</div>
+          ${extraNoteHtml}
         `;
         return;
       }
@@ -3814,10 +3943,11 @@
         const purTotalPcs = lines.reduce((a, b) => a + Number(b.q1 || 0), 0);
         const rowsHtml = lines.map((l, idx) => `
           <tr>
-            <td class="tr-c" style="font-size:8.5px;font-weight:700;">${idx + 1}</td>
+            <td class="tr-c">${idx + 1}</td>
             <td class="tr-item-col">${l.name}</td>
             <td class="tr-c tr-num-big">${fmtNum(l.q1)}</td>
-            <td class="tr-r tr-num-big">${fmtNum(l.purRate)}</td><td class="tr-r tr-num-big">${fmtNum(l.disc || 0)}</td>
+            <td class="tr-r tr-num-big">${fmtNum(l.purRate)}</td>
+            ${showDiscCol ? `<td class="tr-r tr-num-big">${fmtNum(l.disc || 0)}</td>` : ''}
             <td class="tr-r tr-num-big">${fmtNum(l.tot)}</td>
           </tr>
         `).join('');
@@ -3829,21 +3959,22 @@
             <div class="tr-meta-row"><span><strong>${purPType}:</strong> ${supp}</span><span><strong>Time:</strong> ${nowTime}</span></div>
           </div>
           <table class="tr-table">
-            <thead><tr><th class="tr-c" style="width:7%;">#</th><th style="width:39%;">ITEM NAME</th><th class="tr-c" style="width:10%;">QTY</th><th class="tr-r" style="width:15%;">PRICE</th><th class="tr-r" style="width:10%;">DIS</th><th class="tr-r" style="width:19%;">AMOUNT</th></tr></thead>
+            <thead><tr><th class="tr-c" style="width:6%;">#</th><th style="width:${showDiscCol ? '38%' : '48%'};">ITEM</th><th class="tr-c" style="width:${showDiscCol ? '10%' : '11%'};">QTY</th><th class="tr-r" style="width:15%;">RATE</th>${showDiscCol ? '<th class="tr-r" style="width:11%;">DIS</th>' : ''}<th class="tr-r" style="width:20%;">AMT</th></tr></thead>
             <tbody>${rowsHtml}</tbody>
           </table>
           <div class="tr-black-bar"></div>
           <div class="tr-sum-row"><span>Total</span><span class="tr-pcs-inline">Pcs: ${fmtNum(purTotalPcs)}</span><span>${fmtNum(subTotal)}</span></div>
-          ${billDisc > 0 ? `<div class="tr-sum-row"><span>Bill Discount</span><span>${fmtNum(billDisc)}</span></div>` : ''}
+          ${showBillDisc && billDisc > 0 ? `<div class="tr-sum-row"><span>Bill Discount</span><span>${fmtNum(billDisc)}</span></div>` : ''}
           <div class="tr-sum-row bold"><span>Net Total</span><span>${fmtNum(netTotal)}</span></div>
           <div class="tr-sum-row"><span>Cash Paid</span><span>${fmtNum(paid)}</span></div>
           <div class="tr-sum-row"><span>Balance</span><span>${fmtNum(billBal)}</span></div>
-          ${!isCashPur ? `
+          ${!isCashPur && showPartyBal ? `
             <div class="tr-line"></div>
             <div class="tr-sum-row"><span>Previous Balance</span><span>${fmtNum(prevBal)}</span></div>
             <div class="tr-sum-row bold"><span>Current Balance</span><span>${fmtNum(curBal)}</span></div>
           ` : ''}
           <div class="tr-thanks-bw">${cfg.thanks}</div>
+          ${extraNoteHtml}
         `;
         return;
       }
@@ -3867,10 +3998,11 @@
         const curBal = prevBal - netRet;
         const rowsHtml = lines.map((l, idx) => `
           <tr>
-            <td class="tr-c" style="font-size:8.5px;font-weight:700;">${idx + 1}</td>
+            <td class="tr-c">${idx + 1}</td>
             <td class="tr-item-col">${l.name}</td>
             <td class="tr-c tr-num-big">${fmtNum(l.q1)}</td>
-            <td class="tr-r tr-num-big">${fmtNum(l.sell)}</td><td class="tr-r tr-num-big">${fmtNum(l.disc)}</td>
+            <td class="tr-r tr-num-big">${fmtNum(l.sell)}</td>
+            ${showDiscCol ? `<td class="tr-r tr-num-big">${fmtNum(l.disc)}</td>` : ''}
             <td class="tr-r tr-num-big">${fmtNum(l.tot)}</td>
           </tr>
         `).join('');
@@ -3882,18 +4014,19 @@
             <div class="tr-meta-row"><span><strong>Customer:</strong> ${custLabel}</span><span><strong>Time:</strong> ${nowTime}</span></div>
           </div>
           <table class="tr-table">
-            <thead><tr><th class="tr-c" style="width:7%;">#</th><th style="width:39%;">ITEM NAME</th><th class="tr-c" style="width:10%;">QTY</th><th class="tr-r" style="width:15%;">PRICE</th><th class="tr-r" style="width:10%;">DIS</th><th class="tr-r" style="width:19%;">AMOUNT</th></tr></thead>
+            <thead><tr><th class="tr-c" style="width:6%;">#</th><th style="width:${showDiscCol ? '38%' : '48%'};">ITEM</th><th class="tr-c" style="width:${showDiscCol ? '10%' : '11%'};">QTY</th><th class="tr-r" style="width:15%;">RATE</th>${showDiscCol ? '<th class="tr-r" style="width:11%;">DIS</th>' : ''}<th class="tr-r" style="width:20%;">AMT</th></tr></thead>
             <tbody>${rowsHtml}</tbody>
           </table>
           <div class="tr-black-bar"></div>
-          ${billDisc > 0 ? `<div class="tr-sum-row"><span>Sub Total</span><span>${fmtNum(subTotal)}</span></div><div class="tr-sum-row"><span>Bill Discount</span><span>${fmtNum(billDisc)}</span></div>` : ''}
+          ${showBillDisc && billDisc > 0 ? `<div class="tr-sum-row"><span>Sub Total</span><span>${fmtNum(subTotal)}</span></div><div class="tr-sum-row"><span>Bill Discount</span><span>${fmtNum(billDisc)}</span></div>` : ''}
           <div class="tr-sum-row bold"><span>Total Return</span><span class="tr-pcs-inline">Pcs: ${fmtNum(retTotalPcs)}</span><span>${fmtNum(netRet)}</span></div>
-          ${!counter ? `
+          ${!counter && showPartyBal ? `
             <div class="tr-line"></div>
             <div class="tr-sum-row"><span>Previous Balance</span><span>${fmtNum(prevBal)}</span></div>
             <div class="tr-sum-row bold"><span>Current Balance</span><span>${fmtNum(curBal)}</span></div>
           ` : ''}
           <div class="tr-thanks-bw">${cfg.thanks}</div>
+          ${extraNoteHtml}
         `;
         return;
       }
@@ -4684,7 +4817,7 @@
       storageDump[K_BKP_PREF] = JSON.stringify(getPcBackupPrefs());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v28-indexeddb',
+        version: 'v29-indexeddb',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -5281,13 +5414,22 @@ Kya aap waqai Restore karna chahte hain?`);
       const pop = document.getElementById('uniSearchPopup');
       const el = uniSearchState.anchorEl;
       if (!pop || !el || !uniSearchState.open) return;
+      const isPartyPop = ['party_supp_pur', 'party_cust_ret', 'party_cf', 'khata_search'].includes(uniSearchState.kind);
+      pop.classList.toggle('uni-party-pop', isPartyPop);
       const r = el.getBoundingClientRect();
-      const popW = Math.min(Math.max(r.width + 180, 340), window.innerWidth - 16);
+      const baseW = isPartyPop ? 585 : Math.max(r.width + 160, 340);
+      const popW = Math.min(baseW, window.innerWidth - 16);
       pop.style.width = popW + 'px';
       let left = r.left;
       if (left + popW > window.innerWidth - 8) left = Math.max(8, window.innerWidth - popW - 8);
       pop.style.left = left + 'px';
-      pop.style.top = (r.bottom + 2) + 'px';
+      const popH = Math.min(pop.offsetHeight || 255, 270);
+      const spaceBelow = window.innerHeight - r.bottom - 8;
+      if (spaceBelow < 175 && r.top > 180) {
+        pop.style.top = Math.max(6, r.top - popH - 2) + 'px';
+      } else {
+        pop.style.top = (r.bottom + 2) + 'px';
+      }
     }
 
     function openUniSearch(kind, anchorEl, onSelectCb) {
@@ -5537,32 +5679,68 @@ Kya aap waqai Restore karna chahte hain?`);
         const multiType = allowedTypes.length > 1;
         title = `${allowedTypes.join(' / ').toUpperCase()} SEARCH (Acc # / Name / Mobile)`;
         headHtml = '<tr><th>Acc #</th><th>Name</th><th>Mobile #</th><th>Address</th><th class="r">Balance</th></tr>';
-        const mq = (q === '1 * counter sale' || q === 'general supplier') ? '' : q;
-        parties.filter(p => allowedTypes.includes(p.type) && !(p.type === 'Customer' && isCounterSale(p.name)))
-          .filter(p => !mq || String(p.accNo || '').includes(mq) || String(p.name || '').toLowerCase().includes(mq) || String(p.phone || '').toLowerCase().includes(mq) || String(p.addr || '').toLowerCase().includes(mq))
-          .forEach(p => {
-            const st = getPartyStats(p.type, p.name);
-            const tag = multiType ? `<span class="party-type-tag ${p.type === 'Customer' ? 'pt-cust' : 'pt-supp'}">${p.type === 'Customer' ? 'Cust' : 'Supp'}</span>` : '';
-            rows.push({
-              cells: `<td><strong>#${p.accNo || '-'}</strong></td><td><strong>${p.name}</strong>${tag}</td><td>${p.phone || '-'}</td><td>${p.addr || '-'}</td><td class="r" style="color:${st.baqaya > 0 ? '#c81e1e' : '#15803d'};font-weight:bold;">${st.baqaya.toFixed(2)}</td>`,
-              apply: () => {
-                anchorEl.value = p.name;
-                if (kind === 'party_supp_pur') {
-                  const ps = purSlots[curPurSlot];
-                  ps.partyType = p.type;
-                  if (p.phone) document.getElementById('purPhone').value = p.phone;
-                  onPurSupplierChange();
-                }
-                if (kind === 'party_cust_ret') {
-                  retPartyType = p.type;
-                  if (p.phone) document.getElementById('retPhone').value = p.phone;
-                  onRetCustomerChange();
-                }
-                if (kind === 'party_cf') updateCfPartyBal();
-                if (kind === 'khata_search') drawKhata();
-              }
-            });
+        const mq = (q === '1 * counter sale' || q === '1 * local purchase' || q === 'general supplier') ? '' : q;
+
+        // Shortcut "1": Purchase -> 1 * LOCAL PURCHASE | Sale Return -> 1 * COUNTER SALE
+        if (kind === 'party_supp_pur' && (!mq || mq === '1' || 'local purchase'.includes(mq))) {
+          rows.push({
+            cells: `<td><strong>#1</strong></td><td><strong>1 * LOCAL PURCHASE</strong></td><td>-</td><td>CASH</td><td class="r" style="color:#15803d;font-weight:bold;">0.00</td>`,
+            apply: () => { setCashPurchaseSupplier(); }
           });
+        }
+        if (kind === 'party_cust_ret' && (!mq || mq === '1' || 'counter sale'.includes(mq))) {
+          rows.push({
+            cells: `<td><strong>#1</strong></td><td><strong>1 * COUNTER SALE</strong></td><td>-</td><td>CASH</td><td class="r" style="color:#15803d;font-weight:bold;">0.00</td>`,
+            apply: () => { setCounterSaleRetCustomer(); }
+          });
+        }
+
+        const matchedParties = parties
+          .filter(p => allowedTypes.includes(p.type) && !(p.type === 'Customer' && isCounterSale(p.name)))
+          .filter(p => !mq || String(p.accNo || '').includes(mq) || String(p.name || '').toLowerCase().includes(mq) || String(p.phone || '').toLowerCase().includes(mq) || String(p.addr || '').toLowerCase().includes(mq))
+          .map(p => ({ p, st: getPartyStats(p.type, p.name) }));
+
+        // Sort: non-zero remaining balance on top (positive descending, then negative), zero balance below
+        matchedParties.sort((a, b) => {
+          const ba = Number(a.st.baqaya || 0), bb = Number(b.st.baqaya || 0);
+          const ga = Math.abs(ba) >= 0.005 ? (ba > 0 ? 0 : 1) : 2;
+          const gb = Math.abs(bb) >= 0.005 ? (bb > 0 ? 0 : 1) : 2;
+          if (ga !== gb) return ga - gb;
+          if (ga === 0) return bb - ba;
+          if (ga === 1) return ba - bb;
+          return Number(a.p.accNo || 0) - Number(b.p.accNo || 0);
+        });
+
+        matchedParties.forEach(({ p, st }) => {
+          const tag = multiType ? `<span class="party-type-tag ${p.type === 'Customer' ? 'pt-cust' : 'pt-supp'}">${p.type === 'Customer' ? 'Cust' : 'Supp'}</span>` : '';
+          rows.push({
+            cells: `<td><strong>#${p.accNo || '-'}</strong></td><td title="${String(p.name || '').replace(/"/g,'&quot;')}"><strong>${p.name}</strong>${tag}</td><td>${p.phone || '-'}</td><td title="${String(p.addr || '').replace(/"/g,'&quot;')}">${p.addr || '-'}</td><td class="r" style="color:${st.baqaya > 0 ? '#c81e1e' : '#15803d'};font-weight:bold;">${st.baqaya.toFixed(2)}</td>`,
+            apply: () => {
+              anchorEl.value = p.name;
+              if (kind === 'party_supp_pur') {
+                const ps = purSlots[curPurSlot];
+                ps.partyType = p.type;
+                if (p.phone) document.getElementById('purPhone').value = p.phone;
+                onPurSupplierChange();
+              }
+              if (kind === 'party_cust_ret') {
+                retPartyType = p.type;
+                if (p.phone) document.getElementById('retPhone').value = p.phone;
+                onRetCustomerChange();
+              }
+              if (kind === 'party_cf') {
+                const pTypeEl = document.getElementById('cfPartyType');
+                const actEl = document.getElementById('cfAction');
+                if (pTypeEl && actEl && cfViewIdx < 0) {
+                  actEl.value = pTypeEl.value === 'Supplier' ? 'Cash Pay' : 'Cash Receive';
+                }
+                updateCfPartyBal();
+                setTimeout(() => { const amtEl = document.getElementById('cfAmt'); if (amtEl) { amtEl.focus(); amtEl.select(); } }, 20);
+              }
+              if (kind === 'khata_search') drawKhata();
+            }
+          });
+        });
       } else if (kind === 'ldg_search') {
         const lType = document.getElementById('ldgType')?.value || 'Customer';
         if (lType === 'Item') {
@@ -5808,11 +5986,33 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function getFilteredCustomers() {
+      const s = slots[curSlot];
       const q = (document.getElementById('custName').value || '').trim().toLowerCase();
       const showSupp = !!getInvCfg().saleShowSuppliers;
-      const list = parties.filter(p => (p.type === 'Customer' || (showSupp && p.type === 'Supplier')) && !(p.type === 'Customer' && isCounterSale(p.name)));
-      if (!q || q === '1 * counter sale') return list;
-      return list.filter(p => String(p.accNo || '').includes(q) || String(p.name).toLowerCase().includes(q) || String(p.phone || '').toLowerCase().includes(q) || String(p.addr || '').toLowerCase().includes(q));
+      const showZero = !!document.getElementById('custShowZeroChk')?.checked;
+      const mq = (!q || q === '1 * counter sale') ? '' : q;
+
+      const out = [];
+      if (mq === '1') {
+        out.push({ isCounter: true, accNo: 1, name: '1 * COUNTER SALE', type: 'Customer', phone: '-', addr: 'CASH', baqaya: 0 });
+      }
+
+      const raw = parties
+        .filter(p => (p.type === 'Customer' || (showSupp && p.type === 'Supplier')) && !(p.type === 'Customer' && isCounterSale(p.name)))
+        .filter(p => !mq || String(p.accNo || '').includes(mq) || String(p.name).toLowerCase().includes(mq) || String(p.phone || '').toLowerCase().includes(mq) || String(p.addr || '').toLowerCase().includes(mq))
+        .map(p => ({ ...p, baqaya: Number(getPartyStats(p.type, p.name, s.viewIdx).baqaya || 0) }))
+        .filter(p => showZero || Math.abs(p.baqaya) >= 0.005);
+
+      raw.sort((a, b) => {
+        const ga = Math.abs(a.baqaya) >= 0.005 ? (a.baqaya > 0 ? 0 : 1) : 2;
+        const gb = Math.abs(b.baqaya) >= 0.005 ? (b.baqaya > 0 ? 0 : 1) : 2;
+        if (ga !== gb) return ga - gb;
+        if (ga === 0) return b.baqaya - a.baqaya;
+        if (ga === 1) return a.baqaya - b.baqaya;
+        return Number(a.accNo || 0) - Number(b.accNo || 0);
+      });
+
+      return out.concat(raw);
     }
 
     function openCustSearch() { custSearchActiveIdx = 0; drawCustSearch(); positionCustPopup(); }
@@ -5820,30 +6020,53 @@ Kya aap waqai Restore karna chahte hain?`);
     function positionCustPopup() {
       const pop = document.getElementById('custSearchPopup'); const inp = document.getElementById('custName');
       if (!pop || !inp || !pop.classList.contains('open')) return;
-      const r = inp.getBoundingClientRect(); pop.style.top = (r.bottom + 1) + 'px'; pop.style.left = r.left + 'px';
+      const r = inp.getBoundingClientRect();
+      const popW = Math.min(575, window.innerWidth - 16);
+      pop.style.width = popW + 'px';
+      let left = r.left;
+      if (left + popW > window.innerWidth - 8) left = Math.max(8, window.innerWidth - popW - 8);
+      pop.style.top = (r.bottom + 1) + 'px';
+      pop.style.left = left + 'px';
     }
 
     function onCustKey(e) {
-      const pop = document.getElementById('custSearchPopup'); const list = getFilteredCustomers();
+      const pop = document.getElementById('custSearchPopup');
+      const rawVal = (document.getElementById('custName').value || '').trim();
+      if (e.key === 'Enter' && rawVal === '1') {
+        e.preventDefault();
+        setCounterSaleCustomer();
+        return;
+      }
+      const list = getFilteredCustomers();
       if (!pop.classList.contains('open') && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { openCustSearch(); return; }
       if (!pop.classList.contains('open') || !list.length) return;
       if (e.key === 'ArrowDown') { e.preventDefault(); custSearchActiveIdx = (custSearchActiveIdx + 1) % list.length; drawCustSearch(); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); custSearchActiveIdx = (custSearchActiveIdx - 1 + list.length) % list.length; drawCustSearch(); }
-      else if (e.key === 'Enter') { e.preventDefault(); const chosen = list[custSearchActiveIdx] || list[0]; if (chosen) selectCustomerFromList(chosen.name, chosen.type); }
+      else if (e.key === 'Enter') {
+        e.preventDefault();
+        const chosen = list[custSearchActiveIdx] || list[0];
+        if (chosen) {
+          if (chosen.isCounter) setCounterSaleCustomer();
+          else selectCustomerFromList(chosen.name, chosen.type);
+        }
+      }
       else if (e.key === 'Escape') { closeCustSearch(); }
     }
 
     function drawCustSearch() {
-      const s = slots[curSlot]; const pop = document.getElementById('custSearchPopup'); const list = getFilteredCustomers();
+      const pop = document.getElementById('custSearchPopup'); const list = getFilteredCustomers();
       const showSupp = !!getInvCfg().saleShowSuppliers;
       if (custSearchActiveIdx >= list.length) custSearchActiveIdx = 0;
       pop.classList.add('open');
-      document.getElementById('custSearchCount').innerText = list.length + (showSupp ? ' parties' : ' customers');
-      document.getElementById('custSearchBody').innerHTML = list.map((c, idx) => {
-        const st = getPartyStats(c.type, c.name, s.viewIdx);
+      document.getElementById('custSearchCount').innerText = list.length + (showSupp ? ' parties' : ' bal');
+      document.getElementById('custSearchBody').innerHTML = list.length ? list.map((c, idx) => {
+        if (c.isCounter) {
+          return `<tr class="${idx === custSearchActiveIdx ? 'c-active' : ''}" onmousedown="event.preventDefault(); setCounterSaleCustomer()" onclick="setCounterSaleCustomer()"><td><strong>#1</strong></td><td><strong>1 * COUNTER SALE</strong></td><td>-</td><td>CASH</td><td class="r" style="color:#15803d;font-weight:bold;">0.00</td></tr>`;
+        }
         const tag = showSupp ? `<span class="party-type-tag ${c.type === 'Customer' ? 'pt-cust' : 'pt-supp'}">${c.type === 'Customer' ? 'Cust' : 'Supp'}</span>` : '';
-        return `<tr class="${idx === custSearchActiveIdx ? 'c-active' : ''}" onmousedown="event.preventDefault(); selectCustomerFromList('${escJs(c.name)}','${c.type}')" onclick="selectCustomerFromList('${escJs(c.name)}','${c.type}')"><td><strong>#${c.accNo || '-'}</strong></td><td><strong>${c.name}</strong>${tag}</td><td>${c.phone || '-'}</td><td>${c.addr || '-'}</td><td class="r" style="color:${st.baqaya > 0 ? '#c81e1e' : '#15803d'};font-weight:bold;">${st.baqaya.toFixed(2)}</td></tr>`;
-      }).join('');
+        const bal = Number(c.baqaya || 0);
+        return `<tr class="${idx === custSearchActiveIdx ? 'c-active' : ''}" onmousedown="event.preventDefault(); selectCustomerFromList('${escJs(c.name)}','${c.type}')" onclick="selectCustomerFromList('${escJs(c.name)}','${c.type}')"><td><strong>#${c.accNo || '-'}</strong></td><td title="${String(c.name || '').replace(/"/g,'&quot;')}"><strong>${c.name}</strong>${tag}</td><td>${c.phone || '-'}</td><td title="${String(c.addr || '').replace(/"/g,'&quot;')}">${c.addr || '-'}</td><td class="r" style="color:${bal > 0 ? '#c81e1e' : '#15803d'};font-weight:bold;">${bal.toFixed(2)}</td></tr>`;
+      }).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b;padding:8px;">Koi remaining balance party nahi — 0 balance dekhne ke liye upar "Show 0 Bal" tick karein</td></tr>';
     }
 
     function selectCustomerFromList(name, type = 'Customer') {
@@ -5898,9 +6121,9 @@ Kya aap waqai Restore karna chahte hain?`);
       const errEl = document.getElementById('qpErr');
       const type = document.getElementById('qpType').value || 'Customer';
       const accNo = parseInt(document.getElementById('qpAccNo').value, 10) || getNextPartyAccNo();
-      const name = (document.getElementById('qpName').value || '').trim();
+      const name = (document.getElementById('qpName').value || '').trim().toUpperCase();
       const phone = (document.getElementById('qpPhone').value || '').trim();
-      const addr = (document.getElementById('qpAddr').value || '').trim();
+      const addr = (document.getElementById('qpAddr').value || '').trim().toUpperCase();
       const openBal = parseFloat(document.getElementById('qpOpenBal').value) || 0;
 
       if (!name) { errEl.innerText = 'Naam likhna zaroori hai!'; document.getElementById('qpName')?.focus(); return; }
@@ -5941,6 +6164,57 @@ Kya aap waqai Restore karna chahte hain?`);
     /* ===================== SINGLE-WINDOW QUICK NEW ITEM MODAL [F5] ===================== */
     const QI_ORDER = ['qiBar', 'qiName', 'qiComp', 'qiGrp', 'qiCat', 'qiUnit1', 'qiUnit2', 'qiFact', 'qiPur', 'qiSell', 'qiStk'];
 
+    let quickExtraBarDraft = [];
+    let extraBarTargetContext = 'master'; // 'master' | 'quick' | 'direct'
+
+    function generateAuto99Barcode() {
+      let maxNum = 990000000;
+      const checkCode = (c) => {
+        const s = String(c || '').trim();
+        if (/^99\d{7}$/.test(s)) {
+          const n = parseInt(s, 10);
+          if (n > maxNum) maxNum = n;
+        }
+      };
+      for (let i = 0; i < items.length; i++) {
+        checkCode(items[i].barcode);
+        if (Array.isArray(items[i].extraBarcodes)) items[i].extraBarcodes.forEach(checkCode);
+      }
+      extraBarDraft.forEach(checkCode);
+      quickExtraBarDraft.forEach(checkCode);
+      let candidate = maxNum + 1;
+      while (findExactBarcodeItem(String(candidate)) || extraBarDraft.includes(String(candidate)) || quickExtraBarDraft.includes(String(candidate))) {
+        candidate++;
+      }
+      return String(candidate);
+    }
+
+    function syncQuickExtraBarBtnBadge() {
+      const btn = document.getElementById('qiExtraBarBtn');
+      if (!btn) return;
+      const cnt = quickExtraBarDraft.length;
+      btn.innerText = cnt > 0 ? `+${cnt}` : '+';
+      btn.style.background = cnt > 0 ? '#1d4ed8' : '#15803d';
+    }
+
+    function openQuickExtraBarcodesModal() {
+      extraBarTargetContext = 'quick';
+      extraBarDirectItemBar = null;
+      const errEl = document.getElementById('extraBarErr');
+      if (errEl) errEl.innerText = '';
+      const barEl = document.getElementById('qiBar');
+      let prim = (barEl?.value || '').trim();
+      if (!prim) {
+        prim = generateAuto99Barcode();
+        if (barEl) { barEl.value = prim; onQuickBarInput(); }
+      }
+      document.getElementById('extraBarModalTitle').innerText = 'New Item [F5] — Multiple Barcodes';
+      document.getElementById('ebPrimaryTxt').innerText = prim;
+      renderExtraBarcodeList();
+      document.getElementById('extraBarModal').classList.add('open');
+      setTimeout(() => { const inp = document.getElementById('extraBarInput'); if (inp) { inp.value = ''; inp.focus(); } }, 30);
+    }
+
     function openQuickItemModal() {
       closeSearch('sale'); closeSearch('pur'); closeSearch('ret'); closeCustSearch(); closeUniSearch();
       syncUnitSelects();
@@ -5951,6 +6225,9 @@ Kya aap waqai Restore karna chahte hain?`);
       const u1El = document.getElementById('qiUnit1');
       if (u1El && Array.from(u1El.options).some(o => o.value === 'PIECE')) u1El.value = 'PIECE';
       setQuickItemRatio();
+      quickExtraBarDraft = [];
+      syncQuickExtraBarBtnBadge();
+      const qiBarEl = document.getElementById('qiBar'); if (qiBarEl) qiBarEl.classList.remove('bar-dup-err');
       document.getElementById('qiErr').innerText = '';
       const actPage = getActivePageId();
       const addChk = document.getElementById('qiAddToBillChk');
@@ -6005,13 +6282,20 @@ Kya aap waqai Restore karna chahte hain?`);
         e.preventDefault();
         if (curId === 'qiBar') {
           const inp = document.getElementById('qiBar');
-          const code = (inp?.value || '').trim();
-          const dup = checkBarcodeConflict(code, null);
-          if (dup) {
+          let code = (inp?.value || '').trim();
+          if (!code) {
+            code = generateAuto99Barcode();
+            if (inp) inp.value = code;
             onQuickBarInput();
-            showBarcodeToast(`⚠️ Barcode "${code}" pehle se "${dup.name}" par laga hua hai!`);
-            if (inp) { inp.focus(); inp.select(); }
-            return;
+            showBarcodeToast(`Auto Barcode generated: ${code}`);
+          } else {
+            const dup = checkBarcodeConflict(code, null);
+            if (dup) {
+              onQuickBarInput();
+              showBarcodeToast(`⚠️ Barcode "${code}" pehle se "${dup.name}" par laga hua hai!`);
+              if (inp) { inp.focus(); inp.select(); }
+              return;
+            }
           }
         }
         moveQuickItemNext(curId);
@@ -6072,8 +6356,12 @@ Kya aap waqai Restore karna chahte hain?`);
 
     function saveQuickItemModal() {
       const errEl = document.getElementById('qiErr');
-      const barcode = (document.getElementById('qiBar').value || '').trim();
-      const name = (document.getElementById('qiName').value || '').trim();
+      let barcode = (document.getElementById('qiBar').value || '').trim();
+      if (!barcode) {
+        barcode = generateAuto99Barcode();
+        const bEl = document.getElementById('qiBar'); if (bEl) bEl.value = barcode;
+      }
+      const name = (document.getElementById('qiName').value || '').trim().toUpperCase();
       const rawComp = (document.getElementById('qiComp').value || '').trim().toUpperCase();
       const rawGrp = (document.getElementById('qiGrp').value || '').trim().toUpperCase();
       const rawCat = (document.getElementById('qiCat').value || '').trim().toUpperCase();
@@ -6109,7 +6397,19 @@ Kya aap waqai Restore karna chahte hain?`);
         document.getElementById('qiBar')?.focus(); return;
       }
 
-      items.push({ barcode, extraBarcodes: [], name, company, group, category, pur, avg: pur, sell, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
+      const cleanedQiExtras = [];
+      const seenQi = new Set([barcode.toLowerCase()]);
+      quickExtraBarDraft.forEach(b => {
+        const s = String(b || '').trim();
+        if (s && !seenQi.has(s.toLowerCase())) { seenQi.add(s.toLowerCase()); cleanedQiExtras.push(s); }
+      });
+      for (const c of cleanedQiExtras) {
+        const hit = findExactBarcodeItem(c);
+        if (hit) { errEl.innerText = `Extra Barcode "${c}" pehle se "${hit.name}" par laga hua hai!`; return; }
+      }
+      items.push({ barcode, extraBarcodes: cleanedQiExtras, name, company, group, category, pur, avg: pur, sell, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
+      quickExtraBarDraft = [];
+      syncQuickExtraBarBtnBadge();
       saveAll();
       if (document.getElementById('mBody')) drawMaster();
       const addToBill = !!document.getElementById('qiAddToBillChk')?.checked;
@@ -6506,7 +6806,9 @@ Kya aap waqai Restore karna chahte hain?`);
       if (!anchor) return;
       const rect = anchor.getBoundingClientRect();
       const thEl = document.getElementById(cfg.th);
-      if (thEl) popup.style.width = Math.max(320, Math.round(thEl.getBoundingClientRect().right - 8)) + 'px';
+      const thRight = thEl ? Math.round(thEl.getBoundingClientRect().right - 8) : 920;
+      const targetW = Math.min(Math.max(thRight, 880), window.innerWidth - 16);
+      popup.style.width = targetW + 'px';
       const popH = popup.offsetHeight || 260;
       const spaceBelow = window.innerHeight - rect.bottom - 6;
       if (spaceBelow >= 175 || spaceBelow >= rect.top) {
@@ -6991,6 +7293,13 @@ Kya aap waqai Restore karna chahte hain?`);
       if (e.key === 'Enter') {
         e.preventDefault();
         closeSearch(mode);
+        if (isExisting && field === 'q1') {
+          const qNum = parseFloat(e.currentTarget.value);
+          if (!isNaN(qNum) && qNum === 0) {
+            removeLineAndFocusBarcode(mode, rowIdx);
+            return;
+          }
+        }
         if (isExisting && ['q1','q2','sell','purRate','discPc','disc','tot'].includes(field)) {
           const curVal = e.currentTarget.value;
           if (mode === 'sale') editLine(rowIdx, field, curVal);
@@ -7087,10 +7396,38 @@ Kya aap waqai Restore karna chahte hain?`);
       applyPostSelectFocus('sale', newIdx, targetLines.length, isBarScan);
     }
 
+    function removeLineAndFocusBarcode(mode, rowIdx) {
+      if (mode === 'sale') {
+        const s = slots[curSlot];
+        const lines = getActiveSaleLines(s);
+        if (rowIdx >= 0 && rowIdx < lines.length) {
+          lines.splice(rowIdx, 1);
+          saveAll();
+          drawGrid();
+          focusBottomBarcode('sale', lines.length);
+        }
+      } else if (mode === 'pur') {
+        const ps = purSlots[curPurSlot];
+        const lines = getActivePurLines(ps);
+        if (rowIdx >= 0 && rowIdx < lines.length) {
+          lines.splice(rowIdx, 1);
+          saveAll();
+          drawPurGrid();
+          focusBottomBarcode('pur', lines.length);
+        }
+      } else {
+        if (rowIdx >= 0 && rowIdx < retLines.length) {
+          retLines.splice(rowIdx, 1);
+          drawRetGrid();
+          focusBottomBarcode('ret', retLines.length);
+        }
+      }
+    }
+
     function editLine(idx, f, val) {
       const s = slots[curSlot]; const v = parseFloat(val); if (isNaN(v) || v < 0) return;
       const l = getActiveSaleLines(s)[idx]; if (!l) return;
-      if (f === 'q1') { l.q1 = v; l.q2 = parseFloat((v * l.fact).toFixed(2)); recalcLineWithDisc(l, 'sell'); }
+      if (f === 'q1') { if (v === 0) { removeLineAndFocusBarcode('sale', idx); return; } l.q1 = v; l.q2 = parseFloat((v * l.fact).toFixed(2)); recalcLineWithDisc(l, 'sell'); }
       else if (f === 'q2') { l.q2 = v; l.q1 = l.fact > 0 ? parseFloat((v / l.fact).toFixed(4)) : v; recalcLineWithDisc(l, 'sell'); }
       else if (f === 'sell') { l.sell = v; recalcLineWithDisc(l, 'sell'); }
       else if (f === 'discPc') { l.discPc = v; l.disc = parseFloat((Number(l.q1 || 0) * v).toFixed(2)); l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - l.disc).toFixed(2)); }
@@ -7444,7 +7781,7 @@ Kya aap waqai Restore karna chahte hain?`);
 
     function setCashPurchaseSupplier() {
       const ps = purSlots[curPurSlot];
-      document.getElementById('purSupp').value = '';
+      document.getElementById('purSupp').value = '1 * LOCAL PURCHASE';
       document.getElementById('purPhone').value = '';
       ps.partyType = 'Supplier';
       if (ps.viewIdx >= 0) ps.editManualPaid = false; else ps.manualPaid = false;
@@ -7633,7 +7970,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const ps = purSlots[curPurSlot];
       const v = parseFloat(val); if (isNaN(v) || v < 0) return;
       const l = getActivePurLines(ps)[idx]; if (!l) return;
-      if (f === 'q1') { l.q1 = v; l.q2 = parseFloat((v * l.fact).toFixed(2)); recalcLineWithDisc(l, 'purRate'); }
+      if (f === 'q1') { if (v === 0) { removeLineAndFocusBarcode('pur', idx); return; } l.q1 = v; l.q2 = parseFloat((v * l.fact).toFixed(2)); recalcLineWithDisc(l, 'purRate'); }
       else if (f === 'q2') { l.q2 = v; l.q1 = l.fact > 0 ? parseFloat((v / l.fact).toFixed(4)) : v; recalcLineWithDisc(l, 'purRate'); }
       else if (f === 'purRate') { l.purRate = v; recalcLineWithDisc(l, 'purRate'); }
       else if (f === 'discPc') { l.discPc = v; l.disc = parseFloat((Number(l.q1 || 0) * v).toFixed(2)); l.tot = parseFloat(Math.max(0, (l.q1 * l.purRate) - l.disc).toFixed(2)); }
@@ -7972,7 +8309,7 @@ Kya aap waqai Restore karna chahte hain?`);
 
     function editRetLine(idx, f, val) {
       const v = parseFloat(val); if (isNaN(v) || v < 0) return; const l = retLines[idx]; if (!l) return;
-      if (f === 'q1') { l.q1 = v; l.q2 = parseFloat((v * l.fact).toFixed(2)); recalcLineWithDisc(l, 'sell'); }
+      if (f === 'q1') { if (v === 0) { removeLineAndFocusBarcode('ret', idx); return; } l.q1 = v; l.q2 = parseFloat((v * l.fact).toFixed(2)); recalcLineWithDisc(l, 'sell'); }
       else if (f === 'q2') { l.q2 = v; l.q1 = l.fact > 0 ? parseFloat((v / l.fact).toFixed(4)) : v; recalcLineWithDisc(l, 'sell'); }
       else if (f === 'sell') { l.sell = v; recalcLineWithDisc(l, 'sell'); }
       else if (f === 'discPc') { l.discPc = v; l.disc = parseFloat((Number(l.q1 || 0) * v).toFixed(2)); l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - l.disc).toFixed(2)); }
@@ -8312,6 +8649,46 @@ Kya aap waqai Restore karna chahte hain?`);
       if (dl) dl.innerHTML = list.map(p => `<option value="${p.name}"></option>`).join('');
     }
 
+    function handleCfKey(e, curId) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      if (curId === 'cfPartyType') {
+        onCfPartyTypeChange();
+        const pInp = document.getElementById('cfPartyName');
+        if (pInp) {
+          pInp.focus();
+          pInp.select();
+          openUniSearch('party_cf', pInp);
+        }
+      } else if (curId === 'cfAmt') {
+        const noteEl = document.getElementById('cfNote');
+        if (noteEl) { noteEl.focus(); noteEl.select(); }
+      }
+    }
+
+    function handleCfPartyNameKey(e) {
+      if (uniSearchState.open && uniSearchState.kind === 'party_cf') {
+        onUniKey(e);
+        return;
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const name = (document.getElementById('cfPartyName')?.value || '').trim();
+        if (!name) {
+          openUniSearch('party_cf', document.getElementById('cfPartyName'));
+          return;
+        }
+        const pType = document.getElementById('cfPartyType')?.value || 'Customer';
+        const actEl = document.getElementById('cfAction');
+        if (actEl && cfViewIdx < 0) actEl.value = pType === 'Supplier' ? 'Cash Pay' : 'Cash Receive';
+        updateCfPartyBal();
+        const amtEl = document.getElementById('cfAmt');
+        if (amtEl) { amtEl.focus(); amtEl.select(); }
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        onUniKey(e);
+      }
+    }
+
     function onCfPartyTypeChange() {
       syncCfPartyDatalist();
       const pType = document.getElementById('cfPartyType').value;
@@ -8624,12 +9001,28 @@ Kya aap waqai Restore karna chahte hain?`);
       let toD = document.getElementById('kToDate')?.value || '';
       if (fromD && toD && fromD > toD) { const x = fromD; fromD = toD; toD = x; }
 
-      const list = parties.filter(p => p.type === type && !(type === 'Customer' && isCounterSale(p.name)) && (!q || String(p.accNo || '').includes(q) || String(p.name || '').toLowerCase().includes(q) || String(p.phone || '').toLowerCase().includes(q)))
-        .sort((a, b) => Number(a.accNo || 0) - Number(b.accNo || 0));
+      const showZero = !!document.getElementById('kShowZeroChk')?.checked;
+      const allMatched = parties
+        .filter(p => p.type === type && !(type === 'Customer' && isCounterSale(p.name)) && (!q || String(p.accNo || '').includes(q) || String(p.name || '').toLowerCase().includes(q) || String(p.phone || '').toLowerCase().includes(q)))
+        .map(p => ({ p, st: getPartyStats(type, p.name, -1, -1, -1, -1, fromD, toD) }));
+
+      const hiddenZeroCnt = showZero ? 0 : allMatched.filter(x => Math.abs(x.st.baqaya) < 0.005).length;
+      const list = allMatched.filter(x => showZero || Math.abs(x.st.baqaya) >= 0.005);
+
+      // Sort: Remaining Balance (+) highest first -> Minus (-) balance -> Zero (0.00) at bottom when shown
+      list.sort((a, b) => {
+        const ba = Number(a.st.baqaya || 0), bb = Number(b.st.baqaya || 0);
+        const ga = Math.abs(ba) >= 0.005 ? (ba > 0 ? 0 : 1) : 2;
+        const gb = Math.abs(bb) >= 0.005 ? (bb > 0 ? 0 : 1) : 2;
+        if (ga !== gb) return ga - gb;
+        if (ga === 0) return bb - ba;
+        if (ga === 1) return ba - bb;
+        return Number(a.p.accNo || 0) - Number(b.p.accNo || 0);
+      });
+
       let sumBill = 0, sumPaid = 0, sumRem = 0;
 
-      const rowsHtml = list.map(p => {
-        const st = getPartyStats(type, p.name, -1, -1, -1, -1, fromD, toD);
+      const rowsHtml = list.map(({ p, st }) => {
         sumBill += st.bill;
         sumPaid += st.cashDone;
         sumRem += st.baqaya;
@@ -8651,7 +9044,7 @@ Kya aap waqai Restore karna chahte hain?`);
         </tr>`;
       }).join('');
 
-      document.getElementById('khCountLbl').innerText = type === 'Customer' ? 'Total Customers' : 'Total Suppliers';
+      document.getElementById('khCountLbl').innerText = (type === 'Customer' ? 'Balance Customers' : 'Balance Suppliers') + (hiddenZeroCnt ? ` (${hiddenZeroCnt} Zero Hidden)` : '');
       document.getElementById('khTotCount').innerText = String(list.length);
       document.getElementById('khTotBill').innerText = sumBill.toFixed(2);
       document.getElementById('khTotPaid').innerText = sumPaid.toFixed(2);
@@ -8824,7 +9217,64 @@ Kya aap waqai Restore karna chahte hain?`);
 
     function printLedgerStatement() {
       if (!lastLedgerPrintData) return alert('Print ke liye koi ledger data nahi.');
-      trigger80mmPrint('ledger', lastLedgerPrintData);
+      const tbody = document.getElementById('ldgBody');
+      if (!tbody) { trigger80mmPrint('ledger', lastLedgerPrintData); return; }
+
+      const taggedTrs = Array.from(tbody.querySelectorAll('tr[data-ldg-idx]'));
+      if (!taggedTrs.length) {
+        trigger80mmPrint('ledger', lastLedgerPrintData);
+        return;
+      }
+
+      const visibleIdxSet = new Set();
+      taggedTrs.forEach(tr => {
+        if (tr.style.display !== 'none') {
+          const i = parseInt(tr.getAttribute('data-ldg-idx'), 10);
+          if (!isNaN(i)) visibleIdxSet.add(i);
+        }
+      });
+
+      if (!visibleIdxSet.size) {
+        return alert('Filter ke baad print ke liye koi shortlisted record maujood nahi.');
+      }
+
+      const allRows = lastLedgerPrintData.rows || [];
+      if (visibleIdxSet.size === allRows.length) {
+        trigger80mmPrint('ledger', lastLedgerPrintData);
+        return;
+      }
+
+      const filteredRows = allRows.filter((_, idx) => visibleIdxSet.has(idx));
+      const payload = {
+        ...lastLedgerPrintData,
+        viewLabel: `${lastLedgerPrintData.viewLabel || ''} (Filtered ${filteredRows.length})`.trim(),
+        rows: filteredRows
+      };
+
+      if (payload.layout === 'slip') {
+        let runB = 0;
+        payload.rows = filteredRows.map(r => {
+          runB += (Number(r.debit || 0) - Number(r.credit || 0));
+          return { ...r, bal: runB };
+        });
+        payload.totDeb = filteredRows.reduce((a, b) => a + Number(b.debit || 0), 0);
+        payload.totCred = filteredRows.reduce((a, b) => a + Number(b.credit || 0), 0);
+        payload.totBal = runB;
+      } else if (payload.layout === 'summary') {
+        payload.totA = filteredRows.reduce((a, b) => a + Number(b.colA || 0), 0);
+        payload.totB = filteredRows.reduce((a, b) => a + Number(b.colB || 0), 0);
+        payload.totNet = filteredRows.reduce((a, b) => a + Number(b.net || 0), 0);
+      } else if (payload.layout === 'item_cust') {
+        payload.totQty = filteredRows.reduce((a, b) => a + Number(b.qty || 0), 0);
+        payload.totAmt = filteredRows.reduce((a, b) => a + Number(b.amt || 0), 0);
+      } else {
+        payload.totQty = filteredRows.reduce((a, b) => a + Number(b.qty || 0), 0);
+        payload.totDisc = filteredRows.reduce((a, b) => a + Number(b.disc || 0), 0);
+        payload.totAmt = filteredRows.reduce((a, b) => a + Number(b.tot || 0), 0);
+        payload.overallBal = null;
+      }
+
+      trigger80mmPrint('ledger', payload);
     }
 
     function drawItemLedger(q, fromD, toD, hasRange) {
@@ -8909,12 +9359,12 @@ Kya aap waqai Restore karna chahte hain?`);
         document.getElementById('ldgHead').innerHTML = '<tr><th>Date</th><th>Inv #</th><th>Device</th><th>Customer</th><th>Item Name</th><th>Type</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Disc</th><th class="r">Net Amt</th></tr>';
         const tDisc = saleEvents.reduce((a, b) => a + b.disc, 0);
         document.getElementById('ldgBody').innerHTML = saleEvents.length
-          ? saleEvents.map(r => `<tr style="${r.type === 'Sale Return' ? 'color:#b91c1c;' : ''}"><td>${fmtDateDMY(r.date)}</td><td><strong>${r.ref}</strong></td><td>${renderDeviceBadge(r.dev)}</td><td>${r.party}</td><td><strong>${r.item}</strong></td><td>${r.type}</td><td class="r">${fmtNum(r.type === 'Sale Return' ? -r.qIn : r.qOut)} ${r.u1}</td><td class="r">${r.rate.toFixed(2)}</td><td class="r">${r.disc.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.amt.toFixed(2)}</td></tr>`).join('')
+          ? saleEvents.map((r, idx) => `<tr data-ldg-idx="${idx}" style="${r.type === 'Sale Return' ? 'color:#b91c1c;' : ''}"><td>${fmtDateDMY(r.date)}</td><td><strong>${r.ref}</strong></td><td>${renderDeviceBadge(r.dev)}</td><td>${r.party}</td><td><strong>${r.item}</strong></td><td>${r.type}</td><td class="r">${fmtNum(r.type === 'Sale Return' ? -r.qIn : r.qOut)} ${r.u1}</td><td class="r">${r.rate.toFixed(2)}</td><td class="r">${r.disc.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.amt.toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="6">TOTAL SALE (${saleEvents.length} Entries)</td><td class="r">${fmtNum(totSaleQty)}</td><td></td><td class="r">${tDisc.toFixed(2)}</td><td class="r">${totSaleAmt.toFixed(2)}</td></tr>`
           : '<tr><td colspan="10" style="text-align:center;">Koi item sale record nahi</td></tr>';
         lastLedgerPrintData = {
           title: 'ITEM SALE LEDGER', partyLabel: 'Item', partyName: itemLabel, viewLabel: 'Sale-wise', fromD, toD, layout: 'item',
-          rows: saleEvents.map(r => ({ date: r.date, name: `${r.item} (${r.party})`, qty: r.type === 'Sale Return' ? -r.qIn : r.qOut, rate: r.rate, tot: r.amt })),
+          rows: saleEvents.map(r => ({ date: r.date, name: `${r.item} (${r.party})`, qty: r.type === 'Sale Return' ? -r.qIn : r.qOut, rate: r.rate, disc: r.disc, tot: r.amt })),
           totQty: totSaleQty, totDisc: tDisc, totAmt: totSaleAmt
         };
         scrollGridToBottom('ldgGridWrap');
@@ -8925,7 +9375,7 @@ Kya aap waqai Restore karna chahte hain?`);
         document.getElementById('ldgTotCnt').innerText = String(purEvents.length);
         document.getElementById('ldgHead').innerHTML = '<tr><th>Date</th><th>Pur Inv #</th><th>Device</th><th>Supplier</th><th>Item Name</th><th class="r">Qty In</th><th class="r">Pur Rate</th><th class="r">Total Cost</th></tr>';
         document.getElementById('ldgBody').innerHTML = purEvents.length
-          ? purEvents.map(r => `<tr><td>${fmtDateDMY(r.date)}</td><td><strong>${r.ref}</strong></td><td>${renderDeviceBadge(r.dev)}</td><td>${r.party}</td><td><strong>${r.item}</strong></td><td class="r" style="color:#15803d;font-weight:bold;">${fmtNum(r.qIn)} ${r.u1}</td><td class="r">${r.rate.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.amt.toFixed(2)}</td></tr>`).join('')
+          ? purEvents.map((r, idx) => `<tr data-ldg-idx="${idx}"><td>${fmtDateDMY(r.date)}</td><td><strong>${r.ref}</strong></td><td>${renderDeviceBadge(r.dev)}</td><td>${r.party}</td><td><strong>${r.item}</strong></td><td class="r" style="color:#15803d;font-weight:bold;">${fmtNum(r.qIn)} ${r.u1}</td><td class="r">${r.rate.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.amt.toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="5">TOTAL PURCHASE (${purEvents.length} Entries)</td><td class="r">${fmtNum(totPurQty)}</td><td></td><td class="r">${totPurAmt.toFixed(2)}</td></tr>`
           : '<tr><td colspan="8" style="text-align:center;">Koi item purchase record nahi</td></tr>';
         lastLedgerPrintData = {
@@ -8950,7 +9400,7 @@ Kya aap waqai Restore karna chahte hain?`);
         document.getElementById('ldgTotCnt').innerText = String(list.length);
         document.getElementById('ldgHead').innerHTML = '<tr><th>Customer</th><th>Item Name</th><th>Invoices</th><th class="r">Net Qty Sold</th><th class="r">Total Sale Amt</th></tr>';
         document.getElementById('ldgBody').innerHTML = list.length
-          ? list.map(c => `<tr><td><strong>${c.party}</strong></td><td>${c.item}</td><td style="font-size:11.5px;color:#334155;">${Array.from(c.invs).join(', ')}</td><td class="r" style="font-weight:bold;">${fmtNum(c.qty)} ${c.u1}</td><td class="r" style="color:#15803d;font-weight:bold;">${c.amt.toFixed(2)}</td></tr>`).join('')
+          ? list.map((c, idx) => `<tr data-ldg-idx="${idx}"><td><strong>${c.party}</strong></td><td>${c.item}</td><td style="font-size:11.5px;color:#334155;">${Array.from(c.invs).join(', ')}</td><td class="r" style="font-weight:bold;">${fmtNum(c.qty)} ${c.u1}</td><td class="r" style="color:#15803d;font-weight:bold;">${c.amt.toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="3">TOTAL (${list.length} Customer-Item Records)</td><td class="r">${fmtNum(totSaleQty)}</td><td class="r">${totSaleAmt.toFixed(2)}</td></tr>`
           : '<tr><td colspan="5" style="text-align:center;">Koi customer-wise item sale nahi</td></tr>';
         lastLedgerPrintData = {
@@ -8966,7 +9416,7 @@ Kya aap waqai Restore karna chahte hain?`);
       document.getElementById('ldgTotCnt').innerText = String(allEv.length);
       document.getElementById('ldgHead').innerHTML = '<tr><th>Date</th><th>Inv #</th><th>Device</th><th>Type</th><th>Party</th><th>Item Name</th><th class="r">Qty In</th><th class="r">Qty Out</th><th class="r">Rate</th><th class="r">Amount</th></tr>';
       document.getElementById('ldgBody').innerHTML = allEv.length
-        ? allEv.map(r => `<tr><td>${fmtDateDMY(r.date)}</td><td><strong>${r.ref}</strong></td><td>${renderDeviceBadge(r.dev)}</td><td><span class="${r.type === 'Purchase' || r.type === 'Sale Return' ? 'cf-badge-in' : 'cf-badge-out'}">${r.type}</span></td><td>${r.party}</td><td><strong>${r.item}</strong></td><td class="r" style="color:#15803d;">${r.qIn ? fmtNum(r.qIn) : '-'}</td><td class="r" style="color:#b91c1c;">${r.qOut ? fmtNum(r.qOut) : '-'}</td><td class="r">${r.rate.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.amt.toFixed(2)}</td></tr>`).join('')
+        ? allEv.map((r, idx) => `<tr data-ldg-idx="${idx}"><td>${fmtDateDMY(r.date)}</td><td><strong>${r.ref}</strong></td><td>${renderDeviceBadge(r.dev)}</td><td><span class="${r.type === 'Purchase' || r.type === 'Sale Return' ? 'cf-badge-in' : 'cf-badge-out'}">${r.type}</span></td><td>${r.party}</td><td><strong>${r.item}</strong></td><td class="r" style="color:#15803d;">${r.qIn ? fmtNum(r.qIn) : '-'}</td><td class="r" style="color:#b91c1c;">${r.qOut ? fmtNum(r.qOut) : '-'}</td><td class="r">${r.rate.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.amt.toFixed(2)}</td></tr>`).join('')
           + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="6">TOTAL (${allEv.length} Entries)</td><td class="r" style="color:#15803d;">${fmtNum(totPurQty + saleEvents.reduce((a,b)=>a+b.qIn,0))}</td><td class="r" style="color:#b91c1c;">${fmtNum(saleEvents.reduce((a,b)=>a+b.qOut,0))}</td><td></td><td class="r">${(totSaleAmt + totPurAmt).toFixed(2)}</td></tr>`
         : '<tr><td colspan="10" style="text-align:center;">Koi item ledger entry nahi</td></tr>';
       lastLedgerPrintData = {
@@ -9037,7 +9487,7 @@ Kya aap waqai Restore karna chahte hain?`);
 
         document.getElementById('ldgHead').innerHTML = `<tr><th>Acc #</th><th>${type} Name (Click for Full Ledger)</th><th>Mobile #</th><th>Address</th><th class="r">${colALbl}</th><th class="r">${colBLbl}</th><th class="r">Net Baqaya</th><th>Open</th></tr>`;
         document.getElementById('ldgBody').innerHTML = sRows.length
-          ? sRows.map(r => `<tr style="cursor:pointer;" onclick="openPartyFullLedger('${type}','${escJs(r.name)}')">
+          ? sRows.map((r, idx) => `<tr data-ldg-idx="${idx}" style="cursor:pointer;" onclick="openPartyFullLedger('${type}','${escJs(r.name)}')">
               <td><strong>#${r.accNo}</strong></td>
               <td><strong style="color:#1d4ed8;text-decoration:underline;">${r.name}</strong></td>
               <td>${r.phone}</td>
@@ -9196,7 +9646,7 @@ Kya aap waqai Restore karna chahte hain?`);
         document.getElementById('ldgTotCnt').innerText = String(computedRows.length);
 
         document.getElementById('ldgBody').innerHTML = computedRows.length
-          ? computedRows.map(r => `<tr style="${r.isOpening ? 'background:#fef9c3;font-weight:bold;' : ''}"><td>${fmtDateDMY(r.date)}</td><td>${r.dev === '-' ? '-' : renderDeviceBadge(r.dev)}</td><td>${r.type}</td><td><strong>${r.name}</strong></td><td>${r.ref}</td><td class="r">${r.debit.toFixed(2)}</td><td class="r" style="color:#15803d;">${r.credit.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${r.bal > 0 ? '#c81e1e' : '#15803d'};">${r.bal.toFixed(2)}</td></tr>`).join('')
+          ? computedRows.map((r, idx) => `<tr data-ldg-idx="${idx}" style="${r.isOpening ? 'background:#fef9c3;font-weight:bold;' : ''}"><td>${fmtDateDMY(r.date)}</td><td>${r.dev === '-' ? '-' : renderDeviceBadge(r.dev)}</td><td>${r.type}</td><td><strong>${r.name}</strong></td><td>${r.ref}</td><td class="r">${r.debit.toFixed(2)}</td><td class="r" style="color:#15803d;">${r.credit.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${r.bal > 0 ? '#c81e1e' : '#15803d'};">${r.bal.toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="5">TOTAL (${computedRows.length} Entries)</td><td class="r">${totDeb.toFixed(2)}</td><td class="r" style="color:#15803d;">${totCred.toFixed(2)}</td><td class="r" style="color:${totBal > 0 ? '#c81e1e' : '#15803d'};">${totBal.toFixed(2)}</td></tr>`
           : '<tr><td colspan="8" style="text-align:center;">Koi ledger entry nahi</td></tr>';
 
@@ -9264,7 +9714,7 @@ Kya aap waqai Restore karna chahte hain?`);
         document.getElementById('ldgTotCnt').innerText = String(iRows.length);
 
         document.getElementById('ldgBody').innerHTML = iRows.length
-          ? iRows.map(r => `<tr style="${r.isRet ? 'color:#b91c1c;' : ''}"><td>${fmtDateDMY(r.date)}</td><td>${r.ref}</td><td>${renderDeviceBadge(r.dev)}</td><td>${r.party}</td><td><strong>${r.name}</strong></td><td class="r">${fmtNum(r.qty)} ${r.u1}</td><td class="r">${r.rate.toFixed(2)}</td><td class="r">${r.disc.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.tot.toFixed(2)}</td></tr>`).join('')
+          ? iRows.map((r, idx) => `<tr data-ldg-idx="${idx}" style="${r.isRet ? 'color:#b91c1c;' : ''}"><td>${fmtDateDMY(r.date)}</td><td>${r.ref}</td><td>${renderDeviceBadge(r.dev)}</td><td>${r.party}</td><td><strong>${r.name}</strong></td><td class="r">${fmtNum(r.qty)} ${r.u1}</td><td class="r">${r.rate.toFixed(2)}</td><td class="r">${r.disc.toFixed(2)}</td><td class="r" style="font-weight:bold;">${r.tot.toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="5">TOTAL (${iRows.length} Items)</td><td class="r">${fmtNum(totQty)}</td><td></td><td class="r">${totDisc.toFixed(2)}</td><td class="r">${totAmt.toFixed(2)}</td></tr>`
           : '<tr><td colspan="9" style="text-align:center;">Koi item entry nahi mili</td></tr>';
 
@@ -10350,14 +10800,21 @@ Kya aap waqai Restore karna chahte hain?`);
         e.preventDefault();
         if (curId === 'mBar') {
           const inp = document.getElementById('mBar');
-          const code = (inp?.value || '').trim();
-          const dup = checkBarcodeConflict(code, editingMasterOrigBar);
-          if (dup) {
+          let code = (inp?.value || '').trim();
+          if (!code && !editingMasterOrigBar) {
+            code = generateAuto99Barcode();
+            if (inp) inp.value = code;
             onMasterBarInput();
-            showBarcodeToast(`⚠️ Barcode "${code}" pehle se "${dup.name}" par laga hua hai!`);
-            alert(`⚠️ Ye Barcode "${code}" pehle se laga hua hai!\n\nItem: ${dup.name}\nMain Barcode: ${dup.barcode}\n\nNaya barcode lagayein ya neeche list se is item ko Edit karein.`);
-            if (inp) { inp.focus(); inp.select(); }
-            return;
+            showBarcodeToast(`Auto Barcode generated: ${code}`);
+          } else {
+            const dup = checkBarcodeConflict(code, editingMasterOrigBar);
+            if (dup) {
+              onMasterBarInput();
+              showBarcodeToast(`⚠️ Barcode "${code}" pehle se "${dup.name}" par laga hua hai!`);
+              alert(`⚠️ Ye Barcode "${code}" pehle se laga hua hai!\n\nItem: ${dup.name}\nMain Barcode: ${dup.barcode}\n\nNaya barcode lagayein ya neeche list se is item ko Edit karein.`);
+              if (inp) { inp.focus(); inp.select(); }
+              return;
+            }
           }
         }
         moveMasterFocusNext(curId);
@@ -10633,8 +11090,13 @@ Kya aap waqai Restore karna chahte hain?`);
       btn.style.background = cnt > 0 ? '#1d4ed8' : '#15803d';
     }
 
+    function getActiveExtraBarList() {
+      return extraBarTargetContext === 'quick' ? quickExtraBarDraft : extraBarDraft;
+    }
+
     function openExtraBarcodesModal(directItemBar = null) {
       extraBarDirectItemBar = directItemBar || null;
+      extraBarTargetContext = extraBarDirectItemBar ? 'direct' : 'master';
       const errEl = document.getElementById('extraBarErr');
       if (errEl) errEl.innerText = '';
       if (extraBarDirectItemBar) {
@@ -10645,8 +11107,13 @@ Kya aap waqai Restore karna chahte hain?`);
         document.getElementById('ebPrimaryTxt').innerText = it.barcode;
         extraBarDraft = Array.isArray(it.extraBarcodes) ? [...it.extraBarcodes] : [];
       } else {
-        const prim = (document.getElementById('mBar')?.value || '').trim();
-        if (!extraBarDraft.length && prim) {
+        const mBarEl = document.getElementById('mBar');
+        let prim = (mBarEl?.value || '').trim();
+        if (!prim && !editingMasterOrigBar) {
+          prim = generateAuto99Barcode();
+          if (mBarEl) { mBarEl.value = prim; onMasterBarInput(); }
+        }
+        if (!extraBarDraft.length && prim && editingMasterOrigBar) {
           const ex = findExactBarcodeItem(prim);
           if (ex && Array.isArray(ex.extraBarcodes) && ex.extraBarcodes.length) {
             extraBarDraft = [...ex.extraBarcodes];
@@ -10665,15 +11132,16 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function renderExtraBarcodeList() {
+      const listArr = getActiveExtraBarList();
       const listEl = document.getElementById('extraBarList');
       const cntEl = document.getElementById('extraBarCount');
-      if (cntEl) cntEl.innerText = String(extraBarDraft.length);
+      if (cntEl) cntEl.innerText = String(listArr.length);
       if (!listEl) return;
-      if (!extraBarDraft.length) {
+      if (!listArr.length) {
         listEl.innerHTML = '<div style="text-align:center;color:#64748b;font-size:12px;padding:8px;">Abhi koi extra barcode add nahi — upar naya barcode likh kar + Add dabayein</div>';
         return;
       }
-      listEl.innerHTML = extraBarDraft.map((code, idx) => `
+      listEl.innerHTML = listArr.map((code, idx) => `
         <div class="extra-bar-chip">
           <span>${idx + 1}. ${code}</span>
           <button type="button" class="mini-btn" style="background:#b91c1c;height:22px;padding:0 8px;" onclick="removeExtraBarcode(${idx})">X</button>
@@ -10681,44 +11149,47 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function addExtraBarcodeToList() {
+      const listArr = getActiveExtraBarList();
       const inp = document.getElementById('extraBarInput');
       const errEl = document.getElementById('extraBarErr');
       if (!inp) return;
       const code = String(inp.value || '').trim();
       if (!code) { if (errEl) errEl.innerText = 'Barcode khali hai!'; return; }
-      const primaryBar = extraBarDirectItemBar
+      const primaryBar = extraBarTargetContext === 'direct'
         ? extraBarDirectItemBar
-        : (document.getElementById('mBar')?.value || '').trim();
+        : (extraBarTargetContext === 'quick' ? (document.getElementById('qiBar')?.value || '').trim() : (document.getElementById('mBar')?.value || '').trim());
       if (primaryBar && code.toLowerCase() === primaryBar.toLowerCase()) {
         if (errEl) errEl.innerText = 'Ye barcode pehle se Primary Barcode mein likha hua hai!';
         inp.select(); return;
       }
-      if (extraBarDraft.some(b => b.toLowerCase() === code.toLowerCase())) {
+      if (listArr.some(b => b.toLowerCase() === code.toLowerCase())) {
         if (errEl) errEl.innerText = 'Ye barcode is list mein pehle se add hai!';
         inp.select(); return;
       }
       const conflictItem = findExactBarcodeItem(code);
-      const currentOwner = extraBarDirectItemBar || editingMasterOrigBar || primaryBar;
+      const currentOwner = extraBarTargetContext === 'direct' ? extraBarDirectItemBar : (extraBarTargetContext === 'master' ? editingMasterOrigBar : null);
       if (conflictItem && (!currentOwner || conflictItem.barcode.toLowerCase() !== currentOwner.toLowerCase())) {
         if (errEl) errEl.innerText = `Ye barcode pehle se "${conflictItem.name}" (${conflictItem.barcode}) par laga hua hai!`;
         inp.select(); return;
       }
       if (errEl) errEl.innerText = '';
-      extraBarDraft.push(code);
+      listArr.push(code);
       inp.value = '';
       renderExtraBarcodeList();
       syncExtraBarBtnBadge();
+      syncQuickExtraBarBtnBadge();
       inp.focus();
     }
 
     function removeExtraBarcode(idx) {
-      extraBarDraft.splice(idx, 1);
+      getActiveExtraBarList().splice(idx, 1);
       renderExtraBarcodeList();
       syncExtraBarBtnBadge();
+      syncQuickExtraBarBtnBadge();
     }
 
     function doneExtraBarcodesModal() {
-      if (extraBarDirectItemBar) {
+      if (extraBarTargetContext === 'direct' && extraBarDirectItemBar) {
         const it = items.find(x => x.barcode === extraBarDirectItemBar);
         if (it) {
           it.extraBarcodes = [...extraBarDraft];
@@ -10730,16 +11201,23 @@ Kya aap waqai Restore karna chahte hain?`);
         extraBarDirectItemBar = null;
       }
       syncExtraBarBtnBadge();
+      syncQuickExtraBarBtnBadge();
       document.getElementById('extraBarModal').classList.remove('open');
+      if (extraBarTargetContext === 'quick') {
+        setTimeout(() => document.getElementById('qiName')?.focus(), 20);
+      }
+      extraBarTargetContext = 'master';
     }
 
     function closeExtraBarcodesModal() {
-      if (extraBarDirectItemBar) {
+      if (extraBarTargetContext === 'direct' && extraBarDirectItemBar) {
         extraBarDraft = [];
         extraBarDirectItemBar = null;
       }
       syncExtraBarBtnBadge();
+      syncQuickExtraBarBtnBadge();
       document.getElementById('extraBarModal').classList.remove('open');
+      extraBarTargetContext = 'master';
     }
 
     function resetMasterForm() {
@@ -10756,7 +11234,12 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function saveItem() {
-      const barcode = document.getElementById('mBar').value.trim(); const name = document.getElementById('mName').value.trim();
+      let barcode = document.getElementById('mBar').value.trim();
+      if (!barcode && !editingMasterOrigBar) {
+        barcode = generateAuto99Barcode();
+        document.getElementById('mBar').value = barcode;
+      }
+      const name = document.getElementById('mName').value.trim().toUpperCase();
       const rawComp = document.getElementById('mComp').value.trim().toUpperCase();
       const rawGrp = document.getElementById('mGrp').value.trim().toUpperCase();
       const rawCat = document.getElementById('mCat').value.trim().toUpperCase();
@@ -11571,9 +12054,37 @@ Kya aap waqai Restore karna chahte hain?`);
       document.querySelectorAll('.grid-wrap table').forEach(tbl => enhanceTableColFilters(tbl));
     }
 
+    function installAutoUppercaseSystem() {
+      const skipIds = new Set(['cfgLogoSrc', 'cfgThanks', 'cfgExtraNote']);
+      document.addEventListener('input', (e) => {
+        const el = e.target;
+        if (!el || el.tagName !== 'INPUT') return;
+        const tp = (el.type || 'text').toLowerCase();
+        if (tp !== 'text' && tp !== 'search') return;
+        if (skipIds.has(el.id)) return;
+        const val = el.value;
+        if (!val) return;
+        const up = val.toUpperCase();
+        if (val !== up) {
+          const st = el.selectionStart;
+          const en = el.selectionEnd;
+          el.value = up;
+          try { if (st !== null && en !== null) el.setSelectionRange(st, en); } catch (err) {}
+        }
+      }, true);
+    }
+
     document.addEventListener('keydown', (e) => {
       const pageId = getActivePageId();
-      if (e.key === 'F1') { if (pageId === 'salePage') { e.preventDefault(); saveBill(); } else if (pageId === 'purPage') { e.preventDefault(); savePurchase(); } else if (pageId === 'saleRetPage') { e.preventDefault(); saveSaleReturn(); } else if (pageId === 'cashFlowPage') { e.preventDefault(); saveCashFlow(); } }
+      if (e.key === 'F1') {
+        if (document.getElementById('extraBarModal')?.classList.contains('open')) { e.preventDefault(); doneExtraBarcodesModal(); return; }
+        if (document.getElementById('quickPartyModal')?.classList.contains('open')) { e.preventDefault(); saveQuickPartyModal(); return; }
+        if (document.getElementById('quickItemModal')?.classList.contains('open')) { e.preventDefault(); saveQuickItemModal(); return; }
+        if (pageId === 'salePage') { e.preventDefault(); saveBill(); }
+        else if (pageId === 'purPage') { e.preventDefault(); savePurchase(); }
+        else if (pageId === 'saleRetPage') { e.preventDefault(); saveSaleReturn(); }
+        else if (pageId === 'cashFlowPage') { e.preventDefault(); saveCashFlow(); }
+      }
       else if (e.key === 'F2') { if (pageId === 'salePage') { e.preventDefault(); refreshSaleBill(); } else if (pageId === 'purPage') { e.preventDefault(); refreshPurBill(); } else if (pageId === 'saleRetPage') { e.preventDefault(); refreshSaleReturn(); } else if (pageId === 'cashFlowPage') { e.preventDefault(); refreshCashFlow(); } }
       else if (e.key === 'F5') { e.preventDefault(); openQuickItemModal(); }
       else if (e.key === 'F6') { e.preventDefault(); if (pageId === 'cashFlowPage') saveAndPrintCashFlow(); else if (pageId === 'ledgerPage') printLedgerStatement(); else if (pageId === 'purPage') saveAndPrintPur(); else if (pageId === 'saleRetPage') saveAndPrintRet(); else saveAndPrintSale(); }
@@ -11601,6 +12112,7 @@ Kya aap waqai Restore karna chahte hain?`);
     ensureCashFlowNumbers();
     loadSavedTheme();
     applyDisplayPrefs();
+    installAutoUppercaseSystem();
     applyShopCfgToHeader();
     applyDeviceToTopBar();
     syncUnitSelects(); updateFactorPurposeLabel(); syncDatalist(); applyInvoiceSettingsUI(); loadSlot(); updatePurSlotButtons(); syncAllDmyDates(); installColFilterObserver(); hydrateFromIndexedDb();
