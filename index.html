@@ -1501,6 +1501,479 @@
     }
     body[data-theme="dark"] .cfg-folder-body { border-top-color: #334155 !important; }
 
+
+    /* Desktop hides mobile-only profit mirror */
+    .mob-only-profit { display: none !important; }
+
+    /* =========================================================================
+       V31 COMPLETE MOBILE LAYOUT OVERHAUL (max-width: 900px)
+       - Double-size scrollable top tabs
+       - Super-compact Sale / Purchase / Return 2-col header + single-row LED
+       - Fixed corner Show Profit + drop-down Pur/Profit bar
+       - Full-height middle items table (fills bottom empty gap!)
+       - 2-row compact footer totals (Grand | Disc | Cash ; Total | Balance)
+       - Larger, readable Profit / Ledger / Khata / Income&Expense / CashFlow boxes & filters
+       ========================================================================= */
+    @media (max-width: 900px) {
+      html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 100dvh !important;
+        height: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        font-size: 13.5px !important;
+      }
+
+      /* 1. Top Bar & Double-Size Scrollable Navigation Tabs */
+      .top-bar {
+        padding: 6px 10px !important;
+        font-size: 14px !important;
+      }
+      .top-bkp-btn, .top-dev-pill {
+        font-size: 12px !important;
+        padding: 3px 9px !important;
+      }
+      .tabs,
+      body[data-theme="aurora"] .tabs,
+      body[data-theme="blossom_sky"] .tabs,
+      body[data-theme="sunset_aqua"] .tabs,
+      body[data-theme="royal_mint"] .tabs,
+      body[data-theme="champagne_sky"] .tabs,
+      body[data-theme="dark"] .tabs {
+        padding: 6px 7px !important;
+        gap: 6px !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: thin;
+      }
+      .tab-btn,
+      body[data-theme="aurora"] .tab-btn,
+      body[data-theme="blossom_sky"] .tab-btn,
+      body[data-theme="sunset_aqua"] .tab-btn,
+      body[data-theme="royal_mint"] .tab-btn,
+      body[data-theme="champagne_sky"] .tab-btn,
+      body[data-theme="dark"] .tab-btn {
+        font-size: 14.5px !important;
+        padding: 9px 14px !important;
+        min-height: 38px !important;
+        line-height: 1.2 !important;
+        border-radius: 6px !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+      }
+
+      /* 2. Full-Viewport Flex Pages for Sale, Purchase & Return (Fills Bottom Empty Space!) */
+      .page {
+        padding: 5px !important;
+      }
+      #salePage.active, #purPage.active, #saleRetPage.active {
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1 1 auto !important;
+        min-height: calc(100dvh - 86px) !important;
+        padding: 4px 5px 6px !important;
+        gap: 4px !important;
+      }
+
+      /* 3. Compact 2-Column Invoice Header (Inv#+Date, Customer, Phone+Bal, Mode+Today, Single-Row LED) */
+      #salePage .top-hdr, #purPage .top-hdr, #saleRetPage .top-hdr {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 4px 5px !important;
+        padding: 5px 6px !important;
+        margin-bottom: 0 !important;
+      }
+      #salePage .top-hdr .hdr-col, #purPage .top-hdr .hdr-col, #saleRetPage .top-hdr .hdr-col {
+        display: contents !important;
+      }
+      #salePage .top-hdr .row-f, #purPage .top-hdr .row-f, #saleRetPage .top-hdr .row-f {
+        margin-bottom: 0 !important;
+        gap: 3px !important;
+        min-width: 0 !important;
+      }
+      #salePage .top-hdr input, #salePage .top-hdr select,
+      #purPage .top-hdr input, #purPage .top-hdr select,
+      #saleRetPage .top-hdr input, #saleRetPage .top-hdr select {
+        height: 31px !important;
+        font-size: 13px !important;
+        padding: 2px 5px !important;
+      }
+      #salePage .top-hdr .mini-btn, #salePage .top-hdr .plus-btn,
+      #purPage .top-hdr .mini-btn, #purPage .top-hdr .plus-btn,
+      #saleRetPage .top-hdr .mini-btn, #saleRetPage .top-hdr .plus-btn {
+        height: 31px !important;
+        min-width: 26px !important;
+        padding: 0 6px !important;
+        font-size: 12px !important;
+      }
+
+      /* Row 1: Invoice # (Left) + Date (Right) */
+      .m-inv-row { grid-column: 1 !important; grid-row: 1 !important; }
+      .m-inv-row > label { display: none !important; }
+      .m-inv-row input { font-size: 12.5px !important; padding: 2px 3px !important; }
+      .m-inv-row .dev-tag { display: none !important; }
+      .m-date-row { grid-column: 2 !important; grid-row: 1 !important; }
+      .m-date-row > label { display: none !important; }
+      .m-date-row input[type="date"]::before { font-size: 12.5px !important; }
+
+      /* Row 2: Customer / Supplier / Party — UNTOUCHED Full Width */
+      .m-party-row { grid-column: 1 / -1 !important; grid-row: 2 !important; }
+      .m-party-row > label { width: 64px !important; font-size: 12.5px !important; text-align: left !important; }
+      .m-party-row input { height: 34px !important; font-size: 13.5px !important; }
+      .m-party-row .mini-btn, .m-party-row .plus-btn { height: 34px !important; min-width: 30px !important; }
+
+      /* Row 3: Mobile # (Left) + Current Balance (Right, Centered) */
+      .m-phone-row { grid-column: 1 !important; grid-row: 3 !important; }
+      .m-phone-row > label { display: none !important; }
+      .m-bal-row {
+        grid-column: 2 !important; grid-row: 3 !important;
+        height: 31px !important; padding: 2px 6px !important;
+        justify-content: center !important; gap: 5px !important;
+        font-size: 12px !important;
+      }
+      .m-bal-row strong.bal-val { font-size: 14px !important; }
+      #saleRetPage .m-bal-row { grid-column: 1 / -1 !important; grid-row: 4 !important; }
+
+      /* Row 4: Mode (CASH / KHATA Left) + Today Total Sale/Purchase (Right) */
+      .m-mode-row { grid-column: 1 !important; grid-row: 4 !important; }
+      .m-mode-row > label { width: 38px !important; font-size: 12px !important; text-align: left !important; }
+      .m-today-row { grid-column: 2 !important; grid-row: 4 !important; }
+      .m-today-row > label { display: none !important; }
+      .m-today-row .btn-today-rpt { font-size: 12px !important; padding: 0 5px !important; white-space: nowrap !important; }
+      #saleRetPage .m-mode-row { grid-column: 2 !important; grid-row: 3 !important; }
+
+      /* Row 5: NET AMOUNT + BALANCE in ONE Horizontal Row! */
+      #salePage .led, #purPage .led, #saleRetPage .led {
+        grid-column: 1 / -1 !important;
+        grid-row: 5 !important;
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding: 4px 8px !important;
+        height: auto !important;
+      }
+      #salePage .led-row, #purPage .led-row, #saleRetPage .led-row {
+        flex: 1 1 50% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 4px !important;
+        padding: 0 4px !important;
+        font-size: 11px !important;
+      }
+      #salePage .led-row:first-child, #purPage .led-row:first-child, #saleRetPage .led-row:first-child {
+        border-right: 1px solid #94a3b8;
+        padding-right: 7px !important;
+      }
+      #salePage .led-row > span:first-child, #purPage .led-row > span:first-child, #saleRetPage .led-row > span:first-child {
+        min-width: 0 !important;
+        font-size: 10.5px !important;
+      }
+      #salePage .led span.led-num, #purPage .led span.led-num, #saleRetPage .led span.led-num {
+        font-size: 20px !important;
+        line-height: 1.05 !important;
+      }
+
+      /* 4. Slot Controls Bar: Hold Bill Left | +New Item Center | Fixed Corner Show Profit Right + Drop-Down Profit Row */
+      #salePage .slot-controls, #purPage .slot-controls, #saleRetPage .slot-controls {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 4px !important;
+        padding: 4px 6px !important;
+        margin-bottom: 0 !important;
+      }
+      #salePage .slot-controls .mob-scan-btn, #purPage .slot-controls .mob-scan-btn, #saleRetPage .slot-controls .mob-scan-btn {
+        order: 1 !important;
+        height: 29px !important;
+        padding: 0 7px !important;
+        font-size: 11.5px !important;
+      }
+      #salePage .slot-controls .mob-scan-btn svg, #purPage .slot-controls .mob-scan-btn svg, #saleRetPage .slot-controls .mob-scan-btn svg {
+        width: 15px !important;
+        height: 15px !important;
+      }
+      #salePage .slot-controls .slot-btns, #purPage .slot-controls .slot-btns, #saleRetPage .slot-controls .slot-btns {
+        order: 2 !important;
+        flex: 1 1 auto !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 3px !important;
+        margin-left: 0 !important;
+        flex-wrap: nowrap !important;
+      }
+      #salePage .slot-controls .slot-btns > span, #purPage .slot-controls .slot-btns > span {
+        display: none !important;
+      }
+      #salePage .slot-controls .num-btn, #purPage .slot-controls .num-btn {
+        padding: 3px 7px !important;
+        font-size: 12px !important;
+        min-height: 28px !important;
+      }
+      #salePage .slot-controls .btn-quick-item, #purPage .slot-controls .btn-quick-item, #saleRetPage .slot-controls .btn-quick-item {
+        height: 28px !important;
+        padding: 0 7px !important;
+        font-size: 11.5px !important;
+        white-space: nowrap !important;
+      }
+      #salePage .slot-controls .profit-unified-box {
+        order: 3 !important;
+        width: auto !important;
+        flex: 0 0 auto !important;
+        margin-left: auto !important;
+        padding: 3px 6px !important;
+        min-height: 28px !important;
+        justify-content: flex-end !important;
+      }
+      #salePage .slot-controls .profit-chk-wrap {
+        font-size: 11.5px !important;
+        gap: 4px !important;
+      }
+      /* Hide inline desktop profit value on mobile so Show Profit stays fixed in corner! */
+      #salePage #saleProfitVal {
+        display: none !important;
+      }
+      /* Mobile Second Row: Only appears when Show Profit is ticked! Pur on Left/Center, Inv Profit directly under Show Profit on Right */
+      #salePage .sale-pur-center {
+        order: 4 !important;
+        width: 100% !important;
+        flex: 0 0 100% !important;
+        display: none !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding-top: 4px !important;
+        border-top: 1px dashed #94a3b8;
+      }
+      #salePage .sale-pur-center.mob-profit-open {
+        display: flex !important;
+      }
+      #salePage .sale-pur-center .active-pur-strip {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        padding: 2px 6px !important;
+        font-size: 12px !important;
+        border-left: 3px solid #d97706 !important;
+      }
+      #salePage .sale-pur-center .active-pur-name {
+        max-width: 125px !important;
+      }
+      #salePage .mob-only-profit {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 4px !important;
+        background: #dcfce7;
+        border: 1px solid #22c55e;
+        border-radius: 3px;
+        padding: 2px 7px;
+        font-size: 12px;
+        font-weight: bold;
+        color: #14532d;
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      body[data-theme="dark"] #salePage .mob-only-profit {
+        background: #064e3b !important;
+        border-color: #34d399 !important;
+        color: #a7f3d0 !important;
+      }
+
+      /* 5. Center Items Grid — Expands to Fill ALL Available Space Down to Footer! */
+      #salePage .grid-wrap, #purPage .grid-wrap, #saleRetPage .grid-wrap {
+        flex: 1 1 auto !important;
+        min-height: 230px !important;
+        max-height: none !important;
+        overflow-y: auto !important;
+        overflow-x: auto !important;
+      }
+
+      /* 6. Compact 2-Row Footer Totals (Sale / Purchase / Return) */
+      #salePage .foot-box, #purPage .foot-box, #saleRetPage .foot-box {
+        padding: 5px 6px !important;
+        margin-top: 0 !important;
+        gap: 5px !important;
+        flex-shrink: 0 !important;
+      }
+      #salePage .tot-grid, #purPage .tot-grid, #saleRetPage .tot-grid {
+        display: grid !important;
+        grid-template-columns: repeat(10, 1fr) !important;
+        gap: 4px !important;
+      }
+      #salePage .tot-grid .tot-row, #purPage .tot-grid .tot-row, #saleRetPage .tot-grid .tot-row {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: center !important;
+        gap: 2px !important;
+        padding: 3px 5px !important;
+        font-size: 11px !important;
+      }
+      #salePage .tot-grid .tot-row > span, #purPage .tot-grid .tot-row > span, #saleRetPage .tot-grid .tot-row > span {
+        font-size: 10.5px !important;
+        line-height: 1.1 !important;
+        white-space: nowrap !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #salePage .tot-grid input.big-num, #purPage .tot-grid input.big-num, #saleRetPage .tot-grid input.big-num {
+        width: 100% !important;
+        height: 27px !important;
+        font-size: 15px !important;
+        padding: 1px 4px !important;
+      }
+      #salePage .m-tot-spacer { display: none !important; }
+
+      /* Sale Footer: Row 1 = Grand (4) | Disc (2) | Cash Recv (4) ; Row 2 = Total Amt (5) | Balance (5) */
+      #saleTotGrid .m-tot-grand { grid-column: 1 / span 4 !important; grid-row: 1 !important; }
+      #saleTotGrid .m-tot-disc  { grid-column: 5 / span 2 !important; grid-row: 1 !important; }
+      #saleTotGrid .m-tot-recv  { grid-column: 7 / span 4 !important; grid-row: 1 !important; }
+      #saleTotGrid.m-no-disc .m-tot-grand { grid-column: 1 / span 5 !important; }
+      #saleTotGrid.m-no-disc .m-tot-recv  { grid-column: 6 / span 5 !important; }
+      #saleTotGrid .m-tot-amt   { grid-column: 1 / span 5 !important; grid-row: 2 !important; }
+      #saleTotGrid .m-tot-bal   { grid-column: 6 / span 5 !important; grid-row: 2 !important; }
+
+      /* Purchase Footer: Row 1 = Grand | (Disc) | Cash Paid ; Row 2 = Total Amt | Prev Bal | Curr Bal */
+      #purTotGrid .m-tot-grand { grid-column: 1 / span 4 !important; grid-row: 1 !important; }
+      #purTotGrid .m-tot-disc  { grid-column: 5 / span 2 !important; grid-row: 1 !important; }
+      #purTotGrid .m-tot-recv  { grid-column: 7 / span 4 !important; grid-row: 1 !important; }
+      #purTotGrid.m-no-disc .m-tot-grand { grid-column: 1 / span 5 !important; }
+      #purTotGrid.m-no-disc .m-tot-recv  { grid-column: 6 / span 5 !important; }
+      #purTotGrid .m-tot-amt   { grid-column: 1 / span 3 !important; grid-row: 2 !important; }
+      #purTotGrid .m-tot-prev  { grid-column: 4 / span 3 !important; grid-row: 2 !important; }
+      #purTotGrid .m-tot-bal   { grid-column: 7 / span 4 !important; grid-row: 2 !important; }
+
+      /* Sale Return Footer: Row 1 = Return Total | (Disc) | Profit Minus ; Row 2 = Prev Bal | Curr Bal */
+      #retTotGrid .m-tot-grand { grid-column: 1 / span 4 !important; grid-row: 1 !important; }
+      #retTotGrid .m-tot-disc  { grid-column: 5 / span 2 !important; grid-row: 1 !important; }
+      #retTotGrid .m-tot-recv  { grid-column: 7 / span 4 !important; grid-row: 1 !important; }
+      #retTotGrid.m-no-disc .m-tot-grand { grid-column: 1 / span 5 !important; }
+      #retTotGrid.m-no-disc .m-tot-recv  { grid-column: 6 / span 5 !important; }
+      #retTotGrid .m-tot-prev  { grid-column: 1 / span 5 !important; grid-row: 2 !important; }
+      #retTotGrid .m-tot-bal   { grid-column: 6 / span 5 !important; grid-row: 2 !important; }
+
+      /* Action Buttons compact 2x2 */
+      #salePage .act-grid, #purPage .act-grid, #saleRetPage .act-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 5px !important;
+      }
+      #salePage .act-grid .btn, #purPage .act-grid .btn, #saleRetPage .act-grid .btn {
+        padding: 8px 6px !important;
+        font-size: 13.5px !important;
+        border-radius: 5px !important;
+      }
+
+      /* 7. Profit, Ledger, Khata, Income & Expense, Cash Flow — BIGGER, CLEAR & READABLE! */
+      #profitPage .stmt-box-6, #ledgerPage .stmt-box, #khataPage .stmt-box,
+      #incomeExpPage .stmt-box, #cashFlowPage .stmt-box {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6px !important;
+        margin-bottom: 7px !important;
+      }
+      #profitPage .s-card, #ledgerPage .s-card, #khataPage .s-card,
+      #incomeExpPage .s-card, #cashFlowPage .s-card {
+        padding: 8px 10px !important;
+      }
+      #profitPage .s-card span, #ledgerPage .s-card span, #khataPage .s-card span,
+      #incomeExpPage .s-card span, #cashFlowPage .s-card span {
+        font-size: 12.5px !important;
+        line-height: 1.25 !important;
+      }
+      #profitPage .s-card strong, #ledgerPage .s-card strong, #khataPage .s-card strong,
+      #incomeExpPage .s-card strong, #cashFlowPage .s-card strong {
+        font-size: 18px !important;
+        margin-top: 3px !important;
+      }
+
+      #profitPage .set-form, #ledgerPage .set-form, #khataPage .set-form,
+      #incomeExpPage .set-form, #cashFlowPage .set-form, #setPage .set-form {
+        gap: 7px !important;
+        padding: 8px !important;
+      }
+      #profitPage .set-form input, #profitPage .set-form select,
+      #ledgerPage .set-form input, #ledgerPage .set-form select,
+      #khataPage .set-form input, #khataPage .set-form select,
+      #incomeExpPage .set-form input, #incomeExpPage .set-form select,
+      #cashFlowPage .set-form input, #cashFlowPage .set-form select {
+        height: 38px !important;
+        font-size: 14.5px !important;
+        padding: 4px 8px !important;
+        flex: 1 1 135px !important;
+        min-width: 120px !important;
+      }
+      #profitPage .set-form input[type="date"]::before,
+      #ledgerPage .set-form input[type="date"]::before,
+      #khataPage .set-form input[type="date"]::before,
+      #incomeExpPage .set-form input[type="date"]::before,
+      #cashFlowPage .set-form input[type="date"]::before {
+        font-size: 14px !important;
+      }
+      #profitPage .set-form .mini-btn, #profitPage .set-form .btn,
+      #ledgerPage .set-form .mini-btn, #ledgerPage .set-form .btn,
+      #khataPage .set-form .mini-btn, #khataPage .set-form .btn,
+      #incomeExpPage .set-form .mini-btn, #incomeExpPage .set-form .btn,
+      #cashFlowPage .set-form .mini-btn, #cashFlowPage .set-form .btn {
+        height: 38px !important;
+        padding: 0 12px !important;
+        font-size: 14px !important;
+        border-radius: 5px !important;
+      }
+      #profitPage .set-form label, #ledgerPage .set-form label,
+      #khataPage .set-form label, #incomeExpPage .set-form label,
+      #cashFlowPage .set-form label {
+        font-size: 13.5px !important;
+      }
+      /* Larger Readable Toggle Buttons in Profit, Ledger & Income/Expense */
+      #profitPage .view-toggle-group, #ledgerPage .view-toggle-group, #incomeExpPage .view-toggle-group {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        width: 100% !important;
+        gap: 5px !important;
+        border: none !important;
+        margin-left: 0 !important;
+        overflow: visible !important;
+      }
+      #profitPage .view-toggle-btn, #ledgerPage .view-toggle-btn, #incomeExpPage .view-toggle-btn {
+        flex: 1 1 30% !important;
+        min-height: 36px !important;
+        padding: 7px 10px !important;
+        font-size: 13.5px !important;
+        border: 1.5px solid #16324f !important;
+        border-radius: 5px !important;
+        text-align: center !important;
+      }
+      /* Unlock row on Profit & Income/Expense full width & easy to tap */
+      #profitPage .set-form > span[style*="margin-left:auto"],
+      #incomeExpPage .set-form > span[style*="margin-left:auto"] {
+        width: 100% !important;
+        margin-left: 0 !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+      }
+      #khataPage .set-form > span[style*="border-left"],
+      #incomeExpPage .set-form > span[style*="border-left"] {
+        display: none !important;
+      }
+      #profitPage .grid-wrap {
+        max-height: 44vh !important;
+        min-height: 190px !important;
+      }
+      #khataPage .m-speed-bar, #setPage .m-speed-bar {
+        padding: 6px !important;
+      }
+      #setPage .m-speed-bar input, #setPage .m-speed-bar select {
+        height: 36px !important;
+        font-size: 14px !important;
+      }
+    }
+
     @media print {
       @page { size: 80mm auto; margin: 0mm; }
       html, body {
@@ -1645,8 +2118,8 @@
   <!-- SALE INVOICE PAGE -->
   <div id="salePage" class="page active">
     <div class="top-hdr">
-      <div>
-        <div class="row-f">
+      <div class="hdr-col">
+        <div class="row-f m-inv-row">
           <label>Invoice #</label>
           <button type="button" class="mini-btn" onclick="moveInv(-1)">◀</button>
           <input type="text" id="invNo" autocomplete="off" title="Type Inv # (PC1-1 / M1-1) to search" style="text-align:center;font-weight:bold;background:#fffbe6;"
@@ -1654,7 +2127,7 @@
           <button type="button" class="mini-btn" onclick="moveInv(1)">▶</button>
           <span id="saleDevBadge" class="dev-tag dev-pc">PC1</span>
         </div>
-        <div class="row-f">
+        <div class="row-f m-party-row">
           <label>Customer</label>
           <input type="text" id="custName" value="1 * COUNTER SALE" autocomplete="off"
             onfocus="openCustSearch()" oninput="onCustomerTyping()" onkeydown="onCustKey(event)" onchange="onCustomerInputChange()" />
@@ -1662,19 +2135,19 @@
           <button type="button" class="plus-btn" title="Add New Customer (Single Window)" onclick="openQuickPartyModal('sale','Customer')">+</button>
           <button type="button" class="mini-btn" title="View Party All Data" onclick="openSalePartyModal()">Data</button>
         </div>
-        <div class="cust-bal-strip">
+        <div class="cust-bal-strip m-bal-row">
           <span>Cust Balance:</span>
           <strong class="bal-val" id="custTopBal">0.00</strong>
         </div>
       </div>
 
-      <div>
-        <div class="row-f"><label>Inv Date</label><input type="date" id="invDate" onchange="saveSlotMeta()" /></div>
-        <div class="row-f"><label>Mobile #</label><input type="text" id="custPhone" onchange="saveSlotMeta()" /></div>
+      <div class="hdr-col">
+        <div class="row-f m-date-row"><label>Inv Date</label><input type="date" id="invDate" onchange="saveSlotMeta()" /></div>
+        <div class="row-f m-phone-row"><label>Mobile #</label><input type="text" id="custPhone" placeholder="Mobile #" onchange="saveSlotMeta()" /></div>
       </div>
 
-      <div>
-        <div class="row-f">
+      <div class="hdr-col">
+        <div class="row-f m-mode-row">
           <label>Mode</label>
           <select id="payMode" onchange="saveSlotMeta()">
             <option value="Cash">CASH</option>
@@ -1682,7 +2155,7 @@
           </select>
         </div>
 
-        <div class="row-f"><label></label><button type="button" class="mini-btn btn-today-rpt" style="flex:1;" onclick="openTodayReportModal('sale')">Today Total Sale</button></div>
+        <div class="row-f m-today-row"><label></label><button type="button" class="mini-btn btn-today-rpt" style="flex:1;" onclick="openTodayReportModal('sale')">Today Total Sale</button></div>
       </div>
 
       <div class="led">
@@ -1702,11 +2175,15 @@
         <strong id="slotLabel" style="margin-left:6px;color:#16324f;">Bill Slot 1</strong>
         <button type="button" class="btn-quick-item" title="Naya Item Add Karein (Shortcut: F5)" onclick="openQuickItemModal()">+ New Item [F5]</button>
       </div>
-      <div class="sale-pur-center">
+      <div class="sale-pur-center" id="saleProfitDropBar">
         <div id="activeItemPurBox" class="active-pur-strip" style="display:none;" title="Selected Item Purchase Price">
           <span>Pur:</span>
           <span id="activeItemPurName" class="active-pur-name">-</span>
           <strong id="activeItemPurVal" class="active-pur-val">Rs 0.00</strong>
+        </div>
+        <div id="mobSaleProfitBox" class="mob-only-profit" style="display:none;">
+          <span>Inv Profit:</span>
+          <strong id="mobSaleProfitVal" style="color:#15803d;font-family:monospace;">Rs 0.00</strong>
         </div>
       </div>
       <div class="profit-unified-box">
@@ -1766,13 +2243,13 @@
     </div>
 
     <div class="foot-box">
-      <div class="tot-grid">
-        <div class="tot-row"><span>Grand Total</span><input type="text" id="grandTot" class="big-num" readonly value="0.00" style="color:#c81e1e;" /></div>
-        <div class="tot-row"><span>Cash Receive</span><input type="number" id="cashRecv" class="big-num" value="0" step="0.01" onfocus="this.select()" oninput="onManualCashInput()" onchange="onManualCashInput()" /></div>
-        <div class="tot-row" id="saleDiscRsRow"><span>Discount (Rs)</span><input type="number" id="discRs" class="big-num" value="0" oninput="calcFoot('rs')" onchange="calcFoot('rs')" /></div>
-        <div class="tot-row"><span>Balance</span><input type="text" id="balTxt" class="big-num" readonly value="0.00" /></div>
-        <div class="tot-row"><span>Total Amount</span><input type="text" id="totAmt" class="big-num" readonly value="0.00" /></div>
-        <div></div>
+      <div class="tot-grid" id="saleTotGrid">
+        <div class="tot-row m-tot-grand"><span>Grand Total</span><input type="text" id="grandTot" class="big-num" readonly value="0.00" style="color:#c81e1e;" /></div>
+        <div class="tot-row m-tot-recv"><span>Cash Receive</span><input type="number" id="cashRecv" class="big-num" value="0" step="0.01" onfocus="this.select()" oninput="onManualCashInput()" onchange="onManualCashInput()" /></div>
+        <div class="tot-row m-tot-disc" id="saleDiscRsRow"><span>Discount (Rs)</span><input type="number" id="discRs" class="big-num" value="0" oninput="calcFoot('rs')" onchange="calcFoot('rs')" /></div>
+        <div class="tot-row m-tot-bal"><span>Balance</span><input type="text" id="balTxt" class="big-num" readonly value="0.00" /></div>
+        <div class="tot-row m-tot-amt"><span>Total Amount</span><input type="text" id="totAmt" class="big-num" readonly value="0.00" /></div>
+        <div class="m-tot-spacer"></div>
       </div>
 
       <div class="act-grid">
@@ -1787,8 +2264,8 @@
   <!-- PURCHASE INVOICE PAGE -->
   <div id="purPage" class="page">
     <div class="top-hdr">
-      <div>
-        <div class="row-f">
+      <div class="hdr-col">
+        <div class="row-f m-inv-row">
           <label>Pur Inv #</label>
           <button type="button" class="mini-btn" onclick="movePur(-1)">◀</button>
           <input type="text" id="purNo" autocomplete="off" title="Type Pur Inv # to search" style="text-align:center;font-weight:bold;background:#fffbe6;"
@@ -1796,7 +2273,7 @@
           <button type="button" class="mini-btn" onclick="movePur(1)">▶</button>
           <span id="purDevBadge" class="dev-tag dev-pc">PC1</span>
         </div>
-        <div class="row-f">
+        <div class="row-f m-party-row">
           <label>Supplier</label>
           <input type="text" id="purSupp" autocomplete="off" placeholder="Acc # ya Supplier Name..."
             onfocus="openUniSearch('party_supp_pur',this)" oninput="onPurSupplierTyping(this)" onchange="onPurSupplierChange()" onkeydown="onUniKey(event)" />
@@ -1804,21 +2281,21 @@
           <button type="button" class="plus-btn" title="Add New Supplier (Single Window)" onclick="openQuickPartyModal('pur','Supplier')">+</button>
           <button type="button" class="mini-btn" title="View Supplier All Data" onclick="openPurPartyModal()">Data</button>
         </div>
-        <div class="cust-bal-strip">
+        <div class="cust-bal-strip m-bal-row">
           <span>Supp Balance:</span>
           <strong class="bal-val" id="purTopBal">0.00</strong>
         </div>
       </div>
-      <div>
-        <div class="row-f"><label>Pur Date</label><input type="date" id="purDate" onchange="savePurSlotMeta()" /></div>
-        <div class="row-f"><label>Mobile #</label><input type="text" id="purPhone" onchange="savePurSlotMeta()" /></div>
+      <div class="hdr-col">
+        <div class="row-f m-date-row"><label>Pur Date</label><input type="date" id="purDate" onchange="savePurSlotMeta()" /></div>
+        <div class="row-f m-phone-row"><label>Mobile #</label><input type="text" id="purPhone" placeholder="Mobile #" onchange="savePurSlotMeta()" /></div>
       </div>
-      <div>
-        <div class="row-f">
+      <div class="hdr-col">
+        <div class="row-f m-mode-row">
           <label>Mode</label>
           <select id="purMode" onchange="savePurSlotMeta()"><option value="Cash">CASH</option><option value="Udhaar">KHATA</option></select>
         </div>
-        <div class="row-f"><label></label><button type="button" class="mini-btn btn-today-rpt" style="flex:1;" onclick="openTodayReportModal('pur')">Today Total Purchase</button></div>
+        <div class="row-f m-today-row"><label></label><button type="button" class="mini-btn btn-today-rpt" style="flex:1;" onclick="openTodayReportModal('pur')">Today Total Purchase</button></div>
       </div>
       <div class="led">
         <div class="led-row"><span>PUR NET</span><span class="led-num" id="ledPur">0.00</span></div>
@@ -1872,13 +2349,13 @@
     </div>
 
     <div class="foot-box">
-      <div class="tot-grid">
-        <div class="tot-row"><span>Grand Total</span><input type="text" id="purGrand" class="big-num" readonly value="0.00" style="color:#c81e1e;" /></div>
-        <div class="tot-row"><span>Cash Paid</span><input type="number" id="purPaid" class="big-num" value="0" step="0.01" onfocus="this.select()" oninput="onManualPurPaidInput()" onchange="onManualPurPaidInput()" /></div>
-        <div class="tot-row" id="purDiscRsRow" style="display:none;"><span>Discount (Rs)</span><input type="number" id="purDiscRs" class="big-num" value="0" oninput="calcPurFoot()" onchange="calcPurFoot()" /></div>
-        <div class="tot-row"><span>Previous Bal</span><input type="text" id="purPrevBalFoot" class="big-num" readonly value="0.00" style="color:#0f172a;" /></div>
-        <div class="tot-row"><span>Total Amount</span><input type="text" id="purTotAmt" class="big-num" readonly value="0.00" /></div>
-        <div class="tot-row"><span>Current Bal</span><input type="text" id="purBal" class="big-num" readonly value="0.00" /></div>
+      <div class="tot-grid" id="purTotGrid">
+        <div class="tot-row m-tot-grand"><span>Grand Total</span><input type="text" id="purGrand" class="big-num" readonly value="0.00" style="color:#c81e1e;" /></div>
+        <div class="tot-row m-tot-recv"><span>Cash Paid</span><input type="number" id="purPaid" class="big-num" value="0" step="0.01" onfocus="this.select()" oninput="onManualPurPaidInput()" onchange="onManualPurPaidInput()" /></div>
+        <div class="tot-row m-tot-disc" id="purDiscRsRow" style="display:none;"><span>Discount (Rs)</span><input type="number" id="purDiscRs" class="big-num" value="0" oninput="calcPurFoot()" onchange="calcPurFoot()" /></div>
+        <div class="tot-row m-tot-prev"><span>Previous Bal</span><input type="text" id="purPrevBalFoot" class="big-num" readonly value="0.00" style="color:#0f172a;" /></div>
+        <div class="tot-row m-tot-amt"><span>Total Amount</span><input type="text" id="purTotAmt" class="big-num" readonly value="0.00" /></div>
+        <div class="tot-row m-tot-bal"><span>Current Bal</span><input type="text" id="purBal" class="big-num" readonly value="0.00" /></div>
       </div>
       <div class="act-grid">
         <button type="button" class="btn btn-save" id="savePurBtn" onclick="savePurchase()">Save Purchase [F1]</button>
@@ -1892,8 +2369,8 @@
   <!-- SALE RETURN PAGE -->
   <div id="saleRetPage" class="page">
     <div class="top-hdr">
-      <div>
-        <div class="row-f">
+      <div class="hdr-col">
+        <div class="row-f m-inv-row">
           <label>Return #</label>
           <button type="button" class="mini-btn" onclick="moveRet(-1)">◀</button>
           <input type="text" id="retNo" autocomplete="off" title="Type Return # to search" style="text-align:center;font-weight:bold;background:#fffbe6;"
@@ -1901,7 +2378,7 @@
           <button type="button" class="mini-btn" onclick="moveRet(1)">▶</button>
           <span id="retDevBadge" class="dev-tag dev-pc">PC1</span>
         </div>
-        <div class="row-f">
+        <div class="row-f m-party-row">
           <label id="retPartyLbl">Party</label>
           <input type="text" id="retCust" autocomplete="off" value="1 * COUNTER SALE" placeholder="Acc # ya Party Name..."
             onfocus="openUniSearch('party_cust_ret',this)" oninput="openUniSearch('party_cust_ret',this);onRetCustomerChange()" onchange="onRetCustomerChange()" onkeydown="onUniKey(event)" />
@@ -1909,21 +2386,20 @@
           <button type="button" class="plus-btn" title="Add New Party (Single Window)" onclick="openQuickPartyModal('ret', getDefaultRetPartyType())">+</button>
           <button type="button" class="mini-btn" title="View Party All Data" onclick="openRetPartyModal()">Data</button>
         </div>
-        <div class="cust-bal-strip" id="retBalStrip" style="display:none;gap:10px;">
+        <div class="cust-bal-strip m-bal-row" id="retBalStrip" style="display:none;gap:10px;">
           <span>Prev Bal: <strong class="bal-val" id="retPrevBal" style="font-size:13px;">0.00</strong></span>
           <span>Curr Bal: <strong class="bal-val" id="retCurBal" style="font-size:13px;color:#15803d;">0.00</strong></span>
         </div>
       </div>
-      <div>
-        <div class="row-f"><label>Ret Date</label><input type="date" id="retDate" /></div>
-        <div class="row-f"><label>Mobile #</label><input type="text" id="retPhone" /></div>
+      <div class="hdr-col">
+        <div class="row-f m-date-row"><label>Ret Date</label><input type="date" id="retDate" /></div>
+        <div class="row-f m-phone-row"><label>Mobile #</label><input type="text" id="retPhone" placeholder="Mobile #" /></div>
       </div>
-      <div>
-        <div class="row-f">
+      <div class="hdr-col">
+        <div class="row-f m-mode-row">
           <label>Mode</label>
           <select id="retMode"><option value="Cash">CASH</option><option value="Udhaar">KHATA</option></select>
         </div>
-
       </div>
       <div class="led">
         <div class="led-row"><span>RETURN NET</span><span class="led-num" id="ledRet">0.00</span></div>
@@ -1969,12 +2445,12 @@
     </div>
 
     <div class="foot-box">
-      <div class="tot-grid">
-        <div class="tot-row"><span>Return Total</span><input type="text" id="retGrand" class="big-num" readonly value="0.00" style="color:#c81e1e;" /></div>
-        <div class="tot-row"><span>Profit Minus</span><input type="text" id="retProfMinus" class="big-num" readonly value="0.00" style="color:#b91c1c;" /></div>
-        <div class="tot-row" id="retDiscRsRow" style="display:none;"><span>Discount (Rs)</span><input type="number" id="retDiscRs" class="big-num" value="0" oninput="calcRetFoot()" onchange="calcRetFoot()" /></div>
-        <div class="tot-row" id="retPrevBalRow" style="display:none;"><span>Previous Balance</span><input type="text" id="retPrevBalFoot" class="big-num" readonly value="0.00" style="color:#0f172a;" /></div>
-        <div class="tot-row" id="retCurBalRow" style="display:none;"><span>Current Balance</span><input type="text" id="retCurBalFoot" class="big-num" readonly value="0.00" style="color:#15803d;" /></div>
+      <div class="tot-grid" id="retTotGrid">
+        <div class="tot-row m-tot-grand"><span>Return Total</span><input type="text" id="retGrand" class="big-num" readonly value="0.00" style="color:#c81e1e;" /></div>
+        <div class="tot-row m-tot-recv"><span>Profit Minus</span><input type="text" id="retProfMinus" class="big-num" readonly value="0.00" style="color:#b91c1c;" /></div>
+        <div class="tot-row m-tot-disc" id="retDiscRsRow" style="display:none;"><span>Discount (Rs)</span><input type="number" id="retDiscRs" class="big-num" value="0" oninput="calcRetFoot()" onchange="calcRetFoot()" /></div>
+        <div class="tot-row m-tot-prev" id="retPrevBalRow" style="display:none;"><span>Previous Balance</span><input type="text" id="retPrevBalFoot" class="big-num" readonly value="0.00" style="color:#0f172a;" /></div>
+        <div class="tot-row m-tot-bal" id="retCurBalRow" style="display:none;"><span>Current Balance</span><input type="text" id="retCurBalFoot" class="big-num" readonly value="0.00" style="color:#15803d;" /></div>
       </div>
       <div class="act-grid">
         <button type="button" class="btn btn-save" id="saveRetBtn" onclick="saveSaleReturn()">Save Return [F1]</button>
@@ -3543,6 +4019,9 @@
       setDisp('retDiscPcTh', c.retDiscPc);
       setDisp('retDiscTh', c.retDiscLine);
       setDisp('retDiscRsRow', c.retDiscTotal, 'flex');
+      document.getElementById('saleTotGrid')?.classList.toggle('m-no-disc', !c.saleDiscTotal);
+      document.getElementById('purTotGrid')?.classList.toggle('m-no-disc', !c.purDiscTotal);
+      document.getElementById('retTotGrid')?.classList.toggle('m-no-disc', !c.retDiscTotal);
 
       const retLbl = document.getElementById('retPartyLbl');
       if (retLbl) {
@@ -4905,7 +5384,7 @@
       storageDump[K_BKP_PREF] = JSON.stringify(getPcBackupPrefs());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v30-indexeddb',
+        version: 'v31-indexeddb',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -7625,9 +8104,14 @@ Kya aap waqai Restore karna chahte hain?`);
     function updateSaleProfitDisplay() {
       const chk = document.getElementById('showSaleProfitChk');
       const valEl = document.getElementById('saleProfitVal');
+      const mobBox = document.getElementById('mobSaleProfitBox');
+      const mobVal = document.getElementById('mobSaleProfitVal');
+      const dropBar = document.getElementById('saleProfitDropBar');
       if (!chk || !valEl) return;
       if (!chk.checked) {
         valEl.style.display = 'none';
+        if (mobBox) mobBox.style.display = 'none';
+        if (dropBar) dropBar.classList.remove('mob-profit-open');
         updateActiveItemPurDisplay();
         return;
       }
@@ -7643,9 +8127,14 @@ Kya aap waqai Restore karna chahte hain?`);
         totalCost += Number(l.q1 || 0) * unitCost;
       });
       const profit = netSale - totalCost;
-      valEl.innerText = `Rs ${profit.toFixed(2)}`;
-      valEl.style.color = profit >= 0 ? '#15803d' : '#b91c1c';
+      const pTxt = `Rs ${profit.toFixed(2)}`;
+      const pCol = profit >= 0 ? '#15803d' : '#b91c1c';
+      valEl.innerText = pTxt;
+      valEl.style.color = pCol;
       valEl.style.display = 'inline';
+      if (mobVal) { mobVal.innerText = pTxt; mobVal.style.color = pCol; }
+      if (mobBox) mobBox.style.display = 'inline-flex';
+      if (dropBar) dropBar.classList.add('mob-profit-open');
       updateActiveItemPurDisplay();
     }
 
