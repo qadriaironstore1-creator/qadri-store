@@ -1030,14 +1030,38 @@
     .col-flt-preset-btn:hover { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
     .col-flt-links { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; }
     .col-flt-links button { background: none; border: none; color: #1d4ed8; font-weight: bold; cursor: pointer; padding: 0; font-size: 11.5px; text-decoration: underline; }
-    .col-flt-list {
-      max-height: 185px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 4px;
-      background: #fff; padding: 3px 0;
+    .col-flt-popup { max-height: calc(100vh - 16px); }
+    .col-flt-search-row { display: flex; align-items: center; gap: 4px; }
+    .col-flt-search-row .col-flt-search { flex: 1; min-width: 0; }
+    .col-flt-scan-btn {
+      height: 27px; padding: 0 8px; background: #0f766e; color: #fff; border: 1px solid #115e59;
+      border-radius: 3px; font-weight: bold; font-size: 11.5px; cursor: pointer; flex-shrink: 0;
+      display: none; align-items: center; gap: 3px;
     }
+    .col-flt-scan-btn:hover { background: #115e59; }
+    .col-flt-list {
+      max-height: 196px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 4px;
+      background: #fff; padding: 2px 0;
+    }
+    .col-flt-list::-webkit-scrollbar { width: 10px; }
+    .col-flt-list::-webkit-scrollbar-track { background: #e2e8f0; border-left: 1px solid #cbd5e1; }
+    .col-flt-list::-webkit-scrollbar-thumb { background: #64748b; border-radius: 3px; border: 2px solid #e2e8f0; }
+    .col-flt-list::-webkit-scrollbar-thumb:hover { background: #16324f; }
     .col-flt-item {
-      display: flex; align-items: center; gap: 6px; padding: 4px 8px; cursor: pointer;
+      display: flex; align-items: center; gap: 6px; padding: 3px 8px; min-height: 24px; cursor: pointer;
       font-size: 12px; user-select: none;
     }
+    .meta-mgr-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 4px; padding: 5px 8px;
+      font-size: 12.5px;
+    }
+    .meta-mgr-row:hover { border-color: #2563eb; background: #f8fbff; }
+    .meta-mgr-name { flex: 1; font-weight: bold; cursor: pointer; color: #0f172a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meta-mgr-name:hover { color: #1d4ed8; text-decoration: underline; }
+    .meta-mgr-cnt { font-size: 11px; color: #64748b; font-family: monospace; flex-shrink: 0; }
+    body[data-theme="dark"] .meta-mgr-row { background: #0f172a !important; border-color: #334155 !important; }
+    body[data-theme="dark"] .meta-mgr-name { color: #f1f5f9 !important; }
     .col-flt-item:hover { background: #eff6ff; }
     .col-flt-item input[type="checkbox"] { width: 14px; height: 14px; accent-color: #1d4ed8; cursor: pointer; flex-shrink: 0; }
     .col-flt-item span.cf-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1836,30 +1860,36 @@
           <input type="text" id="mComp" autocomplete="off" placeholder="Company" style="width:95px;"
             onfocus="openMasterMetaCombo('meta_comp',this)" oninput="openMasterMetaCombo('meta_comp',this)" onkeydown="handleMasterMetaKey(event,'mComp','meta_comp')" />
           <button type="button" class="meta-dd-btn" title="Saved Companies" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_comp','mComp')">▾</button>
-          <button type="button" class="meta-add-btn" title="New Company Add Karein" onclick="quickAddMasterMeta('company','mComp')">+</button>
+          <button type="button" class="meta-add-btn" title="Company Add / Delete Karein" onclick="openMetaManageModal('company','mComp')">+</button>
         </div>
         <div class="meta-combo">
           <input type="text" id="mGrp" autocomplete="off" placeholder="Group" style="width:82px;"
             onfocus="openMasterMetaCombo('meta_grp',this)" oninput="openMasterMetaCombo('meta_grp',this)" onkeydown="handleMasterMetaKey(event,'mGrp','meta_grp')" />
           <button type="button" class="meta-dd-btn" title="Saved Groups" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_grp','mGrp')">▾</button>
-          <button type="button" class="meta-add-btn" title="New Group Add Karein" onclick="quickAddMasterMeta('group','mGrp')">+</button>
+          <button type="button" class="meta-add-btn" title="Group Add / Delete Karein" onclick="openMetaManageModal('group','mGrp')">+</button>
         </div>
         <div class="meta-combo">
           <input type="text" id="mCat" autocomplete="off" placeholder="Category" style="width:92px;"
             onfocus="openMasterMetaCombo('meta_cat',this)" oninput="openMasterMetaCombo('meta_cat',this)" onkeydown="handleMasterMetaKey(event,'mCat','meta_cat')" />
           <button type="button" class="meta-dd-btn" title="Saved Categories" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_cat','mCat')">▾</button>
-          <button type="button" class="meta-add-btn" title="New Category Add Karein" onclick="quickAddMasterMeta('category','mCat')">+</button>
+          <button type="button" class="meta-add-btn" title="Category Add / Delete Karein" onclick="openMetaManageModal('category','mCat')">+</button>
         </div>
-        <select id="mUnit1" onchange="setRatio()" onkeydown="handleMasterFormKey(event,'mUnit1')">
-          <option value="KG">KG</option><option value="DABBA">DABBA</option><option value="BOX">BOX</option>
-          <option value="PIECE">PIECE</option><option value="LTR">LTR</option><option value="BORI">BORI</option>
-          <option value="BAG">BAG</option><option value="CARTON">CARTON</option>
-        </select>
-        <select id="mUnit2" onkeydown="handleMasterFormKey(event,'mUnit2')">
-          <option value="GRAM">GRAM</option><option value="PIECE">PIECE</option><option value="ML">ML</option>
-          <option value="KG">KG</option><option value="BOX">BOX</option><option value="CARTON">CARTON</option>
-          <option value="BORI">BORI</option><option value="BAG">BAG</option><option value="PRICE">PRICE</option>
-        </select>
+        <div class="meta-combo">
+          <select id="mUnit1" onchange="setRatio()" onkeydown="handleMasterFormKey(event,'mUnit1')">
+            <option value="KG">KG</option><option value="DABBA">DABBA</option><option value="BOX">BOX</option>
+            <option value="PIECE">PIECE</option><option value="LTR">LTR</option><option value="BORI">BORI</option>
+            <option value="BAG">BAG</option><option value="CARTON">CARTON</option>
+          </select>
+          <button type="button" class="meta-add-btn" title="Main Unit (KG, BOX...) Add / Delete Karein" onclick="openMetaManageModal('unit1','mUnit1')">+</button>
+        </div>
+        <div class="meta-combo">
+          <select id="mUnit2" onkeydown="handleMasterFormKey(event,'mUnit2')">
+            <option value="GRAM">GRAM</option><option value="PIECE">PIECE</option><option value="ML">ML</option>
+            <option value="KG">KG</option><option value="BOX">BOX</option><option value="CARTON">CARTON</option>
+            <option value="BORI">BORI</option><option value="BAG">BAG</option><option value="PRICE">PRICE</option>
+          </select>
+          <button type="button" class="meta-add-btn" title="2nd Unit (GRAM, PIECE...) Add / Delete Karein" onclick="openMetaManageModal('unit2','mUnit2')">+</button>
+        </div>
         <input type="number" id="mFact" value="1000" step="0.01" placeholder="Factor" style="width:75px;" onkeydown="handleMasterFormKey(event,'mFact')" />
         <input type="number" id="mExp" value="0" step="0.01" placeholder="Expenses" style="width:80px;" onkeydown="handleMasterFormKey(event,'mExp')" />
         <input type="number" id="mPur" step="0.01" placeholder="Purchase" style="width:85px;" onkeydown="handleMasterFormKey(event,'mPur')" />
@@ -2293,6 +2323,29 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="metaManageModal">
+    <div class="pin-modal-box" style="max-width:440px;">
+      <div class="modal-hdr">
+        <span id="metaMgrTitle">Manage List</span>
+        <button type="button" class="mini-btn" style="background:#b91c1c;" onclick="closeMetaManageModal()">Close</button>
+      </div>
+      <div class="pin-modal-body" style="gap:9px;">
+        <div style="display:flex;gap:5px;align-items:center;">
+          <input type="text" id="metaMgrInput" placeholder="Naya naam likhein..." autocomplete="off"
+            style="flex:1;height:32px;text-align:left;letter-spacing:0;font-size:13px;"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();addMetaManageEntry();}" />
+          <button type="button" class="btn btn-save" style="height:32px;padding:0 12px;" onclick="addMetaManageEntry()">+ Add</button>
+        </div>
+        <div id="metaMgrErr" style="color:#b91c1c;font-size:12px;font-weight:bold;min-height:14px;"></div>
+        <div style="font-size:12px;font-weight:bold;color:#334155;">Saved List (<span id="metaMgrCount">0</span>) — Click naam to select, ya X se delete karein:</div>
+        <div id="metaMgrList" style="display:flex;flex-direction:column;gap:5px;max-height:245px;overflow:auto;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:4px;padding:7px;"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-save" onclick="closeMetaManageModal()">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="col-flt-popup" id="colFilterPopup">
     <div class="col-flt-hdr">
       <span id="colFltTitle">Filter</span>
@@ -2316,7 +2369,10 @@
           <button type="button" class="col-flt-preset-btn" onclick="setColFilterRangePreset('2_4')">2–4</button>
         </div>
       </div>
-      <input type="text" id="colFltSearch" class="col-flt-search" placeholder="Search options..." oninput="renderColFilterChecklist()" autocomplete="off" />
+      <div class="col-flt-search-row">
+        <input type="text" id="colFltSearch" class="col-flt-search" placeholder="Search options..." oninput="renderColFilterChecklist()" onkeydown="onColFilterSearchKey(event)" autocomplete="off" />
+        <button type="button" id="colFltScanBtn" class="col-flt-scan-btn" title="Camera Barcode Scanner" onclick="openMobileScanner('col_flt_bar')">📷 Scan</button>
+      </div>
       <div class="col-flt-links">
         <span style="display:flex;gap:10px;">
           <button type="button" onclick="colFilterToggleAll(true)">Select All</button>
@@ -2720,21 +2776,68 @@
     let archiveLog = safeLoad(K_ARCH_LOG, []);
     if (!Array.isArray(archiveLog)) archiveLog = [];
     let ieViewMode = 'expenses';
-    let savedMeta = safeLoad(K_META, { company: [], group: [], category: [] });
-    if (!savedMeta || typeof savedMeta !== 'object') savedMeta = { company: [], group: [], category: [] };
-    ['company', 'group', 'category'].forEach(k => { if (!Array.isArray(savedMeta[k])) savedMeta[k] = []; });
+    const DEFAULT_UNIT1 = ['KG','DABBA','BOX','PIECE','LTR','BORI','BAG','CARTON'];
+    const DEFAULT_UNIT2 = ['GRAM','PIECE','ML','KG','BOX','CARTON','BORI','BAG','PRICE'];
+    let savedMeta = safeLoad(K_META, null);
 
-    function registerSavedMeta(company, group, category) {
-      const addVal = (arr, v) => {
-        const clean = String(v || '').trim().toUpperCase();
-        if (!clean) return;
-        if (!arr.includes(clean)) { arr.push(clean); arr.sort(); }
-      };
-      addVal(savedMeta.company, company);
-      addVal(savedMeta.group, group);
-      addVal(savedMeta.category, category);
+    function saveMetaStore() {
       try { localStorage.setItem(K_META, JSON.stringify(savedMeta)); } catch (e) {}
     }
+
+    function initSavedMetaStore() {
+      if (!savedMeta || typeof savedMeta !== 'object') savedMeta = {};
+      const needSeedMain = !savedMeta._inited;
+      ['company', 'group', 'category', 'unit1', 'unit2'].forEach(k => {
+        if (!Array.isArray(savedMeta[k])) savedMeta[k] = [];
+      });
+      const pushUnique = (arr, v) => {
+        const clean = String(v || '').trim().toUpperCase();
+        if (clean && !arr.includes(clean)) arr.push(clean);
+      };
+      if (needSeedMain) {
+        pushUnique(savedMeta.company, 'LOCAL');
+        pushUnique(savedMeta.group, 'NONE');
+        pushUnique(savedMeta.category, 'GENERAL');
+        items.forEach(i => {
+          pushUnique(savedMeta.company, i.company || 'LOCAL');
+          pushUnique(savedMeta.group, i.group || 'NONE');
+          pushUnique(savedMeta.category, i.category || 'GENERAL');
+        });
+        savedMeta.company.sort();
+        savedMeta.group.sort();
+        savedMeta.category.sort();
+      }
+      if (!savedMeta._unitsInited) {
+        DEFAULT_UNIT1.forEach(u => pushUnique(savedMeta.unit1, u));
+        DEFAULT_UNIT2.forEach(u => pushUnique(savedMeta.unit2, u));
+        items.forEach(i => {
+          pushUnique(savedMeta.unit1, i.u1);
+          pushUnique(savedMeta.unit2, i.u2);
+        });
+        savedMeta._unitsInited = true;
+      }
+      savedMeta._inited = true;
+      saveMetaStore();
+    }
+
+    function syncUnitSelects(keepVal1, keepVal2) {
+      const s1 = document.getElementById('mUnit1');
+      const s2 = document.getElementById('mUnit2');
+      if (s1) {
+        const cur = keepVal1 !== undefined ? keepVal1 : s1.value;
+        const list = (savedMeta.unit1 && savedMeta.unit1.length) ? savedMeta.unit1 : DEFAULT_UNIT1;
+        s1.innerHTML = list.map(u => `<option value="${u}">${u}</option>`).join('');
+        if (cur && list.includes(cur)) s1.value = cur;
+      }
+      if (s2) {
+        const cur = keepVal2 !== undefined ? keepVal2 : s2.value;
+        const list = (savedMeta.unit2 && savedMeta.unit2.length) ? savedMeta.unit2 : DEFAULT_UNIT2;
+        s2.innerHTML = list.map(u => `<option value="${u}">${u}</option>`).join('');
+        if (cur && list.includes(cur)) s2.value = cur;
+      }
+    }
+
+    initSavedMetaStore();
 
     function blankSlot() {
       return {
@@ -3970,11 +4073,11 @@
         const counts = {};
         (savedMeta[fld] || []).forEach(v => {
           const val = String(v || '').trim().toUpperCase();
-          if (val && counts[val] === undefined) counts[val] = 0;
+          if (val) counts[val] = 0;
         });
         items.forEach(i => {
           const val = String(i[fld] || fallback).toUpperCase();
-          counts[val] = (counts[val] || 0) + 1;
+          if (counts[val] !== undefined) counts[val] += 1;
         });
         Object.keys(counts).sort().filter(v => !q || v.toLowerCase().includes(q)).forEach(val => {
           rows.push({
@@ -6962,7 +7065,7 @@
       const itEl = document.getElementById('camTotItems');
       const amtEl = document.getElementById('camTotAmt');
       if (!strip || !itEl || !amtEl) return;
-      if (mobileScanTarget === 'item' || mobileScanTarget === 'extra_bar') {
+      if (mobileScanTarget === 'item' || mobileScanTarget === 'extra_bar' || mobileScanTarget === 'col_flt_bar') {
         strip.style.display = 'none';
         return;
       }
@@ -7124,7 +7227,7 @@
       const modal = document.getElementById('camScanModal');
       const stEl = document.getElementById('camScanStatus');
       const liveEl = document.getElementById('camLastScan');
-      const titleMap = { sale: 'Sale — Continuous Barcode Scanner', pur: 'Purchase — Continuous Barcode Scanner', ret: 'Return — Continuous Barcode Scanner', item: 'Item Add — Scan Barcode', extra_bar: 'Extra Barcode — Scan' };
+      const titleMap = { sale: 'Sale — Continuous Barcode Scanner', pur: 'Purchase — Continuous Barcode Scanner', ret: 'Return — Continuous Barcode Scanner', item: 'Item Add — Scan Barcode', extra_bar: 'Extra Barcode — Scan', col_flt_bar: 'Barcode Filter — Scan' };
       const titleEl = document.getElementById('camScanTitle');
       if (titleEl) titleEl.innerText = titleMap[mobileScanTarget] || 'Camera Barcode Scanner';
       if (liveEl) {
@@ -7188,6 +7291,17 @@
         closeMobileScanner();
         const inp = document.getElementById('extraBarInput');
         if (inp) { inp.value = code; addExtraBarcodeToList(); }
+        return;
+      }
+      if (targetMode === 'col_flt_bar') {
+        playScanBeep(true);
+        closeMobileScanner();
+        const inp = document.getElementById('colFltSearch');
+        if (inp) {
+          inp.value = code;
+          renderColFilterChecklist();
+          applyBarcodeSearchInstant(code);
+        }
         return;
       }
       const exact = findExactBarcodeItem(code);
@@ -7980,6 +8094,11 @@
 
     function handleMasterMetaKey(e, curId, kind) {
       const el = document.getElementById(curId);
+      const fld = kind === 'meta_comp' ? 'company' : (kind === 'meta_grp' ? 'group' : 'category');
+      const label = fld === 'company' ? 'Company' : (fld === 'group' ? 'Group' : 'Category');
+      const defVal = fld === 'company' ? 'LOCAL' : (fld === 'group' ? 'NONE' : 'GENERAL');
+      const savedList = savedMeta[fld] || [];
+
       if (uniSearchState.open && uniSearchState.anchorEl === el) {
         const rows = uniSearchState.rows || [];
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -7993,44 +8112,184 @@
         if (e.key === 'Enter') {
           e.preventDefault();
           const typed = (el ? el.value : '').trim();
-          if (rows.length && typed) {
-            selectUniRow(uniSearchState.activeIdx);
-          } else if (rows.length && !typed) {
-            closeUniSearch();
-            moveMasterFocusNext(curId);
-          } else {
-            // Typed a brand new company/group/category -> save it automatically & move next!
-            if (typed) {
-              const fld = kind === 'meta_comp' ? 'company' : (kind === 'meta_grp' ? 'group' : 'category');
-              const up = typed.toUpperCase();
-              el.value = up;
-              if (fld === 'company') registerSavedMeta(up, '', '');
-              if (fld === 'group') registerSavedMeta('', up, '');
-              if (fld === 'category') registerSavedMeta('', '', up);
+          const typedUp = typed.toUpperCase();
+          if (typed) {
+            // Strict: must match an existing saved entry!
+            if (rows.length) {
+              selectUniRow(uniSearchState.activeIdx);
+            } else if (savedList.includes(typedUp)) {
+              el.value = typedUp;
+              closeUniSearch();
+              moveMasterFocusNext(curId);
+            } else {
+              showBarcodeToast(`${label} "${typed}" maujood nahi! Pehle (+) button par ja kar banayein.`);
+              if (el) { el.focus(); el.select(); }
             }
-            closeUniSearch();
-            moveMasterFocusNext(curId);
+          } else {
+            // Empty: allow default ONLY if default exists in savedList, else pick first or ask user
+            if (savedList.includes(defVal)) {
+              el.value = defVal;
+              closeUniSearch();
+              moveMasterFocusNext(curId);
+            } else if (rows.length) {
+              selectUniRow(uniSearchState.activeIdx);
+            } else {
+              showBarcodeToast(`Pehle (+) button se ${label} add karein!`);
+            }
           }
           return;
         }
       } else if (e.key === 'Enter') {
         e.preventDefault();
-        moveMasterFocusNext(curId);
+        const typed = (el ? el.value : '').trim();
+        const typedUp = typed.toUpperCase();
+        if (!typed) {
+          if (savedList.includes(defVal)) {
+            el.value = defVal;
+            moveMasterFocusNext(curId);
+          } else {
+            openMasterMetaCombo(kind, el);
+            showBarcodeToast(`Pehle ${label} select karein ya (+) se add karein!`);
+          }
+          return;
+        }
+        if (savedList.includes(typedUp)) {
+          el.value = typedUp;
+          moveMasterFocusNext(curId);
+        } else {
+          // Try prefix/substring match in saved list
+          const match = savedList.find(v => v.toLowerCase().includes(typed.toLowerCase()));
+          if (match) {
+            el.value = match;
+            moveMasterFocusNext(curId);
+          } else {
+            showBarcodeToast(`${label} "${typed}" maujood nahi! Pehle (+) button par ja kar banayein.`);
+            if (el) { el.focus(); el.select(); }
+          }
+        }
       }
     }
 
-    function quickAddMasterMeta(fld, inpId) {
-      const label = fld === 'company' ? 'Company' : (fld === 'group' ? 'Group' : 'Category');
-      const val = prompt(`Nayi ${label} ka naam likhein:`);
-      if (!val || !val.trim()) return;
-      const up = val.trim().toUpperCase();
-      if (fld === 'company') registerSavedMeta(up, '', '');
-      if (fld === 'group') registerSavedMeta('', up, '');
-      if (fld === 'category') registerSavedMeta('', '', up);
-      const el = document.getElementById(inpId);
-      if (el) { el.value = up; el.focus(); }
+    let metaMgrState = { fld: 'company', inpId: 'mComp' };
+    const META_LABELS = {
+      company: 'Company',
+      group: 'Group',
+      category: 'Category',
+      unit1: 'Main Unit (KG / BOX)',
+      unit2: '2nd Unit (GRAM / PIECE)'
+    };
+
+    function openMetaManageModal(fld, inpId) {
       closeUniSearch();
-      showBarcodeToast(`${label} "${up}" save ho gayi!`);
+      metaMgrState = { fld, inpId };
+      const label = META_LABELS[fld] || fld;
+      document.getElementById('metaMgrTitle').innerText = `Manage ${label} (Add / Delete)`;
+      document.getElementById('metaMgrErr').innerText = '';
+      const inp = document.getElementById('metaMgrInput');
+      if (inp) {
+        inp.placeholder = `Nayi ${label} ka naam likhein...`;
+        inp.value = '';
+      }
+      renderMetaManageList();
+      document.getElementById('metaManageModal').classList.add('open');
+      setTimeout(() => { if (inp) inp.focus(); }, 30);
+    }
+
+    function closeMetaManageModal() {
+      document.getElementById('metaManageModal').classList.remove('open');
+    }
+
+    function countMetaUsage(fld, val) {
+      const up = String(val || '').toUpperCase();
+      const itemKey = fld === 'unit1' ? 'u1' : (fld === 'unit2' ? 'u2' : fld);
+      return items.filter(i => String(i[itemKey] || '').toUpperCase() === up).length;
+    }
+
+    function renderMetaManageList() {
+      const { fld } = metaMgrState;
+      const list = savedMeta[fld] || [];
+      const listEl = document.getElementById('metaMgrList');
+      const cntEl = document.getElementById('metaMgrCount');
+      if (cntEl) cntEl.innerText = String(list.length);
+      if (!listEl) return;
+      if (!list.length) {
+        listEl.innerHTML = '<div style="text-align:center;color:#64748b;font-size:12px;padding:10px;">Abhi koi entry saved nahi — upar naam likh kar + Add dabayein</div>';
+        return;
+      }
+      listEl.innerHTML = list.map((val, idx) => {
+        const used = countMetaUsage(fld, val);
+        return `<div class="meta-mgr-row">
+          <span class="meta-mgr-name" title="Click to select" onclick="pickMetaManageEntry(${idx})">${val}</span>
+          <span class="meta-mgr-cnt">${used} items</span>
+          <button type="button" class="mini-btn" style="background:#b91c1c;height:22px;padding:0 8px;font-size:11px;" title="Delete ${val}" onclick="deleteMetaManageEntry(${idx})">✕</button>
+        </div>`;
+      }).join('');
+    }
+
+    function addMetaManageEntry() {
+      const { fld, inpId } = metaMgrState;
+      const label = META_LABELS[fld] || fld;
+      const inp = document.getElementById('metaMgrInput');
+      const errEl = document.getElementById('metaMgrErr');
+      const val = (inp ? inp.value : '').trim().toUpperCase();
+      if (!val) { errEl.innerText = `${label} ka naam likhein!`; return; }
+      if (!Array.isArray(savedMeta[fld])) savedMeta[fld] = [];
+      if (savedMeta[fld].includes(val)) {
+        errEl.innerText = `"${val}" pehle se list mein maujood hai!`;
+        if (inp) inp.select();
+        return;
+      }
+      savedMeta[fld].push(val);
+      if (fld === 'company' || fld === 'group' || fld === 'category') savedMeta[fld].sort();
+      saveMetaStore();
+      if (fld === 'unit1' || fld === 'unit2') syncUnitSelects(fld === 'unit1' ? val : undefined, fld === 'unit2' ? val : undefined);
+      const targetEl = document.getElementById(inpId);
+      if (targetEl) targetEl.value = val;
+      if (fld === 'unit1') setRatio();
+      errEl.innerText = '';
+      if (inp) { inp.value = ''; inp.focus(); }
+      renderMetaManageList();
+      showBarcodeToast(`${label} "${val}" add ho gayi!`);
+    }
+
+    function pickMetaManageEntry(idx) {
+      const { fld, inpId } = metaMgrState;
+      const val = (savedMeta[fld] || [])[idx];
+      if (!val) return;
+      const targetEl = document.getElementById(inpId);
+      if (targetEl) {
+        targetEl.value = val;
+        if (fld === 'unit1') setRatio();
+        targetEl.focus();
+      }
+      closeMetaManageModal();
+    }
+
+    function deleteMetaManageEntry(idx) {
+      const { fld, inpId } = metaMgrState;
+      const label = META_LABELS[fld] || fld;
+      const list = savedMeta[fld] || [];
+      const val = list[idx];
+      if (!val) return;
+      if ((fld === 'unit1' || fld === 'unit2') && list.length <= 1) {
+        document.getElementById('metaMgrErr').innerText = `Kam az kam 1 ${label} list mein rehna zaroori hai!`;
+        return;
+      }
+      const used = countMetaUsage(fld, val);
+      if (used > 0) {
+        if (!confirm(`"${val}" is waqt ${used} items par laga hua hai. Kya aap isay ${label} list se delete karna chahte hain?`)) return;
+      }
+      list.splice(idx, 1);
+      saveMetaStore();
+      if (fld === 'unit1' || fld === 'unit2') {
+        syncUnitSelects();
+      } else {
+        const targetEl = document.getElementById(inpId);
+        if (targetEl && String(targetEl.value || '').trim().toUpperCase() === val) targetEl.value = '';
+      }
+      document.getElementById('metaMgrErr').innerText = '';
+      renderMetaManageList();
+      showBarcodeToast(`${label} "${val}" delete ho gayi!`);
     }
 
     function setRatio() { const u1 = document.getElementById('mUnit1').value; const u2 = document.getElementById('mUnit2'); const f = document.getElementById('mFact'); if (u1 === 'KG' || u1 === 'LTR') { u2.value = u1 === 'KG' ? 'GRAM' : 'ML'; f.value = 1000; } else { u2.value = 'PIECE'; f.value = 1; } }
@@ -8165,11 +8424,28 @@
 
     function saveItem() {
       const barcode = document.getElementById('mBar').value.trim(); const name = document.getElementById('mName').value.trim();
-      const company = (document.getElementById('mComp').value.trim() || 'LOCAL').toUpperCase(); const group = (document.getElementById('mGrp').value.trim() || 'NONE').toUpperCase();
-      const category = (document.getElementById('mCat').value.trim() || 'GENERAL').toUpperCase(); const u1 = document.getElementById('mUnit1').value; const u2 = document.getElementById('mUnit2').value;
+      const rawComp = document.getElementById('mComp').value.trim().toUpperCase();
+      const rawGrp = document.getElementById('mGrp').value.trim().toUpperCase();
+      const rawCat = document.getElementById('mCat').value.trim().toUpperCase();
+      const company = rawComp || ((savedMeta.company || []).includes('LOCAL') ? 'LOCAL' : '');
+      const group = rawGrp || ((savedMeta.group || []).includes('NONE') ? 'NONE' : '');
+      const category = rawCat || ((savedMeta.category || []).includes('GENERAL') ? 'GENERAL' : '');
+      const u1 = document.getElementById('mUnit1').value; const u2 = document.getElementById('mUnit2').value;
       const fact = parseFloat(document.getElementById('mFact').value) || 1; const exp = parseFloat(document.getElementById('mExp').value) || 0;
       const pur = parseFloat(document.getElementById('mPur').value); const sell = parseFloat(document.getElementById('mSell').value); const stk = parseFloat(document.getElementById('mStk').value);
       if (!barcode || !name || isNaN(pur) || isNaN(sell) || isNaN(stk)) return alert('Sari zaroori fields bharein.');
+      if (!company || !(savedMeta.company || []).includes(company)) {
+        document.getElementById('mComp')?.focus();
+        return alert(`Company "${rawComp || '(Khali)'}" saved nahi hai! Pehle (+) button par ja kar Company add karein.`);
+      }
+      if (!group || !(savedMeta.group || []).includes(group)) {
+        document.getElementById('mGrp')?.focus();
+        return alert(`Group "${rawGrp || '(Khali)'}" saved nahi hai! Pehle (+) button par ja kar Group add karein.`);
+      }
+      if (!category || !(savedMeta.category || []).includes(category)) {
+        document.getElementById('mCat')?.focus();
+        return alert(`Category "${rawCat || '(Khali)'}" saved nahi hai! Pehle (+) button par ja kar Category add karein.`);
+      }
 
       const cleanedExtras = [];
       const seenEx = new Set([barcode.toLowerCase()]);
@@ -8229,7 +8505,6 @@
       } else {
         items.push({ barcode, extraBarcodes: cleanedExtras, name, company, group, category, exp, pur, avg: pur, sell, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
       }
-      registerSavedMeta(company, group, category);
       saveAll(); drawMaster();
       resetMasterForm();
       alert(isEditMode ? 'Item Update Ho Gaya!' : 'Item Save Ho Gaya!');
@@ -8241,6 +8516,13 @@
         const it = findExactBarcodeItem(bar); if (!it) return;
         editingMasterOrigBar = it.barcode;
         extraBarDraft = Array.isArray(it.extraBarcodes) ? [...it.extraBarcodes] : [];
+        syncUnitSelects(it.u1, it.u2);
+        if (it.u1 && !Array.from(document.getElementById('mUnit1').options).some(o => o.value === it.u1)) {
+          document.getElementById('mUnit1').insertAdjacentHTML('beforeend', `<option value="${it.u1}">${it.u1}</option>`);
+        }
+        if (it.u2 && !Array.from(document.getElementById('mUnit2').options).some(o => o.value === it.u2)) {
+          document.getElementById('mUnit2').insertAdjacentHTML('beforeend', `<option value="${it.u2}">${it.u2}</option>`);
+        }
         ['mBar','mName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mExp','mPur','mSell','mStk'].forEach(id => {
           const keyMap = { mBar:'barcode', mName:'name', mComp:'company', mGrp:'group', mCat:'category', mUnit1:'u1', mUnit2:'u2', mFact:'fact', mExp:'exp', mPur:'pur', mSell:'sell', mStk:'stk' };
           document.getElementById(id).value = it[keyMap[id]] ?? '';
@@ -8294,8 +8576,16 @@
       return m ? parseFloat(m[0]) : NaN;
     }
 
+    function isBarcodeColumnHeader(lbl) {
+      return String(lbl || '').toLowerCase().includes('barcode');
+    }
+
     function isNumericColumn(table, colIdx) {
       const th = table.querySelector(`thead tr th:nth-child(${colIdx + 1})`);
+      const lbl = th ? (th.textContent || '').replace(/[▾⛛]/g, '').trim().toLowerCase() : '';
+      // Never treat Barcode, Invoice #, Account #, Mobile #, Date, or text columns as numeric Min-Max ranges!
+      const nonNumericKeywords = ['barcode', 'inv', 'pur #', 'ret #', 'return #', 'voucher', 'acc #', 'mobile', 'phone', 'date', 'month', 'year', 'device', 'name', 'party', 'customer', 'supplier', 'company', 'group', 'category', 'mode', 'type', 'ref', 'detail', 'note', 'expense', 'address'];
+      if (nonNumericKeywords.some(k => lbl.includes(k))) return false;
       if (th && th.classList.contains('r')) return true;
       const rows = Array.from(table.querySelectorAll('tbody tr')).filter(tr => !isProtectedTableRow(tr));
       if (!rows.length) return false;
@@ -8392,7 +8682,8 @@
       if (!pop || !table) return;
       const th = table.querySelector(`thead tr th:nth-child(${colIdx + 1})`);
       const colName = th ? (th.textContent || '').replace(/[▾⛛]/g, '').trim() : 'Column';
-      const isNum = isNumericColumn(table, colIdx);
+      const isBarCol = isBarcodeColumnHeader(colName);
+      const isNum = !isBarCol && isNumericColumn(table, colIdx);
 
       // Collect unique values from all non-protected rows in this column
       const tbody = table.querySelector('tbody');
@@ -8417,10 +8708,16 @@
         ? new Set(existing.allowedSet)
         : new Set(allVals.map(x => x.val));
 
-      colFltCtx = { table, colIdx, isNum, allVals, selectedSet, nonZero: !!(existing && existing.nonZero) };
+      colFltCtx = { table, colIdx, isNum, isBarCol, allVals, selectedSet, nonZero: !!(existing && existing.nonZero) };
 
       document.getElementById('colFltTitle').innerText = `Filter: ${colName}`;
-      document.getElementById('colFltSearch').value = '';
+      const srchEl = document.getElementById('colFltSearch');
+      if (srchEl) {
+        srchEl.value = '';
+        srchEl.placeholder = isBarCol ? 'Barcode scan ya type + Enter...' : 'Search options...';
+      }
+      const scanBtn = document.getElementById('colFltScanBtn');
+      if (scanBtn) scanBtn.style.display = isBarCol ? 'inline-flex' : 'none';
       const rangeBox = document.getElementById('colFltRangeBox');
       const minInp = document.getElementById('colFltMin');
       const maxInp = document.getElementById('colFltMax');
@@ -8452,12 +8749,65 @@
       if (pop) pop.classList.remove('open');
     }
 
+    function barcodeValMatchesQuery(barVal, qLow) {
+      if (!qLow) return true;
+      if (String(barVal || '').toLowerCase().includes(qLow)) return true;
+      const it = findExactBarcodeItem(barVal);
+      if (it && itemMatchesBarcodeQuery(it, qLow)) return true;
+      return false;
+    }
+
+    function applyBarcodeSearchInstant(rawCode) {
+      const q = String(rawCode || '').trim();
+      const qLow = q.toLowerCase();
+      if (!q) {
+        colFltCtx.selectedSet = new Set(colFltCtx.allVals.map(x => x.val));
+        applyColFilterPopup();
+        return;
+      }
+      // 1) Try exact match (including extra barcodes resolving to item's primary barcode)
+      const hitItem = colFltCtx.isBarCol ? findExactBarcodeItem(q) : null;
+      const exactMatches = colFltCtx.allVals.filter(x => {
+        const vLow = x.val.toLowerCase();
+        if (vLow === qLow) return true;
+        if (hitItem && vLow === String(hitItem.barcode || '').trim().toLowerCase()) return true;
+        return false;
+      });
+      if (exactMatches.length) {
+        colFltCtx.selectedSet = new Set(exactMatches.map(x => x.val));
+        applyColFilterPopup();
+        return;
+      }
+      // 2) Otherwise select all visible partial matches
+      const partial = colFltCtx.allVals.filter(x => colFltCtx.isBarCol ? barcodeValMatchesQuery(x.val, qLow) : x.val.toLowerCase().includes(qLow));
+      if (partial.length) {
+        colFltCtx.selectedSet = new Set(partial.map(x => x.val));
+        applyColFilterPopup();
+      } else {
+        showBarcodeToast(`"${q}" is list mein nahi mila!`);
+      }
+    }
+
+    function onColFilterSearchKey(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const q = (e.currentTarget.value || '').trim();
+        if (colFltCtx.isBarCol || q) {
+          applyBarcodeSearchInstant(q);
+        } else {
+          applyColFilterPopup();
+        }
+      } else if (e.key === 'Escape') {
+        closeColFilterPopup();
+      }
+    }
+
     function renderColFilterChecklist() {
       const q = (document.getElementById('colFltSearch')?.value || '').trim().toLowerCase();
       const listEl = document.getElementById('colFltList');
       const infoEl = document.getElementById('colFltSelInfo');
       if (!listEl) return;
-      const visible = colFltCtx.allVals.filter(x => !q || x.val.toLowerCase().includes(q));
+      const visible = colFltCtx.allVals.filter(x => !q || (colFltCtx.isBarCol ? barcodeValMatchesQuery(x.val, q) : x.val.toLowerCase().includes(q)));
       if (infoEl) infoEl.innerText = `${colFltCtx.selectedSet.size}/${colFltCtx.allVals.length}`;
       listEl.innerHTML = visible.length
         ? visible.map((x, i) => {
@@ -8490,6 +8840,7 @@
       const minInp = document.getElementById('colFltMin');
       const maxInp = document.getElementById('colFltMax');
       colFltCtx.nonZero = false;
+      colFltCtx.selectedSet = new Set(colFltCtx.allVals.map(x => x.val));
       if (preset === 'all') { minInp.value = ''; maxInp.value = ''; }
       else if (preset === 'gt0') { minInp.value = '0.0001'; maxInp.value = ''; }
       else if (preset === 'eq0') { minInp.value = '0'; maxInp.value = '0'; }
@@ -8605,7 +8956,7 @@
     loadSavedTheme();
     applyShopCfgToHeader();
     applyDeviceToTopBar();
-    syncDatalist(); loadSlot(); updatePurSlotButtons(); syncAllDmyDates(); installColFilterObserver();
+    syncUnitSelects(); syncDatalist(); loadSlot(); updatePurSlotButtons(); syncAllDmyDates(); installColFilterObserver();
     const tickClock = () => { document.getElementById('clockTxt').innerText = fmtDateDMY(getLocalTodayIso()) + '  ' + new Date().toLocaleTimeString(); };
     tickClock();
     setInterval(tickClock, 1000);
