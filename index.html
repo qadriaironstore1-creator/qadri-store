@@ -1,11 +1,3 @@
-
-
-Keep in mind
-Gemini is AI and can make mistakes. Chats are reviewed and used to train generative AI models. Learn about your choices. Info about your location is also saved with your Gemini history. Our Terms and Privacy Notice apply.
-
-
-HTML icon
-index-v26-fixed
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -1251,6 +1243,133 @@ index-v26-fixed
     body[data-theme="dark"] .th-flt-btn { background: #1e293b !important; color: #e2e8f0 !important; border-color: #475569 !important; }
     body[data-theme="dark"] .meta-dd-btn { background: #1e293b !important; color: #e2e8f0 !important; border-color: #475569 !important; }
 
+
+    /* ===================== V27 COMPACT LAYOUT, FIXED SHOW PROFIT, NO-SCROLL ITEM ADD & PC DISPLAY SCALE ===================== */
+    :root {
+      --pc-base-font: 13px;
+      --pc-item-font: 13px;
+      --pc-sale-item-font: 15.5px;
+      --pc-grid-pad-y: 3px;
+    }
+    body { font-size: var(--pc-base-font); }
+    .top-bar { padding: 2px 10px !important; font-size: 12px !important; }
+    .tabs { padding: 2px 6px 0 !important; gap: 3px !important; }
+    .tab-btn { padding: 3px 8px !important; font-size: 11.5px !important; line-height: 1.2; }
+    body[data-theme="aurora"] .tabs,
+    body[data-theme="blossom_sky"] .tabs,
+    body[data-theme="sunset_aqua"] .tabs,
+    body[data-theme="royal_mint"] .tabs,
+    body[data-theme="champagne_sky"] .tabs,
+    body[data-theme="dark"] .tabs { padding: 3px 6px 2px !important; gap: 3px !important; }
+    body[data-theme="aurora"] .tab-btn,
+    body[data-theme="blossom_sky"] .tab-btn,
+    body[data-theme="sunset_aqua"] .tab-btn,
+    body[data-theme="royal_mint"] .tab-btn,
+    body[data-theme="champagne_sky"] .tab-btn,
+    body[data-theme="dark"] .tab-btn { padding: 3px 8px !important; font-size: 11.5px !important; }
+
+    .page { padding: 4px 6px; }
+    .top-hdr { padding: 4px 7px; margin-bottom: 3px; gap: 6px; grid-template-columns: minmax(255px, 1.25fr) minmax(165px, 0.92fr) minmax(168px, 0.92fr) minmax(275px, 320px); }
+    .row-f { gap: 4px; margin-bottom: 2px; }
+    .row-f label { width: 66px; font-size: 12px; }
+    .row-f input, .row-f select { height: 23px; padding: 1px 5px; font-size: 12.5px; }
+    .mini-btn { height: 23px; padding: 0 7px; font-size: 11.5px; }
+    .plus-btn { height: 23px; width: 24px; font-size: 13px; }
+    .cust-bal-strip { padding: 2px 6px; font-size: 11.5px; }
+    .cust-bal-strip strong.bal-val { font-size: 13.5px; }
+
+    /* KEEP LED NUMBERS EXACTLY 38px UNTOUCHED! */
+    .led { padding: 3px 14px 3px 10px; gap: 2px; }
+    .led-row { gap: 10px; font-size: 11.5px; }
+    .led span.led-num { font-size: 38px; line-height: 1; }
+
+    .slot-controls { padding: 2px 6px; margin-bottom: 3px; gap: 6px; flex-wrap: nowrap; }
+    .slot-btns { gap: 4px; flex-shrink: 0; }
+    .num-btn { padding: 2px 8px; font-size: 11.5px; }
+    .btn-quick-item { height: 22px; padding: 0 7px; font-size: 11px; }
+
+    /* Fixed Far-Right Show Profit Corner + Center Purchase Price Strip */
+    .sale-pur-center {
+      flex: 1; display: flex; justify-content: center; align-items: center; min-width: 0; overflow: hidden;
+    }
+    .active-pur-strip {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #fffbeb; border: 1px solid #f59e0b; border-radius: 3px;
+      padding: 2px 8px; font-size: 12px; color: #78350f; max-width: 100%; border-left: 3px solid #d97706;
+    }
+    .active-pur-name { max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: bold; color: #1e293b; }
+    .profit-unified-box {
+      display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px;
+      flex-wrap: nowrap; flex-shrink: 0; margin-left: auto;
+      background: #f1f5f9; border: 1px solid #94a3b8; padding: 2px 8px; border-radius: 3px;
+      font-size: 12px; color: #0f172a;
+    }
+    .profit-chk-wrap {
+      display: inline-flex; align-items: center; gap: 5px; font-weight: bold;
+      font-size: 12px; cursor: pointer; user-select: none; color: #0f172a; white-space: nowrap;
+    }
+    .profit-chk-wrap input[type="checkbox"] { width: 15px; height: 15px; cursor: pointer; accent-color: #15803d; margin: 0; }
+
+    .foot-box { padding: 4px 8px; margin-top: 3px; gap: 7px; }
+    .tot-grid { gap: 3px 7px; }
+    .tot-row { font-size: 12.5px; }
+    .tot-row input.big-num { font-size: 18px; height: 26px; width: 132px; padding: 1px 5px; }
+    .act-grid { gap: 4px; }
+    .btn { padding: 4px 8px; font-size: 12.5px; }
+
+    /* Dynamic Item / Table Font Size Controlled Per-PC in Settings (Zero Horizontal Overflow!) */
+    th { font-size: calc(var(--pc-item-font) - 0.5px); padding: 4px 5px; }
+    td { font-size: var(--pc-item-font); padding: var(--pc-grid-pad-y) 5px; }
+    .item-name-in { font-size: var(--pc-sale-item-font) !important; height: 27px !important; }
+    .s-list td { font-size: calc(var(--pc-item-font) - 0.5px); }
+    .s-list td.s-item-name { font-size: var(--pc-sale-item-font); font-weight: bold; }
+
+    /* Desktop Item Add Table: 100% Width Single-Screen Fit — ZERO Left-Right Horizontal Scroll! */
+    @media (min-width: 901px) {
+      #itemAddView .m-item-form { padding: 5px 6px; gap: 4px 6px; margin-bottom: 4px; }
+      #itemAddView .m-speed-bar { padding: 3px 7px; margin-bottom: 4px; }
+      #itemAddView .grid-wrap { overflow-x: hidden !important; overflow-y: auto !important; }
+      #itemAddView .grid-wrap table { width: 100% !important; table-layout: fixed !important; }
+      #itemAddView .grid-wrap th, #itemAddView .grid-wrap td {
+        padding: var(--pc-grid-pad-y) 4px !important;
+        font-size: var(--pc-item-font) !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #itemAddView .grid-wrap th:nth-child(1), #itemAddView .grid-wrap td:nth-child(1) { width: 13%; white-space: normal; word-break: break-all; font-size: calc(var(--pc-item-font) - 1px) !important; }
+      #itemAddView .grid-wrap th:nth-child(2), #itemAddView .grid-wrap td:nth-child(2) { width: 24%; white-space: normal; word-break: break-word; line-height: 1.22; }
+      #itemAddView .grid-wrap th:nth-child(3), #itemAddView .grid-wrap td:nth-child(3) { width: 10%; white-space: normal; word-break: break-word; }
+      #itemAddView .grid-wrap th:nth-child(4), #itemAddView .grid-wrap td:nth-child(4) { width: 6%; }
+      #itemAddView .grid-wrap th:nth-child(5), #itemAddView .grid-wrap td:nth-child(5) { width: 10%; white-space: normal; word-break: break-word; }
+      #itemAddView .grid-wrap th:nth-child(6), #itemAddView .grid-wrap td:nth-child(6) { width: 7%; }
+      #itemAddView .grid-wrap th:nth-child(7), #itemAddView .grid-wrap td:nth-child(7) { width: 7%; }
+      #itemAddView .grid-wrap th:nth-child(8), #itemAddView .grid-wrap td:nth-child(8) { width: 7%; }
+      #itemAddView .grid-wrap th:nth-child(9), #itemAddView .grid-wrap td:nth-child(9) { width: 7%; }
+      #itemAddView .grid-wrap th:nth-child(10), #itemAddView .grid-wrap td:nth-child(10) { width: 9%; overflow: visible; }
+      #itemAddView .grid-wrap td.m-col-name { min-width: 0 !important; max-width: none !important; font-size: calc(var(--pc-item-font) + 0.5px) !important; }
+      #itemAddView .m-act-cell { gap: 3px; flex-wrap: nowrap; }
+      #itemAddView .m-act-cell .mini-btn { padding: 0 5px; font-size: 11px; height: 22px; }
+    }
+
+    /* Compact Density Mode (for 150% Windows Scaling PCs) */
+    body[data-density="compact"] .top-hdr { grid-template-columns: minmax(225px, 1.2fr) minmax(145px, 0.9fr) minmax(145px, 0.9fr) minmax(255px, 295px); padding: 3px 6px; gap: 5px; }
+    body[data-density="compact"] .row-f label { width: 58px; font-size: 11.5px; }
+    body[data-density="compact"] .row-f input, body[data-density="compact"] .row-f select { height: 22px; font-size: 12px; }
+    body[data-density="compact"] .tab-btn { padding: 2px 6px !important; font-size: 11px !important; }
+    body[data-density="compact"] .foot-box { padding: 3px 6px; }
+    body[data-density="compact"] .tot-row input.big-num { height: 24px; width: 118px; font-size: 16.5px; }
+    body[data-density="compact"] .g-in { width: 68px; height: 23px; }
+    body[data-density="compact"] .col-item-name { width: 230px; min-width: 170px; }
+
+    /* Dark Theme support for new center purchase badge */
+    body[data-theme="dark"] .active-pur-strip { background: #1e293b !important; border-color: #f59e0b !important; color: #fde68a !important; }
+
+    @media (max-width: 900px) {
+      .slot-controls { flex-wrap: wrap !important; }
+      .sale-pur-center { order: 4 !important; width: 100% !important; justify-content: flex-start !important; }
+      .profit-unified-box { order: 3 !important; width: 100% !important; justify-content: space-between !important; }
+    }
+
     @media print {
       @page { size: 80mm auto; margin: 0mm; }
       html, body {
@@ -1436,17 +1555,19 @@ index-v26-fixed
         <strong id="slotLabel" style="margin-left:6px;color:#16324f;">Bill Slot 1</strong>
         <button type="button" class="btn-quick-item" title="Naya Item Add Karein (Shortcut: F5)" onclick="openQuickItemModal()">+ New Item [F5]</button>
       </div>
-      <div class="profit-unified-box">
-        <label class="profit-chk-wrap" title="Tick to view Profit & Purchase Price">
-          <input type="checkbox" id="showSaleProfitChk" onchange="updateSaleProfitDisplay()" />
-          <span>Show Profit</span>
-          <strong id="saleProfitVal" style="display:none;color:#15803d;font-family:monospace;font-size:13.5px;margin-left:3px;">0.00</strong>
-        </label>
+      <div class="sale-pur-center">
         <div id="activeItemPurBox" class="active-pur-strip" style="display:none;" title="Selected Item Purchase Price">
           <span>Pur:</span>
           <span id="activeItemPurName" class="active-pur-name">-</span>
           <strong id="activeItemPurVal" class="active-pur-val">Rs 0.00</strong>
         </div>
+      </div>
+      <div class="profit-unified-box">
+        <strong id="saleProfitVal" style="display:none;color:#15803d;font-family:monospace;font-size:13.5px;">0.00</strong>
+        <label class="profit-chk-wrap" title="Tick to view Profit & Purchase Price">
+          <span>Show Profit</span>
+          <input type="checkbox" id="showSaleProfitChk" onchange="updateSaleProfitDisplay()" />
+        </label>
       </div>
     </div>
 
@@ -2224,6 +2345,32 @@ index-v26-fixed
 
         <hr class="cfg-divider" />
 
+        <h3 style="margin-bottom:6px;color:#16324f;">🖥️ Screen Resolution Fit & Item Font Size (اسکرین اور آئٹم سائز — ہر PC کے لیے الگ)</h3>
+        <div class="inv-cfg-box" style="margin-bottom:10px;">
+          <div class="inv-cfg-flow-row">
+            <label for="cfgItemFontSize">Item & Table Text Size (آئٹم کا سائز):</label>
+            <select id="cfgItemFontSize" onchange="saveDisplayPrefsFromUi()">
+              <option value="12">Small (12px)</option>
+              <option value="13">Normal (13px — Default)</option>
+              <option value="14.5">Medium (14.5px)</option>
+              <option value="16">Large (16px — Bada Size)</option>
+              <option value="17.5">Extra Large (17.5px)</option>
+            </select>
+          </div>
+          <div class="inv-cfg-flow-row">
+            <label for="cfgScreenDensity">PC Resolution / Scaling Fit (اسکرین فٹ):</label>
+            <select id="cfgScreenDensity" onchange="saveDisplayPrefsFromUi()">
+              <option value="normal">Auto Fit — 100% Single Screen</option>
+              <option value="compact">Compact Fit (150% Windows Scale PCs)</option>
+            </select>
+          </div>
+          <div style="font-size:11.5px;color:#475569;">
+            ✅ Ye setting sirf isi PC par save hoti hai. Item ka size bada karne se bhi <strong>Left-Right Scroll nahi aayega</strong> — sab columns aik hi screen mein fit rahenge.
+          </div>
+        </div>
+
+        <hr class="cfg-divider" />
+
         <h3 style="margin-bottom:6px;color:#16324f;">⚙️ Invoice, Discount & Cursor Flow Settings (سیل / پرچیز / ریٹرن سیٹنگ)</h3>
         <div class="inv-cfg-grid">
           <div class="inv-cfg-box">
@@ -2874,6 +3021,7 @@ index-v26-fixed
     const K_META    = 'qsm_saved_meta_fixed';
     const K_INV_CFG = 'qsm_inv_settings_fixed';
     const K_BKP_PREF = 'qsm_pc_backup_pref_fixed';
+    const K_DISP     = 'qsm_display_prefs_fixed';
     const K_ERR_LOG  = 'qsm_error_log_fixed';
     const IDB_NAME   = 'qsm_erp_db_v1';
     const IDB_VER    = 1;
@@ -2996,6 +3144,12 @@ index-v26-fixed
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
+    function getDaysAgoIso(days) {
+      const d = new Date();
+      d.setDate(d.getDate() - Math.max(0, Number(days || 0)));
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
     function getOneMonthAgoIso() {
       const d = new Date();
       d.setMonth(d.getMonth() - 1);
@@ -3063,6 +3217,7 @@ index-v26-fixed
       document.getElementById('logoPrev').src = cfg.logoSrc;
       loadDeviceCfgForm();
       syncThemeCardsUi();
+      applyDisplayPrefs();
       syncPinProtectionUi();
       initArchiveSectionUi();
       loadInvCfgToForm();
@@ -3900,6 +4055,35 @@ index-v26-fixed
       applyAppTheme(saved);
     }
 
+    function getDisplayPrefs() {
+      const def = { itemFont: '13', density: 'normal' };
+      return { ...def, ...safeLoad(K_DISP, def) };
+    }
+
+    function applyDisplayPrefs() {
+      const p = getDisplayPrefs();
+      const f = parseFloat(p.itemFont) || 13;
+      const root = document.documentElement;
+      root.style.setProperty('--pc-item-font', f + 'px');
+      root.style.setProperty('--pc-base-font', Math.min(14, Math.max(12, f)) + 'px');
+      root.style.setProperty('--pc-sale-item-font', (f + 2.5) + 'px');
+      root.style.setProperty('--pc-grid-pad-y', p.density === 'compact' ? '2px' : (f >= 16 ? '4px' : '3px'));
+      if (p.density === 'compact') document.body.setAttribute('data-density', 'compact');
+      else document.body.removeAttribute('data-density');
+      const fSel = document.getElementById('cfgItemFontSize');
+      const dSel = document.getElementById('cfgScreenDensity');
+      if (fSel) fSel.value = String(p.itemFont);
+      if (dSel) dSel.value = p.density || 'normal';
+    }
+
+    function saveDisplayPrefsFromUi() {
+      const itemFont = document.getElementById('cfgItemFontSize')?.value || '13';
+      const density = document.getElementById('cfgScreenDensity')?.value || 'normal';
+      try { localStorage.setItem(K_DISP, JSON.stringify({ itemFont, density })); } catch (e) {}
+      applyDisplayPrefs();
+      showBarcodeToast('Display size & screen fit update ho gaya!');
+    }
+
     function syncThemeCardsUi() {
       const cur = document.body.getAttribute('data-theme') || 'classic';
       document.querySelectorAll('#themeSelectorGrid .theme-card').forEach(btn => {
@@ -4473,7 +4657,7 @@ index-v26-fixed
       storageDump[K_BKP_PREF] = JSON.stringify(getPcBackupPrefs());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v26-indexeddb',
+        version: 'v27-indexeddb',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -5197,7 +5381,7 @@ Kya aap waqai Restore karna chahte hain?`);
         if (lType === 'Item') {
           title = 'ITEM SEARCH (Barcode / Name / Company / Category)';
           headHtml = '<tr><th>Barcode</th><th>Item Name</th><th>Company</th><th>Cat</th><th class="r">Sale</th><th class="r">Stock</th></tr>';
-          items.filter(i => !q || itemMatchesBarcodeQuery(i, q) || String(i.name || '').toLowerCase().includes(q) || String(i.company || '').toLowerCase().includes(q) || String(i.category || '').toLowerCase().includes(q))
+          rankAndFilterItems(q, items)
             .slice(0, 60).forEach(i => {
               rows.push({
                 cells: `<td><strong>${i.barcode}</strong></td><td><strong>${i.name}</strong></td><td>${i.company || 'LOCAL'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r"><strong>${i.stk}</strong></td>`,
@@ -5240,7 +5424,7 @@ Kya aap waqai Restore karna chahte hain?`);
         } else {
           title = 'ITEM SEARCH (Barcode / Name)';
           headHtml = '<tr><th>Barcode</th><th>Item Name</th><th>Company</th><th>Group</th><th>Cat</th><th class="r">Stock</th></tr>';
-          items.filter(i => !q || itemMatchesBarcodeQuery(i, q) || String(i.name || '').toLowerCase().includes(q))
+          rankAndFilterItems(q, items)
             .slice(0, 45).forEach(i => rows.push({
               cells: `<td><strong>${i.barcode}</strong></td><td><strong>${i.name}</strong></td><td>${i.company || 'LOCAL'}</td><td>${i.group || 'NONE'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${i.stk}</td>`,
               apply: () => { anchorEl.value = i.name; drawProfit(); }
@@ -5249,7 +5433,7 @@ Kya aap waqai Restore karna chahte hain?`);
       } else if (kind === 'meta_item') {
         title = 'ITEM SEARCH (Barcode / Name)';
         headHtml = '<tr><th>Barcode</th><th>Item Name</th><th>Company</th><th>Category</th><th class="r">Sale</th><th class="r">Stock</th></tr>';
-        items.filter(i => !q || itemMatchesBarcodeQuery(i, q) || String(i.name || '').toLowerCase().includes(q))
+        rankAndFilterItems(q, items)
           .slice(0, 50).forEach(i => rows.push({
             cells: `<td><strong>${i.barcode}</strong></td><td><strong>${i.name}</strong></td><td>${i.company || 'LOCAL'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r"><strong>${i.stk}</strong></td>`,
             apply: () => { anchorEl.value = i.name; if (uniSearchState.onSelectCb) uniSearchState.onSelectCb(); }
@@ -6332,14 +6516,90 @@ Kya aap waqai Restore karna chahte hain?`);
       else selectRetItem(barcode, fromBarcode);
     }
 
+    function rankAndFilterItems(query, sourceArr = items) {
+      const q = String(query || '').trim().toLowerCase();
+      if (!q) return sourceArr;
+      const tokens = q.split(/\s+/).filter(Boolean);
+      const compactQ = q.replace(/[^a-z0-9]/g, '');
+      const scored = [];
+
+      for (let idx = 0; idx < sourceArr.length; idx++) {
+        const it = sourceArr[idx];
+        const name = String(it.name || '').trim().toLowerCase();
+        const comp = String(it.company || '').trim().toLowerCase();
+        const cat = String(it.category || '').trim().toLowerCase();
+        const grp = String(it.group || '').trim().toLowerCase();
+        const bars = getItemAllBarcodes(it).map(b => b.toLowerCase());
+        const nameWords = name.split(/[\s\-_.,/()]+/).filter(Boolean);
+        const compactName = name.replace(/[^a-z0-9]/g, '');
+
+        let score = 0;
+
+        // 1. Exact barcode or exact item name
+        if (bars.some(b => b === q)) score = 10000;
+        else if (name === q) score = 9600;
+        // 2. Barcode starts with query (only prioritize above name if 4+ digits or near-exact code length)
+        else if (q.length >= 4 && bars.some(b => b.startsWith(q))) score = 9000;
+        // 3. Item name starts with exact full query
+        else if (name.startsWith(q)) score = 8400;
+        // 4. Single-word exact/prefix match inside item name
+        else if (tokens.length === 1 && nameWords.some(w => w === q)) score = 7900;
+        else if (tokens.length === 1 && nameWords.some(w => w.startsWith(q))) score = 7400;
+        // 5. Compact starts-with match (ignores spaces/symbols: "lays20" <-> "lays 20", "7up" <-> "7 up")
+        else if (compactQ.length >= 2 && compactName.startsWith(compactQ)) score = 7200;
+        // 6. All typed words present inside item name (any order: "lays 20" -> "LAYS CLASSIC RS 20")
+        else if (tokens.length > 0 && tokens.every(t => name.includes(t) || (t.length >= 2 && compactName.includes(t.replace(/[^a-z0-9]/g, ''))))) {
+          score = 6200;
+          if (name.startsWith(tokens[0])) score += 700;
+          let prevPos = -1, inOrder = true;
+          for (let ti = 0; ti < tokens.length; ti++) {
+            const tk = tokens[ti];
+            if (nameWords.some(w => w === tk)) score += 260;
+            else if (nameWords.some(w => w.startsWith(tk))) score += 180;
+            const pos = name.indexOf(tk);
+            if (pos < prevPos) inOrder = false;
+            prevPos = pos;
+          }
+          if (inOrder) score += 250;
+        }
+        // 7. Compact substring inside item name
+        else if (compactQ.length >= 2 && compactName.includes(compactQ)) score = 5300;
+        // 8. Substring anywhere in item name
+        else if (name.includes(q)) score = 4800;
+        // 9. All typed words match across name + company + category + barcode
+        else if (tokens.length > 1) {
+          const fullHay = `${name} ${comp} ${cat} ${grp} ${bars.join(' ')}`;
+          const compactFull = fullHay.replace(/[^a-z0-9]/g, '');
+          if (tokens.every(t => fullHay.includes(t) || (t.length >= 2 && compactFull.includes(t.replace(/[^a-z0-9]/g, ''))))) {
+            score = 3200;
+            tokens.forEach(t => { if (name.includes(t)) score += 350; });
+          }
+        }
+        // 10. Barcode prefix (short code) or contains query
+        if (!score && bars.some(b => b.startsWith(q))) score = 3000;
+        else if (!score && bars.some(b => b.includes(q))) score = 2400;
+        // 11. Company or Category match (always below item name matches!)
+        if (!score && (comp.startsWith(q) || cat.startsWith(q))) score = 1600;
+        else if (!score && (comp.includes(q) || cat.includes(q) || grp.includes(q))) score = 1000;
+
+        if (score > 0) {
+          score += Math.max(0, 120 - name.length);
+          if (Number(it.stk || 0) > 0) score += 45;
+          scored.push({ it, score, name });
+        }
+      }
+
+      scored.sort((a, b) => (b.score - a.score) || a.name.localeCompare(b.name));
+      return scored.map(x => x.it);
+    }
+
     function getFilteredItems(mode) {
       const st = draftSearch[mode];
       if (st.searchMode === 'bar') {
         const exact = findExactBarcodeItem(st.bar);
         return exact ? [exact] : [];
       }
-      const nq = (st.name || '').trim().toLowerCase();
-      return items.filter(i => (!nq || String(i.name).toLowerCase().includes(nq) || String(i.company || '').toLowerCase().includes(nq) || String(i.category || '').toLowerCase().includes(nq) || itemMatchesBarcodeQuery(i, nq)));
+      return rankAndFilterItems(st.name || '', items);
     }
 
     function openAndFilter(mode, field, val, el, editRowIdx = -1) {
@@ -7720,16 +7980,23 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function setTodayReportDates(preset) {
+      const td = getLocalTodayIso();
       if (preset === 'today') {
-        const td = getLocalTodayIso();
         todayModalState.fromDate = td;
         todayModalState.toDate = td;
-      } else if (preset === 'all') {
-        todayModalState.fromDate = '';
-        todayModalState.toDate = '';
+      } else if (preset === 'week') {
+        todayModalState.fromDate = getDaysAgoIso(6);
+        todayModalState.toDate = td;
       } else {
-        todayModalState.fromDate = document.getElementById('trmFromDate')?.value || '';
-        todayModalState.toDate = document.getElementById('trmToDate')?.value || '';
+        const f = document.getElementById('trmFromDate')?.value || '';
+        const t = document.getElementById('trmToDate')?.value || '';
+        if (!f && !t) {
+          todayModalState.fromDate = getDaysAgoIso(6);
+          todayModalState.toDate = td;
+        } else {
+          todayModalState.fromDate = f || t;
+          todayModalState.toDate = t || f;
+        }
       }
       renderTodayReportModal();
     }
@@ -7802,7 +8069,7 @@ Kya aap waqai Restore karna chahte hain?`);
           <label><strong>To:</strong></label>
           <input type="date" id="trmToDate" value="${toD}" data-dmy="${toD ? fmtDateDMY(toD) : 'dd-mm-yyyy'}" data-empty="${toD ? '0' : '1'}" onchange="setTodayReportDates('custom')" />
           <button type="button" class="mini-btn" style="background:#0f766e;" onclick="setTodayReportDates('today')">Today</button>
-          <button type="button" class="mini-btn" style="background:#555;" onclick="setTodayReportDates('all')">All Dates</button>
+          <button type="button" class="mini-btn" style="background:#1d4ed8;" onclick="setTodayReportDates('week')">7 Days</button>
           <input type="text" id="trmSearch" value="${todayModalState.search.replace(/"/g, '&quot;')}" placeholder="Search Inv # / Name..." oninput="onTodayReportSearch(this.value)" style="width:165px;margin-left:auto;" />
         </div>
         <div class="k-summary-row">
@@ -10511,9 +10778,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const bodyEl = document.getElementById('mBody');
       if (!bodyEl) return;
       const q = (document.getElementById('mFastSearch')?.value || '').trim().toLowerCase();
-      const filtered = q
-        ? items.filter(i => itemMatchesBarcodeQuery(i, q) || String(i.name || '').toLowerCase().includes(q) || String(i.company || '').toLowerCase().includes(q) || String(i.group || '').toLowerCase().includes(q) || String(i.category || '').toLowerCase().includes(q))
-        : items;
+      const filtered = q ? rankAndFilterItems(q, items) : items;
 
       const lim = Math.max(50, Number(masterDisplayLimit || 150));
       const slice = filtered.length > lim ? filtered.slice(0, lim) : filtered;
@@ -10961,6 +11226,7 @@ Kya aap waqai Restore karna chahte hain?`);
     ensurePartyAccNos();
     ensureCashFlowNumbers();
     loadSavedTheme();
+    applyDisplayPrefs();
     applyShopCfgToHeader();
     applyDeviceToTopBar();
     syncUnitSelects(); updateFactorPurposeLabel(); syncDatalist(); applyInvoiceSettingsUI(); loadSlot(); updatePurSlotButtons(); syncAllDmyDates(); installColFilterObserver(); hydrateFromIndexedDb();
