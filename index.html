@@ -979,6 +979,104 @@
     body[data-theme="dark"] .dev-mob { background: #78350f !important; color: #fde68a !important; border-color: #fbbf24 !important; }
     body[data-theme="dark"] .theme-card.active { border-color: #38bdf8 !important; box-shadow: 0 0 0 2px rgba(56,189,248,0.5) !important; }
 
+
+    /* ===================== EXCEL-STYLE COLUMN HEADER FILTERS ===================== */
+    th.cf-enabled { position: sticky; top: 0; padding-right: 22px !important; }
+    .th-flt-btn {
+      position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
+      width: 17px; height: 17px; border: 1px solid rgba(15,23,42,0.28);
+      background: rgba(255,255,255,0.85); color: #0f172a; border-radius: 3px;
+      font-size: 10px; line-height: 1; padding: 0; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.12s, background 0.12s;
+      z-index: 3;
+    }
+    th.cf-enabled:hover .th-flt-btn,
+    th.cf-enabled:focus-within .th-flt-btn,
+    .th-flt-btn.cf-active { opacity: 1; }
+    .th-flt-btn:hover { background: #1d4ed8; color: #fff; border-color: #1e3a8a; }
+    .th-flt-btn.cf-active {
+      background: #f59e0b !important; color: #111 !important; border-color: #b45309 !important;
+      font-weight: bold; box-shadow: 0 0 0 1px rgba(180,83,9,0.35);
+    }
+    @media (max-width: 900px) {
+      .th-flt-btn { opacity: 0.72; width: 20px; height: 20px; font-size: 11px; }
+    }
+    .col-flt-popup {
+      display: none; position: fixed; z-index: 2500;
+      width: 265px; max-width: calc(100vw - 16px);
+      background: #ffffff; border: 2px solid #16324f; border-radius: 6px;
+      box-shadow: 0 10px 26px rgba(15,23,42,0.32); overflow: hidden;
+      font-size: 12px; color: #0f172a;
+    }
+    .col-flt-popup.open { display: flex; flex-direction: column; }
+    .col-flt-hdr {
+      background: #16324f; color: #fff; padding: 6px 9px; font-weight: bold;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px;
+    }
+    .col-flt-body { padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .col-flt-search { width: 100%; height: 27px; padding: 2px 7px; border: 1px solid #94a3b8; border-radius: 3px; font-size: 12.5px; }
+    .col-flt-range {
+      background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px; padding: 6px;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .col-flt-range-row { display: flex; align-items: center; gap: 5px; }
+    .col-flt-range-row input { flex: 1; min-width: 0; height: 26px; padding: 2px 6px; border: 1px solid #94a3b8; border-radius: 3px; font-family: monospace; font-size: 12.5px; }
+    .col-flt-presets { display: flex; flex-wrap: wrap; gap: 4px; }
+    .col-flt-preset-btn {
+      padding: 2px 7px; font-size: 11px; font-weight: bold; border: 1px solid #94a3b8;
+      background: #fff; color: #0f172a; border-radius: 3px; cursor: pointer;
+    }
+    .col-flt-preset-btn:hover { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+    .col-flt-links { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; }
+    .col-flt-links button { background: none; border: none; color: #1d4ed8; font-weight: bold; cursor: pointer; padding: 0; font-size: 11.5px; text-decoration: underline; }
+    .col-flt-list {
+      max-height: 185px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 4px;
+      background: #fff; padding: 3px 0;
+    }
+    .col-flt-item {
+      display: flex; align-items: center; gap: 6px; padding: 4px 8px; cursor: pointer;
+      font-size: 12px; user-select: none;
+    }
+    .col-flt-item:hover { background: #eff6ff; }
+    .col-flt-item input[type="checkbox"] { width: 14px; height: 14px; accent-color: #1d4ed8; cursor: pointer; flex-shrink: 0; }
+    .col-flt-item span.cf-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .col-flt-item span.cf-cnt { font-size: 10.5px; color: #64748b; font-family: monospace; flex-shrink: 0; }
+    .col-flt-foot {
+      display: flex; gap: 5px; justify-content: space-between; padding: 6px 8px;
+      background: #f1f5f9; border-top: 1px solid #cbd5e1;
+    }
+    .col-flt-foot button { flex: 1; padding: 5px 6px; font-size: 11.5px; border-radius: 4px; }
+
+    /* Item Add Meta Combo (Company / Group / Category) */
+    .meta-combo { display: inline-flex; align-items: center; gap: 2px; }
+    .meta-dd-btn {
+      height: 26px; width: 22px; padding: 0; background: #e2e8f0; color: #0f172a;
+      border: 1px solid #7e8692; border-radius: 2px; cursor: pointer; font-weight: bold; font-size: 12px;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .meta-dd-btn:hover { background: #1d4ed8; color: #fff; border-color: #1e3a8a; }
+    .meta-add-btn {
+      height: 26px; width: 23px; padding: 0; background: #15803d; color: #fff;
+      border: 1px solid #14532d; border-radius: 2px; cursor: pointer; font-weight: bold; font-size: 14px;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .meta-add-btn:hover { background: #166534; }
+    @media (max-width: 900px) {
+      .meta-dd-btn, .meta-add-btn { height: 34px !important; width: 28px !important; }
+    }
+
+    /* Dark Theme support for Filter Popover & Meta Combo */
+    body[data-theme="dark"] .col-flt-popup { background: #111827 !important; color: #f1f5f9 !important; border-color: #38bdf8 !important; }
+    body[data-theme="dark"] .col-flt-hdr { background: linear-gradient(90deg, #1e3a8a, #0e7490) !important; color: #fff !important; }
+    body[data-theme="dark"] .col-flt-range, body[data-theme="dark"] .col-flt-foot { background: #1e293b !important; border-color: #334155 !important; }
+    body[data-theme="dark"] .col-flt-list { background: #0f172a !important; border-color: #334155 !important; }
+    body[data-theme="dark"] .col-flt-item:hover { background: #1e3a5f !important; }
+    body[data-theme="dark"] .col-flt-preset-btn { background: #0f172a !important; color: #e2e8f0 !important; border-color: #475569 !important; }
+    body[data-theme="dark"] .col-flt-links button { color: #38bdf8 !important; }
+    body[data-theme="dark"] .th-flt-btn { background: #1e293b !important; color: #e2e8f0 !important; border-color: #475569 !important; }
+    body[data-theme="dark"] .meta-dd-btn { background: #1e293b !important; color: #e2e8f0 !important; border-color: #475569 !important; }
+
     @media print {
       @page { size: 80mm auto; margin: 0mm; }
       html, body {
@@ -1549,6 +1647,7 @@
       <label><strong>Start:</strong></label><input type="date" id="kFromDate" onchange="drawKhata()" />
       <label><strong>End:</strong></label><input type="date" id="kToDate" onchange="drawKhata()" />
       <button type="button" class="mini-btn" style="background:#555;" onclick="document.getElementById('kFromDate').value='';document.getElementById('kToDate').value='';drawKhata();">All Dates</button>
+      <button type="button" class="mini-btn" style="background:#7c3aed;" onclick="openBaqayaSummaryFromKhata()">All Baqaya List</button>
     </div>
 
     <div class="grid-wrap">
@@ -1598,6 +1697,7 @@
       <div class="view-toggle-group" id="ldgPartyToggle" style="margin-left:auto;">
         <button type="button" class="view-toggle-btn active" id="ldgBtnSlip" onclick="setLedgerMode('slip')">Slip-wise</button>
         <button type="button" class="view-toggle-btn" id="ldgBtnItem" onclick="setLedgerMode('item')">Item-wise</button>
+        <button type="button" class="view-toggle-btn" id="ldgBtnSummary" onclick="setLedgerMode('summary')">All Baqaya</button>
       </div>
       <div class="view-toggle-group" id="ldgItemToggle" style="margin-left:auto;display:none;">
         <button type="button" class="view-toggle-btn active" id="ldgItemAll" onclick="setItemLedgerMode('all')">All</button>
@@ -1732,9 +1832,24 @@
         </div>
         <button type="button" class="mob-scan-btn" onclick="openMobileScanner('item')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h3v2H5v3H3V5zm18 0a2 2 0 0 0-2-2h-3v2h3v3h2V5zM3 19a2 2 0 0 0 2 2h3v-2H5v-3H3v3zm18 0a2 2 0 0 1-2 2h-3v-2h3v-3h2v3zM6 8h2v8H6V8zm3 0h1v8H9V8zm2 0h2v8h-2V8zm3 0h1v8h-1V8zm2 0h2v8h-2V8z"/></svg><span>Scan</span></button>
         <input type="text" id="mName" placeholder="Item Name" style="width:165px;" onkeydown="handleMasterFormKey(event,'mName')" />
-        <input type="text" id="mComp" placeholder="Company" style="width:105px;" onkeydown="handleMasterFormKey(event,'mComp')" />
-        <input type="text" id="mGrp" placeholder="Group" style="width:90px;" onkeydown="handleMasterFormKey(event,'mGrp')" />
-        <input type="text" id="mCat" placeholder="Category" style="width:100px;" onkeydown="handleMasterFormKey(event,'mCat')" />
+        <div class="meta-combo">
+          <input type="text" id="mComp" autocomplete="off" placeholder="Company" style="width:95px;"
+            onfocus="openMasterMetaCombo('meta_comp',this)" oninput="openMasterMetaCombo('meta_comp',this)" onkeydown="handleMasterMetaKey(event,'mComp','meta_comp')" />
+          <button type="button" class="meta-dd-btn" title="Saved Companies" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_comp','mComp')">▾</button>
+          <button type="button" class="meta-add-btn" title="New Company Add Karein" onclick="quickAddMasterMeta('company','mComp')">+</button>
+        </div>
+        <div class="meta-combo">
+          <input type="text" id="mGrp" autocomplete="off" placeholder="Group" style="width:82px;"
+            onfocus="openMasterMetaCombo('meta_grp',this)" oninput="openMasterMetaCombo('meta_grp',this)" onkeydown="handleMasterMetaKey(event,'mGrp','meta_grp')" />
+          <button type="button" class="meta-dd-btn" title="Saved Groups" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_grp','mGrp')">▾</button>
+          <button type="button" class="meta-add-btn" title="New Group Add Karein" onclick="quickAddMasterMeta('group','mGrp')">+</button>
+        </div>
+        <div class="meta-combo">
+          <input type="text" id="mCat" autocomplete="off" placeholder="Category" style="width:92px;"
+            onfocus="openMasterMetaCombo('meta_cat',this)" oninput="openMasterMetaCombo('meta_cat',this)" onkeydown="handleMasterMetaKey(event,'mCat','meta_cat')" />
+          <button type="button" class="meta-dd-btn" title="Saved Categories" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_cat','mCat')">▾</button>
+          <button type="button" class="meta-add-btn" title="New Category Add Karein" onclick="quickAddMasterMeta('category','mCat')">+</button>
+        </div>
         <select id="mUnit1" onchange="setRatio()" onkeydown="handleMasterFormKey(event,'mUnit1')">
           <option value="KG">KG</option><option value="DABBA">DABBA</option><option value="BOX">BOX</option>
           <option value="PIECE">PIECE</option><option value="LTR">LTR</option><option value="BORI">BORI</option>
@@ -2178,6 +2293,46 @@
     </div>
   </div>
 
+  <div class="col-flt-popup" id="colFilterPopup">
+    <div class="col-flt-hdr">
+      <span id="colFltTitle">Filter</span>
+      <button type="button" class="mini-btn" style="background:#b91c1c;height:20px;padding:0 7px;font-size:11px;" onclick="closeColFilterPopup()">✕</button>
+    </div>
+    <div class="col-flt-body">
+      <div id="colFltRangeBox" class="col-flt-range" style="display:none;">
+        <div style="font-size:11px;font-weight:bold;">Number / Qty Range (Min to Max — khali = Unlimited):</div>
+        <div class="col-flt-range-row">
+          <input type="number" id="colFltMin" step="any" placeholder="Min (e.g. 0)" onkeydown="if(event.key==='Enter'){event.preventDefault();applyColFilterPopup();}" />
+          <span style="font-weight:bold;">to</span>
+          <input type="number" id="colFltMax" step="any" placeholder="Max (Unlimited)" onkeydown="if(event.key==='Enter'){event.preventDefault();applyColFilterPopup();}" />
+        </div>
+        <div class="col-flt-presets">
+          <button type="button" class="col-flt-preset-btn" onclick="setColFilterRangePreset('all')">All</button>
+          <button type="button" class="col-flt-preset-btn" onclick="setColFilterRangePreset('gt0')">&gt; 0</button>
+          <button type="button" class="col-flt-preset-btn" onclick="setColFilterRangePreset('eq0')">= 0</button>
+          <button type="button" class="col-flt-preset-btn" onclick="setColFilterRangePreset('lt0')">&lt; 0</button>
+          <button type="button" class="col-flt-preset-btn" onclick="setColFilterRangePreset('nz')">Hide 0</button>
+          <button type="button" class="col-flt-preset-btn" onclick="setColFilterRangePreset('0_2')">0–2</button>
+          <button type="button" class="col-flt-preset-btn" onclick="setColFilterRangePreset('2_4')">2–4</button>
+        </div>
+      </div>
+      <input type="text" id="colFltSearch" class="col-flt-search" placeholder="Search options..." oninput="renderColFilterChecklist()" autocomplete="off" />
+      <div class="col-flt-links">
+        <span style="display:flex;gap:10px;">
+          <button type="button" onclick="colFilterToggleAll(true)">Select All</button>
+          <button type="button" onclick="colFilterToggleAll(false)">Clear All</button>
+        </span>
+        <span id="colFltSelInfo" style="color:#475569;font-weight:bold;"></span>
+      </div>
+      <div class="col-flt-list" id="colFltList"></div>
+    </div>
+    <div class="col-flt-foot">
+      <button type="button" class="btn btn-save" onclick="applyColFilterPopup()">Apply Filter</button>
+      <button type="button" class="btn btn-refresh" onclick="clearCurrentColFilter()">Reset Col</button>
+      <button type="button" class="btn btn-del" onclick="clearAllTableColFilters()">Reset All</button>
+    </div>
+  </div>
+
   <div class="barcode-toast" id="barcodeToast"></div>
   <div id="thermalReceipt"></div>
   <datalist id="partyDatalist"></datalist>
@@ -2207,6 +2362,7 @@
     const K_CFG     = 'qsm_config_fixed';
     const K_DEV     = 'qsm_device_id_fixed';
     const K_SEQ     = 'qsm_seq_counters_fixed';
+    const K_META    = 'qsm_saved_meta_fixed';
 
     const DEFAULT_CFG = {
       name: 'QADRI SUPER MART',
@@ -2564,6 +2720,21 @@
     let archiveLog = safeLoad(K_ARCH_LOG, []);
     if (!Array.isArray(archiveLog)) archiveLog = [];
     let ieViewMode = 'expenses';
+    let savedMeta = safeLoad(K_META, { company: [], group: [], category: [] });
+    if (!savedMeta || typeof savedMeta !== 'object') savedMeta = { company: [], group: [], category: [] };
+    ['company', 'group', 'category'].forEach(k => { if (!Array.isArray(savedMeta[k])) savedMeta[k] = []; });
+
+    function registerSavedMeta(company, group, category) {
+      const addVal = (arr, v) => {
+        const clean = String(v || '').trim().toUpperCase();
+        if (!clean) return;
+        if (!arr.includes(clean)) { arr.push(clean); arr.sort(); }
+      };
+      addVal(savedMeta.company, company);
+      addVal(savedMeta.group, group);
+      addVal(savedMeta.category, category);
+      try { localStorage.setItem(K_META, JSON.stringify(savedMeta)); } catch (e) {}
+    }
 
     function blankSlot() {
       return {
@@ -2880,6 +3051,34 @@
             <div class="tr-sum-row"><span>Total Bill / Debit</span><span>${fmtNum(d.totDeb)}</span></div>
             <div class="tr-sum-row"><span>Total Wasool / Credit</span><span>${fmtNum(d.totCred)}</span></div>
             <div class="tr-sum-row bold"><span>Remaining Balance</span><span>${fmtNum(d.totBal)}</span></div>
+          `;
+        } else if (d.layout === 'summary') {
+          const rHtml = (d.rows || []).map(r => `
+            <tr>
+              <td style="font-size:8px;">#${r.accNo || '-'}</td>
+              <td class="tr-item-col" style="font-size:8.5px;">${r.name || '-'}</td>
+              <td class="tr-r tr-num-big" style="font-size:8.5px;">${r.colA ? fmtNum(r.colA) : '-'}</td>
+              <td class="tr-r tr-num-big" style="font-size:8.5px;">${r.colB ? fmtNum(r.colB) : '-'}</td>
+              <td class="tr-r tr-num-big" style="font-size:8.5px;">${fmtNum(r.net)}</td>
+            </tr>
+          `).join('');
+          tableHtml = `
+            <table class="tr-table">
+              <thead>
+                <tr>
+                  <th style="width:11%;">#</th>
+                  <th style="width:35%;">NAME</th>
+                  <th class="tr-r" style="width:18%;">${d.colALbl || 'LENE'}</th>
+                  <th class="tr-r" style="width:17%;">${d.colBLbl || 'DENE'}</th>
+                  <th class="tr-r" style="width:19%;">NET</th>
+                </tr>
+              </thead>
+              <tbody>${rHtml || '<tr><td colspan="5" class="tr-c">No Entries</td></tr>'}</tbody>
+            </table>
+            <div class="tr-black-bar"></div>
+            <div class="tr-sum-row"><span>Total ${d.colALbl || 'Lene'}</span><span>${fmtNum(d.totA)}</span></div>
+            <div class="tr-sum-row"><span>Total ${d.colBLbl || 'Dene'}</span><span>${fmtNum(d.totB)}</span></div>
+            <div class="tr-sum-row bold"><span>Net Remaining</span><span>${fmtNum(d.totNet)}</span></div>
           `;
         } else if (d.layout === 'item_cust') {
           const rHtml = (d.rows || []).map(r => `
@@ -3766,9 +3965,13 @@
         const fld = kind === 'meta_comp' ? 'company' : (kind === 'meta_grp' ? 'group' : 'category');
         const fallback = kind === 'meta_comp' ? 'LOCAL' : (kind === 'meta_grp' ? 'NONE' : 'GENERAL');
         const label = fld.toUpperCase();
-        title = `SELECT ${label}`;
+        title = `SELECT ${label} (Type & Enter)`;
         headHtml = `<tr><th>${label}</th><th class="r">Items</th></tr>`;
         const counts = {};
+        (savedMeta[fld] || []).forEach(v => {
+          const val = String(v || '').trim().toUpperCase();
+          if (val && counts[val] === undefined) counts[val] = 0;
+        });
         items.forEach(i => {
           const val = String(i[fld] || fallback).toUpperCase();
           counts[val] = (counts[val] || 0) + 1;
@@ -6243,7 +6446,26 @@
       ldgMode = mode;
       document.getElementById('ldgBtnSlip')?.classList.toggle('active', mode === 'slip');
       document.getElementById('ldgBtnItem')?.classList.toggle('active', mode === 'item');
+      document.getElementById('ldgBtnSummary')?.classList.toggle('active', mode === 'summary');
       drawLedger();
+    }
+
+    function openBaqayaSummaryFromKhata() {
+      const kType = document.getElementById('khataType')?.value || 'Customer';
+      ldgMode = 'summary';
+      showPage('ledgerPage');
+      const lt = document.getElementById('ldgType');
+      if (lt) lt.value = kType;
+      onLedgerTypeChange();
+      setLedgerMode('summary');
+    }
+
+    function openPartyFullLedger(type, partyName) {
+      const lt = document.getElementById('ldgType');
+      if (lt) lt.value = type;
+      const inp = document.getElementById('ldgSearch');
+      if (inp) inp.value = partyName;
+      setLedgerMode('slip');
     }
 
     function setItemLedgerMode(mode) {
@@ -6432,6 +6654,77 @@
         if (byAcc) resolvedNameLow = byAcc.name.toLowerCase();
       }
       const matchParty = (partyName) => !resolvedNameLow || String(partyName || '').toLowerCase().includes(resolvedNameLow);
+
+      if (ldgMode === 'summary') {
+        ensurePartyAccNos();
+        const isCust = type === 'Customer';
+        const list = parties.filter(p => p.type === type && !(isCust && isCounterSale(p.name)) && matchParty(p.name))
+          .sort((a, b) => Number(a.accNo || 0) - Number(b.accNo || 0));
+
+        const sRows = list.map(p => {
+          const st = getPartyStats(type, p.name);
+          const bal = Number(st.baqaya || 0);
+          // For Customer: +bal => Lene Hain (Receivable), -bal => Dene Hain (Advance/Payable)
+          // For Supplier: +bal => Dene Hain (Payable), -bal => Lene Hain (Advance/Receivable)
+          const colA = bal > 0 ? bal : 0;
+          const colB = bal < 0 ? Math.abs(bal) : 0;
+          return { accNo: p.accNo || '-', name: p.name, phone: p.phone || '-', addr: p.addr || '-', colA, colB, net: bal };
+        });
+
+        const totA = sRows.reduce((a, b) => a + b.colA, 0);
+        const totB = sRows.reduce((a, b) => a + b.colB, 0);
+        const totNet = sRows.reduce((a, b) => a + b.net, 0);
+
+        const colALbl = isCust ? 'Lene Hain (Receivable)' : 'Dene Hain (Payable)';
+        const colBLbl = isCust ? 'Dene Hain (Advance)' : 'Lene Hain (Advance)';
+
+        document.getElementById('ldgCard1Lbl').innerText = isCust ? 'Total Lene Hain (Customers)' : 'Total Dene Hain (Suppliers)';
+        document.getElementById('ldgCard2Lbl').innerText = isCust ? 'Total Dene Hain (Advance)' : 'Total Lene Hain (Advance)';
+        document.getElementById('ldgCard3Lbl').innerText = isCust ? 'Net Customer Baqaya' : 'Net Supplier Baqaya';
+        document.getElementById('ldgCard4Lbl').innerText = isCust ? 'Total Customers' : 'Total Suppliers';
+
+        document.getElementById('ldgTotDeb').innerText = totA.toFixed(2);
+        document.getElementById('ldgTotCred').innerText = totB.toFixed(2);
+        const bEl = document.getElementById('ldgTotBal');
+        bEl.innerText = totNet.toFixed(2);
+        bEl.style.color = totNet > 0 ? '#c81e1e' : '#15803d';
+        document.getElementById('ldgTotCnt').innerText = String(sRows.length);
+
+        document.getElementById('ldgHead').innerHTML = `<tr><th>Acc #</th><th>${type} Name (Click for Full Ledger)</th><th>Mobile #</th><th>Address</th><th class="r">${colALbl}</th><th class="r">${colBLbl}</th><th class="r">Net Baqaya</th><th>Open</th></tr>`;
+        document.getElementById('ldgBody').innerHTML = sRows.length
+          ? sRows.map(r => `<tr style="cursor:pointer;" onclick="openPartyFullLedger('${type}','${escJs(r.name)}')">
+              <td><strong>#${r.accNo}</strong></td>
+              <td><strong style="color:#1d4ed8;text-decoration:underline;">${r.name}</strong></td>
+              <td>${r.phone}</td>
+              <td>${r.addr}</td>
+              <td class="r" style="font-weight:bold;color:${r.colA > 0 ? '#c81e1e' : '#64748b'};">${r.colA.toFixed(2)}</td>
+              <td class="r" style="font-weight:bold;color:${r.colB > 0 ? '#15803d' : '#64748b'};">${r.colB.toFixed(2)}</td>
+              <td class="r" style="font-weight:bold;color:${r.net > 0 ? '#c81e1e' : '#15803d'};">${r.net.toFixed(2)}</td>
+              <td><button type="button" class="mini-btn" style="background:#1d4ed8;" onclick="event.stopPropagation();openPartyFullLedger('${type}','${escJs(r.name)}')">Khata</button></td>
+            </tr>`).join('')
+            + `<tr style="background:#e2e8f0;font-weight:bold;">
+              <td colspan="4">TOTAL ALL ${type.toUpperCase()}S (${sRows.length})</td>
+              <td class="r" style="color:#c81e1e;">${totA.toFixed(2)}</td>
+              <td class="r" style="color:#15803d;">${totB.toFixed(2)}</td>
+              <td class="r" style="color:${totNet > 0 ? '#c81e1e' : '#15803d'};">${totNet.toFixed(2)}</td>
+              <td></td>
+            </tr>`
+          : `<tr><td colspan="8" style="text-align:center;">Koi ${type.toLowerCase()} record nahi mila</td></tr>`;
+
+        lastLedgerPrintData = {
+          title: `${type.toUpperCase()} BAQAYA LIST`,
+          partyLabel: type,
+          partyName: rawSearch || `All ${type}s`,
+          viewLabel: 'All Baqaya',
+          fromD: '', toD: '',
+          layout: 'summary',
+          colALbl: isCust ? 'LENE' : 'DENE',
+          colBLbl: isCust ? 'DENE' : 'LENE',
+          rows: sRows,
+          totA, totB, totNet
+        };
+        return;
+      }
 
       if (ldgMode === 'slip') {
         document.getElementById('ldgHead').innerHTML = '<tr><th>Date</th><th>Device</th><th>Party Type</th><th>Party Name</th><th>Ref / Detail</th><th class="r">Debit (Bill)</th><th class="r">Credit (Wasool / Paid)</th><th class="r">Balance</th></tr>';
@@ -7646,18 +7939,98 @@
     }
 
     const MASTER_FIELD_ORDER = ['mBar','mName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mExp','mPur','mSell','mStk'];
-    function handleMasterFormKey(e, curId) {
+    function moveMasterFocusNext(curId) {
       const idx = MASTER_FIELD_ORDER.indexOf(curId);
       if (idx === -1) return;
+      if (idx < MASTER_FIELD_ORDER.length - 1) {
+        const nextEl = document.getElementById(MASTER_FIELD_ORDER[idx + 1]);
+        if (nextEl) { nextEl.focus(); if (nextEl.select && nextEl.tagName === 'INPUT') nextEl.select(); }
+      } else {
+        saveItem();
+      }
+    }
+
+    function handleMasterFormKey(e, curId) {
       if (e.key === 'Enter') {
         e.preventDefault();
-        if (idx < MASTER_FIELD_ORDER.length - 1) {
-          const nextEl = document.getElementById(MASTER_FIELD_ORDER[idx + 1]);
-          if (nextEl) { nextEl.focus(); if (nextEl.select && nextEl.tagName === 'INPUT') nextEl.select(); }
-        } else {
-          saveItem();
-        }
+        moveMasterFocusNext(curId);
       }
+    }
+
+    function openMasterMetaCombo(kind, el) {
+      if (!el) return;
+      openUniSearch(kind, el, () => {
+        moveMasterFocusNext(el.id);
+      });
+    }
+
+    function toggleMasterMetaCombo(kind, inpId) {
+      const el = document.getElementById(inpId);
+      if (!el) return;
+      if (uniSearchState.open && uniSearchState.anchorEl === el) {
+        closeUniSearch();
+        return;
+      }
+      el.focus();
+      const prev = el.value;
+      el.value = '';
+      openMasterMetaCombo(kind, el);
+      el.value = prev;
+    }
+
+    function handleMasterMetaKey(e, curId, kind) {
+      const el = document.getElementById(curId);
+      if (uniSearchState.open && uniSearchState.anchorEl === el) {
+        const rows = uniSearchState.rows || [];
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          onUniKey(e);
+          return;
+        }
+        if (e.key === 'Escape') {
+          closeUniSearch();
+          return;
+        }
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const typed = (el ? el.value : '').trim();
+          if (rows.length && typed) {
+            selectUniRow(uniSearchState.activeIdx);
+          } else if (rows.length && !typed) {
+            closeUniSearch();
+            moveMasterFocusNext(curId);
+          } else {
+            // Typed a brand new company/group/category -> save it automatically & move next!
+            if (typed) {
+              const fld = kind === 'meta_comp' ? 'company' : (kind === 'meta_grp' ? 'group' : 'category');
+              const up = typed.toUpperCase();
+              el.value = up;
+              if (fld === 'company') registerSavedMeta(up, '', '');
+              if (fld === 'group') registerSavedMeta('', up, '');
+              if (fld === 'category') registerSavedMeta('', '', up);
+            }
+            closeUniSearch();
+            moveMasterFocusNext(curId);
+          }
+          return;
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        moveMasterFocusNext(curId);
+      }
+    }
+
+    function quickAddMasterMeta(fld, inpId) {
+      const label = fld === 'company' ? 'Company' : (fld === 'group' ? 'Group' : 'Category');
+      const val = prompt(`Nayi ${label} ka naam likhein:`);
+      if (!val || !val.trim()) return;
+      const up = val.trim().toUpperCase();
+      if (fld === 'company') registerSavedMeta(up, '', '');
+      if (fld === 'group') registerSavedMeta('', up, '');
+      if (fld === 'category') registerSavedMeta('', '', up);
+      const el = document.getElementById(inpId);
+      if (el) { el.value = up; el.focus(); }
+      closeUniSearch();
+      showBarcodeToast(`${label} "${up}" save ho gayi!`);
     }
 
     function setRatio() { const u1 = document.getElementById('mUnit1').value; const u2 = document.getElementById('mUnit2'); const f = document.getElementById('mFact'); if (u1 === 'KG' || u1 === 'LTR') { u2.value = u1 === 'KG' ? 'GRAM' : 'ML'; f.value = 1000; } else { u2.value = 'PIECE'; f.value = 1; } }
@@ -7856,6 +8229,7 @@
       } else {
         items.push({ barcode, extraBarcodes: cleanedExtras, name, company, group, category, exp, pur, avg: pur, sell, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
       }
+      registerSavedMeta(company, group, category);
       saveAll(); drawMaster();
       resetMasterForm();
       alert(isEditMode ? 'Item Update Ho Gaya!' : 'Item Save Ho Gaya!');
@@ -7890,6 +8264,317 @@
       }).join('');
     }
 
+
+    /* ===================== UNIVERSAL EXCEL-STYLE COLUMN HEADER FILTER ENGINE ===================== */
+    const colFilterStore = new WeakMap();
+    let colFltCtx = { table: null, colIdx: -1, isNum: false, allVals: [], selectedSet: new Set() };
+
+    function isProtectedTableRow(tr) {
+      if (!tr || !tr.cells || !tr.cells.length) return true;
+      if (tr.cells.length === 1 && Number(tr.cells[0].colSpan || 1) > 1) return true;
+      const firstTxt = (tr.cells[0].innerText || '').trim().toUpperCase();
+      if (firstTxt === '►' || firstTxt.startsWith('TOTAL')) return true;
+      const bg = String(tr.style.background || tr.style.backgroundColor || '').toLowerCase();
+      if (bg.includes('e2e8f0') || bg.includes('226, 232, 240')) return true;
+      return false;
+    }
+
+    function getCellFilterText(td) {
+      if (!td) return '';
+      const inp = td.querySelector('input, select');
+      if (inp) return String(inp.value || '').trim();
+      const clone = td.cloneNode(true);
+      clone.querySelectorAll('.bar-badge, button').forEach(el => el.remove());
+      return String(clone.textContent || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function parseCellFilterNum(text) {
+      const clean = String(text || '').replace(/,/g, '').trim();
+      const m = clean.match(/-?\d+(?:\.\d+)?/);
+      return m ? parseFloat(m[0]) : NaN;
+    }
+
+    function isNumericColumn(table, colIdx) {
+      const th = table.querySelector(`thead tr th:nth-child(${colIdx + 1})`);
+      if (th && th.classList.contains('r')) return true;
+      const rows = Array.from(table.querySelectorAll('tbody tr')).filter(tr => !isProtectedTableRow(tr));
+      if (!rows.length) return false;
+      let numCnt = 0, tot = 0;
+      rows.slice(0, 30).forEach(tr => {
+        const td = tr.cells[colIdx];
+        if (!td) return;
+        const txt = getCellFilterText(td);
+        if (!txt || txt === '-') return;
+        tot++;
+        if (!isNaN(parseCellFilterNum(txt)) && !/^\d{2}-\d{2}-\d{4}$/.test(txt)) numCnt++;
+      });
+      return tot > 0 && (numCnt / tot) >= 0.75;
+    }
+
+    function enhanceTableColFilters(table) {
+      if (!table || table.closest('.s-list, .cust-pop-list, .uni-pop-list, #thermalReceipt')) return;
+      const thead = table.querySelector('thead');
+      if (!thead) return;
+      const headerRow = thead.querySelector('tr');
+      if (!headerRow) return;
+      const ths = Array.from(headerRow.children);
+      const map = colFilterStore.get(table) || {};
+
+      ths.forEach((th, idx) => {
+        const lbl = (th.textContent || '').replace(/[▾⛛]/g, '').trim().toLowerCase();
+        if (!lbl || lbl === 'sr' || lbl === 'del' || lbl === 'action' || lbl === 'actions' || lbl === 'open' || lbl === '#') return;
+        th.classList.add('cf-enabled');
+        let btn = th.querySelector('.th-flt-btn');
+        if (!btn) {
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'th-flt-btn';
+          btn.title = 'Filter ' + (th.textContent || '').trim();
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            openColFilterPopup(table, idx, btn);
+          };
+          th.appendChild(btn);
+        }
+        const isAct = !!map[idx];
+        btn.classList.toggle('cf-active', isAct);
+        btn.innerText = isAct ? '⛛' : '▾';
+      });
+    }
+
+    function enhanceAllTablesColFilters(root = document) {
+      if (!root || !root.querySelectorAll) return;
+      root.querySelectorAll('.grid-wrap table').forEach(tbl => {
+        enhanceTableColFilters(tbl);
+        applyTableColFilters(tbl);
+      });
+    }
+
+    function applyTableColFilters(table) {
+      if (!table) return;
+      const map = colFilterStore.get(table);
+      const tbody = table.querySelector('tbody');
+      if (!tbody) return;
+      const activeCols = map ? Object.keys(map).map(Number) : [];
+      Array.from(tbody.rows).forEach(tr => {
+        if (isProtectedTableRow(tr)) {
+          tr.style.display = '';
+          return;
+        }
+        let show = true;
+        for (const cIdx of activeCols) {
+          const rule = map[cIdx];
+          if (!rule) continue;
+          const td = tr.cells[cIdx];
+          const txt = getCellFilterText(td);
+          if (rule.type === 'range' || rule.hasRange) {
+            const num = parseCellFilterNum(txt);
+            if (isNaN(num)) { show = false; break; }
+            if (rule.min !== null && num < rule.min) { show = false; break; }
+            if (rule.max !== null && num > rule.max) { show = false; break; }
+            if (rule.nonZero && Math.abs(num) < 1e-9) { show = false; break; }
+          }
+          if (rule.allowedSet && rule.allowedSet.size > 0) {
+            const key = txt || '(Empty)';
+            if (!rule.allowedSet.has(key)) { show = false; break; }
+          } else if (rule.allowedSet && rule.allowedSet.size === 0) {
+            show = false; break;
+          }
+        }
+        tr.style.display = show ? '' : 'none';
+      });
+      enhanceTableColFilters(table);
+    }
+
+    function openColFilterPopup(table, colIdx, anchorBtn) {
+      const pop = document.getElementById('colFilterPopup');
+      if (!pop || !table) return;
+      const th = table.querySelector(`thead tr th:nth-child(${colIdx + 1})`);
+      const colName = th ? (th.textContent || '').replace(/[▾⛛]/g, '').trim() : 'Column';
+      const isNum = isNumericColumn(table, colIdx);
+
+      // Collect unique values from all non-protected rows in this column
+      const tbody = table.querySelector('tbody');
+      const valMap = {};
+      if (tbody) {
+        Array.from(tbody.rows).forEach(tr => {
+          if (isProtectedTableRow(tr)) return;
+          const txt = getCellFilterText(tr.cells[colIdx]) || '(Empty)';
+          valMap[txt] = (valMap[txt] || 0) + 1;
+        });
+      }
+      const allVals = Object.keys(valMap).sort((a, b) => {
+        if (isNum) {
+          const na = parseCellFilterNum(a), nb = parseCellFilterNum(b);
+          if (!isNaN(na) && !isNaN(nb)) return na - nb;
+        }
+        return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+      }).map(v => ({ val: v, cnt: valMap[v] }));
+
+      const existing = (colFilterStore.get(table) || {})[colIdx] || null;
+      const selectedSet = existing && existing.allowedSet
+        ? new Set(existing.allowedSet)
+        : new Set(allVals.map(x => x.val));
+
+      colFltCtx = { table, colIdx, isNum, allVals, selectedSet, nonZero: !!(existing && existing.nonZero) };
+
+      document.getElementById('colFltTitle').innerText = `Filter: ${colName}`;
+      document.getElementById('colFltSearch').value = '';
+      const rangeBox = document.getElementById('colFltRangeBox');
+      const minInp = document.getElementById('colFltMin');
+      const maxInp = document.getElementById('colFltMax');
+      if (rangeBox) rangeBox.style.display = isNum ? 'flex' : 'none';
+      if (minInp) minInp.value = (existing && existing.min !== null && existing.min !== undefined) ? existing.min : '';
+      if (maxInp) maxInp.value = (existing && existing.max !== null && existing.max !== undefined) ? existing.max : '';
+
+      renderColFilterChecklist();
+      pop.classList.add('open');
+
+      const r = anchorBtn.getBoundingClientRect();
+      const popW = pop.offsetWidth || 265;
+      const popH = pop.offsetHeight || 320;
+      let left = r.left - popW + r.width + 10;
+      if (left < 8) left = Math.min(r.left, window.innerWidth - popW - 8);
+      if (left + popW > window.innerWidth - 8) left = Math.max(8, window.innerWidth - popW - 8);
+      let top = r.bottom + 4;
+      if (top + popH > window.innerHeight - 8) top = Math.max(8, r.top - popH - 4);
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+      setTimeout(() => {
+        if (isNum && minInp) minInp.focus();
+        else document.getElementById('colFltSearch')?.focus();
+      }, 20);
+    }
+
+    function closeColFilterPopup() {
+      const pop = document.getElementById('colFilterPopup');
+      if (pop) pop.classList.remove('open');
+    }
+
+    function renderColFilterChecklist() {
+      const q = (document.getElementById('colFltSearch')?.value || '').trim().toLowerCase();
+      const listEl = document.getElementById('colFltList');
+      const infoEl = document.getElementById('colFltSelInfo');
+      if (!listEl) return;
+      const visible = colFltCtx.allVals.filter(x => !q || x.val.toLowerCase().includes(q));
+      if (infoEl) infoEl.innerText = `${colFltCtx.selectedSet.size}/${colFltCtx.allVals.length}`;
+      listEl.innerHTML = visible.length
+        ? visible.map((x, i) => {
+            const chk = colFltCtx.selectedSet.has(x.val) ? 'checked' : '';
+            const safeVal = x.val.replace(/"/g, '&quot;');
+            return `<label class="col-flt-item"><input type="checkbox" data-cf-val="${safeVal}" ${chk} onchange="onColFilterChkChange(this)" /><span class="cf-val" title="${safeVal}">${x.val}</span><span class="cf-cnt">(${x.cnt})</span></label>`;
+          }).join('')
+        : '<div style="text-align:center;color:#64748b;padding:10px;">Koi matching option nahi</div>';
+    }
+
+    function onColFilterChkChange(chkEl) {
+      const val = chkEl.getAttribute('data-cf-val');
+      if (chkEl.checked) colFltCtx.selectedSet.add(val);
+      else colFltCtx.selectedSet.delete(val);
+      const infoEl = document.getElementById('colFltSelInfo');
+      if (infoEl) infoEl.innerText = `${colFltCtx.selectedSet.size}/${colFltCtx.allVals.length}`;
+    }
+
+    function colFilterToggleAll(selectAll) {
+      const q = (document.getElementById('colFltSearch')?.value || '').trim().toLowerCase();
+      const visible = colFltCtx.allVals.filter(x => !q || x.val.toLowerCase().includes(q));
+      visible.forEach(x => {
+        if (selectAll) colFltCtx.selectedSet.add(x.val);
+        else colFltCtx.selectedSet.delete(x.val);
+      });
+      renderColFilterChecklist();
+    }
+
+    function setColFilterRangePreset(preset) {
+      const minInp = document.getElementById('colFltMin');
+      const maxInp = document.getElementById('colFltMax');
+      colFltCtx.nonZero = false;
+      if (preset === 'all') { minInp.value = ''; maxInp.value = ''; }
+      else if (preset === 'gt0') { minInp.value = '0.0001'; maxInp.value = ''; }
+      else if (preset === 'eq0') { minInp.value = '0'; maxInp.value = '0'; }
+      else if (preset === 'lt0') { minInp.value = ''; maxInp.value = '-0.0001'; }
+      else if (preset === 'nz') { minInp.value = ''; maxInp.value = ''; colFltCtx.nonZero = true; }
+      else if (preset === '0_2') { minInp.value = '0'; maxInp.value = '2'; }
+      else if (preset === '2_4') { minInp.value = '2'; maxInp.value = '4'; }
+      applyColFilterPopup();
+    }
+
+    function applyColFilterPopup() {
+      const { table, colIdx, isNum, allVals, selectedSet, nonZero } = colFltCtx;
+      if (!table) return closeColFilterPopup();
+      const minRaw = isNum ? (document.getElementById('colFltMin')?.value || '').trim() : '';
+      const maxRaw = isNum ? (document.getElementById('colFltMax')?.value || '').trim() : '';
+      const minVal = minRaw !== '' ? parseFloat(minRaw) : null;
+      const maxVal = maxRaw !== '' ? parseFloat(maxRaw) : null;
+      const hasRange = isNum && (minVal !== null || maxVal !== null || nonZero);
+      const hasTickFilter = selectedSet.size < allVals.length;
+
+      const map = colFilterStore.get(table) || {};
+      if (!hasRange && !hasTickFilter) {
+        delete map[colIdx];
+      } else {
+        map[colIdx] = {
+          hasRange,
+          min: minVal,
+          max: maxVal,
+          nonZero: !!nonZero,
+          allowedSet: hasTickFilter ? new Set(selectedSet) : null
+        };
+      }
+      if (Object.keys(map).length) colFilterStore.set(table, map);
+      else colFilterStore.delete(table);
+
+      applyTableColFilters(table);
+      closeColFilterPopup();
+    }
+
+    function clearCurrentColFilter() {
+      const { table, colIdx } = colFltCtx;
+      if (table) {
+        const map = colFilterStore.get(table);
+        if (map) {
+          delete map[colIdx];
+          if (!Object.keys(map).length) colFilterStore.delete(table);
+        }
+        applyTableColFilters(table);
+      }
+      closeColFilterPopup();
+    }
+
+    function clearAllTableColFilters() {
+      const { table } = colFltCtx;
+      if (table) {
+        colFilterStore.delete(table);
+        applyTableColFilters(table);
+      }
+      closeColFilterPopup();
+    }
+
+    function installColFilterObserver() {
+      let timer = null;
+      const schedule = () => {
+        if (timer) return;
+        timer = setTimeout(() => {
+          timer = null;
+          enhanceAllTablesColFilters(document);
+        }, 40);
+      };
+      const obs = new MutationObserver((muts) => {
+        for (const m of muts) {
+          const el = m.target && m.target.nodeType === 1 ? m.target : null;
+          if (!el) continue;
+          if (el.closest('#colFilterPopup, #uniSearchPopup, #saleSearchPopup, #purSearchPopup, #retSearchPopup, #custSearchPopup, #thermalReceipt')) continue;
+          if (el.tagName === 'TBODY' || el.tagName === 'THEAD' || el.classList.contains('modal-body') || el.classList.contains('grid-wrap')) {
+            schedule();
+            break;
+          }
+        }
+      });
+      if (document.body) obs.observe(document.body, { childList: true, subtree: true });
+      enhanceAllTablesColFilters(document);
+    }
+
     document.addEventListener('keydown', (e) => {
       const pageId = getActivePageId();
       if (e.key === 'F1') { if (pageId === 'salePage') { e.preventDefault(); saveBill(); } else if (pageId === 'purPage') { e.preventDefault(); savePurchase(); } else if (pageId === 'saleRetPage') { e.preventDefault(); saveSaleReturn(); } else if (pageId === 'cashFlowPage') { e.preventDefault(); saveCashFlow(); } }
@@ -7903,7 +8588,8 @@
       if (!t.matches('[id^="pur_bar_"], [id^="pur_name_"]') && !t.closest('#purSearchPopup') && !t.closest('.item-dd-btn[data-mode="pur"]')) closeSearch('pur');
       if (!t.matches('[id^="ret_bar_"], [id^="ret_name_"]') && !t.closest('#retSearchPopup') && !t.closest('.item-dd-btn[data-mode="ret"]')) closeSearch('ret');
       if (!t.closest('#custName') && !t.closest('#custSearchPopup')) closeCustSearch();
-      if (uniSearchState.open && !t.closest('#uniSearchPopup') && t !== uniSearchState.anchorEl) closeUniSearch();
+      if (uniSearchState.open && !t.closest('#uniSearchPopup') && t !== uniSearchState.anchorEl && !t.closest('.meta-dd-btn')) closeUniSearch();
+      if (!t.closest('#colFilterPopup') && !t.closest('.th-flt-btn')) closeColFilterPopup();
     });
 
     window.addEventListener('resize', () => {
@@ -7919,7 +8605,7 @@
     loadSavedTheme();
     applyShopCfgToHeader();
     applyDeviceToTopBar();
-    syncDatalist(); loadSlot(); updatePurSlotButtons(); syncAllDmyDates();
+    syncDatalist(); loadSlot(); updatePurSlotButtons(); syncAllDmyDates(); installColFilterObserver();
     const tickClock = () => { document.getElementById('clockTxt').innerText = fmtDateDMY(getLocalTodayIso()) + '  ' + new Date().toLocaleTimeString(); };
     tickClock();
     setInterval(tickClock, 1000);
