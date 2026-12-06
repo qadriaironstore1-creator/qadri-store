@@ -3308,13 +3308,8 @@
 
   <div class="cust-popup" id="custSearchPopup">
     <div class="cust-pop-hdr">
-      <span>CUSTOMER LIST (Remaining Balance)</span>
-      <span style="display:inline-flex;align-items:center;gap:8px;">
-        <label style="display:inline-flex;align-items:center;gap:3px;font-size:11px;cursor:pointer;font-weight:bold;" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
-          <input type="checkbox" id="custShowZeroChk" onchange="drawCustSearch()" style="width:13px;height:13px;accent-color:#f59e0b;cursor:pointer;" /> Show 0 Bal
-        </label>
-        <span id="custSearchCount">0</span>
-      </span>
+      <span>CUSTOMER LIST (Zyada Balance Upar • 0 Bal Neeche)</span>
+      <span id="custSearchCount">0</span>
     </div>
     <div class="cust-pop-list">
       <table><thead><tr><th>Acc #</th><th>Name</th><th>Mobile #</th><th>Address</th><th class="r">Balance</th></tr></thead><tbody id="custSearchBody"></tbody></table>
@@ -5384,7 +5379,7 @@
       storageDump[K_BKP_PREF] = JSON.stringify(getPcBackupPrefs());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v32-indexeddb',
+        version: 'v33-indexeddb',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -6161,6 +6156,37 @@ Kya aap waqai Restore karna chahte hain?`);
       }
     }
 
+    function scorePartyMatch(p, mq) {
+      if (!mq) return 1;
+      const acc = String(p.accNo || '').trim().toLowerCase();
+      const name = String(p.name || '').trim().toLowerCase();
+      const phone = String(p.phone || '').trim().toLowerCase();
+      const addr = String(p.addr || '').trim().toLowerCase();
+      if (acc && acc === mq) return 100000;
+      if (name === mq) return 95000;
+      if (name.startsWith(mq)) return 80000;
+      const words = name.split(/[\s\-_.,/()]+/);
+      if (words.some(w => w.startsWith(mq))) return 65000;
+      if (name.includes(mq)) return 50000;
+      if (acc && acc.startsWith(mq)) return 42000;
+      if (acc && acc.includes(mq)) return 36000;
+      if (phone && phone.startsWith(mq)) return 32000;
+      if (phone && phone.includes(mq)) return 26000;
+      if (addr && addr.startsWith(mq)) return 18000;
+      if (addr && addr.includes(mq)) return 12000;
+      return 0;
+    }
+
+    function comparePartyByBalanceDesc(aAcc, aBal, bAcc, bBal) {
+      const ba = Number(aBal || 0), bb = Number(bBal || 0);
+      const ga = Math.abs(ba) >= 0.005 ? (ba > 0 ? 0 : 1) : 2;
+      const gb = Math.abs(bb) >= 0.005 ? (bb > 0 ? 0 : 1) : 2;
+      if (ga !== gb) return ga - gb;
+      if (ga === 0) return bb - ba;
+      if (ga === 1) return ba - bb;
+      return Number(aAcc || 0) - Number(bAcc || 0);
+    }
+
     function renderUniSearch() {
       const { kind, anchorEl } = uniSearchState;
       const q = (anchorEl ? anchorEl.value : '').trim().toLowerCase();
@@ -6260,18 +6286,15 @@ Kya aap waqai Restore karna chahte hain?`);
 
         const matchedParties = parties
           .filter(p => allowedTypes.includes(p.type) && !(p.type === 'Customer' && isCounterSale(p.name)))
-          .filter(p => !mq || String(p.accNo || '').includes(mq) || String(p.name || '').toLowerCase().includes(mq) || String(p.phone || '').toLowerCase().includes(mq) || String(p.addr || '').toLowerCase().includes(mq))
-          .map(p => ({ p, st: getPartyStats(p.type, p.name) }));
+          .map(p => ({ p, score: scorePartyMatch(p, mq) }))
+          .filter(x => x.score > 0)
+          .map(x => ({ p: x.p, score: x.score, st: getPartyStats(x.p.type, x.p.name) }));
 
-        // Sort: non-zero remaining balance on top (positive descending, then negative), zero balance below
+        // When searching: rank by search relevance first (0-bal matches immediately jump to top).
+        // When opened directly (empty query): highest balance on top, zero-balance accounts at the bottom.
         matchedParties.sort((a, b) => {
-          const ba = Number(a.st.baqaya || 0), bb = Number(b.st.baqaya || 0);
-          const ga = Math.abs(ba) >= 0.005 ? (ba > 0 ? 0 : 1) : 2;
-          const gb = Math.abs(bb) >= 0.005 ? (bb > 0 ? 0 : 1) : 2;
-          if (ga !== gb) return ga - gb;
-          if (ga === 0) return bb - ba;
-          if (ga === 1) return ba - bb;
-          return Number(a.p.accNo || 0) - Number(b.p.accNo || 0);
+          if (mq && a.score !== b.score) return b.score - a.score;
+          return comparePartyByBalanceDesc(a.p.accNo, a.st.baqaya, b.p.accNo, b.st.baqaya);
         });
 
         matchedParties.forEach(({ p, st }) => {
@@ -6552,7 +6575,6 @@ Kya aap waqai Restore karna chahte hain?`);
       const s = slots[curSlot];
       const q = (document.getElementById('custName').value || '').trim().toLowerCase();
       const showSupp = !!getInvCfg().saleShowSuppliers;
-      const showZero = !!document.getElementById('custShowZeroChk')?.checked;
       const mq = (!q || q === '1 * counter sale') ? '' : q;
 
       const out = [];
@@ -6562,17 +6584,15 @@ Kya aap waqai Restore karna chahte hain?`);
 
       const raw = parties
         .filter(p => (p.type === 'Customer' || (showSupp && p.type === 'Supplier')) && !(p.type === 'Customer' && isCounterSale(p.name)))
-        .filter(p => !mq || String(p.accNo || '').includes(mq) || String(p.name).toLowerCase().includes(mq) || String(p.phone || '').toLowerCase().includes(mq) || String(p.addr || '').toLowerCase().includes(mq))
-        .map(p => ({ ...p, baqaya: Number(getPartyStats(p.type, p.name, s.viewIdx).baqaya || 0) }))
-        .filter(p => showZero || Math.abs(p.baqaya) >= 0.005);
+        .map(p => ({ ...p, _score: scorePartyMatch(p, mq) }))
+        .filter(p => p._score > 0)
+        .map(p => ({ ...p, baqaya: Number(getPartyStats(p.type, p.name, s.viewIdx).baqaya || 0) }));
 
+      // Direct open (empty query): highest balance on top, zero-balance accounts visible at the bottom.
+      // Searching (non-empty query): exact/starts-with matches immediately appear first regardless of 0 balance.
       raw.sort((a, b) => {
-        const ga = Math.abs(a.baqaya) >= 0.005 ? (a.baqaya > 0 ? 0 : 1) : 2;
-        const gb = Math.abs(b.baqaya) >= 0.005 ? (b.baqaya > 0 ? 0 : 1) : 2;
-        if (ga !== gb) return ga - gb;
-        if (ga === 0) return b.baqaya - a.baqaya;
-        if (ga === 1) return a.baqaya - b.baqaya;
-        return Number(a.accNo || 0) - Number(b.accNo || 0);
+        if (mq && a._score !== b._score) return b._score - a._score;
+        return comparePartyByBalanceDesc(a.accNo, a.baqaya, b.accNo, b.baqaya);
       });
 
       return out.concat(raw);
@@ -6621,7 +6641,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const showSupp = !!getInvCfg().saleShowSuppliers;
       if (custSearchActiveIdx >= list.length) custSearchActiveIdx = 0;
       pop.classList.add('open');
-      document.getElementById('custSearchCount').innerText = list.length + (showSupp ? ' parties' : ' bal');
+      document.getElementById('custSearchCount').innerText = list.length + (showSupp ? ' parties' : ' accounts');
       document.getElementById('custSearchBody').innerHTML = list.length ? list.map((c, idx) => {
         if (c.isCounter) {
           return `<tr class="${idx === custSearchActiveIdx ? 'c-active' : ''}" onmousedown="event.preventDefault(); setCounterSaleCustomer()" onclick="setCounterSaleCustomer()"><td><strong>#1</strong></td><td><strong>1 * COUNTER SALE</strong></td><td>-</td><td>CASH</td><td class="r" style="color:#15803d;font-weight:bold;">0.00</td></tr>`;
@@ -6629,7 +6649,7 @@ Kya aap waqai Restore karna chahte hain?`);
         const tag = showSupp ? `<span class="party-type-tag ${c.type === 'Customer' ? 'pt-cust' : 'pt-supp'}">${c.type === 'Customer' ? 'Cust' : 'Supp'}</span>` : '';
         const bal = Number(c.baqaya || 0);
         return `<tr class="${idx === custSearchActiveIdx ? 'c-active' : ''}" onmousedown="event.preventDefault(); selectCustomerFromList('${escJs(c.name)}','${c.type}')" onclick="selectCustomerFromList('${escJs(c.name)}','${c.type}')"><td><strong>#${c.accNo || '-'}</strong></td><td title="${String(c.name || '').replace(/"/g,'&quot;')}"><strong>${c.name}</strong>${tag}</td><td>${c.phone || '-'}</td><td title="${String(c.addr || '').replace(/"/g,'&quot;')}">${c.addr || '-'}</td><td class="r" style="color:${bal > 0 ? '#c81e1e' : '#15803d'};font-weight:bold;">${bal.toFixed(2)}</td></tr>`;
-      }).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b;padding:8px;">Koi remaining balance party nahi — 0 balance dekhne ke liye upar "Show 0 Bal" tick karein</td></tr>';
+      }).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b;padding:8px;">Koi matching account nahi mila</td></tr>';
     }
 
     function selectCustomerFromList(name, type = 'Customer') {
