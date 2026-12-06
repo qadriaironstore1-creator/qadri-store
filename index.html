@@ -1502,6 +1502,50 @@
     body[data-theme="dark"] .cfg-folder-body { border-top-color: #334155 !important; }
 
 
+
+    /* ===================== V34 PURCHASE 6-BOX EQUAL 3x2 FOOTER LAYOUT ===================== */
+    #purTotGrid {
+      grid-template-columns: repeat(3, 1fr) !important;
+      grid-template-rows: repeat(2, auto) !important;
+      gap: 4px 7px !important;
+    }
+    #purTotGrid .tot-row {
+      justify-content: space-between !important;
+    }
+    #purTotGrid .tot-row input.big-num {
+      width: 118px !important;
+      height: 26px !important;
+      font-size: 16.5px !important;
+    }
+    body[data-density="compact"] #purTotGrid .tot-row input.big-num {
+      width: 102px !important;
+      height: 24px !important;
+      font-size: 15px !important;
+    }
+    @media (max-width: 900px) {
+      #purPage .tot-grid#purTotGrid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        grid-template-rows: repeat(2, auto) !important;
+        gap: 4px !important;
+      }
+      #purTotGrid .m-tot-ntn  { grid-column: 1 !important; grid-row: 1 !important; }
+      #purTotGrid .m-tot-recv { grid-column: 2 !important; grid-row: 1 !important; }
+      #purTotGrid .m-tot-bal  { grid-column: 3 !important; grid-row: 1 !important; }
+      #purTotGrid .m-tot-grand{ grid-column: 1 !important; grid-row: 2 !important; }
+      #purTotGrid .m-tot-prev { grid-column: 2 !important; grid-row: 2 !important; }
+      #purTotGrid .m-tot-amt  { grid-column: 3 !important; grid-row: 2 !important; }
+      #purTotGrid .m-tot-disc { grid-column: 1 / -1 !important; grid-row: 3 !important; }
+      #purPage #purTotGrid input.big-num {
+        width: 100% !important;
+        height: 27px !important;
+        font-size: 14px !important;
+      }
+      #purPage #purTotGrid .tot-row > span {
+        font-size: 10px !important;
+      }
+    }
+
     /* Desktop hides mobile-only profit mirror */
     .mob-only-profit { display: none !important; }
 
@@ -2350,12 +2394,13 @@
 
     <div class="foot-box">
       <div class="tot-grid" id="purTotGrid">
-        <div class="tot-row m-tot-grand"><span>Grand Total</span><input type="text" id="purGrand" class="big-num" readonly value="0.00" style="color:#c81e1e;" /></div>
+        <div class="tot-row m-tot-ntn"><span>NTN Tax</span><input type="number" id="purNtnTax" class="big-num" value="0" step="0.01" title="NTN Tax Amount" onfocus="this.select()" oninput="calcPurFoot()" onchange="calcPurFoot()" /></div>
         <div class="tot-row m-tot-recv"><span>Cash Paid</span><input type="number" id="purPaid" class="big-num" value="0" step="0.01" onfocus="this.select()" oninput="onManualPurPaidInput()" onchange="onManualPurPaidInput()" /></div>
-        <div class="tot-row m-tot-disc" id="purDiscRsRow" style="display:none;"><span>Discount (Rs)</span><input type="number" id="purDiscRs" class="big-num" value="0" oninput="calcPurFoot()" onchange="calcPurFoot()" /></div>
+        <div class="tot-row m-tot-bal"><span>Current Bal</span><input type="text" id="purBal" class="big-num" readonly value="0.00" /></div>
+        <div class="tot-row m-tot-grand"><span>Grand Total</span><input type="text" id="purGrand" class="big-num" readonly value="0.00" style="color:#c81e1e;" /></div>
         <div class="tot-row m-tot-prev"><span>Previous Bal</span><input type="text" id="purPrevBalFoot" class="big-num" readonly value="0.00" style="color:#0f172a;" /></div>
         <div class="tot-row m-tot-amt"><span>Total Amount</span><input type="text" id="purTotAmt" class="big-num" readonly value="0.00" /></div>
-        <div class="tot-row m-tot-bal"><span>Current Bal</span><input type="text" id="purBal" class="big-num" readonly value="0.00" /></div>
+        <div class="tot-row m-tot-disc" id="purDiscRsRow" style="display:none;"><span>Discount (Rs)</span><input type="number" id="purDiscRs" class="big-num" value="0" oninput="calcPurFoot()" onchange="calcPurFoot()" /></div>
       </div>
       <div class="act-grid">
         <button type="button" class="btn btn-save" id="savePurBtn" onclick="savePurchase()">Save Purchase [F1]</button>
@@ -4314,7 +4359,7 @@
       return {
         supp: '', partyType: 'Supplier', phone: '', mode: 'Cash',
         date: getLocalTodayIso(), store: 'Main',
-        lines: [], dRs: 0, paid: 0, manualPaid: false,
+        lines: [], dRs: 0, ntnTax: 0, paid: 0, manualPaid: false,
         viewIdx: -1, editLines: [], editManualPaid: false
       };
     }
@@ -4527,6 +4572,7 @@
           <div class="tr-black-bar"></div>
           <div class="tr-sum-row"><span>Total</span><span class="tr-pcs-inline">Pcs: ${fmtNum(purTotalPcs)}</span><span>${fmtNum(subTotal)}</span></div>
           ${showBillDisc && billDisc > 0 ? `<div class="tr-sum-row"><span>Bill Discount</span><span>${fmtNum(billDisc)}</span></div>` : ''}
+          ${(snap && Number(snap.ntnTax || 0) > 0) || (!snap && (parseFloat(document.getElementById('purNtnTax')?.value) || 0) > 0) ? `<div class="tr-sum-row"><span>NTN Tax</span><span>${fmtNum(snap ? Number(snap.ntnTax || 0) : (parseFloat(document.getElementById('purNtnTax')?.value) || 0))}</span></div>` : ''}
           <div class="tr-sum-row bold"><span>Net Total</span><span>${fmtNum(netTotal)}</span></div>
           <div class="tr-sum-row"><span>Cash Paid</span><span>${fmtNum(paid)}</span></div>
           <div class="tr-sum-row"><span>Balance</span><span>${fmtNum(billBal)}</span></div>
@@ -5379,7 +5425,7 @@
       storageDump[K_BKP_PREF] = JSON.stringify(getPcBackupPrefs());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v33-indexeddb',
+        version: 'v34-indexeddb',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -8467,6 +8513,7 @@ Kya aap waqai Restore karna chahte hain?`);
         document.getElementById('purPhone').value = pr.phone || '';
         document.getElementById('purMode').value = pr.mode || 'Cash';
         const pDiscEl = document.getElementById('purDiscRs'); if (pDiscEl) pDiscEl.value = pr.dRs || 0;
+        const pNtnEl = document.getElementById('purNtnTax'); if (pNtnEl) pNtnEl.value = pr.ntnTax || 0;
         document.getElementById('purPaid').value = pr.paid || 0;
         if (Number(pr.paid || 0) > 0) ps.editManualPaid = true;
         applyDeviceBadge('purDevBadge', pr.device || 'PC1');
@@ -8478,6 +8525,7 @@ Kya aap waqai Restore karna chahte hain?`);
         document.getElementById('purMode').value = ps.mode || 'Cash';
         document.getElementById('purDate').value = ps.date || getLocalTodayIso();
         const pDiscEl = document.getElementById('purDiscRs'); if (pDiscEl) pDiscEl.value = ps.dRs || 0;
+        const pNtnEl = document.getElementById('purNtnTax'); if (pNtnEl) pNtnEl.value = ps.ntnTax || 0;
         document.getElementById('purPaid').value = ps.paid || 0;
         applyDeviceBadge('purDevBadge', getDeviceId());
       }
@@ -8600,7 +8648,8 @@ Kya aap waqai Restore karna chahte hain?`);
       const lines = getActivePurLines(ps);
       const sum = lines.reduce((a, b) => a + Number(b.tot || 0), 0);
       const dRs = getModeDiscFlags('pur').discTotal ? (parseFloat(document.getElementById('purDiscRs')?.value) || 0) : 0;
-      const netPur = Math.max(0, sum - dRs);
+      const ntnTax = Math.max(0, parseFloat(document.getElementById('purNtnTax')?.value) || 0);
+      const netPur = Math.max(0, sum - dRs + ntnTax);
       const suppName = (document.getElementById('purSupp')?.value || '').trim();
       const isCashPur = isGeneralSupplier(suppName);
       const purPType = isCashPur ? 'Supplier' : getPurPartyType(ps, suppName);
@@ -8621,7 +8670,7 @@ Kya aap waqai Restore karna chahte hain?`);
         }
       }
 
-      if (!isViewing) { ps.dRs = dRs; ps.paid = paid; saveAll(); }
+      if (!isViewing) { ps.dRs = dRs; ps.ntnTax = ntnTax; ps.paid = paid; saveAll(); }
       const curBal = isCashPur ? Math.max(0, netPur - paid) : (purPType === 'Customer' ? (prevBal - netPur + paid) : (prevBal + netPur - paid));
       document.getElementById('purTotAmt').value = sum.toFixed(2);
       document.getElementById('purGrand').value = netPur.toFixed(2);
@@ -8643,6 +8692,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const phone = document.getElementById('purPhone').value.trim();
       const dateVal = document.getElementById('purDate').value || getLocalTodayIso();
       const dRs = getModeDiscFlags('pur').discTotal ? (parseFloat(document.getElementById('purDiscRs')?.value) || 0) : 0;
+      const ntnTax = Math.max(0, parseFloat(document.getElementById('purNtnTax')?.value) || 0);
       const grand = parseFloat(document.getElementById('purGrand').value) || 0;
       const paid = parseFloat(document.getElementById('purPaid').value) || 0;
 
@@ -8690,6 +8740,7 @@ Kya aap waqai Restore karna chahte hain?`);
           (oldPr.phone || '') === phone &&
           (oldPr.mode || 'Cash') === mode &&
           Number(oldPr.dRs || 0) === dRs &&
+          Number(oldPr.ntnTax || 0) === ntnTax &&
           Number(oldPr.paid || 0) === Number(paidFinal) &&
           JSON.stringify(oldPr.lines || []) === JSON.stringify(lines)
         );
@@ -8723,7 +8774,7 @@ Kya aap waqai Restore karna chahte hain?`);
             }
           });
           const savedLines = JSON.parse(JSON.stringify(lines));
-          purs[ps.viewIdx] = { ...curOld, date: dateVal, supp, partyType: purPType, phone, mode, store, dRs, lines: savedLines, grand, paid: paidFinal, udhaar: udhaarFinal };
+          purs[ps.viewIdx] = { ...curOld, date: dateVal, supp, partyType: purPType, phone, mode, store, dRs, ntnTax, lines: savedLines, grand, paid: paidFinal, udhaar: udhaarFinal };
           const snap = { billNo: curOld.purNo, dateVal, supp, partyType: purPType, lines: savedLines, billDisc: dRs, paid: paidFinal, prevBal };
           purSlots[curPurSlot] = blankPurSlot();
           draftSearch.pur = { bar: '', name: '', searchMode: 'name', activeIdx: 0, open: false, anchorEl: null, editRowIdx: -1, barQtyJumpRow: -1 };
@@ -8758,7 +8809,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const assignedPurNo = allocateNextDocNo('pur');
       const devId = getDeviceId();
       const savedLines = JSON.parse(JSON.stringify(lines));
-      purs.unshift({ purNo: assignedPurNo, ts: Date.now(), device: devId, deviceType: isMobileDeviceTag(devId) ? 'Mobile' : 'PC', date: dateVal, supp, partyType: purPType, phone, mode, store, dRs, lines: savedLines, grand, paid: paidFinal, udhaar: udhaarFinal });
+      purs.unshift({ purNo: assignedPurNo, ts: Date.now(), device: devId, deviceType: isMobileDeviceTag(devId) ? 'Mobile' : 'PC', date: dateVal, supp, partyType: purPType, phone, mode, store, dRs, ntnTax, lines: savedLines, grand, paid: paidFinal, udhaar: udhaarFinal });
       const snap = { billNo: assignedPurNo, dateVal, supp, partyType: purPType, lines: savedLines, billDisc: dRs, paid: paidFinal, prevBal };
       purSlots[curPurSlot] = blankPurSlot();
       draftSearch.pur = { bar: '', name: '', searchMode: 'name', activeIdx: 0, open: false, anchorEl: null, editRowIdx: -1, barQtyJumpRow: -1 };
