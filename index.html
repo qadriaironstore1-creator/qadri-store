@@ -1546,6 +1546,67 @@
       }
     }
 
+
+    /* ===================== V36: MOBILE CLEAN ITEM SEARCH, PC SHORT NAME & CASH FLOW ARROWS ===================== */
+    #cfAmt::-webkit-outer-spin-button,
+    #cfAmt::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    #cfAmt {
+      -moz-appearance: textfield;
+    }
+
+    /* Desktop Search Popup columns: Barcode (13%), Item Name (30%), Short Name (15%), Comp (9%), Grp (6%), Cat (8%), Pur (6%), Sale (7%), Stock (6%) */
+    @media (min-width: 901px) {
+      .s-list th:nth-child(1), .s-list td:nth-child(1) { width: 13% !important; font-size: 11px !important; }
+      .s-list th:nth-child(2), .s-list td:nth-child(2) { width: 30% !important; }
+      .s-list th.s-col-short, .s-list td.s-col-short { width: 15% !important; color: #0f766e; font-size: 11.5px; font-weight: bold; }
+      .s-list th.s-col-comp, .s-list td.s-col-comp { width: 9% !important; max-width: none !important; }
+      .s-list th.s-col-grp, .s-list td.s-col-grp { width: 6% !important; font-size: 11px !important; }
+      .s-list th.s-col-cat, .s-list td.s-col-cat { width: 8% !important; max-width: none !important; }
+      .s-list th:nth-child(7), .s-list td:nth-child(7) { width: 6% !important; }
+      .s-list th:nth-child(8), .s-list td:nth-child(8) { width: 7% !important; }
+      .s-list th:nth-child(9), .s-list td:nth-child(9) { width: 6% !important; }
+      body[data-theme="dark"] .s-list td.s-col-short { color: #5eead4 !important; }
+
+      /* Desktop Item Add Table with Short Name column (11 columns total, 100% single-screen fit) */
+      #itemAddView .grid-wrap th:nth-child(1), #itemAddView .grid-wrap td:nth-child(1) { width: 11.5% !important; }
+      #itemAddView .grid-wrap th:nth-child(2), #itemAddView .grid-wrap td:nth-child(2) { width: 20.5% !important; }
+      #itemAddView .grid-wrap th:nth-child(3), #itemAddView .grid-wrap td:nth-child(3) { width: 11% !important; white-space: normal; word-break: break-word; color: #0f766e; font-weight: bold; font-size: calc(var(--pc-item-font) - 0.5px) !important; }
+      #itemAddView .grid-wrap th:nth-child(4), #itemAddView .grid-wrap td:nth-child(4) { width: 8.5% !important; white-space: normal; word-break: break-word; }
+      #itemAddView .grid-wrap th:nth-child(5), #itemAddView .grid-wrap td:nth-child(5) { width: 5.5% !important; }
+      #itemAddView .grid-wrap th:nth-child(6), #itemAddView .grid-wrap td:nth-child(6) { width: 8.5% !important; white-space: normal; word-break: break-word; }
+      #itemAddView .grid-wrap th:nth-child(7), #itemAddView .grid-wrap td:nth-child(7) { width: 6.5% !important; }
+      #itemAddView .grid-wrap th:nth-child(8), #itemAddView .grid-wrap td:nth-child(8) { width: 6.5% !important; }
+      #itemAddView .grid-wrap th:nth-child(9), #itemAddView .grid-wrap td:nth-child(9) { width: 6.5% !important; }
+      #itemAddView .grid-wrap th:nth-child(10), #itemAddView .grid-wrap td:nth-child(10) { width: 6.5% !important; }
+      #itemAddView .grid-wrap th:nth-child(11), #itemAddView .grid-wrap td:nth-child(11) { width: 8.5% !important; overflow: visible; }
+      body[data-theme="dark"] #itemAddView .grid-wrap td:nth-child(3) { color: #5eead4 !important; }
+    }
+
+    /* Mobile Search Popup: Hide Short Name, Company, Group, Category -> Show ONLY Barcode, Item Name, Pur, Sale, Stock! */
+    @media (max-width: 900px) {
+      .s-col-short, .s-col-comp, .s-col-grp, .s-col-cat {
+        display: none !important;
+      }
+      .s-list table {
+        width: 100% !important;
+        table-layout: fixed !important;
+      }
+      .s-list th, .s-list td {
+        padding: 5px 4px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+      .s-list th:nth-child(1), .s-list td:nth-child(1) { width: 21% !important; font-size: 11px !important; }
+      .s-list th:nth-child(2), .s-list td:nth-child(2) { width: 41% !important; font-size: 13.5px !important; }
+      .s-list th:nth-child(7), .s-list td:nth-child(7) { width: 13% !important; font-size: 12px !important; }
+      .s-list th:nth-child(8), .s-list td:nth-child(8) { width: 13% !important; font-size: 12.5px !important; }
+      .s-list th:nth-child(9), .s-list td:nth-child(9) { width: 12% !important; font-size: 12.5px !important; }
+    }
+
     /* Desktop hides mobile-only profit mirror */
     .mob-only-profit { display: none !important; }
 
@@ -2268,10 +2329,7 @@
       <div class="s-list">
         <table>
           <thead>
-            <tr>
-              <th>Barcode</th><th>Item Name</th><th>Comp</th><th>Grp</th><th>Cat</th>
-              <th class="r">Pur</th><th class="r">Sale</th><th class="r">Stock</th>
-            </tr>
+            <tr><th>Barcode</th><th>Item Name</th><th class="s-col-short">Short Name</th><th class="s-col-comp">Comp</th><th class="s-col-grp">Grp</th><th class="s-col-cat">Cat</th><th class="r">Pur</th><th class="r">Sale</th><th class="r">Stock</th></tr>
           </thead>
           <tbody id="saleSearchBody"></tbody>
         </table>
@@ -2378,7 +2436,7 @@
       <div class="search-bar-info"><span>PURCHASE ITEM SEARCH</span><span id="purSearchCount">0 items</span></div>
       <div class="s-list">
         <table>
-          <thead><tr><th>Barcode</th><th>Item Name</th><th>Comp</th><th>Grp</th><th>Cat</th><th class="r">Pur</th><th class="r">Sale</th><th class="r">Stock</th></tr></thead>
+          <thead><tr><th>Barcode</th><th>Item Name</th><th class="s-col-short">Short Name</th><th class="s-col-comp">Comp</th><th class="s-col-grp">Grp</th><th class="s-col-cat">Cat</th><th class="r">Pur</th><th class="r">Sale</th><th class="r">Stock</th></tr></thead>
           <tbody id="purSearchBody"></tbody>
         </table>
       </div>
@@ -2475,7 +2533,7 @@
       <div class="search-bar-info"><span>SALE RETURN ITEM SEARCH</span><span id="retSearchCount">0 items</span></div>
       <div class="s-list">
         <table>
-          <thead><tr><th>Barcode</th><th>Item Name</th><th>Comp</th><th>Grp</th><th>Cat</th><th class="r">Pur</th><th class="r">Sale</th><th class="r">Stock</th></tr></thead>
+          <thead><tr><th>Barcode</th><th>Item Name</th><th class="s-col-short">Short Name</th><th class="s-col-comp">Comp</th><th class="s-col-grp">Grp</th><th class="s-col-cat">Cat</th><th class="r">Pur</th><th class="r">Sale</th><th class="r">Stock</th></tr></thead>
           <tbody id="retSearchBody"></tbody>
         </table>
       </div>
@@ -2521,13 +2579,13 @@
           <label>Voucher #</label>
           <button type="button" class="mini-btn" onclick="moveCashFlow(-1)">◀</button>
           <input type="text" id="cfNo" autocomplete="off" title="Type Voucher # to search" style="text-align:center;font-weight:bold;background:#fffbe6;"
-            onfocus="this.select();openUniSearch('inv_cf',this)" oninput="openUniSearch('inv_cf',this)" onkeydown="onUniKey(event)" onblur="restoreDocNoOnBlur('cf')" />
+            onfocus="this.select();openUniSearch('inv_cf',this)" oninput="openUniSearch('inv_cf',this)" onkeydown="handleCfNavKey(event,'cfNo')" onblur="restoreDocNoOnBlur('cf')" />
           <button type="button" class="mini-btn" onclick="moveCashFlow(1)">▶</button>
           <span id="cfDevBadge" class="dev-tag dev-pc">PC1</span>
         </div>
         <div class="row-f">
           <label>Party Type</label>
-          <select id="cfPartyType" onchange="onCfPartyTypeChange()" onkeydown="handleCfKey(event,'cfPartyType')">
+          <select id="cfPartyType" onchange="onCfPartyTypeChange()" onkeydown="handleCfNavKey(event,'cfPartyType')">
             <option value="Customer">CUSTOMER</option>
             <option value="Supplier">SUPPLIER</option>
           </select>
@@ -2535,25 +2593,25 @@
         <div class="row-f">
           <label>Party Name</label>
           <input type="text" id="cfPartyName" autocomplete="off" placeholder="Acc # ya Party Name..."
-            onfocus="openUniSearch('party_cf',this)" oninput="openUniSearch('party_cf',this);updateCfPartyBal()" onkeydown="handleCfPartyNameKey(event)" onchange="updateCfPartyBal()" />
+            onfocus="openUniSearch('party_cf',this)" oninput="openUniSearch('party_cf',this);updateCfPartyBal()" onkeydown="handleCfNavKey(event,'cfPartyName')" onchange="updateCfPartyBal()" />
         </div>
       </div>
 
       <div>
-        <div class="row-f"><label>Date</label><input type="date" id="cfDate" /></div>
+        <div class="row-f"><label>Date</label><input type="date" id="cfDate" onkeydown="handleCfNavKey(event,'cfDate')" /></div>
         <div class="row-f">
           <label>Cash Type</label>
-          <select id="cfAction" onchange="updateCfPartyBal()">
+          <select id="cfAction" onchange="updateCfPartyBal()" onkeydown="handleCfNavKey(event,'cfAction')">
             <option value="Cash Receive">Cash Receive (Wasool)</option>
             <option value="Cash Pay">Cash Pay (Ada)</option>
           </select>
         </div>
-        <div class="row-f"><label>Ref Inv #</label><input type="text" id="cfRefInv" placeholder="Optional Inv #" /></div>
+        <div class="row-f"><label>Ref Inv #</label><input type="text" id="cfRefInv" placeholder="Optional Inv #" onkeydown="handleCfNavKey(event,'cfRefInv')" /></div>
       </div>
 
       <div>
-        <div class="row-f"><label>Amount</label><input type="number" id="cfAmt" step="1" placeholder="0.00" oninput="updateCfPartyBal()" onkeydown="handleCfAmtKey(event)" /></div>
-        <div class="row-f"><label>Note</label><input type="text" id="cfNote" placeholder="Detail / Remarks" onkeydown="if(event.key==='Enter'){event.preventDefault();saveCashFlow();}" /></div>
+        <div class="row-f"><label>Amount</label><input type="text" inputmode="decimal" id="cfAmt" placeholder="0.00" oninput="updateCfPartyBal()" onkeydown="handleCfNavKey(event,'cfAmt')" /></div>
+        <div class="row-f"><label>Note</label><input type="text" id="cfNote" placeholder="Detail / Remarks" onkeydown="handleCfNavKey(event,'cfNote')" /></div>
         <div class="cust-bal-strip">
           <span>Party Baqaya:</span>
           <strong class="bal-val" id="cfPartyBal">0.00</strong>
@@ -2823,7 +2881,11 @@
         </div>
         <div class="m-field">
           <label for="mName">Item Name</label>
-          <input type="text" id="mName" placeholder="Item Name" style="width:165px;" onkeydown="handleMasterFormKey(event,'mName')" />
+          <input type="text" id="mName" placeholder="Item Name" style="width:155px;" onkeydown="handleMasterFormKey(event,'mName')" />
+        </div>
+        <div class="m-field">
+          <label for="mShortName" style="color:#0f766e;">Short / Easy Name</label>
+          <input type="text" id="mShortName" placeholder="Short / Asan Name" title="Search ke liye Asan / Short Name (PC list mein bhi show hoga)" style="width:130px;" onkeydown="handleMasterFormKey(event,'mShortName')" />
         </div>
         <div class="m-field">
           <label for="mComp">Company</label>
@@ -2925,7 +2987,7 @@
         <table>
           <thead>
             <tr>
-              <th>Barcode</th><th>Item Name</th><th>Company</th><th>Group</th><th>Category</th>
+              <th>Barcode</th><th>Item Name</th><th>Short Name</th><th>Company</th><th>Group</th><th>Category</th>
               <th class="r">Purchase</th><th class="r">Avg Pur</th>
               <th class="r">Sale</th><th class="r">Qty (Stock)</th><th>Action</th>
             </tr>
@@ -3564,6 +3626,10 @@
           <div class="cfg-row">
             <label for="qiName">Item Name *</label>
             <input type="text" id="qiName" placeholder="Item ka naam..." autocomplete="off" onkeydown="handleQuickItemKey(event,'qiName')" />
+          </div>
+          <div class="cfg-row">
+            <label for="qiShortName" style="color:#0f766e;">Short / Easy Name (Optional)</label>
+            <input type="text" id="qiShortName" placeholder="Asan / Short search naam..." autocomplete="off" onkeydown="handleQuickItemKey(event,'qiShortName')" />
           </div>
           <div class="cfg-row">
             <label for="qiComp">Company</label>
@@ -5425,7 +5491,7 @@
       storageDump[K_BKP_PREF] = JSON.stringify(getPcBackupPrefs());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v35-indexeddb',
+        version: 'v36-indexeddb',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -6791,7 +6857,7 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     /* ===================== SINGLE-WINDOW QUICK NEW ITEM MODAL [F5] ===================== */
-    const QI_ORDER = ['qiBar', 'qiName', 'qiComp', 'qiGrp', 'qiCat', 'qiUnit1', 'qiUnit2', 'qiFact', 'qiPur', 'qiSell', 'qiStk'];
+    const QI_ORDER = ['qiBar', 'qiName', 'qiShortName', 'qiComp', 'qiGrp', 'qiCat', 'qiUnit1', 'qiUnit2', 'qiFact', 'qiPur', 'qiSell', 'qiStk'];
 
     let quickExtraBarDraft = [];
     let extraBarTargetContext = 'master'; // 'master' | 'quick' | 'direct'
@@ -6847,7 +6913,7 @@ Kya aap waqai Restore karna chahte hain?`);
     function openQuickItemModal() {
       closeSearch('sale'); closeSearch('pur'); closeSearch('ret'); closeCustSearch(); closeUniSearch();
       syncUnitSelects();
-      ['qiBar', 'qiName', 'qiComp', 'qiGrp', 'qiCat', 'qiPur', 'qiSell'].forEach(id => {
+      ['qiBar', 'qiName', 'qiShortName', 'qiComp', 'qiGrp', 'qiCat', 'qiPur', 'qiSell'].forEach(id => {
         const el = document.getElementById(id); if (el) el.value = '';
       });
       const stkEl = document.getElementById('qiStk'); if (stkEl) stkEl.value = '0';
@@ -6991,6 +7057,7 @@ Kya aap waqai Restore karna chahte hain?`);
         const bEl = document.getElementById('qiBar'); if (bEl) bEl.value = barcode;
       }
       const name = (document.getElementById('qiName').value || '').trim().toUpperCase();
+      const shortName = (document.getElementById('qiShortName')?.value || '').trim().toUpperCase();
       const rawComp = (document.getElementById('qiComp').value || '').trim().toUpperCase();
       const rawGrp = (document.getElementById('qiGrp').value || '').trim().toUpperCase();
       const rawCat = (document.getElementById('qiCat').value || '').trim().toUpperCase();
@@ -7036,7 +7103,7 @@ Kya aap waqai Restore karna chahte hain?`);
         const hit = findExactBarcodeItem(c);
         if (hit) { errEl.innerText = `Extra Barcode "${c}" pehle se "${hit.name}" par laga hua hai!`; return; }
       }
-      items.push({ barcode, extraBarcodes: cleanedQiExtras, name, company, group, category, pur, avg: pur, sell, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
+      items.push({ barcode, extraBarcodes: cleanedQiExtras, name, shortName, company, group, category, pur, avg: pur, sell, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
       quickExtraBarDraft = [];
       syncQuickExtraBarBtnBadge();
       saveAll();
@@ -7630,6 +7697,75 @@ Kya aap waqai Restore karna chahte hain?`);
       else selectRetItem(barcode, fromBarcode);
     }
 
+        function boundedLevenshtein(a, b, maxDist = 4) {
+      if (!a || !b) return 99;
+      if (a === b) return 0;
+      const la = a.length, lb = b.length;
+      if (Math.abs(la - lb) > maxDist) return 99;
+      let prev = new Array(lb + 1);
+      for (let j = 0; j <= lb; j++) prev[j] = j;
+      for (let i = 1; i <= la; i++) {
+        let cur = [i];
+        let rowMin = i;
+        const ca = a.charCodeAt(i - 1);
+        for (let j = 1; j <= lb; j++) {
+          const cost = ca === b.charCodeAt(j - 1) ? 0 : 1;
+          const v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+          cur.push(v);
+          if (v < rowMin) rowMin = v;
+        }
+        if (rowMin > maxDist) return 99;
+        prev = cur;
+      }
+      return prev[lb];
+    }
+
+    function scoreFieldProximity(text, words, compactText, q, tokens, compactQ, baseScale) {
+      if (!text) return 0;
+      let s = 0;
+      if (text === q) s = 1000;
+      else if (text.startsWith(q)) s = 880;
+      else if (tokens.length === 1 && words.some(w => w === q)) s = 820;
+      else if (tokens.length === 1 && words.some(w => w.startsWith(q))) s = 760;
+      else if (compactQ.length >= 2 && compactText.startsWith(compactQ)) s = 730;
+      else if (tokens.length > 0 && tokens.every(t => text.includes(t) || (t.length >= 2 && compactText.includes(t.replace(/[^a-z0-9]/g, ''))))) {
+        s = 630;
+        if (text.startsWith(tokens[0])) s += 70;
+        let prevPos = -1, inOrder = true;
+        for (let ti = 0; ti < tokens.length; ti++) {
+          const tk = tokens[ti];
+          if (words.some(w => w === tk)) s += 26;
+          else if (words.some(w => w.startsWith(tk))) s += 18;
+          const pos = text.indexOf(tk);
+          if (pos < prevPos) inOrder = false;
+          prevPos = pos;
+        }
+        if (inOrder) s += 25;
+      } else if (compactQ.length >= 2 && compactText.includes(compactQ)) {
+        s = 540;
+      } else if (text.includes(q)) {
+        s = 490;
+      } else if (compactQ.length >= 3) {
+        // 1-2 character typo difference ranks above 3+ character difference!
+        let bestDist = boundedLevenshtein(compactQ, compactText.slice(0, compactQ.length + 2), 4);
+        for (let wi = 0; wi < words.length; wi++) {
+          const cw = words[wi].replace(/[^a-z0-9]/g, '');
+          if (!cw) continue;
+          const dFull = boundedLevenshtein(compactQ, cw, 4);
+          if (dFull < bestDist) bestDist = dFull;
+          if (cw.length > compactQ.length) {
+            const dPref = boundedLevenshtein(compactQ, cw.slice(0, compactQ.length), 3);
+            if (dPref < bestDist) bestDist = dPref;
+          }
+        }
+        if (bestDist === 1) s = 410;
+        else if (bestDist === 2) s = 350;
+        else if (bestDist === 3 && compactQ.length >= 5) s = 260;
+        else if (bestDist === 4 && compactQ.length >= 6) s = 200;
+      }
+      return s > 0 ? (baseScale + s) : 0;
+    }
+
     function rankAndFilterItems(query, sourceArr = items) {
       const q = String(query || '').trim().toLowerCase();
       if (!q) return sourceArr;
@@ -7640,64 +7776,55 @@ Kya aap waqai Restore karna chahte hain?`);
       for (let idx = 0; idx < sourceArr.length; idx++) {
         const it = sourceArr[idx];
         const name = String(it.name || '').trim().toLowerCase();
+        const shortN = String(it.shortName || '').trim().toLowerCase();
         const comp = String(it.company || '').trim().toLowerCase();
         const cat = String(it.category || '').trim().toLowerCase();
         const grp = String(it.group || '').trim().toLowerCase();
         const bars = getItemAllBarcodes(it).map(b => b.toLowerCase());
+
         const nameWords = name.split(/[\s\-_.,/()]+/).filter(Boolean);
         const compactName = name.replace(/[^a-z0-9]/g, '');
+        const shortWords = shortN ? shortN.split(/[\s\-_.,/()]+/).filter(Boolean) : [];
+        const compactShort = shortN ? shortN.replace(/[^a-z0-9]/g, '') : '';
 
         let score = 0;
 
-        // 1. Exact barcode or exact item name
-        if (bars.some(b => b === q)) score = 10000;
-        else if (name === q) score = 9600;
-        // 2. Barcode starts with query (only prioritize above name if 4+ digits or near-exact code length)
-        else if (q.length >= 4 && bars.some(b => b.startsWith(q))) score = 9000;
-        // 3. Item name starts with exact full query
-        else if (name.startsWith(q)) score = 8400;
-        // 4. Single-word exact/prefix match inside item name
-        else if (tokens.length === 1 && nameWords.some(w => w === q)) score = 7900;
-        else if (tokens.length === 1 && nameWords.some(w => w.startsWith(q))) score = 7400;
-        // 5. Compact starts-with match (ignores spaces/symbols: "lays20" <-> "lays 20", "7up" <-> "7 up")
-        else if (compactQ.length >= 2 && compactName.startsWith(compactQ)) score = 7200;
-        // 6. All typed words present inside item name (any order: "lays 20" -> "LAYS CLASSIC RS 20")
-        else if (tokens.length > 0 && tokens.every(t => name.includes(t) || (t.length >= 2 && compactName.includes(t.replace(/[^a-z0-9]/g, ''))))) {
-          score = 6200;
-          if (name.startsWith(tokens[0])) score += 700;
-          let prevPos = -1, inOrder = true;
-          for (let ti = 0; ti < tokens.length; ti++) {
-            const tk = tokens[ti];
-            if (nameWords.some(w => w === tk)) score += 260;
-            else if (nameWords.some(w => w.startsWith(tk))) score += 180;
-            const pos = name.indexOf(tk);
-            if (pos < prevPos) inOrder = false;
-            prevPos = pos;
-          }
-          if (inOrder) score += 250;
+        // 1. Exact barcode match
+        if (bars.some(b => b === q)) score = 15000;
+        else if (q.length >= 4 && bars.some(b => b.startsWith(q))) score = 13500;
+
+        // 2. Main Item Name (9000..10000) vs Short Name (7500..8500):
+        //    - Main Item Name always wins on equal match quality
+        //    - If Main Item Name doesn't match closely, closest Short Name match is automatically picked!
+        if (!score) {
+          const mainScore = scoreFieldProximity(name, nameWords, compactName, q, tokens, compactQ, 9000);
+          const shortScore = shortN ? scoreFieldProximity(shortN, shortWords, compactShort, q, tokens, compactQ, 7500) : 0;
+          score = Math.max(mainScore, shortScore);
         }
-        // 7. Compact substring inside item name
-        else if (compactQ.length >= 2 && compactName.includes(compactQ)) score = 5300;
-        // 8. Substring anywhere in item name
-        else if (name.includes(q)) score = 4800;
-        // 9. All typed words match across name + company + category + barcode
-        else if (tokens.length > 1) {
-          const fullHay = `${name} ${comp} ${cat} ${grp} ${bars.join(' ')}`;
+
+        // 3. Cross-field multi-word match (Main Name + Short Name + Company + Category + Barcode)
+        if (!score && tokens.length > 1) {
+          const fullHay = `${name} ${shortN} ${comp} ${cat} ${grp} ${bars.join(' ')}`;
           const compactFull = fullHay.replace(/[^a-z0-9]/g, '');
           if (tokens.every(t => fullHay.includes(t) || (t.length >= 2 && compactFull.includes(t.replace(/[^a-z0-9]/g, ''))))) {
-            score = 3200;
-            tokens.forEach(t => { if (name.includes(t)) score += 350; });
+            score = 3400;
+            tokens.forEach(t => {
+              if (name.includes(t)) score += 350;
+              else if (shortN && shortN.includes(t)) score += 220;
+            });
           }
         }
-        // 10. Barcode prefix (short code) or contains query
+
+        // 4. Short Barcode prefix or contains query
         if (!score && bars.some(b => b.startsWith(q))) score = 3000;
         else if (!score && bars.some(b => b.includes(q))) score = 2400;
-        // 11. Company or Category match (always below item name matches!)
+
+        // 5. Company / Category / Group fallback
         if (!score && (comp.startsWith(q) || cat.startsWith(q))) score = 1600;
         else if (!score && (comp.includes(q) || cat.includes(q) || grp.includes(q))) score = 1000;
 
         if (score > 0) {
-          score += Math.max(0, 120 - name.length);
+          score += Math.max(0, 120 - Math.abs(name.length - q.length));
           if (Number(it.stk || 0) > 0) score += 45;
           scored.push({ it, score, name });
         }
@@ -7948,14 +8075,22 @@ Kya aap waqai Restore karna chahte hain?`);
       const clickFn = mode === 'sale' ? 'selectSaleItem' : (mode === 'pur' ? 'selectPurItem' : 'selectRetItem');
       const bodyId = mode === 'sale' ? 'saleSearchBody' : (mode === 'pur' ? 'purSearchBody' : 'retSearchBody');
       const bodyEl = document.getElementById(bodyId);
+      const sListBox = pop.querySelector('.s-list');
       bodyEl.innerHTML = list.length ? list.map((i, idx) => {
         const stkNum = Number(i.stk || 0);
         const cls = idx === draftSearch[mode].activeIdx ? 'active-row' : stkClass(stkNum);
         const exCnt = Array.isArray(i.extraBarcodes) ? i.extraBarcodes.length : 0;
-        return `<tr class="${cls}" onmousedown="event.preventDefault()" onclick="event.stopPropagation(); ${clickFn}('${escJs(i.barcode)}')"><td><strong>${i.barcode}</strong>${exCnt ? ` <span style="font-size:10px;opacity:0.85;">(+${exCnt})</span>` : ''}</td><td class="s-item-name">${i.name}</td><td class="s-comp">${i.company || 'LOCAL'}</td><td>${i.group || 'NONE'}</td><td class="s-cat">${i.category || 'GENERAL'}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r"><strong>${Number(i.sell || 0).toFixed(2)}</strong></td><td class="r"><strong>${stkNum}</strong></td></tr>`;
-      }).join('') : '<tr><td colspan="8" style="text-align:center;color:#b91c1c;font-weight:bold;padding:8px;">کوئی محفوظ آئٹم نہیں ملا — صرف سیو آئٹم سلیکٹ ہو سکتا ہے</td></tr>';
-      const actRow = bodyEl.querySelector('tr.active-row');
-      if (actRow && actRow.scrollIntoView) actRow.scrollIntoView({ block: 'nearest' });
+        const shName = i.shortName ? i.shortName : '-';
+        return `<tr class="${cls}" onmousedown="event.preventDefault()" onclick="event.stopPropagation(); ${clickFn}('${escJs(i.barcode)}')"><td><strong>${i.barcode}</strong>${exCnt ? ` <span style="font-size:10px;opacity:0.85;">(+${exCnt})</span>` : ''}</td><td class="s-item-name">${i.name}</td><td class="s-col-short">${shName}</td><td class="s-comp s-col-comp">${i.company || 'LOCAL'}</td><td class="s-col-grp">${i.group || 'NONE'}</td><td class="s-cat s-col-cat">${i.category || 'GENERAL'}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r"><strong>${Number(i.sell || 0).toFixed(2)}</strong></td><td class="r"><strong>${stkNum}</strong></td></tr>`;
+      }).join('') : '<tr><td colspan="9" style="text-align:center;color:#b91c1c;font-weight:bold;padding:8px;">کوئی محفوظ آئٹم نہیں ملا — صرف سیو آئٹم سلیکٹ ہو سکتا ہے</td></tr>';
+
+      // Reset scrollTop to 0 whenever activeIdx is 0 (when typing/changing letters) so top closest item always jumps back into view!
+      if (sListBox && draftSearch[mode].activeIdx === 0) {
+        sListBox.scrollTop = 0;
+      } else {
+        const actRow = bodyEl.querySelector('tr.active-row');
+        if (actRow && actRow.scrollIntoView) actRow.scrollIntoView({ block: 'nearest' });
+      }
       if (mode === 'sale') updateActiveItemPurDisplay();
     }
 
@@ -9283,67 +9418,107 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     /* ===================== CASH FLOW MODULE ===================== */
-    function handleCfAmtKey(e) {
-      if (e.key === 'ArrowUp' || e.key === 'ArrowRight') {
-        e.preventDefault();
-        const el = e.target;
-        const step = e.shiftKey ? 100 : (e.altKey ? 10 : 1);
-        const cur = parseFloat(el.value) || 0;
-        el.value = (cur + step).toFixed(2).replace(/\.00$/, '');
-        el.select();
-        updateCfPartyBal();
-        return;
-      }
-      if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') {
-        e.preventDefault();
-        const el = e.target;
-        const step = e.shiftKey ? 100 : (e.altKey ? 10 : 1);
-        const cur = parseFloat(el.value) || 0;
-        el.value = Math.max(0, cur - step).toFixed(2).replace(/\.00$/, '');
-        el.select();
-        updateCfPartyBal();
-        return;
-      }
-      handleCfKey(e, 'cfAmt');
+    function focusCfField(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.focus();
+      if (el.select && el.tagName === 'INPUT' && el.type !== 'date') el.select();
+      if (id === 'cfPartyName') openUniSearch('party_cf', el);
+      else if (id === 'cfNo') openUniSearch('inv_cf', el);
+      else closeUniSearch();
     }
 
-    function handleCfKey(e, curId) {
-      if (e.key !== 'Enter') return;
-      e.preventDefault();
-      if (curId === 'cfPartyType') {
-        onCfPartyTypeChange();
-        const pInp = document.getElementById('cfPartyName');
-        if (pInp) {
-          pInp.focus();
-          pInp.select();
-          openUniSearch('party_cf', pInp);
-        }
-      } else if (curId === 'cfAmt') {
-        const noteEl = document.getElementById('cfNote');
-        if (noteEl) { noteEl.focus(); noteEl.select(); }
-      }
-    }
+    const CF_COLS = [
+      ['cfNo', 'cfPartyType', 'cfPartyName'],
+      ['cfDate', 'cfAction', 'cfRefInv'],
+      ['cfAmt', 'cfNote']
+    ];
 
-    function handleCfPartyNameKey(e) {
-      if (uniSearchState.open && uniSearchState.kind === 'party_cf') {
-        onUniKey(e);
-        return;
-      }
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        const name = (document.getElementById('cfPartyName')?.value || '').trim();
-        if (!name) {
-          openUniSearch('party_cf', document.getElementById('cfPartyName'));
+    function handleCfNavKey(e, curId) {
+      const k = e.key;
+      if (uniSearchState.open && (curId === 'cfPartyName' || curId === 'cfNo')) {
+        if (k === 'ArrowDown' || k === 'ArrowUp' || k === 'Escape') {
+          onUniKey(e);
           return;
         }
-        const pType = document.getElementById('cfPartyType')?.value || 'Customer';
-        const actEl = document.getElementById('cfAction');
-        if (actEl && cfViewIdx < 0) actEl.value = pType === 'Supplier' ? 'Cash Pay' : 'Cash Receive';
-        updateCfPartyBal();
-        const amtEl = document.getElementById('cfAmt');
-        if (amtEl) { amtEl.focus(); amtEl.select(); }
-      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        onUniKey(e);
+        if (k === 'Enter') {
+          if (curId === 'cfPartyName') {
+            const typed = (document.getElementById('cfPartyName')?.value || '').trim();
+            if (typed && (uniSearchState.rows || []).length) {
+              onUniKey(e);
+              return;
+            }
+          } else {
+            onUniKey(e);
+            return;
+          }
+        }
+      }
+
+      if (k === 'Enter') {
+        e.preventDefault();
+        if (curId === 'cfPartyType') {
+          onCfPartyTypeChange();
+          focusCfField('cfPartyName');
+        } else if (curId === 'cfPartyName') {
+          const name = (document.getElementById('cfPartyName')?.value || '').trim();
+          if (!name) { focusCfField('cfPartyName'); return; }
+          const pType = document.getElementById('cfPartyType')?.value || 'Customer';
+          const actEl = document.getElementById('cfAction');
+          if (actEl && cfViewIdx < 0) actEl.value = pType === 'Supplier' ? 'Cash Pay' : 'Cash Receive';
+          updateCfPartyBal();
+          focusCfField('cfAmt');
+        } else if (curId === 'cfAmt') {
+          focusCfField('cfNote');
+        } else if (curId === 'cfNote') {
+          saveCashFlow();
+        } else if (curId === 'cfDate') {
+          focusCfField('cfAction');
+        } else if (curId === 'cfAction') {
+          focusCfField('cfRefInv');
+        } else if (curId === 'cfRefInv') {
+          focusCfField('cfAmt');
+        } else if (curId === 'cfNo') {
+          focusCfField('cfPartyType');
+        }
+        return;
+      }
+
+      let col = -1, row = -1;
+      for (let c = 0; c < CF_COLS.length; c++) {
+        const r = CF_COLS[c].indexOf(curId);
+        if (r !== -1) { col = c; row = r; break; }
+      }
+      if (col === -1) return;
+
+      if (k === 'ArrowUp' || k === 'ArrowDown') {
+        if (e.altKey && (curId === 'cfPartyType' || curId === 'cfAction')) return;
+        e.preventDefault();
+        const dir = k === 'ArrowDown' ? 1 : -1;
+        const colList = CF_COLS[col];
+        const nextRow = (row + dir + colList.length) % colList.length;
+        focusCfField(colList[nextRow]);
+        return;
+      }
+
+      if (k === 'ArrowLeft' || k === 'ArrowRight') {
+        const el = e.target;
+        if (el && el.tagName === 'INPUT' && el.type !== 'date') {
+          const valLen = (el.value || '').length;
+          const selStart = el.selectionStart ?? 0;
+          const selEnd = el.selectionEnd ?? 0;
+          const allSelected = (selStart === 0 && selEnd === valLen);
+          if (!allSelected) {
+            if (k === 'ArrowLeft' && selStart > 0) return;
+            if (k === 'ArrowRight' && selEnd < valLen) return;
+          }
+        }
+        e.preventDefault();
+        const dir = k === 'ArrowRight' ? 1 : -1;
+        const nextCol = (col + dir + CF_COLS.length) % CF_COLS.length;
+        const targetList = CF_COLS[nextCol];
+        const nextRow = Math.min(row, targetList.length - 1);
+        focusCfField(targetList[nextRow]);
       }
     }
 
@@ -10273,15 +10448,19 @@ Kya aap waqai Restore karna chahte hain?`);
         // Oldest date/entry at TOP -> Latest sale at BOTTOM!
         rows.sort(compareChronoAsc);
 
-        let runBal = 0;
+        // Calculate running balance SEPARATELY per individual Customer / Supplier (never merge different parties together!)
+        const partyRunningMap = {};
         const computedRows = rows.map(r => {
-          runBal += (r.debit - r.credit);
-          return { ...r, bal: runBal };
+          const pKey = String(r.name || '').trim().toLowerCase();
+          const prev = partyRunningMap[pKey] || 0;
+          const next = prev + (r.debit - r.credit);
+          partyRunningMap[pKey] = next;
+          return { ...r, bal: next };
         });
 
         const totDeb = rows.reduce((a, b) => a + b.debit, 0);
         const totCred = rows.reduce((a, b) => a + b.credit, 0);
-        const totBal = runBal;
+        const totBal = Object.values(partyRunningMap).reduce((a, b) => a + b, 0);
 
         document.getElementById('ldgCard1Lbl').innerText = 'Total Debit (Bill)';
         document.getElementById('ldgCard2Lbl').innerText = 'Total Credit (Wasool/Paid)';
@@ -10294,7 +10473,7 @@ Kya aap waqai Restore karna chahte hain?`);
         document.getElementById('ldgTotCnt').innerText = String(computedRows.length);
 
         document.getElementById('ldgBody').innerHTML = computedRows.length
-          ? computedRows.map((r, idx) => `<tr data-ldg-idx="${idx}" style="${r.isOpening ? 'background:#fef9c3;font-weight:bold;' : ''}"><td>${fmtDateDMY(r.date)}</td><td>${r.dev === '-' ? '-' : renderDeviceBadge(r.dev)}</td><td>${r.type}</td><td><strong>${r.name}</strong></td><td>${r.ref}</td><td class="r">${r.debit.toFixed(2)}</td><td class="r" style="color:#15803d;">${r.credit.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${r.bal > 0 ? '#c81e1e' : '#15803d'};">${r.bal.toFixed(2)}</td></tr>`).join('')
+          ? computedRows.map((r, idx) => `<tr data-ldg-idx="${idx}" style="${r.isOpening ? 'background:#fef9c3;font-weight:bold;' : ''};cursor:pointer;" title="Click to open ${r.name} single ledger" onclick="openPartyFullLedger('${type}','${escJs(r.name)}')"><td>${fmtDateDMY(r.date)}</td><td>${r.dev === '-' ? '-' : renderDeviceBadge(r.dev)}</td><td>${r.type}</td><td><strong style="color:#1d4ed8;">${r.name}</strong></td><td>${r.ref}</td><td class="r">${r.debit.toFixed(2)}</td><td class="r" style="color:#15803d;">${r.credit.toFixed(2)}</td><td class="r" style="font-weight:bold;color:${r.bal > 0 ? '#c81e1e' : '#15803d'};">${r.bal.toFixed(2)}</td></tr>`).join('')
             + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="5">TOTAL (${computedRows.length} Entries)</td><td class="r">${totDeb.toFixed(2)}</td><td class="r" style="color:#15803d;">${totCred.toFixed(2)}</td><td class="r" style="color:${totBal > 0 ? '#c81e1e' : '#15803d'};">${totBal.toFixed(2)}</td></tr>`
           : '<tr><td colspan="8" style="text-align:center;">Koi ledger entry nahi</td></tr>';
 
@@ -11448,7 +11627,7 @@ Kya aap waqai Restore karna chahte hain?`);
         : '<tr><td colspan="4" style="text-align:center;">Is date range mein koi expense record nahi</td></tr>';
     }
 
-    const MASTER_FIELD_ORDER = ['mBar','mName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mPur','mSell','mStk'];
+    const MASTER_FIELD_ORDER = ['mBar','mName','mShortName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mPur','mSell','mStk'];
     function moveMasterFocusNext(curId) {
       const idx = MASTER_FIELD_ORDER.indexOf(curId);
       if (idx === -1) return;
@@ -11888,7 +12067,7 @@ Kya aap waqai Restore karna chahte hain?`);
     function resetMasterForm() {
       editingMasterOrigBar = null;
       extraBarDraft = [];
-      ['mBar','mName','mComp','mGrp','mCat','mPur','mSell','mStk'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      ['mBar','mName','mShortName','mComp','mGrp','mCat','mPur','mSell','mStk'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
       const saveBtn = document.getElementById('mSaveBtn');
       if (saveBtn) { saveBtn.innerText = 'Save Item'; saveBtn.classList.remove('btn-update'); saveBtn.classList.add('btn-save'); }
       const clrBtn = document.getElementById('mClearBtn');
@@ -11905,6 +12084,7 @@ Kya aap waqai Restore karna chahte hain?`);
         document.getElementById('mBar').value = barcode;
       }
       const name = document.getElementById('mName').value.trim().toUpperCase();
+      const shortName = (document.getElementById('mShortName')?.value || '').trim().toUpperCase();
       const rawComp = document.getElementById('mComp').value.trim().toUpperCase();
       const rawGrp = document.getElementById('mGrp').value.trim().toUpperCase();
       const rawCat = document.getElementById('mCat').value.trim().toUpperCase();
@@ -11965,10 +12145,11 @@ Kya aap waqai Restore karna chahte hain?`);
         ex.u2 = u2;
         ex.fact = fact;
         ex.name = name;
+        ex.shortName = shortName;
         ex.stk = parseFloat(stk.toFixed(4));
         if (oldStk <= 0 || ex.stk <= 0 || !Number(ex.avg || 0)) ex.avg = pur;
       } else {
-        items.push({ barcode, extraBarcodes: cleanedExtras, name, company, group, category, pur, avg: pur, sell, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
+        items.push({ barcode, extraBarcodes: cleanedExtras, name, shortName, company, group, category, pur, avg: pur, sell, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
       }
       saveAll(); drawMaster();
       resetMasterForm();
@@ -12043,9 +12224,10 @@ Kya aap waqai Restore karna chahte hain?`);
         if (it.u2 && !Array.from(document.getElementById('mUnit2').options).some(o => o.value === it.u2)) {
           document.getElementById('mUnit2').insertAdjacentHTML('beforeend', `<option value="${it.u2}">${it.u2}</option>`);
         }
-        ['mBar','mName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mPur','mSell','mStk'].forEach(id => {
-          const keyMap = { mBar:'barcode', mName:'name', mComp:'company', mGrp:'group', mCat:'category', mUnit1:'u1', mUnit2:'u2', mFact:'fact', mPur:'pur', mSell:'sell', mStk:'stk' };
-          document.getElementById(id).value = it[keyMap[id]] ?? '';
+        ['mBar','mName','mShortName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mPur','mSell','mStk'].forEach(id => {
+          const keyMap = { mBar:'barcode', mName:'name', mShortName:'shortName', mComp:'company', mGrp:'group', mCat:'category', mUnit1:'u1', mUnit2:'u2', mFact:'fact', mPur:'pur', mSell:'sell', mStk:'stk' };
+          const el = document.getElementById(id);
+          if (el) el.value = it[keyMap[id]] ?? '';
         });
         const saveBtn = document.getElementById('mSaveBtn');
         if (saveBtn) { saveBtn.innerText = 'Update Item'; saveBtn.classList.remove('btn-save'); saveBtn.classList.add('btn-update'); }
@@ -12122,21 +12304,22 @@ Kya aap waqai Restore karna chahte hain?`);
     function getMasterItemColValue(it, colIdx) {
       if (colIdx === 0) return String(it.barcode || '').trim();
       if (colIdx === 1) return String(it.name || '').trim();
-      if (colIdx === 2) return String(it.company || 'LOCAL').trim();
-      if (colIdx === 3) return String(it.group || 'NONE').trim();
-      if (colIdx === 4) return String(it.category || 'GENERAL').trim();
-      if (colIdx === 5) return Number(it.pur || 0).toFixed(2);
-      if (colIdx === 6) return Number(it.avg || 0).toFixed(2);
-      if (colIdx === 7) return Number(it.sell || 0).toFixed(2);
-      if (colIdx === 8) return String(it.stk ?? 0);
+      if (colIdx === 2) return String(it.shortName || '').trim();
+      if (colIdx === 3) return String(it.company || 'LOCAL').trim();
+      if (colIdx === 4) return String(it.group || 'NONE').trim();
+      if (colIdx === 5) return String(it.category || 'GENERAL').trim();
+      if (colIdx === 6) return Number(it.pur || 0).toFixed(2);
+      if (colIdx === 7) return Number(it.avg || 0).toFixed(2);
+      if (colIdx === 8) return Number(it.sell || 0).toFixed(2);
+      if (colIdx === 9) return String(it.stk ?? 0);
       return '';
     }
 
     function getMasterItemColNum(it, colIdx) {
-      if (colIdx === 5) return Number(it.pur || 0);
-      if (colIdx === 6) return Number(it.avg || 0);
-      if (colIdx === 7) return Number(it.sell || 0);
-      if (colIdx === 8) return Number(it.stk || 0);
+      if (colIdx === 6) return Number(it.pur || 0);
+      if (colIdx === 7) return Number(it.avg || 0);
+      if (colIdx === 8) return Number(it.sell || 0);
+      if (colIdx === 9) return Number(it.stk || 0);
       return NaN;
     }
 
@@ -12261,7 +12444,7 @@ Kya aap waqai Restore karna chahte hain?`);
         const delBtn = linked
           ? `<button type="button" class="mini-btn btn-del-locked" title="Invoice mein istemal ho chuka hai — delete nahi ho sakta" onclick="deleteMasterRow('${escJs(i.barcode)}')">🔒</button>`
           : `<button type="button" class="mini-btn" style="background:#b91c1c;" title="Unused item delete karein" onclick="deleteMasterRow('${escJs(i.barcode)}')">Del</button>`;
-        return `<tr><td><strong>${i.barcode}</strong>${badgeHtml}</td><td class="m-col-name"><strong>${i.name}</strong></td><td>${i.company || 'LOCAL'}</td><td>${i.group || 'NONE'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r">${Number(i.avg || 0).toFixed(2)}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r ${stkClass(i.stk)}">${i.stk}</td><td><div class="m-act-cell"><button type="button" class="mini-btn" onclick="editMasterRow('${escJs(i.barcode)}')">Edit</button>${delBtn}</div></td></tr>`;
+        return `<tr><td><strong>${i.barcode}</strong>${badgeHtml}</td><td class="m-col-name"><strong>${i.name}</strong></td><td>${i.shortName || '-'}</td><td>${i.company || 'LOCAL'}</td><td>${i.group || 'NONE'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r">${Number(i.avg || 0).toFixed(2)}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r ${stkClass(i.stk)}">${i.stk}</td><td><div class="m-act-cell"><button type="button" class="mini-btn" onclick="editMasterRow('${escJs(i.barcode)}')">Edit</button>${delBtn}</div></td></tr>`;
       }).join('');
 
       if (filtered.length > slice.length) {
