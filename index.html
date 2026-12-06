@@ -4759,17 +4759,21 @@
         const curBal = counter ? Math.max(0, netTotal - cashRecv) : (salePType === 'Supplier' ? (prevBal - netTotal + cashRecv) : (prevBal + netTotal - cashRecv));
         const billBal = Math.max(0, netTotal - cashRecv);
 
-        const totalPcs = lines.reduce((a, b) => a + Number(b.q1 || 0), 0);
-        const rowsHtml = lines.map((l, idx) => `
+        const totalPcs = lines.reduce((a, b) => a + getReceiptLinePrintData(b).qty, 0);
+        const rowsHtml = lines.map((l, idx) => {
+          const prd = getReceiptLinePrintData(l);
+          const uTag = prd.isSub && l.u2 ? ` ${l.u2}` : '';
+          return `
           <tr>
             <td class="tr-c">${idx + 1}</td>
             <td class="tr-item-col">${l.name}</td>
-            <td class="tr-c tr-num-big">${fmtNum(l.q1)}</td>
-            <td class="tr-r tr-num-big">${fmtNum(l.sell)}</td>
+            <td class="tr-c tr-num-big">${fmtNum(prd.qty)}${uTag}</td>
+            <td class="tr-r tr-num-big">${fmtNum(prd.rate)}</td>
             ${showDiscCol ? `<td class="tr-r tr-num-big">${fmtNum(l.disc)}</td>` : ''}
             <td class="tr-r tr-num-big">${fmtNum(l.tot)}</td>
           </tr>
-        `).join('');
+        `;
+        }).join('');
 
         el.innerHTML = `
           ${renderReceiptHeader('INVOICE')}
@@ -5703,7 +5707,7 @@
       storageDump[K_BKP_PREF] = JSON.stringify(getPcBackupPrefs());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v37-indexeddb',
+        version: 'v38-indexeddb',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -7747,10 +7751,7 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function getFlowEndField(mode) {
-      const df = getModeDiscFlags(mode);
-      if (df.discLine) return 'disc';
-      if (df.discPc) return 'discPc';
-      return mode === 'pur' ? 'purRate' : 'sell';
+      return 'tot';
     }
 
     function focusGridTarget(mode, rowIdx, field) {
@@ -7764,9 +7765,14 @@ Kya aap waqai Restore karna chahte hain?`);
       return false;
     }
 
-    function applyPostSelectFocus(mode, rowIdx, totalLines, isBarScan) {
+    function applyPostSelectFocus(mode, rowIdx, totalLines, isBarScan, fromNameBarScan = false) {
       const c = getInvCfg();
       const st = draftSearch[mode];
+      if (fromNameBarScan) {
+        st.barQtyJumpRow = -1;
+        focusBottomItemName(mode, totalLines, true);
+        return;
+      }
       if (isBarScan) {
         if (c.barcodeAfterFocus === 'qty_then_bar') {
           st.barQtyJumpRow = rowIdx;
@@ -7777,11 +7783,7 @@ Kya aap waqai Restore karna chahte hain?`);
         }
       } else {
         st.barQtyJumpRow = -1;
-        if (c.nameAfterFocus === 'flow_to_bar') {
-          focusGridTarget(mode, rowIdx, 'q1');
-        } else {
-          focusGridTarget(mode, rowIdx, 'name');
-        }
+        focusGridTarget(mode, rowIdx, 'q1');
       }
     }
 
@@ -7797,9 +7799,9 @@ Kya aap waqai Restore karna chahte hain?`);
         return;
       }
 
-      // 2) If Item Name Flow-to-Barcode is active and user presses Enter on last editable field (Price or Disc) -> jump directly to bottom Barcode!
-      if (rowIdx < totalSaved && c.nameAfterFocus === 'flow_to_bar' && currentField === getFlowEndField(mode)) {
-        focusBottomBarcode(mode, totalSaved);
+      // 2) After Net Amt (tot) -> jump back to bottom Item Name so user can type next item or scan barcode immediately!
+      if (rowIdx < totalSaved && currentField === 'tot') {
+        focusBottomItemName(mode, totalSaved, true);
         return;
       }
 
@@ -7807,7 +7809,7 @@ Kya aap waqai Restore karna chahte hain?`);
       if (pos >= 0 && pos < fields.length - 1 && focusGridTarget(mode, rowIdx, fields[pos + 1])) return;
       if (rowIdx < totalSaved) {
         if (c.nameAfterFocus === 'flow_to_bar') {
-          focusBottomBarcode(mode, totalSaved);
+          focusGridTarget(mode, totalSaved, 'name');
         } else {
           const nextFields = getRowFields(mode, rowIdx + 1, totalSaved);
           focusGridTarget(mode, rowIdx + 1, nextFields.includes(currentField) ? currentField : 'name');
@@ -7916,10 +7918,10 @@ Kya aap waqai Restore karna chahte hain?`);
       return { grand, cost, profitMinus: grand - cost };
     }
 
-    function selectItemByMode(mode, barcode, fromBarcode = false) {
-      if (mode === 'sale') selectSaleItem(barcode, fromBarcode);
-      else if (mode === 'pur') selectPurItem(barcode, fromBarcode);
-      else selectRetItem(barcode, fromBarcode);
+    function selectItemByMode(mode, barcode, fromBarcode = false, fromNameBarScan = false) {
+      if (mode === 'sale') selectSaleItem(barcode, fromBarcode, fromNameBarScan);
+      else if (mode === 'pur') selectPurItem(barcode, fromBarcode, fromNameBarScan);
+      else selectRetItem(barcode, fromBarcode, fromNameBarScan);
     }
 
         function boundedLevenshtein(a, b, maxDist = 4) {
@@ -8068,8 +8070,15 @@ Kya aap waqai Restore karna chahte hain?`);
       return rankAndFilterItems(st.name || '', items);
     }
 
-    function openAndFilter(mode, field, val, el, editRowIdx = -1) {
+    function openAndFilter(mode, field, val, el, editRowIdx = -1, isFocusEv = false) {
       const st = draftSearch[mode];
+      if (isFocusEv && field === 'name' && st.suppressFocusOpen) {
+        st.suppressFocusOpen = false;
+        st.anchorEl = el;
+        st.editRowIdx = editRowIdx;
+        return;
+      }
+      st.suppressFocusOpen = false;
       st.editRowIdx = editRowIdx;
       if (field === 'bar') {
         st.bar = val; st.searchMode = 'bar'; st.anchorEl = el; st.activeIdx = 0;
@@ -8213,29 +8222,29 @@ Kya aap waqai Restore karna chahte hain?`);
 
       if (field === 'name') {
         const list = getFilteredItems(mode);
-        if (st.open) {
-          if (e.key === 'ArrowDown' && list.length) { e.preventDefault(); st.activeIdx = (st.activeIdx + 1) % list.length; drawSearchList(mode); return; }
-          if (e.key === 'ArrowUp' && list.length) { e.preventDefault(); st.activeIdx = (st.activeIdx - 1 + list.length) % list.length; drawSearchList(mode); return; }
-          if (e.key === 'Enter') {
-            e.preventDefault();
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const typedVal = String(e.currentTarget.value || '').trim();
+          const lines = getModeLinesArray(mode);
+
+          // Check if user scanned/typed an exact Barcode inside the Item Name box!
+          const exactBarItem = typedVal ? findExactBarcodeItem(typedVal) : null;
+          if (exactBarItem && (!isExisting || (lines[rowIdx] && typedVal !== String(lines[rowIdx].name || '').trim()))) {
+            st.editRowIdx = isExisting ? rowIdx : -1;
+            selectItemByMode(mode, exactBarItem.barcode, true, true);
+            return;
+          }
+
+          if (st.open) {
             if (list.length) {
               const chosen = list[st.activeIdx] || list[0];
-              if (chosen) selectItemByMode(mode, chosen.barcode);
+              if (chosen) selectItemByMode(mode, chosen.barcode, false);
             } else {
               showBarcodeToast('کوئی محفوظ آئٹم نہیں ملا — صرف سیو آئٹم سلیکٹ کریں');
             }
             return;
           }
-          if (e.key === 'Escape') {
-            e.preventDefault();
-            closeSearch(mode);
-            if (isExisting) restoreRowInput(mode, 'name', rowIdx, e.currentTarget);
-            return;
-          }
-        } else if (e.key === 'Enter') {
-          e.preventDefault();
-          const typedVal = String(e.currentTarget.value || '').trim();
-          const lines = getModeLinesArray(mode);
+
           if (isExisting) {
             const origName = lines[rowIdx] ? String(lines[rowIdx].name || '').trim() : '';
             if (typedVal === origName) {
@@ -8244,7 +8253,7 @@ Kya aap waqai Restore karna chahte hain?`);
               openAndFilter(mode, 'name', typedVal, e.currentTarget, rowIdx);
               const freshList = getFilteredItems(mode);
               if (freshList.length) {
-                selectItemByMode(mode, freshList[0].barcode);
+                selectItemByMode(mode, freshList[0].barcode, false);
               } else {
                 showBarcodeToast('کوئی محفوظ آئٹم نہیں ملا — صرف سیو آئٹم سلیکٹ کریں');
               }
@@ -8254,12 +8263,22 @@ Kya aap waqai Restore karna chahte hain?`);
             openAndFilter(mode, 'name', typedVal, e.currentTarget, -1);
             const freshList = getFilteredItems(mode);
             if (freshList.length) {
-              selectItemByMode(mode, freshList[0].barcode);
+              selectItemByMode(mode, freshList[0].barcode, false);
             } else {
               showBarcodeToast('کوئی محفوظ آئٹم نہیں ملا — صرف سیو آئٹم سلیکٹ کریں');
             }
           }
           return;
+        }
+        if (st.open) {
+          if (e.key === 'ArrowDown' && list.length) { e.preventDefault(); st.activeIdx = (st.activeIdx + 1) % list.length; drawSearchList(mode); return; }
+          if (e.key === 'ArrowUp' && list.length) { e.preventDefault(); st.activeIdx = (st.activeIdx - 1 + list.length) % list.length; drawSearchList(mode); return; }
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeSearch(mode);
+            if (isExisting) restoreRowInput(mode, 'name', rowIdx, e.currentTarget);
+            return;
+          }
         }
       }
 
@@ -8337,6 +8356,42 @@ Kya aap waqai Restore karna chahte hain?`);
       }
     }
 
+    function focusBottomItemName(mode, entryIdx, suppressPopup = true) {
+      if (mobileScannerRunning) return;
+      const el = document.getElementById(`${mode}_name_${entryIdx}`);
+      if (el) {
+        if (suppressPopup) draftSearch[mode].suppressFocusOpen = true;
+        el.value = '';
+        el.focus();
+        if (el.scrollIntoView) el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+    }
+
+    function getLineDisplayRate(l) {
+      if (!l) return 0;
+      const q1 = Number(l.q1 || 0);
+      const fact = Math.max(1, Number(l.fact || 1));
+      const mainRate = Number(l.mainSell || l.sell || 0);
+      const subRate = Number(l.sell2 || 0);
+      if (q1 > 0 && q1 < 1 - 1e-9 && fact > 1) {
+        if (subRate > 0) return parseFloat(subRate.toFixed(4));
+        return parseFloat((mainRate / fact).toFixed(4));
+      }
+      return Number(l.sell || mainRate || 0);
+    }
+
+    function getReceiptLinePrintData(l) {
+      const q1 = Number(l.q1 || 0);
+      const q2 = Number(l.q2 || 0);
+      const fact = Math.max(1, Number(l.fact || 1));
+      if (q1 > 0 && q1 < 1 - 1e-9 && fact > 1) {
+        const unitRate = getLineDisplayRate(l);
+        const pcsQty = q2 > 0 ? q2 : parseFloat((q1 * fact).toFixed(2));
+        return { qty: pcsQty, rate: unitRate, isSub: true };
+      }
+      return { qty: q1, rate: Number(l.sell || 0), isSub: false };
+    }
+
     function recalcLineWithDisc(l, rateKey) {
       const rate = Number(l[rateKey] || 0);
       const q1 = Number(l.q1 || 0);
@@ -8345,7 +8400,7 @@ Kya aap waqai Restore karna chahte hain?`);
       l.tot = parseFloat(Math.max(0, (q1 * rate) - Number(l.disc || 0)).toFixed(2));
     }
 
-    function selectSaleItem(bar, fromBarcode = false) {
+    function selectSaleItem(bar, fromBarcode = false, fromNameBarScan = false) {
       const s = slots[curSlot]; const p = findExactBarcodeItem(bar); if (!p) return;
       const targetLines = getActiveSaleLines(s);
       const editIdx = draftSearch.sale.editRowIdx;
@@ -8367,7 +8422,7 @@ Kya aap waqai Restore karna chahte hain?`);
         }
         activeSaleRowIdx = editIdx;
         saveAll(); drawGrid();
-        applyPostSelectFocus('sale', editIdx, targetLines.length, isBarScan);
+        applyPostSelectFocus('sale', editIdx, targetLines.length, isBarScan, fromNameBarScan);
         return;
       }
       const existingIdx = targetLines.findIndex(x => itemHasBarcode(p, x.bar));
@@ -8384,7 +8439,7 @@ Kya aap waqai Restore karna chahte hain?`);
         recalcLineWithDisc(l, 'sell');
         activeSaleRowIdx = existingIdx;
         saveAll(); drawGrid();
-        applyPostSelectFocus('sale', existingIdx, targetLines.length, isBarScan);
+        applyPostSelectFocus('sale', existingIdx, targetLines.length, isBarScan, fromNameBarScan);
         return;
       }
       const newIdx = targetLines.length;
@@ -8392,7 +8447,7 @@ Kya aap waqai Restore karna chahte hain?`);
       targetLines.push({ bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, mainSell: Number(p.sell || 0), sell2: pSell2, autoMainDiscUnit: mDiscUnit, q1: 1, q2: p.fact, sell: p.sell, discPc: 0, disc: initDisc, tot: parseFloat(Math.max(0, p.sell - initDisc).toFixed(2)) });
       activeSaleRowIdx = newIdx;
       saveAll(); drawGrid();
-      applyPostSelectFocus('sale', newIdx, targetLines.length, isBarScan);
+      applyPostSelectFocus('sale', newIdx, targetLines.length, isBarScan, fromNameBarScan);
     }
 
     function removeLineAndFocusBarcode(mode, rowIdx) {
@@ -8427,25 +8482,16 @@ Kya aap waqai Restore karna chahte hain?`);
       const s = slots[curSlot]; const v = parseFloat(val); if (isNaN(v) || v < 0) return;
       const l = getActiveSaleLines(s)[idx]; if (!l) return;
       const masterIt = findExactBarcodeItem(l.bar);
+      const fact = Math.max(1, Number(l.fact || 1));
       const mainRate = Number(l.mainSell || (masterIt ? masterIt.sell : l.sell) || 0);
       const subRate = Number(l.sell2 || (masterIt ? masterIt.sell2 : 0) || 0);
       const autoDiscPerMain = Number(l.autoMainDiscUnit !== undefined ? l.autoMainDiscUnit : (masterIt ? masterIt.mainQtyDisc : 0) || 0);
-      if (f === 'q1') {
-        if (v === 0) { removeLineAndFocusBarcode('sale', idx); return; }
-        l.q1 = v;
-        l.q2 = parseFloat((v * l.fact).toFixed(2));
-        if (mainRate > 0) l.sell = mainRate;
-        if (autoDiscPerMain > 0) {
-          l.discPc = 0;
-          l.disc = parseFloat((Math.floor(v + 1e-9) * autoDiscPerMain).toFixed(2));
-        }
-        recalcLineWithDisc(l, 'sell');
-      } else if (f === 'q2') {
-        l.q2 = v;
-        l.q1 = l.fact > 0 ? parseFloat((v / l.fact).toFixed(4)) : v;
-        const isWholeMain = (l.fact > 1 && Math.abs(l.q1 - Math.round(l.q1)) < 1e-6 && Math.round(l.q1) >= 1);
-        if (!isWholeMain && subRate > 0 && l.fact > 1) {
-          l.sell = parseFloat((subRate * l.fact).toFixed(4));
+
+      const syncSubOrMainPrice = () => {
+        if (l.q1 > 0 && l.q1 < 1 - 1e-9 && fact > 1) {
+          const perPiece = subRate > 0 ? subRate : (mainRate / fact);
+          l.sell2 = parseFloat(perPiece.toFixed(4));
+          l.sell = parseFloat((perPiece * fact).toFixed(4));
           if (autoDiscPerMain > 0) { l.discPc = 0; l.disc = 0; }
         } else {
           if (mainRate > 0) l.sell = mainRate;
@@ -8455,11 +8501,38 @@ Kya aap waqai Restore karna chahte hain?`);
           }
         }
         recalcLineWithDisc(l, 'sell');
+      };
+
+      if (f === 'q1') {
+        if (v === 0) { removeLineAndFocusBarcode('sale', idx); return; }
+        l.q1 = v;
+        l.q2 = parseFloat((v * fact).toFixed(2));
+        syncSubOrMainPrice();
+      } else if (f === 'q2') {
+        if (v === 0) { removeLineAndFocusBarcode('sale', idx); return; }
+        l.q2 = v;
+        l.q1 = fact > 0 ? parseFloat((v / fact).toFixed(4)) : v;
+        syncSubOrMainPrice();
+      } else if (f === 'sell') {
+        if (l.q1 > 0 && l.q1 < 1 - 1e-9 && fact > 1) {
+          l.sell2 = v;
+          l.sell = parseFloat((v * fact).toFixed(4));
+        } else {
+          l.sell = v;
+          l.mainSell = v;
+        }
+        recalcLineWithDisc(l, 'sell');
+      } else if (f === 'discPc') {
+        l.discPc = v;
+        l.disc = parseFloat((Number(l.q1 || 0) * v).toFixed(2));
+        l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - l.disc).toFixed(2));
+      } else if (f === 'disc') {
+        l.disc = v;
+        l.discPc = l.q1 > 0 ? parseFloat((v / l.q1).toFixed(2)) : 0;
+        l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - l.disc).toFixed(2));
+      } else if (f === 'tot') {
+        l.tot = v;
       }
-      else if (f === 'sell') { l.sell = v; recalcLineWithDisc(l, 'sell'); }
-      else if (f === 'discPc') { l.discPc = v; l.disc = parseFloat((Number(l.q1 || 0) * v).toFixed(2)); l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - l.disc).toFixed(2)); }
-      else if (f === 'disc') { l.disc = v; l.discPc = l.q1 > 0 ? parseFloat((v / l.q1).toFixed(2)) : 0; l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - l.disc).toFixed(2)); }
-      else if (f === 'tot') { l.tot = v; const need = v + Number(l.disc || 0); if (l.sell > 0) { l.q1 = parseFloat((need / l.sell).toFixed(4)); l.q2 = parseFloat((l.q1 * l.fact).toFixed(2)); } }
       saveAll(); drawGrid();
     }
 
@@ -8481,10 +8554,10 @@ Kya aap waqai Restore karna chahte hain?`);
         const dLineVal = Number(l.disc || 0);
         const tdDiscPc = df.discPc ? `<td class="r"><input id="sale_discPc_${i}" class="g-in" type="number" step="0.01" value="${dPcVal}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'discPc',this.value)" onkeydown="handleCellKey(event,'sale','discPc',${i})" /></td>` : '';
         const tdDiscLine = df.discLine ? `<td class="r"><input id="sale_disc_${i}" class="g-in" type="number" step="0.01" value="${dLineVal}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'disc',this.value)" onkeydown="handleCellKey(event,'sale','disc',${i})" /></td>` : '';
-        return `<tr onclick="setActiveSaleRow(${i})"><td class="col-sr">${i + 1}</td><td><input id="sale_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" onfocus="setActiveSaleRow(${i})" oninput="onEditRowBarcode('sale',${i},this.value,this)" onblur="onRowInputBlur('sale','bar',${i},this)" onkeydown="handleCellKey(event,'sale','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="sale_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" onfocus="setActiveSaleRow(${i})" oninput="onEditRowItemName('sale',${i},this.value,this)" onblur="onRowInputBlur('sale','name',${i},this)" onkeydown="handleCellKey(event,'sale','name',${i})" /><button type="button" class="item-dd-btn" data-mode="sale" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('sale',${i})">⇅</button></div></td><td class="r ${cls}">${l.stk} ${l.u1}</td><td class="r"><input id="sale_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'sale','q1',${i})" /> ${l.u1}</td><td class="r"><input id="sale_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'sale','q2',${i})" /> ${l.u2}</td><td class="r"><input id="sale_sell_${i}" class="g-in" type="number" step="0.01" value="${l.sell}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'sale','sell',${i})" /></td>${tdDiscPc}${tdDiscLine}<td class="r"><input id="sale_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'sale','tot',${i})" /></td><td class="col-del"><button id="sale_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onfocus="setActiveSaleRow(${i})" onclick="delLine(${i})" onkeydown="handleCellKey(event,'sale','del',${i})">X</button></td></tr>`;
+        return `<tr onclick="setActiveSaleRow(${i})"><td class="col-sr">${i + 1}</td><td><input id="sale_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" onfocus="setActiveSaleRow(${i})" oninput="onEditRowBarcode('sale',${i},this.value,this)" onblur="onRowInputBlur('sale','bar',${i},this)" onkeydown="handleCellKey(event,'sale','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="sale_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" onfocus="setActiveSaleRow(${i})" oninput="onEditRowItemName('sale',${i},this.value,this)" onblur="onRowInputBlur('sale','name',${i},this)" onkeydown="handleCellKey(event,'sale','name',${i})" /><button type="button" class="item-dd-btn" data-mode="sale" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('sale',${i})">⇅</button></div></td><td class="r ${cls}">${l.stk} ${l.u1}</td><td class="r"><input id="sale_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'sale','q1',${i})" /> ${l.u1}</td><td class="r"><input id="sale_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'sale','q2',${i})" /> ${l.u2}</td><td class="r"><input id="sale_sell_${i}" class="g-in" type="number" step="0.01" value="${getLineDisplayRate(l)}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'sale','sell',${i})" /></td>${tdDiscPc}${tdDiscLine}<td class="r"><input id="sale_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'sale','tot',${i})" /></td><td class="col-del"><button id="sale_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onfocus="setActiveSaleRow(${i})" onclick="delLine(${i})" onkeydown="handleCellKey(event,'sale','del',${i})">X</button></td></tr>`;
       }).join('');
       const entryIdx = lines.length;
-      html += `<tr style="background:#f8fbff;"><td class="col-sr">►</td><td><input id="sale_bar_${entryIdx}" type="text" class="cell-in" placeholder="Exact Barcode + Enter" value="${draftSearch.sale.bar}" onfocus="openAndFilter('sale','bar',this.value, document.getElementById('sale_name_${entryIdx}'), -1)" oninput="openAndFilter('sale','bar',this.value, document.getElementById('sale_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'sale','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="sale_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Item Name likhein..." value="${draftSearch.sale.name}" onfocus="openAndFilter('sale','name',this.value, this, -1)" oninput="openAndFilter('sale','name',this.value, this, -1)" onkeydown="handleCellKey(event,'sale','name',${entryIdx})" /><button type="button" class="item-dd-btn" data-mode="sale" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('sale','name','',document.getElementById('sale_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="${6 + extraCols}" style="font-size:12px;color:#334155;">${isViewing ? 'Purani invoice mein naya item add karein aur Update Bill [F1] dabayein' : 'Exact Barcode + Enter (ya khali Enter se Item Name)'}</td></tr>`;
+      html += `<tr style="background:#f8fbff;"><td class="col-sr">►</td><td><input id="sale_bar_${entryIdx}" type="text" class="cell-in" placeholder="Exact Barcode + Enter" value="${draftSearch.sale.bar}" onfocus="openAndFilter('sale','bar',this.value, document.getElementById('sale_name_${entryIdx}'), -1)" oninput="openAndFilter('sale','bar',this.value, document.getElementById('sale_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'sale','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="sale_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Item Name likhein..." value="${draftSearch.sale.name}" onfocus="openAndFilter('sale','name',this.value, this, -1, true)" oninput="openAndFilter('sale','name',this.value, this, -1)" onkeydown="handleCellKey(event,'sale','name',${entryIdx})" /><button type="button" class="item-dd-btn" data-mode="sale" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('sale','name','',document.getElementById('sale_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="${6 + extraCols}" style="font-size:12px;color:#334155;">${isViewing ? 'Purani invoice mein naya item add karein aur Update Bill [F1] dabayein' : 'Exact Barcode + Enter (ya khali Enter se Item Name)'}</td></tr>`;
       document.getElementById('gridBody').innerHTML = html; calcFoot(null, lines); if (draftSearch.sale.open) positionSearchPopup('sale');
     }
 
@@ -8972,7 +9045,7 @@ Kya aap waqai Restore karna chahte hain?`);
       } else refreshPurBill();
     }
 
-    function selectPurItem(bar, fromBarcode = false) {
+    function selectPurItem(bar, fromBarcode = false, fromNameBarScan = false) {
       const ps = purSlots[curPurSlot];
       const p = findExactBarcodeItem(bar); if (!p) return;
       const lines = getActivePurLines(ps);
@@ -8989,7 +9062,7 @@ Kya aap waqai Restore karna chahte hain?`);
           lines[editIdx] = { bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, q1, q2, purRate: p.pur, discPc: 0, disc: 0, tot: parseFloat((q1 * p.pur).toFixed(2)) };
         }
         saveAll(); drawPurGrid();
-        applyPostSelectFocus('pur', editIdx, lines.length, isBarScan);
+        applyPostSelectFocus('pur', editIdx, lines.length, isBarScan, fromNameBarScan);
         return;
       }
       const existingIdx = lines.findIndex(x => itemHasBarcode(p, x.bar));
@@ -8997,12 +9070,12 @@ Kya aap waqai Restore karna chahte hain?`);
         const l = lines[existingIdx]; l.q1 = parseFloat((Number(l.q1 || 0) + 1).toFixed(4)); l.q2 = parseFloat((l.q1 * l.fact).toFixed(2));
         recalcLineWithDisc(l, 'purRate');
         saveAll(); drawPurGrid();
-        applyPostSelectFocus('pur', existingIdx, lines.length, isBarScan);
+        applyPostSelectFocus('pur', existingIdx, lines.length, isBarScan, fromNameBarScan);
         return;
       }
       const newIdx = lines.length; lines.push({ bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, q1: 1, q2: p.fact, purRate: p.pur, discPc: 0, disc: 0, tot: p.pur });
       saveAll(); drawPurGrid();
-      applyPostSelectFocus('pur', newIdx, lines.length, isBarScan);
+      applyPostSelectFocus('pur', newIdx, lines.length, isBarScan, fromNameBarScan);
     }
 
     function editPurLine(idx, f, val) {
@@ -9040,7 +9113,7 @@ Kya aap waqai Restore karna chahte hain?`);
         return `<tr class="${stkClass(l.stk)}"><td class="col-sr">${i + 1}</td><td><input id="pur_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" oninput="onEditRowBarcode('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','bar',${i},this)" onkeydown="handleCellKey(event,'pur','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="pur_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" oninput="onEditRowItemName('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','name',${i},this)" onkeydown="handleCellKey(event,'pur','name',${i})" /><button type="button" class="item-dd-btn" data-mode="pur" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('pur',${i})">⇅</button></div></td><td class="r">${l.stk} ${l.u1}</td><td class="r"><input id="pur_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onchange="editPurLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'pur','q1',${i})" /> ${l.u1}</td><td class="r"><input id="pur_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onchange="editPurLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'pur','q2',${i})" /> ${l.u2}</td><td class="r"><input id="pur_purRate_${i}" class="g-in" type="number" step="0.01" value="${l.purRate}" onchange="editPurLine(${i},'purRate',this.value)" onkeydown="handleCellKey(event,'pur','purRate',${i})" /></td>${tdDiscPc}${tdDiscLine}<td class="r"><input id="pur_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editPurLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'pur','tot',${i})" /></td><td class="col-del"><button id="pur_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onclick="delPurLine(${i})" onkeydown="handleCellKey(event,'pur','del',${i})">X</button></td></tr>`;
       }).join('');
       const entryIdx = lines.length;
-      html += `<tr style="background:#f8fbff;"><td class="col-sr">►</td><td><input id="pur_bar_${entryIdx}" type="text" class="cell-in" placeholder="Exact Barcode + Enter" value="${draftSearch.pur.bar}" onfocus="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'), -1)" oninput="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'pur','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="pur_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Item Name likhein..." value="${draftSearch.pur.name}" onfocus="openAndFilter('pur','name',this.value, this, -1)" oninput="openAndFilter('pur','name',this.value, this, -1)" onkeydown="handleCellKey(event,'pur','name',${entryIdx})" /><button type="button" class="item-dd-btn" data-mode="pur" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('pur','name','',document.getElementById('pur_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="${6 + extraCols}" style="font-size:12px;color:#334155;">${isViewing ? 'Purani purchase mein tabdeeli kar ke Update Purchase [F1] dabayein' : 'Exact Barcode + Enter (ya khali Enter se Item Name)'}</td></tr>`;
+      html += `<tr style="background:#f8fbff;"><td class="col-sr">►</td><td><input id="pur_bar_${entryIdx}" type="text" class="cell-in" placeholder="Exact Barcode + Enter" value="${draftSearch.pur.bar}" onfocus="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'), -1)" oninput="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'pur','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="pur_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Item Name likhein..." value="${draftSearch.pur.name}" onfocus="openAndFilter('pur','name',this.value, this, -1, true)" oninput="openAndFilter('pur','name',this.value, this, -1)" onkeydown="handleCellKey(event,'pur','name',${entryIdx})" /><button type="button" class="item-dd-btn" data-mode="pur" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('pur','name','',document.getElementById('pur_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="${6 + extraCols}" style="font-size:12px;color:#334155;">${isViewing ? 'Purani purchase mein tabdeeli kar ke Update Purchase [F1] dabayein' : 'Exact Barcode + Enter (ya khali Enter se Item Name)'}</td></tr>`;
       document.getElementById('purGridBody').innerHTML = html; calcPurFoot(); if (draftSearch.pur.open) positionSearchPopup('pur');
     }
 
@@ -9317,7 +9390,7 @@ Kya aap waqai Restore karna chahte hain?`);
       } else refreshSaleReturn();
     }
 
-    function selectRetItem(bar, fromBarcode = false) {
+    function selectRetItem(bar, fromBarcode = false, fromNameBarScan = false) {
       const p = findExactBarcodeItem(bar); if (!p) return;
       const editIdx = draftSearch.ret.editRowIdx;
       const isBarScan = !!fromBarcode || draftSearch.ret.searchMode === 'bar';
@@ -9333,7 +9406,7 @@ Kya aap waqai Restore karna chahte hain?`);
           retLines[editIdx] = { bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, q1, q2, sell: p.sell, discPc: 0, disc: 0, tot: parseFloat((q1 * p.sell).toFixed(2)) };
         }
         drawRetGrid();
-        applyPostSelectFocus('ret', editIdx, retLines.length, isBarScan);
+        applyPostSelectFocus('ret', editIdx, retLines.length, isBarScan, fromNameBarScan);
         return;
       }
       const existingIdx = retLines.findIndex(x => itemHasBarcode(p, x.bar));
@@ -9342,12 +9415,12 @@ Kya aap waqai Restore karna chahte hain?`);
         l.q1 = parseFloat((Number(l.q1 || 0) + 1).toFixed(4)); l.q2 = parseFloat((l.q1 * l.fact).toFixed(2));
         recalcLineWithDisc(l, 'sell');
         drawRetGrid();
-        applyPostSelectFocus('ret', existingIdx, retLines.length, isBarScan);
+        applyPostSelectFocus('ret', existingIdx, retLines.length, isBarScan, fromNameBarScan);
         return;
       }
       const newIdx = retLines.length; retLines.push({ bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, q1: 1, q2: p.fact, sell: p.sell, discPc: 0, disc: 0, tot: p.sell });
       drawRetGrid();
-      applyPostSelectFocus('ret', newIdx, retLines.length, isBarScan);
+      applyPostSelectFocus('ret', newIdx, retLines.length, isBarScan, fromNameBarScan);
     }
 
     function editRetLine(idx, f, val) {
@@ -9449,7 +9522,7 @@ Kya aap waqai Restore karna chahte hain?`);
         return `<tr><td class="col-sr">${i + 1}</td><td><input id="ret_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" oninput="onEditRowBarcode('ret',${i},this.value,this)" onblur="onRowInputBlur('ret','bar',${i},this)" onkeydown="handleCellKey(event,'ret','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="ret_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" oninput="onEditRowItemName('ret',${i},this.value,this)" onblur="onRowInputBlur('ret','name',${i},this)" onkeydown="handleCellKey(event,'ret','name',${i})" /><button type="button" class="item-dd-btn" data-mode="ret" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('ret',${i})">⇅</button></div></td><td class="r ${stkClass(l.stk)}">${l.stk} ${l.u1}</td><td class="r"><input id="ret_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onchange="editRetLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'ret','q1',${i})" /> ${l.u1}</td><td class="r"><input id="ret_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onchange="editRetLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'ret','q2',${i})" /> ${l.u2}</td><td class="r"><input id="ret_sell_${i}" class="g-in" type="number" step="0.01" value="${l.sell}" onchange="editRetLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'ret','sell',${i})" /></td>${tdDiscPc}${tdDiscLine}<td class="r"><input id="ret_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editRetLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'ret','tot',${i})" /></td><td class="col-del"><button id="ret_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onclick="delRetLine(${i})" onkeydown="handleCellKey(event,'ret','del',${i})">X</button></td></tr>`;
       }).join('');
       const entryIdx = retLines.length;
-      html += `<tr style="background:#f8fbff;"><td class="col-sr">►</td><td><input id="ret_bar_${entryIdx}" type="text" class="cell-in" placeholder="Exact Barcode + Enter" value="${draftSearch.ret.bar}" onfocus="openAndFilter('ret','bar',this.value, document.getElementById('ret_name_${entryIdx}'), -1)" oninput="openAndFilter('ret','bar',this.value, document.getElementById('ret_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'ret','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="ret_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Return Item Name likhein..." value="${draftSearch.ret.name}" onfocus="openAndFilter('ret','name',this.value, this, -1)" oninput="openAndFilter('ret','name',this.value, this, -1)" onkeydown="handleCellKey(event,'ret','name',${entryIdx})" /><button type="button" class="item-dd-btn" data-mode="ret" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('ret','name','',document.getElementById('ret_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="${6 + extraCols}" style="font-size:12px;color:#334155;">${isViewing ? 'Purane sale return mein tabdeeli kar ke Update Return [F1] dabayein' : 'Exact Barcode + Enter (ya khali Enter se Item Name)'}</td></tr>`;
+      html += `<tr style="background:#f8fbff;"><td class="col-sr">►</td><td><input id="ret_bar_${entryIdx}" type="text" class="cell-in" placeholder="Exact Barcode + Enter" value="${draftSearch.ret.bar}" onfocus="openAndFilter('ret','bar',this.value, document.getElementById('ret_name_${entryIdx}'), -1)" oninput="openAndFilter('ret','bar',this.value, document.getElementById('ret_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'ret','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="ret_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Return Item Name likhein..." value="${draftSearch.ret.name}" onfocus="openAndFilter('ret','name',this.value, this, -1, true)" oninput="openAndFilter('ret','name',this.value, this, -1)" onkeydown="handleCellKey(event,'ret','name',${entryIdx})" /><button type="button" class="item-dd-btn" data-mode="ret" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('ret','name','',document.getElementById('ret_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="${6 + extraCols}" style="font-size:12px;color:#334155;">${isViewing ? 'Purane sale return mein tabdeeli kar ke Update Return [F1] dabayein' : 'Exact Barcode + Enter (ya khali Enter se Item Name)'}</td></tr>`;
       document.getElementById('retGridBody').innerHTML = html; calcRetFoot(); if (draftSearch.ret.open) positionSearchPopup('ret');
     }
 
