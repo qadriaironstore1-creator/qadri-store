@@ -2552,7 +2552,7 @@
       </div>
 
       <div>
-        <div class="row-f"><label>Amount</label><input type="number" id="cfAmt" step="0.01" placeholder="0.00" oninput="updateCfPartyBal()" onkeydown="handleCfKey(event,'cfAmt')" /></div>
+        <div class="row-f"><label>Amount</label><input type="number" id="cfAmt" step="1" placeholder="0.00" oninput="updateCfPartyBal()" onkeydown="handleCfAmtKey(event)" /></div>
         <div class="row-f"><label>Note</label><input type="text" id="cfNote" placeholder="Detail / Remarks" onkeydown="if(event.key==='Enter'){event.preventDefault();saveCashFlow();}" /></div>
         <div class="cust-bal-strip">
           <span>Party Baqaya:</span>
@@ -5425,7 +5425,7 @@
       storageDump[K_BKP_PREF] = JSON.stringify(getPcBackupPrefs());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v34-indexeddb',
+        version: 'v35-indexeddb',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -8682,6 +8682,40 @@ Kya aap waqai Restore karna chahte hain?`);
       updatePurSlotButtons();
     }
 
+    function applyPurchaseLinesToStock(linesList, ntnTaxAmt, isReverse = false) {
+      const validLines = (linesList || []).filter(l => Number(l.q1 || 0) > 0);
+      const totalLinesAmt = validLines.reduce((acc, l) => acc + Number(l.tot || 0), 0);
+      const taxNum = Math.max(0, Number(ntnTaxAmt || 0));
+
+      validLines.forEach(l => {
+        const p = findExactBarcodeItem(l.bar);
+        if (!p) return;
+        const q1 = Number(l.q1 || 0);
+        const lineTot = Number(l.tot || 0);
+        const basePurRate = q1 > 0 ? (lineTot / q1) : Number(l.purRate || p.pur || 0);
+        const allocTax = (taxNum > 0 && totalLinesAmt > 0) ? (taxNum * (lineTot / totalLinesAmt)) : 0;
+        const taxedUnitRate = q1 > 0 ? ((lineTot + allocTax) / q1) : basePurRate;
+
+        if (isReverse) {
+          p.stk = parseFloat((Number(p.stk || 0) - q1).toFixed(4));
+          return;
+        }
+
+        const oldStk = Number(p.stk || 0);
+        const newStk = parseFloat((oldStk + q1).toFixed(4));
+        if (oldStk <= 0) {
+          p.avg = taxedUnitRate;
+        } else {
+          const oldVal = oldStk * Number(p.avg || p.pur || 0);
+          p.avg = newStk > 0 ? (oldVal + (q1 * taxedUnitRate)) / newStk : taxedUnitRate;
+        }
+        // Keep base purchase rate clean (without tax) for item/sale price display, while p.avg reflects tax-inclusive cost
+        p.pur = basePurRate;
+        l.taxedUnitCost = taxedUnitRate;
+        p.stk = newStk;
+      });
+    }
+
     function savePurchase(printAfter = false) {
       const ps = purSlots[curPurSlot];
       const lines = getActivePurLines(ps);
@@ -8753,26 +8787,8 @@ Kya aap waqai Restore karna chahte hain?`);
           const curOld = purs[ps.viewIdx];
           if (!curOld) return;
           const prevBal = isCashPur ? 0 : getPartyStats(purPType, supp, -1, ps.viewIdx).baqaya;
-          (curOld.lines || []).forEach(ol => {
-            const p = findExactBarcodeItem(ol.bar);
-            if (p) p.stk = parseFloat((Number(p.stk || 0) - Number(ol.q1 || 0)).toFixed(4));
-          });
-          lines.forEach(l => {
-            const p = findExactBarcodeItem(l.bar);
-            if (p) {
-              const oldStk = Number(p.stk || 0);
-              const q1 = Number(l.q1 || 0);
-              const effRate = q1 > 0 ? (Number(l.tot || 0) / q1) : Number(l.purRate || 0);
-              const newStk = parseFloat((oldStk + q1).toFixed(4));
-              if (oldStk <= 0) p.avg = effRate;
-              else {
-                const oldVal = oldStk * Number(p.avg || p.pur || 0);
-                p.avg = newStk > 0 ? (oldVal + (q1 * effRate)) / newStk : effRate;
-              }
-              p.pur = effRate;
-              p.stk = newStk;
-            }
-          });
+          applyPurchaseLinesToStock(curOld.lines || [], Number(curOld.ntnTax || 0), true);
+          applyPurchaseLinesToStock(lines, ntnTax, false);
           const savedLines = JSON.parse(JSON.stringify(lines));
           purs[ps.viewIdx] = { ...curOld, date: dateVal, supp, partyType: purPType, phone, mode, store, dRs, ntnTax, lines: savedLines, grand, paid: paidFinal, udhaar: udhaarFinal };
           const snap = { billNo: curOld.purNo, dateVal, supp, partyType: purPType, lines: savedLines, billDisc: dRs, paid: paidFinal, prevBal };
@@ -8790,22 +8806,7 @@ Kya aap waqai Restore karna chahte hain?`);
       }
 
       const prevBal = isCashPur ? 0 : getPartyStats(purPType, supp, -1, -1).baqaya;
-      lines.forEach(l => {
-        const p = findExactBarcodeItem(l.bar);
-        if (p) {
-          const oldStk = Number(p.stk || 0);
-          const q1 = Number(l.q1 || 0);
-          const effRate = q1 > 0 ? (Number(l.tot || 0) / q1) : Number(l.purRate || 0);
-          const newStk = parseFloat((oldStk + q1).toFixed(4));
-          if (oldStk <= 0) p.avg = effRate;
-          else {
-            const oldVal = oldStk * Number(p.avg || p.pur || 0);
-            p.avg = newStk > 0 ? (oldVal + (q1 * effRate)) / newStk : effRate;
-          }
-          p.pur = effRate;
-          p.stk = newStk;
-        }
-      });
+      applyPurchaseLinesToStock(lines, ntnTax, false);
       const assignedPurNo = allocateNextDocNo('pur');
       const devId = getDeviceId();
       const savedLines = JSON.parse(JSON.stringify(lines));
@@ -9282,6 +9283,30 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     /* ===================== CASH FLOW MODULE ===================== */
+    function handleCfAmtKey(e) {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const el = e.target;
+        const step = e.shiftKey ? 100 : (e.altKey ? 10 : 1);
+        const cur = parseFloat(el.value) || 0;
+        el.value = (cur + step).toFixed(2).replace(/\.00$/, '');
+        el.select();
+        updateCfPartyBal();
+        return;
+      }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const el = e.target;
+        const step = e.shiftKey ? 100 : (e.altKey ? 10 : 1);
+        const cur = parseFloat(el.value) || 0;
+        el.value = Math.max(0, cur - step).toFixed(2).replace(/\.00$/, '');
+        el.select();
+        updateCfPartyBal();
+        return;
+      }
+      handleCfKey(e, 'cfAmt');
+    }
+
     function handleCfKey(e, curId) {
       if (e.key !== 'Enter') return;
       e.preventDefault();
