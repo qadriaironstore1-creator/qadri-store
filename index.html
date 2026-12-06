@@ -1607,6 +1607,161 @@
       .s-list th:nth-child(9), .s-list td:nth-child(9) { width: 12% !important; font-size: 12.5px !important; }
     }
 
+
+    /* ===================== V37: CLEAN ITEM CARDS, PUR FOOTER ORDER, MOBILE SEARCH & NO-HANG FILTERS ===================== */
+    /* 1. Organized Item Add Form & Quick Item Modal Cards (Clean, Aligned, Never Scattered) */
+    .m-item-cards-wrap {
+      display: grid;
+      grid-template-columns: 1.35fr 1.15fr 1.15fr auto;
+      gap: 6px;
+      background: #dde2ea;
+      border: 1px solid #8e96a2;
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-bottom: 5px;
+      align-items: stretch;
+      flex-shrink: 0;
+    }
+    .m-subcard {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 5px 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .m-subcard-title {
+      font-size: 10.5px;
+      font-weight: bold;
+      color: #1e3a8a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .m-subcard-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 6px;
+      align-items: flex-end;
+    }
+    .m-subcard-row .m-field {
+      flex: 1 1 88px;
+      min-width: 72px;
+    }
+    .m-subcard-row .m-field input,
+    .m-subcard-row .m-field select {
+      width: 100% !important;
+    }
+    .m-subcard-acts {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      min-width: 118px;
+    }
+    .m-subcard-acts .btn {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 12.5px;
+    }
+    body[data-theme="dark"] .m-item-cards-wrap { background: #132038 !important; border-color: #334155 !important; }
+    body[data-theme="dark"] .m-subcard { background: #0f172a !important; border-color: #334155 !important; }
+    body[data-theme="dark"] .m-subcard-title { color: #38bdf8 !important; border-bottom-color: #1e293b !important; }
+
+    .qi-section-box {
+      grid-column: 1 / -1;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 7px 9px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 10px;
+    }
+    .qi-section-hdr {
+      grid-column: 1 / -1;
+      font-size: 11px;
+      font-weight: bold;
+      color: #1e3a8a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 3px;
+    }
+    body[data-theme="dark"] .qi-section-box { background: #0f172a !important; border-color: #334155 !important; }
+    body[data-theme="dark"] .qi-section-hdr { color: #38bdf8 !important; border-bottom-color: #1e293b !important; }
+
+    @media (max-width: 1120px) {
+      .m-item-cards-wrap {
+        grid-template-columns: 1fr 1fr;
+      }
+      .m-subcard-acts {
+        flex-direction: row;
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 900px) {
+      .m-item-cards-wrap {
+        grid-template-columns: 1fr !important;
+      }
+      .qi-section-box {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* 2. Purchase Footer Exact 3x2 Order:
+       Row 1: NTN Tax (Left) | Grand Total (Center) | Cash Paid (Right)
+       Row 2: Total Amount (Left) | Previous Bal (Center) | Current Bal (Right) */
+    #purTotGrid {
+      grid-template-columns: repeat(3, 1fr) !important;
+      grid-template-rows: auto auto !important;
+      gap: 4px 7px !important;
+    }
+    #purTotGrid .m-tot-ntn   { grid-column: 1 !important; grid-row: 1 !important; }
+    #purTotGrid .m-tot-grand { grid-column: 2 !important; grid-row: 1 !important; }
+    #purTotGrid .m-tot-recv  { grid-column: 3 !important; grid-row: 1 !important; }
+    #purTotGrid .m-tot-amt   { grid-column: 1 !important; grid-row: 2 !important; }
+    #purTotGrid .m-tot-prev  { grid-column: 2 !important; grid-row: 2 !important; }
+    #purTotGrid .m-tot-bal   { grid-column: 3 !important; grid-row: 2 !important; }
+    #purTotGrid .m-tot-disc  { grid-column: 1 / -1 !important; grid-row: 3 !important; }
+
+    @media (max-width: 900px) {
+      #purPage .tot-grid#purTotGrid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        grid-template-rows: auto auto !important;
+        gap: 4px !important;
+      }
+      #purTotGrid .m-tot-ntn   { grid-column: 1 !important; grid-row: 1 !important; }
+      #purTotGrid .m-tot-grand { grid-column: 2 !important; grid-row: 1 !important; }
+      #purTotGrid .m-tot-recv  { grid-column: 3 !important; grid-row: 1 !important; }
+      #purTotGrid .m-tot-amt   { grid-column: 1 !important; grid-row: 2 !important; }
+      #purTotGrid .m-tot-prev  { grid-column: 2 !important; grid-row: 2 !important; }
+      #purTotGrid .m-tot-bal   { grid-column: 3 !important; grid-row: 2 !important; }
+      #purTotGrid .m-tot-disc  { grid-column: 1 / -1 !important; grid-row: 3 !important; }
+    }
+
+    /* 3. Mobile Item Search List: Strictly hide Short Name, Company, Group, Category -> Show ONLY Barcode, Item Name, Pur, Sale, Stock */
+    @media (max-width: 900px) {
+      #saleSearchPopup .s-col-short, #saleSearchPopup .s-col-comp, #saleSearchPopup .s-col-grp, #saleSearchPopup .s-col-cat,
+      #purSearchPopup .s-col-short, #purSearchPopup .s-col-comp, #purSearchPopup .s-col-grp, #purSearchPopup .s-col-cat,
+      #retSearchPopup .s-col-short, #retSearchPopup .s-col-comp, #retSearchPopup .s-col-grp, #retSearchPopup .s-col-cat {
+        display: none !important;
+        width: 0 !important;
+        max-width: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+      }
+      .search-popup .s-list {
+        max-height: 205px !important;
+      }
+      .search-popup .s-list th:nth-child(1), .search-popup .s-list td:nth-child(1) { width: 20% !important; font-size: 11px !important; }
+      .search-popup .s-list th:nth-child(2), .search-popup .s-list td:nth-child(2) { width: 42% !important; font-size: 13.5px !important; }
+      .search-popup .s-list th:nth-child(7), .search-popup .s-list td:nth-child(7) { width: 13% !important; font-size: 12px !important; }
+      .search-popup .s-list th:nth-child(8), .search-popup .s-list td:nth-child(8) { width: 13% !important; font-size: 12.5px !important; }
+      .search-popup .s-list th:nth-child(9), .search-popup .s-list td:nth-child(9) { width: 12% !important; font-size: 12.5px !important; }
+    }
+
     /* Desktop hides mobile-only profit mirror */
     .mob-only-profit { display: none !important; }
 
@@ -2453,11 +2608,11 @@
     <div class="foot-box">
       <div class="tot-grid" id="purTotGrid">
         <div class="tot-row m-tot-ntn"><span>NTN Tax</span><input type="number" id="purNtnTax" class="big-num" value="0" step="0.01" title="NTN Tax Amount" onfocus="this.select()" oninput="calcPurFoot()" onchange="calcPurFoot()" /></div>
-        <div class="tot-row m-tot-recv"><span>Cash Paid</span><input type="number" id="purPaid" class="big-num" value="0" step="0.01" onfocus="this.select()" oninput="onManualPurPaidInput()" onchange="onManualPurPaidInput()" /></div>
-        <div class="tot-row m-tot-bal"><span>Current Bal</span><input type="text" id="purBal" class="big-num" readonly value="0.00" /></div>
         <div class="tot-row m-tot-grand"><span>Grand Total</span><input type="text" id="purGrand" class="big-num" readonly value="0.00" style="color:#c81e1e;" /></div>
-        <div class="tot-row m-tot-prev"><span>Previous Bal</span><input type="text" id="purPrevBalFoot" class="big-num" readonly value="0.00" style="color:#0f172a;" /></div>
+        <div class="tot-row m-tot-recv"><span>Cash Paid</span><input type="number" id="purPaid" class="big-num" value="0" step="0.01" onfocus="this.select()" oninput="onManualPurPaidInput()" onchange="onManualPurPaidInput()" /></div>
         <div class="tot-row m-tot-amt"><span>Total Amount</span><input type="text" id="purTotAmt" class="big-num" readonly value="0.00" /></div>
+        <div class="tot-row m-tot-prev"><span>Previous Bal</span><input type="text" id="purPrevBalFoot" class="big-num" readonly value="0.00" style="color:#0f172a;" /></div>
+        <div class="tot-row m-tot-bal"><span>Current Bal</span><input type="text" id="purBal" class="big-num" readonly value="0.00" /></div>
         <div class="tot-row m-tot-disc" id="purDiscRsRow" style="display:none;"><span>Discount (Rs)</span><input type="number" id="purDiscRs" class="big-num" value="0" oninput="calcPurFoot()" onchange="calcPurFoot()" /></div>
       </div>
       <div class="act-grid">
@@ -2629,21 +2784,22 @@
     </div>
 
     <div class="set-form">
-      <label><strong>Start:</strong></label><input type="date" id="cfFromDate" onchange="drawCashFlow()" />
-      <label><strong>End:</strong></label><input type="date" id="cfToDate" onchange="drawCashFlow()" />
-      <select id="cfFilterParty" onchange="drawCashFlow()">
+      <label><strong>Start:</strong></label><input type="date" id="cfFromDate" />
+      <label><strong>End:</strong></label><input type="date" id="cfToDate" />
+      <select id="cfFilterParty">
         <option value="All">All Parties</option>
         <option value="Customer">Customers Only</option>
         <option value="Supplier">Suppliers Only</option>
       </select>
-      <select id="cfFilterType" onchange="drawCashFlow()">
+      <select id="cfFilterType">
         <option value="All">All Cash Types</option>
         <option value="Cash Receive">Cash Receive</option>
         <option value="Cash Pay">Cash Pay</option>
       </select>
-      <input type="text" id="cfSearchInv" placeholder="Voucher / Inv #..." oninput="drawCashFlow()" style="width:125px;" />
-      <input type="text" id="cfSearchName" placeholder="Party Name..." oninput="drawCashFlow()" style="width:140px;" />
-      <button type="button" class="mini-btn" style="background:#555;" onclick="clearCfFilters()">All Dates</button>
+      <input type="text" id="cfSearchInv" placeholder="Voucher / Inv #..." onkeydown="if(event.key==='Enter'){event.preventDefault();drawCashFlow();}" style="width:125px;" />
+      <input type="text" id="cfSearchName" placeholder="Party Name..." onkeydown="if(event.key==='Enter'){event.preventDefault();drawCashFlow();}" style="width:140px;" />
+      <button type="button" class="mini-btn" style="background:#15803d;" onclick="drawCashFlow()">🔍 Search</button>
+      <button type="button" class="mini-btn" style="background:#475569;" onclick="resetCfLast7Days()">Last 7 Days</button>
     </div>
 
     <div class="grid-wrap">
@@ -2686,9 +2842,10 @@
       <span style="border-left:1px solid #94a3b8;height:20px;margin:0 4px;"></span>
       <input type="text" id="kSearch" autocomplete="off" placeholder="Search Acc # / Name..."
         onfocus="openUniSearch('khata_search',this)" oninput="openUniSearch('khata_search',this);drawKhata()" onkeydown="onUniKey(event)" style="width:155px;" />
-      <label><strong>Start:</strong></label><input type="date" id="kFromDate" onchange="drawKhata()" />
-      <label><strong>End:</strong></label><input type="date" id="kToDate" onchange="drawKhata()" />
-      <button type="button" class="mini-btn" style="background:#555;" onclick="document.getElementById('kFromDate').value='';document.getElementById('kToDate').value='';drawKhata();">All Dates</button>
+      <label><strong>Start:</strong></label><input type="date" id="kFromDate" />
+      <label><strong>End:</strong></label><input type="date" id="kToDate" />
+      <button type="button" class="mini-btn" style="background:#15803d;" onclick="drawKhata()">🔍 Search</button>
+      <button type="button" class="mini-btn" style="background:#475569;" onclick="document.getElementById('kFromDate').value=getDaysAgoIso(6);document.getElementById('kToDate').value=getLocalTodayIso();drawKhata();">Last 7 Days</button>
       <label class="inv-cfg-chk" style="font-size:12px;margin-left:3px;" title="Zero (0.00) balance wale accounts bhi dikhayein"><input type="checkbox" id="kShowZeroChk" onchange="drawKhata()" /> Show Zero Balance</label>
       <button type="button" class="mini-btn" style="background:#7c3aed;" onclick="openBaqayaSummaryFromKhata()">All Baqaya List</button>
     </div>
@@ -2869,90 +3026,126 @@
   <!-- ITEM ADD & STOCK PAGE -->
   <div id="setPage" class="page">
     <div id="itemAddView" class="sub-view">
-      <div class="set-form m-item-form">
-        <div class="m-field">
-          <label for="mBar">Barcode (+ Extra)</label>
-          <div class="bar-in-group">
-            <input type="text" id="mBar" placeholder="Barcode / Auto 99" style="width:112px;" oninput="onMasterBarInput()" onblur="onMasterBarBlur()" onkeydown="handleMasterFormKey(event,'mBar')" />
-            <button type="button" id="mExtraBarBtn" class="plus-btn" style="width:auto;min-width:26px;padding:0 6px;font-size:13px;" title="Add / View Extra Barcodes for this Item" onclick="openExtraBarcodesModal()">+</button>
-            <button type="button" class="mob-scan-btn" onclick="openMobileScanner('item')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h3v2H5v3H3V5zm18 0a2 2 0 0 0-2-2h-3v2h3v3h2V5zM3 19a2 2 0 0 0 2 2h3v-2H5v-3H3v3zm18 0a2 2 0 0 1-2 2h-3v-2h3v-3h2v3zM6 8h2v8H6V8zm3 0h1v8H9V8zm2 0h2v8h-2V8zm3 0h1v8h-1V8zm2 0h2v8h-2V8z"/></svg><span>Scan</span></button>
+      <div class="m-item-cards-wrap">
+        <!-- BOX 1: BARCODE & ITEM NAMES -->
+        <div class="m-subcard">
+          <div class="m-subcard-title">1. Barcode & Item Name</div>
+          <div class="m-subcard-row">
+            <div class="m-field" style="flex:1 1 130px;">
+              <label for="mBar">Barcode (+ Extra)</label>
+              <div class="bar-in-group">
+                <input type="text" id="mBar" placeholder="Barcode / Auto 99" oninput="onMasterBarInput()" onblur="onMasterBarBlur()" onkeydown="handleMasterFormKey(event,'mBar')" />
+                <button type="button" id="mExtraBarBtn" class="plus-btn" style="width:auto;min-width:26px;padding:0 6px;font-size:13px;" title="Add / View Extra Barcodes for this Item" onclick="openExtraBarcodesModal()">+</button>
+                <button type="button" class="mob-scan-btn" onclick="openMobileScanner('item')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h3v2H5v3H3V5zm18 0a2 2 0 0 0-2-2h-3v2h3v3h2V5zM3 19a2 2 0 0 0 2 2h3v-2H5v-3H3v3zm18 0a2 2 0 0 1-2 2h-3v-2h3v-3h2v3zM6 8h2v8H6V8zm3 0h1v8H9V8zm2 0h2v8h-2V8zm3 0h1v8h-1V8zm2 0h2v8h-2V8z"/></svg><span>Scan</span></button>
+              </div>
+              <div id="mBarDupWarn" class="m-bar-warn-pill"></div>
+            </div>
+            <div class="m-field" style="flex:1.4 1 155px;">
+              <label for="mName">Item Name *</label>
+              <input type="text" id="mName" placeholder="Item Name" onkeydown="handleMasterFormKey(event,'mName')" />
+            </div>
           </div>
-          <div id="mBarDupWarn" class="m-bar-warn-pill"></div>
-        </div>
-        <div class="m-field">
-          <label for="mName">Item Name</label>
-          <input type="text" id="mName" placeholder="Item Name" style="width:155px;" onkeydown="handleMasterFormKey(event,'mName')" />
-        </div>
-        <div class="m-field">
-          <label for="mShortName" style="color:#0f766e;">Short / Easy Name</label>
-          <input type="text" id="mShortName" placeholder="Short / Asan Name" title="Search ke liye Asan / Short Name (PC list mein bhi show hoga)" style="width:130px;" onkeydown="handleMasterFormKey(event,'mShortName')" />
-        </div>
-        <div class="m-field">
-          <label for="mComp">Company</label>
-          <div class="meta-combo">
-            <input type="text" id="mComp" autocomplete="off" placeholder="Company" style="width:92px;"
-              onfocus="openMasterMetaCombo('meta_comp',this)" oninput="openMasterMetaCombo('meta_comp',this)" onblur="onMetaFieldBlur('company',this)" onkeydown="handleMasterMetaKey(event,'mComp','meta_comp')" />
-            <button type="button" class="meta-dd-btn" title="Saved Companies" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_comp','mComp')">▾</button>
-            <button type="button" class="meta-add-btn" title="Company Add / Delete Karein" onclick="openMetaManageModal('company','mComp')">+</button>
-          </div>
-        </div>
-        <div class="m-field">
-          <label for="mGrp">Group</label>
-          <div class="meta-combo">
-            <input type="text" id="mGrp" autocomplete="off" placeholder="Group" style="width:78px;"
-              onfocus="openMasterMetaCombo('meta_grp',this)" oninput="openMasterMetaCombo('meta_grp',this)" onblur="onMetaFieldBlur('group',this)" onkeydown="handleMasterMetaKey(event,'mGrp','meta_grp')" />
-            <button type="button" class="meta-dd-btn" title="Saved Groups" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_grp','mGrp')">▾</button>
-            <button type="button" class="meta-add-btn" title="Group Add / Delete Karein" onclick="openMetaManageModal('group','mGrp')">+</button>
+          <div class="m-subcard-row">
+            <div class="m-field" style="flex:1 1 150px;">
+              <label for="mShortName" style="color:#0f766e;">Short / Easy Name (Search)</label>
+              <input type="text" id="mShortName" placeholder="Asan / Short Search Name (e.g. Biscuit 50)" title="Search ke liye Asan / Short Name (PC list mein bhi show hoga)" onkeydown="handleMasterFormKey(event,'mShortName')" />
+            </div>
           </div>
         </div>
-        <div class="m-field">
-          <label for="mCat">Category</label>
-          <div class="meta-combo">
-            <input type="text" id="mCat" autocomplete="off" placeholder="Category" style="width:88px;"
-              onfocus="openMasterMetaCombo('meta_cat',this)" oninput="openMasterMetaCombo('meta_cat',this)" onblur="onMetaFieldBlur('category',this)" onkeydown="handleMasterMetaKey(event,'mCat','meta_cat')" />
-            <button type="button" class="meta-dd-btn" title="Saved Categories" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_cat','mCat')">▾</button>
-            <button type="button" class="meta-add-btn" title="Category Add / Delete Karein" onclick="openMetaManageModal('category','mCat')">+</button>
+
+        <!-- BOX 2: COMPANY, GROUP, CATEGORY & UNITS -->
+        <div class="m-subcard">
+          <div class="m-subcard-title">2. Company, Category & Units</div>
+          <div class="m-subcard-row">
+            <div class="m-field">
+              <label for="mComp">Company</label>
+              <div class="meta-combo">
+                <input type="text" id="mComp" autocomplete="off" placeholder="Company"
+                  onfocus="openMasterMetaCombo('meta_comp',this)" oninput="openMasterMetaCombo('meta_comp',this)" onblur="onMetaFieldBlur('company',this)" onkeydown="handleMasterMetaKey(event,'mComp','meta_comp')" />
+                <button type="button" class="meta-dd-btn" title="Saved Companies" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_comp','mComp')">▾</button>
+                <button type="button" class="meta-add-btn" title="Company Add / Delete Karein" onclick="openMetaManageModal('company','mComp')">+</button>
+              </div>
+            </div>
+            <div class="m-field">
+              <label for="mGrp">Group</label>
+              <div class="meta-combo">
+                <input type="text" id="mGrp" autocomplete="off" placeholder="Group"
+                  onfocus="openMasterMetaCombo('meta_grp',this)" oninput="openMasterMetaCombo('meta_grp',this)" onblur="onMetaFieldBlur('group',this)" onkeydown="handleMasterMetaKey(event,'mGrp','meta_grp')" />
+                <button type="button" class="meta-dd-btn" title="Saved Groups" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_grp','mGrp')">▾</button>
+                <button type="button" class="meta-add-btn" title="Group Add / Delete Karein" onclick="openMetaManageModal('group','mGrp')">+</button>
+              </div>
+            </div>
+            <div class="m-field">
+              <label for="mCat">Category</label>
+              <div class="meta-combo">
+                <input type="text" id="mCat" autocomplete="off" placeholder="Category"
+                  onfocus="openMasterMetaCombo('meta_cat',this)" oninput="openMasterMetaCombo('meta_cat',this)" onblur="onMetaFieldBlur('category',this)" onkeydown="handleMasterMetaKey(event,'mCat','meta_cat')" />
+                <button type="button" class="meta-dd-btn" title="Saved Categories" onmousedown="event.preventDefault()" onclick="toggleMasterMetaCombo('meta_cat','mCat')">▾</button>
+                <button type="button" class="meta-add-btn" title="Category Add / Delete Karein" onclick="openMetaManageModal('category','mCat')">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="m-subcard-row">
+            <div class="m-field">
+              <label for="mUnit1">Main Unit (1st)</label>
+              <div class="meta-combo">
+                <select id="mUnit1" onchange="setRatio()" onkeydown="handleMasterFormKey(event,'mUnit1')">
+                  <option value="KG">KG</option><option value="DABBA">DABBA</option><option value="BOX">BOX</option>
+                  <option value="PIECE">PIECE</option><option value="LTR">LTR</option><option value="BORI">BORI</option>
+                  <option value="BAG">BAG</option><option value="CARTON">CARTON</option>
+                </select>
+                <button type="button" class="meta-add-btn" title="Main Unit Add / Delete" onclick="openMetaManageModal('unit1','mUnit1')">+</button>
+              </div>
+            </div>
+            <div class="m-field">
+              <label for="mUnit2">2nd Unit (Sub)</label>
+              <div class="meta-combo">
+                <select id="mUnit2" onchange="updateFactorPurposeLabel()" onkeydown="handleMasterFormKey(event,'mUnit2')">
+                  <option value="GRAM">GRAM</option><option value="PIECE">PIECE</option><option value="ML">ML</option>
+                  <option value="KG">KG</option><option value="BOX">BOX</option><option value="CARTON">CARTON</option>
+                  <option value="BORI">BORI</option><option value="BAG">BAG</option><option value="PRICE">PRICE</option>
+                </select>
+                <button type="button" class="meta-add-btn" title="2nd Unit Add / Delete" onclick="openMetaManageModal('unit2','mUnit2')">+</button>
+              </div>
+            </div>
+            <div class="m-field">
+              <label for="mFact" id="mFactLbl" class="fact-lbl" title="1 Main Unit mein kitne 2nd Unit hote hain">1 KG = ? GRAM</label>
+              <input type="number" id="mFact" value="1000" step="0.01" placeholder="1000" onkeydown="handleMasterFormKey(event,'mFact')" />
+            </div>
           </div>
         </div>
-        <div class="m-field">
-          <label for="mUnit1">Main Unit (1st)</label>
-          <div class="meta-combo">
-            <select id="mUnit1" onchange="setRatio()" onkeydown="handleMasterFormKey(event,'mUnit1')">
-              <option value="KG">KG</option><option value="DABBA">DABBA</option><option value="BOX">BOX</option>
-              <option value="PIECE">PIECE</option><option value="LTR">LTR</option><option value="BORI">BORI</option>
-              <option value="BAG">BAG</option><option value="CARTON">CARTON</option>
-            </select>
-            <button type="button" class="meta-add-btn" title="Main Unit (KG, BOX...) Add / Delete Karein" onclick="openMetaManageModal('unit1','mUnit1')">+</button>
+
+        <!-- BOX 3: RATES, MAIN QTY AUTO-DISCOUNT, 2ND QTY RATE & STOCK -->
+        <div class="m-subcard">
+          <div class="m-subcard-title">3. Rates, Main Qty Disc & Stock</div>
+          <div class="m-subcard-row">
+            <div class="m-field">
+              <label for="mPur">Purchase Price *</label>
+              <input type="number" id="mPur" step="0.01" placeholder="Purchase" onkeydown="handleMasterFormKey(event,'mPur')" />
+            </div>
+            <div class="m-field">
+              <label for="mSell">Main Qty Rate *</label>
+              <input type="number" id="mSell" step="0.01" placeholder="1st Unit Rate" title="Main Unit (1st Qty) ka Sale Rate" onkeydown="handleMasterFormKey(event,'mSell')" />
+            </div>
+            <div class="m-field">
+              <label for="mSell2" style="color:#0369a1;">2nd Qty Rate</label>
+              <input type="number" id="mSell2" step="0.01" placeholder="Auto / 2nd Rate" title="2nd Unit (Sub Qty) ka alag Sale Rate (khali = Main Rate / Factor)" onkeydown="handleMasterFormKey(event,'mSell2')" />
+            </div>
+          </div>
+          <div class="m-subcard-row">
+            <div class="m-field">
+              <label for="mMainDisc" style="color:#b45309;">Main Qty Disc (Rs)</label>
+              <input type="number" id="mMainDisc" step="0.01" value="0" placeholder="0" title="Main Qty (1st Unit) par auto discount (Rs per Main Unit)" onkeydown="handleMasterFormKey(event,'mMainDisc')" />
+            </div>
+            <div class="m-field">
+              <label for="mStk">Stock Qty *</label>
+              <input type="number" id="mStk" step="0.001" placeholder="Stock Qty" onkeydown="handleMasterFormKey(event,'mStk')" />
+            </div>
           </div>
         </div>
-        <div class="m-field">
-          <label for="mUnit2">2nd Unit (Sub)</label>
-          <div class="meta-combo">
-            <select id="mUnit2" onchange="updateFactorPurposeLabel()" onkeydown="handleMasterFormKey(event,'mUnit2')">
-              <option value="GRAM">GRAM</option><option value="PIECE">PIECE</option><option value="ML">ML</option>
-              <option value="KG">KG</option><option value="BOX">BOX</option><option value="CARTON">CARTON</option>
-              <option value="BORI">BORI</option><option value="BAG">BAG</option><option value="PRICE">PRICE</option>
-            </select>
-            <button type="button" class="meta-add-btn" title="2nd Unit (GRAM, PIECE...) Add / Delete Karein" onclick="openMetaManageModal('unit2','mUnit2')">+</button>
-          </div>
-        </div>
-        <div class="m-field">
-          <label for="mFact" id="mFactLbl" class="fact-lbl" title="1 Main Unit mein kitne 2nd Unit hote hain">1 KG = ? GRAM</label>
-          <input type="number" id="mFact" value="1000" step="0.01" placeholder="1000" title="1 Main Unit mein kitne 2nd Unit hote hain (Conversion)" style="width:82px;" onkeydown="handleMasterFormKey(event,'mFact')" />
-        </div>
-        <div class="m-field">
-          <label for="mPur">Purchase Price</label>
-          <input type="number" id="mPur" step="0.01" placeholder="Purchase" style="width:82px;" onkeydown="handleMasterFormKey(event,'mPur')" />
-        </div>
-        <div class="m-field">
-          <label for="mSell">Sale Price</label>
-          <input type="number" id="mSell" step="0.01" placeholder="Sale Price" style="width:82px;" onkeydown="handleMasterFormKey(event,'mSell')" />
-        </div>
-        <div class="m-field">
-          <label for="mStk">Stock Qty</label>
-          <input type="number" id="mStk" step="0.001" placeholder="Stock Qty" style="width:76px;" onkeydown="handleMasterFormKey(event,'mStk')" />
-        </div>
-        <div class="m-form-acts">
+
+        <!-- BOX 4: SAVE & REPORT BUTTONS -->
+        <div class="m-subcard m-subcard-acts">
           <button type="button" id="mSaveBtn" class="btn btn-save" onclick="saveItem()">Save Item</button>
           <button type="button" id="mClearBtn" class="btn" style="display:none;" onclick="resetMasterForm()">Cancel Edit</button>
           <button type="button" class="btn btn-update" onclick="openStockView()">🔒 Stock Report</button>
@@ -3615,83 +3808,102 @@
       </div>
       <div class="pin-modal-body" style="gap:9px;">
         <div class="qmodal-grid">
-          <div class="cfg-row">
-            <label for="qiBar">Barcode *</label>
-            <div style="display:flex;gap:4px;align-items:center;">
-              <input type="text" id="qiBar" placeholder="Khali + Enter = Auto 99..." autocomplete="off" oninput="onQuickBarInput()" onblur="onQuickBarInput()" onkeydown="handleQuickItemKey(event,'qiBar')" />
-              <button type="button" id="qiExtraBarBtn" class="plus-btn" style="height:30px;width:auto;min-width:28px;padding:0 7px;font-size:13px;" title="Add / View Multiple Barcodes" onclick="openQuickExtraBarcodesModal()">+</button>
-              <button type="button" class="mob-scan-btn" style="height:30px;padding:0 8px;" onclick="openMobileScanner('quick_item')"><span>Scan</span></button>
+          <div class="qi-section-box">
+            <div class="qi-section-hdr">1. Barcode, Item Name & Short Search Name</div>
+            <div class="cfg-row">
+              <label for="qiBar">Barcode *</label>
+              <div style="display:flex;gap:4px;align-items:center;">
+                <input type="text" id="qiBar" placeholder="Khali + Enter = Auto 99..." autocomplete="off" oninput="onQuickBarInput()" onblur="onQuickBarInput()" onkeydown="handleQuickItemKey(event,'qiBar')" />
+                <button type="button" id="qiExtraBarBtn" class="plus-btn" style="height:30px;width:auto;min-width:28px;padding:0 7px;font-size:13px;" title="Add / View Multiple Barcodes" onclick="openQuickExtraBarcodesModal()">+</button>
+                <button type="button" class="mob-scan-btn" style="height:30px;padding:0 8px;" onclick="openMobileScanner('quick_item')"><span>Scan</span></button>
+              </div>
+            </div>
+            <div class="cfg-row">
+              <label for="qiName">Item Name *</label>
+              <input type="text" id="qiName" placeholder="Item ka naam..." autocomplete="off" onkeydown="handleQuickItemKey(event,'qiName')" />
+            </div>
+            <div class="cfg-row qmodal-full">
+              <label for="qiShortName" style="color:#0f766e;">Short / Easy Name (Search ke liye)</label>
+              <input type="text" id="qiShortName" placeholder="Asan / Short search naam (e.g. Biscuit 50)..." autocomplete="off" onkeydown="handleQuickItemKey(event,'qiShortName')" />
             </div>
           </div>
-          <div class="cfg-row">
-            <label for="qiName">Item Name *</label>
-            <input type="text" id="qiName" placeholder="Item ka naam..." autocomplete="off" onkeydown="handleQuickItemKey(event,'qiName')" />
-          </div>
-          <div class="cfg-row">
-            <label for="qiShortName" style="color:#0f766e;">Short / Easy Name (Optional)</label>
-            <input type="text" id="qiShortName" placeholder="Asan / Short search naam..." autocomplete="off" onkeydown="handleQuickItemKey(event,'qiShortName')" />
-          </div>
-          <div class="cfg-row">
-            <label for="qiComp">Company</label>
-            <div class="meta-combo" style="width:100%;">
-              <input type="text" id="qiComp" autocomplete="off" placeholder="Company" style="flex:1;"
-                onfocus="openQuickItemMetaCombo('meta_comp',this)" oninput="openQuickItemMetaCombo('meta_comp',this)" onblur="onMetaFieldBlur('company',this)" onkeydown="handleQuickItemMetaKey(event,'qiComp','meta_comp')" />
-              <button type="button" class="meta-dd-btn" style="height:30px;" onmousedown="event.preventDefault()" onclick="toggleQuickItemMetaCombo('meta_comp','qiComp')">▾</button>
-              <button type="button" class="meta-add-btn" style="height:30px;" onclick="openMetaManageModal('company','qiComp')">+</button>
+
+          <div class="qi-section-box">
+            <div class="qi-section-hdr">2. Company, Group, Category & Units</div>
+            <div class="cfg-row">
+              <label for="qiComp">Company</label>
+              <div class="meta-combo" style="width:100%;">
+                <input type="text" id="qiComp" autocomplete="off" placeholder="Company" style="flex:1;"
+                  onfocus="openQuickItemMetaCombo('meta_comp',this)" oninput="openQuickItemMetaCombo('meta_comp',this)" onblur="onMetaFieldBlur('company',this)" onkeydown="handleQuickItemMetaKey(event,'qiComp','meta_comp')" />
+                <button type="button" class="meta-dd-btn" style="height:30px;" onmousedown="event.preventDefault()" onclick="toggleQuickItemMetaCombo('meta_comp','qiComp')">▾</button>
+                <button type="button" class="meta-add-btn" style="height:30px;" onclick="openMetaManageModal('company','qiComp')">+</button>
+              </div>
+            </div>
+            <div class="cfg-row">
+              <label for="qiGrp">Group</label>
+              <div class="meta-combo" style="width:100%;">
+                <input type="text" id="qiGrp" autocomplete="off" placeholder="Group" style="flex:1;"
+                  onfocus="openQuickItemMetaCombo('meta_grp',this)" oninput="openQuickItemMetaCombo('meta_grp',this)" onblur="onMetaFieldBlur('group',this)" onkeydown="handleQuickItemMetaKey(event,'qiGrp','meta_grp')" />
+                <button type="button" class="meta-dd-btn" style="height:30px;" onmousedown="event.preventDefault()" onclick="toggleQuickItemMetaCombo('meta_grp','qiGrp')">▾</button>
+                <button type="button" class="meta-add-btn" style="height:30px;" onclick="openMetaManageModal('group','qiGrp')">+</button>
+              </div>
+            </div>
+            <div class="cfg-row">
+              <label for="qiCat">Category</label>
+              <div class="meta-combo" style="width:100%;">
+                <input type="text" id="qiCat" autocomplete="off" placeholder="Category" style="flex:1;"
+                  onfocus="openQuickItemMetaCombo('meta_cat',this)" oninput="openQuickItemMetaCombo('meta_cat',this)" onblur="onMetaFieldBlur('category',this)" onkeydown="handleQuickItemMetaKey(event,'qiCat','meta_cat')" />
+                <button type="button" class="meta-dd-btn" style="height:30px;" onmousedown="event.preventDefault()" onclick="toggleQuickItemMetaCombo('meta_cat','qiCat')">▾</button>
+                <button type="button" class="meta-add-btn" style="height:30px;" onclick="openMetaManageModal('category','qiCat')">+</button>
+              </div>
+            </div>
+            <div class="cfg-row">
+              <label for="qiUnit1">Main Unit (1st)</label>
+              <div class="meta-combo" style="width:100%;">
+                <select id="qiUnit1" style="flex:1;" onchange="setQuickItemRatio()" onkeydown="handleQuickItemKey(event,'qiUnit1')"></select>
+                <button type="button" class="meta-add-btn" style="height:30px;" onclick="openMetaManageModal('unit1','qiUnit1')">+</button>
+              </div>
+            </div>
+            <div class="cfg-row">
+              <label for="qiUnit2">2nd Unit (Sub)</label>
+              <div class="meta-combo" style="width:100%;">
+                <select id="qiUnit2" style="flex:1;" onchange="updateQuickFactorLabel()" onkeydown="handleQuickItemKey(event,'qiUnit2')"></select>
+                <button type="button" class="meta-add-btn" style="height:30px;" onclick="openMetaManageModal('unit2','qiUnit2')">+</button>
+              </div>
+            </div>
+            <div class="cfg-row">
+              <label for="qiFact" id="qiFactLbl" style="color:#b45309;">1 KG = ? GRAM</label>
+              <input type="number" id="qiFact" value="1000" step="0.01" onkeydown="handleQuickItemKey(event,'qiFact')" />
             </div>
           </div>
-          <div class="cfg-row">
-            <label for="qiGrp">Group</label>
-            <div class="meta-combo" style="width:100%;">
-              <input type="text" id="qiGrp" autocomplete="off" placeholder="Group" style="flex:1;"
-                onfocus="openQuickItemMetaCombo('meta_grp',this)" oninput="openQuickItemMetaCombo('meta_grp',this)" onblur="onMetaFieldBlur('group',this)" onkeydown="handleQuickItemMetaKey(event,'qiGrp','meta_grp')" />
-              <button type="button" class="meta-dd-btn" style="height:30px;" onmousedown="event.preventDefault()" onclick="toggleQuickItemMetaCombo('meta_grp','qiGrp')">▾</button>
-              <button type="button" class="meta-add-btn" style="height:30px;" onclick="openMetaManageModal('group','qiGrp')">+</button>
+
+          <div class="qi-section-box">
+            <div class="qi-section-hdr">3. Rates, Main Qty Discount & Stock</div>
+            <div class="cfg-row">
+              <label for="qiPur">Purchase Price *</label>
+              <input type="number" id="qiPur" step="0.01" placeholder="0.00" onkeydown="handleQuickItemKey(event,'qiPur')" />
             </div>
-          </div>
-          <div class="cfg-row">
-            <label for="qiCat">Category</label>
-            <div class="meta-combo" style="width:100%;">
-              <input type="text" id="qiCat" autocomplete="off" placeholder="Category" style="flex:1;"
-                onfocus="openQuickItemMetaCombo('meta_cat',this)" oninput="openQuickItemMetaCombo('meta_cat',this)" onblur="onMetaFieldBlur('category',this)" onkeydown="handleQuickItemMetaKey(event,'qiCat','meta_cat')" />
-              <button type="button" class="meta-dd-btn" style="height:30px;" onmousedown="event.preventDefault()" onclick="toggleQuickItemMetaCombo('meta_cat','qiCat')">▾</button>
-              <button type="button" class="meta-add-btn" style="height:30px;" onclick="openMetaManageModal('category','qiCat')">+</button>
+            <div class="cfg-row">
+              <label for="qiSell">Main Qty Rate *</label>
+              <input type="number" id="qiSell" step="0.01" placeholder="1st Unit Rate" onkeydown="handleQuickItemKey(event,'qiSell')" />
             </div>
-          </div>
-          <div class="cfg-row">
-            <label for="qiUnit1">Main Unit (1st)</label>
-            <div class="meta-combo" style="width:100%;">
-              <select id="qiUnit1" style="flex:1;" onchange="setQuickItemRatio()" onkeydown="handleQuickItemKey(event,'qiUnit1')"></select>
-              <button type="button" class="meta-add-btn" style="height:30px;" onclick="openMetaManageModal('unit1','qiUnit1')">+</button>
+            <div class="cfg-row">
+              <label for="qiSell2" style="color:#0369a1;">2nd Qty Rate (Optional)</label>
+              <input type="number" id="qiSell2" step="0.01" placeholder="2nd Unit Rate" onkeydown="handleQuickItemKey(event,'qiSell2')" />
             </div>
-          </div>
-          <div class="cfg-row">
-            <label for="qiUnit2">2nd Unit (Sub)</label>
-            <div class="meta-combo" style="width:100%;">
-              <select id="qiUnit2" style="flex:1;" onchange="updateQuickFactorLabel()" onkeydown="handleQuickItemKey(event,'qiUnit2')"></select>
-              <button type="button" class="meta-add-btn" style="height:30px;" onclick="openMetaManageModal('unit2','qiUnit2')">+</button>
+            <div class="cfg-row">
+              <label for="qiMainDisc" style="color:#b45309;">Main Qty Disc (Rs)</label>
+              <input type="number" id="qiMainDisc" step="0.01" value="0" placeholder="0" onkeydown="handleQuickItemKey(event,'qiMainDisc')" />
             </div>
-          </div>
-          <div class="cfg-row">
-            <label for="qiFact" id="qiFactLbl" style="color:#b45309;">1 KG = ? GRAM</label>
-            <input type="number" id="qiFact" value="1000" step="0.01" onkeydown="handleQuickItemKey(event,'qiFact')" />
-          </div>
-          <div class="cfg-row">
-            <label for="qiPur">Purchase Price *</label>
-            <input type="number" id="qiPur" step="0.01" placeholder="0.00" onkeydown="handleQuickItemKey(event,'qiPur')" />
-          </div>
-          <div class="cfg-row">
-            <label for="qiSell">Sale Price *</label>
-            <input type="number" id="qiSell" step="0.01" placeholder="0.00" onkeydown="handleQuickItemKey(event,'qiSell')" />
-          </div>
-          <div class="cfg-row">
-            <label for="qiStk">Stock Qty *</label>
-            <input type="number" id="qiStk" step="0.001" value="0" onkeydown="handleQuickItemKey(event,'qiStk')" />
-          </div>
-          <div class="cfg-row" style="display:flex;align-items:flex-end;">
-            <label class="inv-cfg-chk" style="margin-bottom:6px;">
-              <input type="checkbox" id="qiAddToBillChk" checked /> Save ke baad bill mein add karein
-            </label>
+            <div class="cfg-row">
+              <label for="qiStk">Stock Qty *</label>
+              <input type="number" id="qiStk" step="0.001" value="0" onkeydown="handleQuickItemKey(event,'qiStk')" />
+            </div>
+            <div class="cfg-row" style="display:flex;align-items:flex-end;">
+              <label class="inv-cfg-chk" style="margin-bottom:6px;">
+                <input type="checkbox" id="qiAddToBillChk" checked /> Save ke baad bill mein add karein
+              </label>
+            </div>
           </div>
         </div>
         <div id="qiErr" style="color:#b91c1c;font-size:12px;font-weight:bold;min-height:14px;"></div>
@@ -5491,7 +5703,7 @@
       storageDump[K_BKP_PREF] = JSON.stringify(getPcBackupPrefs());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v36-indexeddb',
+        version: 'v37-indexeddb',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -6857,7 +7069,7 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     /* ===================== SINGLE-WINDOW QUICK NEW ITEM MODAL [F5] ===================== */
-    const QI_ORDER = ['qiBar', 'qiName', 'qiShortName', 'qiComp', 'qiGrp', 'qiCat', 'qiUnit1', 'qiUnit2', 'qiFact', 'qiPur', 'qiSell', 'qiStk'];
+    const QI_ORDER = ['qiBar', 'qiName', 'qiShortName', 'qiComp', 'qiGrp', 'qiCat', 'qiUnit1', 'qiUnit2', 'qiFact', 'qiPur', 'qiSell', 'qiSell2', 'qiMainDisc', 'qiStk'];
 
     let quickExtraBarDraft = [];
     let extraBarTargetContext = 'master'; // 'master' | 'quick' | 'direct'
@@ -6913,10 +7125,11 @@ Kya aap waqai Restore karna chahte hain?`);
     function openQuickItemModal() {
       closeSearch('sale'); closeSearch('pur'); closeSearch('ret'); closeCustSearch(); closeUniSearch();
       syncUnitSelects();
-      ['qiBar', 'qiName', 'qiShortName', 'qiComp', 'qiGrp', 'qiCat', 'qiPur', 'qiSell'].forEach(id => {
+      ['qiBar', 'qiName', 'qiShortName', 'qiComp', 'qiGrp', 'qiCat', 'qiPur', 'qiSell', 'qiSell2'].forEach(id => {
         const el = document.getElementById(id); if (el) el.value = '';
       });
       const stkEl = document.getElementById('qiStk'); if (stkEl) stkEl.value = '0';
+      const qmdEl = document.getElementById('qiMainDisc'); if (qmdEl) qmdEl.value = '0';
       const u1El = document.getElementById('qiUnit1');
       if (u1El && Array.from(u1El.options).some(o => o.value === 'PIECE')) u1El.value = 'PIECE';
       setQuickItemRatio();
@@ -7069,6 +7282,9 @@ Kya aap waqai Restore karna chahte hain?`);
       const fact = parseFloat(document.getElementById('qiFact').value) || 1;
       const pur = parseFloat(document.getElementById('qiPur').value);
       const sell = parseFloat(document.getElementById('qiSell').value);
+      const rawQiSell2 = parseFloat(document.getElementById('qiSell2')?.value);
+      const sell2 = (!isNaN(rawQiSell2) && rawQiSell2 > 0) ? rawQiSell2 : 0;
+      const mainQtyDisc = Math.max(0, parseFloat(document.getElementById('qiMainDisc')?.value) || 0);
       const stk = parseFloat(document.getElementById('qiStk').value);
 
       if (!barcode || !name || isNaN(pur) || isNaN(sell) || isNaN(stk)) {
@@ -7103,7 +7319,7 @@ Kya aap waqai Restore karna chahte hain?`);
         const hit = findExactBarcodeItem(c);
         if (hit) { errEl.innerText = `Extra Barcode "${c}" pehle se "${hit.name}" par laga hua hai!`; return; }
       }
-      items.push({ barcode, extraBarcodes: cleanedQiExtras, name, shortName, company, group, category, pur, avg: pur, sell, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
+      items.push({ barcode, extraBarcodes: cleanedQiExtras, name, shortName, company, group, category, pur, avg: pur, sell, sell2, mainQtyDisc, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
       quickExtraBarDraft = [];
       syncQuickExtraBarBtnBadge();
       saveAll();
@@ -7499,12 +7715,21 @@ Kya aap waqai Restore karna chahte hain?`);
       const thRight = thEl ? Math.round(thEl.getBoundingClientRect().right - 8) : 920;
       const targetW = Math.min(Math.max(thRight, 880), window.innerWidth - 16);
       popup.style.width = targetW + 'px';
-      const popH = popup.offsetHeight || 260;
-      const spaceBelow = window.innerHeight - rect.bottom - 6;
-      if (spaceBelow >= 175 || spaceBelow >= rect.top) {
-        popup.style.top = (rect.bottom + 1) + 'px';
+      const sList = popup.querySelector('.s-list');
+      const spaceBelow = window.innerHeight - rect.bottom - 8;
+      const spaceAbove = rect.top - 8;
+      const openBelow = (spaceBelow >= 165 || spaceBelow >= spaceAbove);
+      if (sList) {
+        const avail = Math.max(115, (openBelow ? spaceBelow : spaceAbove) - 62);
+        sList.style.maxHeight = Math.min(225, avail) + 'px';
+      }
+      const popH = popup.offsetHeight || 220;
+      if (openBelow) {
+        const topPos = Math.min(rect.bottom + 2, Math.max(6, window.innerHeight - popH - 6));
+        popup.style.top = topPos + 'px';
       } else {
-        popup.style.top = Math.max(6, rect.top - popH - 2) + 'px';
+        const topPos = Math.max(6, rect.top - popH - 2);
+        popup.style.top = topPos + 'px';
       }
     }
 
@@ -8084,12 +8309,15 @@ Kya aap waqai Restore karna chahte hain?`);
         return `<tr class="${cls}" onmousedown="event.preventDefault()" onclick="event.stopPropagation(); ${clickFn}('${escJs(i.barcode)}')"><td><strong>${i.barcode}</strong>${exCnt ? ` <span style="font-size:10px;opacity:0.85;">(+${exCnt})</span>` : ''}</td><td class="s-item-name">${i.name}</td><td class="s-col-short">${shName}</td><td class="s-comp s-col-comp">${i.company || 'LOCAL'}</td><td class="s-col-grp">${i.group || 'NONE'}</td><td class="s-cat s-col-cat">${i.category || 'GENERAL'}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r"><strong>${Number(i.sell || 0).toFixed(2)}</strong></td><td class="r"><strong>${stkNum}</strong></td></tr>`;
       }).join('') : '<tr><td colspan="9" style="text-align:center;color:#b91c1c;font-weight:bold;padding:8px;">کوئی محفوظ آئٹم نہیں ملا — صرف سیو آئٹم سلیکٹ ہو سکتا ہے</td></tr>';
 
-      // Reset scrollTop to 0 whenever activeIdx is 0 (when typing/changing letters) so top closest item always jumps back into view!
-      if (sListBox && draftSearch[mode].activeIdx === 0) {
-        sListBox.scrollTop = 0;
-      } else {
-        const actRow = bodyEl.querySelector('tr.active-row');
-        if (actRow && actRow.scrollIntoView) actRow.scrollIntoView({ block: 'nearest' });
+      positionSearchPopup(mode);
+      if (sListBox) {
+        if (draftSearch[mode].activeIdx === 0) {
+          sListBox.scrollTop = 0;
+          requestAnimationFrame(() => { if (sListBox) sListBox.scrollTop = 0; });
+        } else {
+          const actRow = bodyEl.querySelector('tr.active-row');
+          if (actRow && actRow.scrollIntoView) actRow.scrollIntoView({ block: 'nearest' });
+        }
       }
       if (mode === 'sale') updateActiveItemPurDisplay();
     }
@@ -8124,14 +8352,18 @@ Kya aap waqai Restore karna chahte hain?`);
       const isBarScan = !!fromBarcode || draftSearch.sale.searchMode === 'bar';
       const unitCostEff = Number(p.stk || 0) <= 0 ? Number(p.pur || p.avg || 0) : Number(p.avg || p.pur || 0);
       draftSearch.sale = { bar: '', name: '', searchMode: 'name', activeIdx: 0, open: false, anchorEl: null, editRowIdx: -1, barQtyJumpRow: -1 }; closeSearch('sale');
+      const mDiscUnit = Math.max(0, Number(p.mainQtyDisc || 0));
+      const pSell2 = Number(p.sell2 || 0);
       if (editIdx >= 0 && editIdx < targetLines.length) {
         const old = targetLines[editIdx];
         if (itemHasBarcode(p, old.bar)) {
           old.bar = p.barcode; old.name = p.name; old.stk = p.stk; old.pur = Number(p.pur || 0); old.avg = unitCostEff;
+          old.mainSell = Number(p.sell || 0); old.sell2 = pSell2; old.autoMainDiscUnit = mDiscUnit;
         } else {
           const q1 = Math.max(1, Number(old.q1 || 1));
           const q2 = parseFloat((q1 * p.fact).toFixed(2));
-          targetLines[editIdx] = { bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, q1, q2, sell: p.sell, discPc: 0, disc: 0, tot: parseFloat((q1 * p.sell).toFixed(2)) };
+          const autoD = mDiscUnit > 0 ? parseFloat((Math.floor(q1 + 1e-9) * mDiscUnit).toFixed(2)) : 0;
+          targetLines[editIdx] = { bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, mainSell: Number(p.sell || 0), sell2: pSell2, autoMainDiscUnit: mDiscUnit, q1, q2, sell: p.sell, discPc: 0, disc: autoD, tot: parseFloat(Math.max(0, (q1 * p.sell) - autoD).toFixed(2)) };
         }
         activeSaleRowIdx = editIdx;
         saveAll(); drawGrid();
@@ -8142,7 +8374,13 @@ Kya aap waqai Restore karna chahte hain?`);
       if (existingIdx >= 0) {
         const l = targetLines[existingIdx];
         l.bar = p.barcode; l.stk = p.stk; l.pur = Number(p.pur || 0); l.avg = unitCostEff;
+        l.mainSell = Number(p.sell || 0); l.sell2 = pSell2; l.autoMainDiscUnit = mDiscUnit;
+        l.sell = Number(p.sell || 0);
         l.q1 = parseFloat((Number(l.q1 || 0) + 1).toFixed(4)); l.q2 = parseFloat((l.q1 * l.fact).toFixed(2));
+        if (mDiscUnit > 0) {
+          l.discPc = 0;
+          l.disc = parseFloat((Math.floor(l.q1 + 1e-9) * mDiscUnit).toFixed(2));
+        }
         recalcLineWithDisc(l, 'sell');
         activeSaleRowIdx = existingIdx;
         saveAll(); drawGrid();
@@ -8150,7 +8388,8 @@ Kya aap waqai Restore karna chahte hain?`);
         return;
       }
       const newIdx = targetLines.length;
-      targetLines.push({ bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, q1: 1, q2: p.fact, sell: p.sell, discPc: 0, disc: 0, tot: p.sell });
+      const initDisc = mDiscUnit > 0 ? parseFloat(mDiscUnit.toFixed(2)) : 0;
+      targetLines.push({ bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, mainSell: Number(p.sell || 0), sell2: pSell2, autoMainDiscUnit: mDiscUnit, q1: 1, q2: p.fact, sell: p.sell, discPc: 0, disc: initDisc, tot: parseFloat(Math.max(0, p.sell - initDisc).toFixed(2)) });
       activeSaleRowIdx = newIdx;
       saveAll(); drawGrid();
       applyPostSelectFocus('sale', newIdx, targetLines.length, isBarScan);
@@ -8187,8 +8426,36 @@ Kya aap waqai Restore karna chahte hain?`);
     function editLine(idx, f, val) {
       const s = slots[curSlot]; const v = parseFloat(val); if (isNaN(v) || v < 0) return;
       const l = getActiveSaleLines(s)[idx]; if (!l) return;
-      if (f === 'q1') { if (v === 0) { removeLineAndFocusBarcode('sale', idx); return; } l.q1 = v; l.q2 = parseFloat((v * l.fact).toFixed(2)); recalcLineWithDisc(l, 'sell'); }
-      else if (f === 'q2') { l.q2 = v; l.q1 = l.fact > 0 ? parseFloat((v / l.fact).toFixed(4)) : v; recalcLineWithDisc(l, 'sell'); }
+      const masterIt = findExactBarcodeItem(l.bar);
+      const mainRate = Number(l.mainSell || (masterIt ? masterIt.sell : l.sell) || 0);
+      const subRate = Number(l.sell2 || (masterIt ? masterIt.sell2 : 0) || 0);
+      const autoDiscPerMain = Number(l.autoMainDiscUnit !== undefined ? l.autoMainDiscUnit : (masterIt ? masterIt.mainQtyDisc : 0) || 0);
+      if (f === 'q1') {
+        if (v === 0) { removeLineAndFocusBarcode('sale', idx); return; }
+        l.q1 = v;
+        l.q2 = parseFloat((v * l.fact).toFixed(2));
+        if (mainRate > 0) l.sell = mainRate;
+        if (autoDiscPerMain > 0) {
+          l.discPc = 0;
+          l.disc = parseFloat((Math.floor(v + 1e-9) * autoDiscPerMain).toFixed(2));
+        }
+        recalcLineWithDisc(l, 'sell');
+      } else if (f === 'q2') {
+        l.q2 = v;
+        l.q1 = l.fact > 0 ? parseFloat((v / l.fact).toFixed(4)) : v;
+        const isWholeMain = (l.fact > 1 && Math.abs(l.q1 - Math.round(l.q1)) < 1e-6 && Math.round(l.q1) >= 1);
+        if (!isWholeMain && subRate > 0 && l.fact > 1) {
+          l.sell = parseFloat((subRate * l.fact).toFixed(4));
+          if (autoDiscPerMain > 0) { l.discPc = 0; l.disc = 0; }
+        } else {
+          if (mainRate > 0) l.sell = mainRate;
+          if (autoDiscPerMain > 0) {
+            l.discPc = 0;
+            l.disc = parseFloat((Math.floor(l.q1 + 1e-9) * autoDiscPerMain).toFixed(2));
+          }
+        }
+        recalcLineWithDisc(l, 'sell');
+      }
       else if (f === 'sell') { l.sell = v; recalcLineWithDisc(l, 'sell'); }
       else if (f === 'discPc') { l.discPc = v; l.disc = parseFloat((Number(l.q1 || 0) * v).toFixed(2)); l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - l.disc).toFixed(2)); }
       else if (f === 'disc') { l.disc = v; l.discPc = l.q1 > 0 ? parseFloat((v / l.q1).toFixed(2)) : 0; l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - l.disc).toFixed(2)); }
@@ -9577,6 +9844,10 @@ Kya aap waqai Restore karna chahte hain?`);
         if (!document.getElementById('cfDate').value) document.getElementById('cfDate').value = getLocalTodayIso();
           applyDeviceBadge('cfDevBadge', getDeviceId());
       }
+      const cfFromEl = document.getElementById('cfFromDate');
+      const cfToEl = document.getElementById('cfToDate');
+      if (cfFromEl && !cfFromEl.value) cfFromEl.value = getDaysAgoIso(6);
+      if (cfToEl && !cfToEl.value) cfToEl.value = getLocalTodayIso();
       syncCfSaveBtn();
       updateCfPartyBal();
       drawCashFlow();
@@ -9720,8 +9991,12 @@ Kya aap waqai Restore karna chahte hain?`);
       });
     }
 
-    function clearCfFilters() {
-      ['cfFromDate', 'cfToDate', 'cfSearchInv', 'cfSearchName'].forEach(id => {
+    function resetCfLast7Days() {
+      const cfFromEl = document.getElementById('cfFromDate');
+      const cfToEl = document.getElementById('cfToDate');
+      if (cfFromEl) cfFromEl.value = getDaysAgoIso(6);
+      if (cfToEl) cfToEl.value = getLocalTodayIso();
+      ['cfSearchInv', 'cfSearchName'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = '';
       });
@@ -11627,7 +11902,7 @@ Kya aap waqai Restore karna chahte hain?`);
         : '<tr><td colspan="4" style="text-align:center;">Is date range mein koi expense record nahi</td></tr>';
     }
 
-    const MASTER_FIELD_ORDER = ['mBar','mName','mShortName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mPur','mSell','mStk'];
+    const MASTER_FIELD_ORDER = ['mBar','mName','mShortName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mPur','mSell','mSell2','mMainDisc','mStk'];
     function moveMasterFocusNext(curId) {
       const idx = MASTER_FIELD_ORDER.indexOf(curId);
       if (idx === -1) return;
@@ -12067,7 +12342,8 @@ Kya aap waqai Restore karna chahte hain?`);
     function resetMasterForm() {
       editingMasterOrigBar = null;
       extraBarDraft = [];
-      ['mBar','mName','mShortName','mComp','mGrp','mCat','mPur','mSell','mStk'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      ['mBar','mName','mShortName','mComp','mGrp','mCat','mPur','mSell','mSell2','mStk'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      const mdEl = document.getElementById('mMainDisc'); if (mdEl) mdEl.value = '0';
       const saveBtn = document.getElementById('mSaveBtn');
       if (saveBtn) { saveBtn.innerText = 'Save Item'; saveBtn.classList.remove('btn-update'); saveBtn.classList.add('btn-save'); }
       const clrBtn = document.getElementById('mClearBtn');
@@ -12093,7 +12369,11 @@ Kya aap waqai Restore karna chahte hain?`);
       const category = rawCat || ((savedMeta.category || []).includes('GENERAL') ? 'GENERAL' : '');
       const u1 = document.getElementById('mUnit1').value; const u2 = document.getElementById('mUnit2').value;
       const fact = parseFloat(document.getElementById('mFact').value) || 1;
-      const pur = parseFloat(document.getElementById('mPur').value); const sell = parseFloat(document.getElementById('mSell').value); const stk = parseFloat(document.getElementById('mStk').value);
+      const pur = parseFloat(document.getElementById('mPur').value); const sell = parseFloat(document.getElementById('mSell').value);
+      const rawSell2 = parseFloat(document.getElementById('mSell2')?.value);
+      const sell2 = (!isNaN(rawSell2) && rawSell2 > 0) ? rawSell2 : 0;
+      const mainQtyDisc = Math.max(0, parseFloat(document.getElementById('mMainDisc')?.value) || 0);
+      const stk = parseFloat(document.getElementById('mStk').value);
       if (!barcode || !name || isNaN(pur) || isNaN(sell) || isNaN(stk)) return alert('Sari zaroori fields bharein.');
       if (!company || !(savedMeta.company || []).includes(company)) {
         document.getElementById('mComp')?.focus();
@@ -12137,6 +12417,8 @@ Kya aap waqai Restore karna chahte hain?`);
         ex.extraBarcodes = cleanedExtras;
         ex.pur = pur;
         ex.sell = sell;
+        ex.sell2 = sell2;
+        ex.mainQtyDisc = mainQtyDisc;
         delete ex.exp;
         ex.company = company;
         ex.group = group;
@@ -12149,7 +12431,7 @@ Kya aap waqai Restore karna chahte hain?`);
         ex.stk = parseFloat(stk.toFixed(4));
         if (oldStk <= 0 || ex.stk <= 0 || !Number(ex.avg || 0)) ex.avg = pur;
       } else {
-        items.push({ barcode, extraBarcodes: cleanedExtras, name, shortName, company, group, category, pur, avg: pur, sell, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
+        items.push({ barcode, extraBarcodes: cleanedExtras, name, shortName, company, group, category, pur, avg: pur, sell, sell2, mainQtyDisc, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
       }
       saveAll(); drawMaster();
       resetMasterForm();
@@ -12224,10 +12506,10 @@ Kya aap waqai Restore karna chahte hain?`);
         if (it.u2 && !Array.from(document.getElementById('mUnit2').options).some(o => o.value === it.u2)) {
           document.getElementById('mUnit2').insertAdjacentHTML('beforeend', `<option value="${it.u2}">${it.u2}</option>`);
         }
-        ['mBar','mName','mShortName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mPur','mSell','mStk'].forEach(id => {
-          const keyMap = { mBar:'barcode', mName:'name', mShortName:'shortName', mComp:'company', mGrp:'group', mCat:'category', mUnit1:'u1', mUnit2:'u2', mFact:'fact', mPur:'pur', mSell:'sell', mStk:'stk' };
+        ['mBar','mName','mShortName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mPur','mSell','mSell2','mMainDisc','mStk'].forEach(id => {
+          const keyMap = { mBar:'barcode', mName:'name', mShortName:'shortName', mComp:'company', mGrp:'group', mCat:'category', mUnit1:'u1', mUnit2:'u2', mFact:'fact', mPur:'pur', mSell:'sell', mSell2:'sell2', mMainDisc:'mainQtyDisc', mStk:'stk' };
           const el = document.getElementById(id);
-          if (el) el.value = it[keyMap[id]] ?? '';
+          if (el) el.value = it[keyMap[id]] ?? (id === 'mMainDisc' ? 0 : '');
         });
         const saveBtn = document.getElementById('mSaveBtn');
         if (saveBtn) { saveBtn.innerText = 'Update Item'; saveBtn.classList.remove('btn-save'); saveBtn.classList.add('btn-update'); }
