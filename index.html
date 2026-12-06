@@ -5384,7 +5384,7 @@
       storageDump[K_BKP_PREF] = JSON.stringify(getPcBackupPrefs());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v31-indexeddb',
+        version: 'v32-indexeddb',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -7708,8 +7708,10 @@ Kya aap waqai Restore karna chahte hain?`);
         restoreRowInput(mode, 'name', rowIdx, nameEl);
         return;
       }
+      const curQuery = (nameEl.value || '').trim();
       nameEl.focus();
-      openAndFilter(mode, 'name', '', nameEl, rowIdx);
+      if (nameEl.select) nameEl.select();
+      openAndFilter(mode, 'name', curQuery, nameEl, rowIdx);
     }
 
     function stepSearchRow(mode, dir) {
