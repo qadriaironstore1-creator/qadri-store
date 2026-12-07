@@ -2377,6 +2377,129 @@
       display: none !important;
     }
 
+
+    /* ===================== V46: KHATA 1-SCREEN FIT, CASH FLOW SALESMAN LOCK, UPDATE PRICE LIST [F8] ===================== */
+    /* Khata Desktop: 100% Single-Screen Fit — ZERO Left-Right Horizontal Scroll! */
+    @media screen and (min-width: 901px) {
+      #khataPage .grid-wrap { overflow-x: hidden !important; overflow-y: auto !important; }
+      #khataPage .grid-wrap table { width: 100% !important; table-layout: fixed !important; }
+      #khataPage .grid-wrap th, #khataPage .grid-wrap td {
+        padding: var(--pc-grid-pad-y) 4px !important;
+        font-size: calc(var(--pc-item-font) - 0.5px) !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #khataPage .grid-wrap th:nth-child(1), #khataPage .grid-wrap td:nth-child(1) { width: 5.5%; }
+      #khataPage .grid-wrap th:nth-child(2), #khataPage .grid-wrap td:nth-child(2) { width: 7%; }
+      #khataPage .grid-wrap th:nth-child(3), #khataPage .grid-wrap td:nth-child(3) { width: 17.5%; white-space: normal; word-break: break-word; line-height: 1.2; }
+      #khataPage .grid-wrap th:nth-child(4), #khataPage .grid-wrap td:nth-child(4) { width: 10.5%; }
+      #khataPage .grid-wrap th:nth-child(5), #khataPage .grid-wrap td:nth-child(5) { width: 11.5%; white-space: normal; word-break: break-word; line-height: 1.2; }
+      #khataPage .grid-wrap th:nth-child(6), #khataPage .grid-wrap td:nth-child(6) { width: 7.5%; }
+      #khataPage .grid-wrap th:nth-child(7), #khataPage .grid-wrap td:nth-child(7) { width: 8.5%; }
+      #khataPage .grid-wrap th:nth-child(8), #khataPage .grid-wrap td:nth-child(8) { width: 8.5%; }
+      #khataPage .grid-wrap th:nth-child(9), #khataPage .grid-wrap td:nth-child(9) { width: 9%; }
+      #khataPage .grid-wrap th:nth-child(10), #khataPage .grid-wrap td:nth-child(10) { width: 14.5%; overflow: visible; white-space: nowrap; }
+      #khataPage .grid-wrap td:nth-child(10) .mini-btn { padding: 0 5px; font-size: 11px; height: 22px; margin-right: 2px; }
+    }
+
+    /* Salesman Strict Cash Flow Rules: ONLY Save & Refresh buttons; Hide Save & Print [F6], Delete Slip, and Voucher Nav */
+    body.role-salesman #cfSavePrintBtn,
+    body.role-salesman #cfDelBtn,
+    body.role-salesman #cfPrevBtn,
+    body.role-salesman #cfNextBtn,
+    body.role-salesman .cf-row-admin-act {
+      display: none !important;
+    }
+    body.role-salesman #cashFlowPage .act-grid {
+      grid-template-columns: 1fr 1fr !important;
+    }
+
+    /* Mobile Short Name Hint inside Item Search Popup */
+    .s-mob-short-tag { display: none; }
+    @media screen and (max-width: 900px) {
+      .s-mob-short-tag {
+        display: block; font-size: 10.5px; color: #0f766e; font-weight: bold;
+        line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      body[data-theme="dark"] .s-mob-short-tag { color: #5eead4 !important; }
+    }
+
+    /* Update Price List [F8] Tab Theme Colors */
+    body[data-theme="aurora"] #tPriceList { background: linear-gradient(135deg, #0d9488 0%, #2563eb 100%) !important; }
+    body[data-theme="blossom_sky"] #tPriceList { background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%) !important; }
+    body[data-theme="sunset_aqua"] #tPriceList { background: linear-gradient(135deg, #0d9488 0%, #f59e0b 100%) !important; }
+    body[data-theme="royal_mint"] #tPriceList { background: linear-gradient(135deg, #0284c7, #10b981) !important; }
+    body[data-theme="champagne_sky"] #tPriceList { background: linear-gradient(135deg, #0f766e 0%, #d97706 100%) !important; }
+    body[data-theme="dark"] #tPriceList { background: linear-gradient(135deg, #0284c7, #14b8a6) !important; }
+
+    /* Update Price List [F8] Page Layout */
+    .pl-top-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
+      background: #eef4fb; border: 1px solid #94a3b8; border-left: 4px solid #0f766e;
+      border-radius: 5px; padding: 6px 8px; margin-bottom: 5px; flex-shrink: 0;
+    }
+    .pl-search-wrap {
+      display: flex; flex-wrap: wrap; gap: 5px; align-items: center; flex: 1 1 360px; min-width: 240px;
+    }
+    .pl-search-inp {
+      flex: 1 1 240px; height: 30px; padding: 3px 9px; border: 2px solid #0f766e;
+      border-radius: 4px; font-size: 13.5px; font-weight: bold; background: #ffffff; color: #0f172a;
+    }
+    .pl-search-inp:focus { outline: 2px solid #2563eb; background: #f0fdfa; }
+    .pl-role-pill {
+      padding: 3px 9px; border-radius: 4px; font-size: 11.5px; font-weight: bold;
+      border: 1px solid #94a3b8; background: #ffffff; color: #0f172a;
+    }
+    .pl-role-pill.pl-sales { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .pl-role-pill.pl-admin { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .pl-in {
+      width: 100%; height: 24px; padding: 1px 4px; border: 1px solid #94a3b8;
+      border-radius: 2px; font-size: 12px; background: #ffffff; color: #0f172a;
+    }
+    .pl-in.r { font-family: monospace; text-align: right; font-weight: bold; }
+    .pl-in:focus { outline: 2px solid #1d4ed8; background: #eff6ff; }
+    .pl-in.pl-locked, .pl-in[readonly], .pl-in:disabled {
+      background: #e2e8f0 !important; color: #475569 !important; border-color: #cbd5e1 !important;
+      cursor: not-allowed !important;
+    }
+    .pl-bar-cell { display: flex; align-items: center; gap: 3px; }
+    .pl-bar-cell .pl-in { flex: 1; min-width: 0; font-family: monospace; font-size: 11.5px; }
+    .pl-saved-flash td { background: #bbf7d0 !important; transition: background 0.3s; }
+    body[data-theme="dark"] .pl-top-bar { background: #132038 !important; border-color: #334155 !important; border-left-color: #14b8a6 !important; }
+    body[data-theme="dark"] .pl-in { background: #0b1222 !important; color: #f8fafc !important; border-color: #475569 !important; }
+    body[data-theme="dark"] .pl-in.pl-locked, body[data-theme="dark"] .pl-in[readonly], body[data-theme="dark"] .pl-in:disabled {
+      background: #1e293b !important; color: #94a3b8 !important; border-color: #334155 !important;
+    }
+    body[data-theme="dark"] .pl-saved-flash td { background: #065f46 !important; }
+    body[data-theme="dark"] .pl-role-pill.pl-sales { background: #451a03 !important; color: #fde68a !important; border-color: #f59e0b !important; }
+    body[data-theme="dark"] .pl-role-pill.pl-admin { background: #052e16 !important; color: #a7f3d0 !important; border-color: #22c55e !important; }
+
+    @media screen and (min-width: 901px) {
+      #priceListPage .grid-wrap { overflow-x: hidden !important; overflow-y: auto !important; }
+      #priceListPage .grid-wrap table { width: 100% !important; table-layout: fixed !important; }
+      #priceListPage .grid-wrap th, #priceListPage .grid-wrap td {
+        padding: 3px 3px !important; font-size: 12px !important; overflow: hidden; text-overflow: ellipsis;
+      }
+      #priceListPage .grid-wrap th:nth-child(1), #priceListPage .grid-wrap td:nth-child(1) { width: 14%; }
+      #priceListPage .grid-wrap th:nth-child(2), #priceListPage .grid-wrap td:nth-child(2) { width: 21%; }
+      #priceListPage .grid-wrap th:nth-child(3), #priceListPage .grid-wrap td:nth-child(3) { width: 12.5%; }
+      #priceListPage .grid-wrap th:nth-child(4), #priceListPage .grid-wrap td:nth-child(4) { width: 7.5%; }
+      #priceListPage .grid-wrap th:nth-child(5), #priceListPage .grid-wrap td:nth-child(5) { width: 6.5%; }
+      #priceListPage .grid-wrap th:nth-child(6), #priceListPage .grid-wrap td:nth-child(6) { width: 7.5%; }
+      #priceListPage .grid-wrap th:nth-child(7), #priceListPage .grid-wrap td:nth-child(7) { width: 7.5%; }
+      #priceListPage .grid-wrap th:nth-child(8), #priceListPage .grid-wrap td:nth-child(8) { width: 6.5%; }
+      #priceListPage .grid-wrap th:nth-child(9), #priceListPage .grid-wrap td:nth-child(9) { width: 6.5%; }
+      #priceListPage .grid-wrap th:nth-child(10), #priceListPage .grid-wrap td:nth-child(10) { width: 10.5%; overflow: visible; }
+    }
+    @media screen and (max-width: 900px) {
+      #priceListPage .grid-wrap { max-height: calc(100vh - 180px) !important; min-height: 55vh !important; }
+      #priceListPage .pl-in { height: 32px !important; font-size: 13.5px !important; min-width: 72px; }
+      #priceListPage .pl-bar-cell .pl-in { min-width: 105px; }
+      #priceListPage td:nth-child(2) .pl-in { min-width: 165px; }
+      #priceListPage td:nth-child(3) .pl-in { min-width: 115px; }
+    }
+
     @media print {
       @page { size: 80mm auto; margin: 0mm; }
       html, body {
@@ -2532,6 +2655,7 @@
     <button type="button" class="tab-btn" id="tProfit" onclick="showPage('profitPage')">Profit</button>
     <button type="button" class="tab-btn" id="tIncomeExp" onclick="showPage('incomeExpPage')">Income & Expense</button>
     <button type="button" class="tab-btn" id="tSet" onclick="showPage('setPage')">Item Add</button>
+    <button type="button" class="tab-btn" id="tPriceList" onclick="showPage('priceListPage')">Price List [F8]</button>
     <button type="button" class="tab-btn" id="tShopCfg" onclick="showPage('shopCfgPage')">Settings</button>
   </div>
 
@@ -2896,10 +3020,10 @@
       <div>
         <div class="row-f">
           <label>Voucher #</label>
-          <button type="button" class="mini-btn" onclick="moveCashFlow(-1)">◀</button>
+          <button type="button" id="cfPrevBtn" class="mini-btn" onclick="moveCashFlow(-1)">◀</button>
           <input type="text" id="cfNo" autocomplete="off" title="Type Voucher # to search" style="text-align:center;font-weight:bold;background:#fffbe6;"
-            onfocus="this.select();openUniSearch('inv_cf',this)" oninput="openUniSearch('inv_cf',this)" onkeydown="handleCfNavKey(event,'cfNo')" onblur="restoreDocNoOnBlur('cf')" />
-          <button type="button" class="mini-btn" onclick="moveCashFlow(1)">▶</button>
+            onfocus="if(typeof isSalesmanRole==='function'&&isSalesmanRole())return;this.select();openUniSearch('inv_cf',this)" oninput="if(typeof isSalesmanRole==='function'&&isSalesmanRole())return;openUniSearch('inv_cf',this)" onkeydown="handleCfNavKey(event,'cfNo')" onblur="restoreDocNoOnBlur('cf')" />
+          <button type="button" id="cfNextBtn" class="mini-btn" onclick="moveCashFlow(1)">▶</button>
           <span id="cfDevBadge" class="dev-tag dev-pc">PC1</span>
         </div>
         <div class="row-f">
@@ -2940,9 +3064,9 @@
       <div style="display:flex;flex-direction:column;justify-content:space-between;gap:5px;">
         <div class="act-grid">
           <button type="button" class="btn btn-save" id="saveCfBtn" onclick="saveCashFlow()">Save Cash [F1]</button>
-          <button type="button" class="btn btn-refresh" onclick="refreshCashFlow()">New / Clear [F2]</button>
-          <button type="button" class="btn btn-print-save" onclick="saveAndPrintCashFlow()">Save & Print [F6]</button>
-          <button type="button" class="btn btn-del" onclick="deleteCurrentCashFlow()">Delete Slip</button>
+          <button type="button" class="btn btn-refresh" id="cfRefreshBtn" onclick="refreshCashFlow()">Refresh [F2]</button>
+          <button type="button" class="btn btn-print-save" id="cfSavePrintBtn" onclick="saveAndPrintCashFlow()">Save & Print [F6]</button>
+          <button type="button" class="btn btn-del" id="cfDelBtn" onclick="deleteCurrentCashFlow()">Delete Slip</button>
         </div>
       </div>
     </div>
@@ -3405,6 +3529,51 @@
           <tbody id="stkBody"></tbody>
         </table>
       </div>
+    </div>
+  </div>
+
+
+  <!-- UPDATE PRICE LIST [F8] PAGE -->
+  <div id="priceListPage" class="page">
+    <div class="pl-top-bar">
+      <div class="pl-search-wrap">
+        <strong style="color:#0f766e;font-size:13.5px;white-space:nowrap;">🏷️ Update Price List [F8]</strong>
+        <input type="text" id="plSearch" class="pl-search-inp" autocomplete="off"
+          placeholder="🔍 Barcode, Item Name ya Short Name se search karein..."
+          oninput="onPriceListSearch()"
+          onkeydown="if(event.key==='Escape'){this.value='';onPriceListSearch();}else if(event.key==='ArrowDown'){event.preventDefault();focusFirstPriceListRow();}" />
+        <button type="button" class="mob-scan-btn" style="height:30px;padding:0 9px;" onclick="openMobileScanner('price_list')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h3v2H5v3H3V5zm18 0a2 2 0 0 0-2-2h-3v2h3v3h2V5zM3 19a2 2 0 0 0 2 2h3v-2H5v-3H3v3zm18 0a2 2 0 0 1-2 2h-3v-2h3v-3h2v3zM6 8h2v8H6V8zm3 0h1v8H9V8zm2 0h2v8h-2V8zm3 0h1v8h-1V8zm2 0h2v8h-2V8z"/></svg><span>Scan</span></button>
+        <button type="button" class="mini-btn" style="background:#64748b;height:30px;" onclick="clearPriceListSearch()">Clear</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span id="plRolePill" class="pl-role-pill pl-admin">👑 Admin: Full Update</span>
+        <strong id="plCountLbl" style="color:#1e3a8a;font-size:12px;">0 items</strong>
+        <select id="plLimitSel" style="height:26px;padding:2px 6px;border:1px solid #94a3b8;border-radius:3px;font-size:12px;font-weight:bold;" onchange="onPriceListLimitChange()">
+          <option value="120" selected>120 rows (Fast)</option>
+          <option value="300">300 rows</option>
+          <option value="600">600 rows</option>
+          <option value="999999">Show All</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid-wrap" id="plGridWrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Barcode (+ Add)</th>
+            <th>Item Name</th>
+            <th>Short Name</th>
+            <th class="r" title="Main Purchase Price (Salesman Locked)">Pur Price</th>
+            <th class="r" title="2nd Qty Purchase Price (Pur / Factor — Salesman Locked)">2nd Pur</th>
+            <th class="r" title="1st / Main Qty Sale Price">1st Sale</th>
+            <th class="r" title="2nd Qty Sale Price">2nd Sale</th>
+            <th class="r" title="1st / Main Qty Discount (Rs)">1st Disc</th>
+            <th class="r" title="2nd Qty Discount (Rs)">2nd Disc</th>
+            <th>Update</th>
+          </tr>
+        </thead>
+        <tbody id="plBody"></tbody>
+      </table>
     </div>
   </div>
 
@@ -4343,6 +4512,88 @@ service cloud.firestore {
         <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
           <button type="button" class="btn" onclick="closeUserSwitchModal()">Cancel</button>
           <button type="button" class="btn btn-update" onclick="logoutAndSwitchUser()">🔄 Switch Account / Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICE LIST FULL DETAILS UPDATE MODAL (NO DELETE — SALESMAN LOCKS NAME & PUR) -->
+  <div class="modal-backdrop" id="plEditModal">
+    <div class="pin-modal-box" style="max-width:520px;">
+      <div class="modal-hdr">
+        <span id="plEditModalTitle">Update Item Details</span>
+        <button type="button" class="mini-btn" style="background:#b91c1c;" onclick="closePriceListMoreModal()">X</button>
+      </div>
+      <div class="pin-modal-body" style="gap:9px;">
+        <div class="qmodal-grid">
+          <div class="cfg-row">
+            <label for="pleBar">Primary Barcode</label>
+            <div style="display:flex;gap:4px;align-items:center;">
+              <input type="text" id="pleBar" autocomplete="off" style="flex:1;" />
+              <button type="button" class="plus-btn" style="height:30px;width:auto;padding:0 8px;font-size:12px;" title="Extra Barcodes Add/View" onclick="openExtraBarFromPlModal()">+ Bar</button>
+            </div>
+          </div>
+          <div class="cfg-row">
+            <label for="pleShort">Short / Search Name</label>
+            <input type="text" id="pleShort" autocomplete="off" />
+          </div>
+          <div class="cfg-row qmodal-full">
+            <label for="pleName">Item Name <span id="pleNameLockTag" style="color:#b91c1c;font-size:11px;"></span></label>
+            <input type="text" id="pleName" autocomplete="off" />
+          </div>
+          <div class="cfg-row">
+            <label for="pleComp">Company</label>
+            <input type="text" id="pleComp" autocomplete="off" onfocus="openUniSearch('meta_comp',this)" oninput="openUniSearch('meta_comp',this)" onkeydown="onUniKey(event)" />
+          </div>
+          <div class="cfg-row">
+            <label for="pleGrp">Group</label>
+            <input type="text" id="pleGrp" autocomplete="off" onfocus="openUniSearch('meta_grp',this)" oninput="openUniSearch('meta_grp',this)" onkeydown="onUniKey(event)" />
+          </div>
+          <div class="cfg-row">
+            <label for="pleCat">Category</label>
+            <input type="text" id="pleCat" autocomplete="off" onfocus="openUniSearch('meta_cat',this)" oninput="openUniSearch('meta_cat',this)" onkeydown="onUniKey(event)" />
+          </div>
+          <div class="cfg-row">
+            <label for="pleFact">Factor (1st → 2nd Qty)</label>
+            <input type="number" id="pleFact" step="0.01" />
+          </div>
+          <div class="cfg-row">
+            <label for="pleUnit1">Main Unit (1st)</label>
+            <select id="pleUnit1"></select>
+          </div>
+          <div class="cfg-row">
+            <label for="pleUnit2">2nd Unit (Sub)</label>
+            <select id="pleUnit2"></select>
+          </div>
+          <div class="cfg-row">
+            <label for="plePur">Purchase Price <span id="plePurLockTag" style="color:#b91c1c;font-size:11px;"></span></label>
+            <input type="number" id="plePur" step="0.01" />
+          </div>
+          <div class="cfg-row">
+            <label for="pleStk">Stock Qty</label>
+            <input type="number" id="pleStk" step="0.001" />
+          </div>
+          <div class="cfg-row">
+            <label for="pleSell">1st Qty Sale Price</label>
+            <input type="number" id="pleSell" step="0.01" />
+          </div>
+          <div class="cfg-row">
+            <label for="pleSell2">2nd Qty Sale Price</label>
+            <input type="number" id="pleSell2" step="0.01" />
+          </div>
+          <div class="cfg-row">
+            <label for="pleMainDisc">1st Qty Discount (Rs)</label>
+            <input type="number" id="pleMainDisc" step="0.01" />
+          </div>
+          <div class="cfg-row">
+            <label for="pleSubDisc">2nd Qty Discount (Rs)</label>
+            <input type="number" id="pleSubDisc" step="0.01" />
+          </div>
+        </div>
+        <div id="pleErr" style="color:#b91c1c;font-size:12px;font-weight:bold;min-height:14px;"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn" onclick="closePriceListMoreModal()">Cancel</button>
+          <button type="button" class="btn btn-save" onclick="savePriceListMoreModal()">💾 Update Item</button>
         </div>
       </div>
     </div>
@@ -6193,7 +6444,7 @@ service cloud.firestore {
       storageDump[K_USERS] = JSON.stringify(getAppUsers());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v45-print-fix',
+        version: 'v46-pricelist-search',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -6658,6 +6909,7 @@ Kya aap waqai Restore karna chahte hain?`);
       if (id === 'profitPage') { if (isPinProtectionDisabled()) profitUnlocked = true; document.getElementById('tProfit').classList.add('active'); resetProfitToToday(); drawProfit(); }
       if (id === 'incomeExpPage') { if (isPinProtectionDisabled()) incomeExpUnlocked = true; document.getElementById('tIncomeExp').classList.add('active'); resetIncomeExpToToday(); drawIncomeExp(); }
       if (id === 'setPage') { document.getElementById('tSet').classList.add('active'); closeStockView(); }
+      if (id === 'priceListPage') { document.getElementById('tPriceList').classList.add('active'); initPriceListPage(); }
       if (id === 'shopCfgPage') { document.getElementById('tShopCfg').classList.add('active'); loadShopCfgForm(); }
     }
 
@@ -7234,11 +7486,11 @@ Kya aap waqai Restore karna chahte hain?`);
             }));
         }
       } else if (kind === 'meta_item') {
-        title = 'ITEM SEARCH (Barcode / Name)';
-        headHtml = '<tr><th>Barcode</th><th>Item Name</th><th>Company</th><th>Category</th><th class="r">Sale</th><th class="r">Stock</th></tr>';
+        title = 'ITEM SEARCH (Barcode / Item Name / Short Name)';
+        headHtml = '<tr><th>Barcode</th><th>Item Name</th><th>Short Name</th><th>Company</th><th class="r">Sale</th><th class="r">Stock</th></tr>';
         rankAndFilterItems(q, items)
-          .slice(0, 50).forEach(i => rows.push({
-            cells: `<td><strong>${i.barcode}</strong></td><td><strong>${i.name}</strong></td><td>${i.company || 'LOCAL'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r"><strong>${i.stk}</strong></td>`,
+          .slice(0, 35).forEach(i => rows.push({
+            cells: `<td><strong>${i.barcode}</strong></td><td><strong>${i.name}</strong></td><td style="color:#0f766e;">${i.shortName || '-'}</td><td>${i.company || 'LOCAL'}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r"><strong>${i.stk}</strong></td>`,
             apply: () => { anchorEl.value = i.name; if (uniSearchState.onSelectCb) uniSearchState.onSelectCb(); }
           }));
       } else if (kind === 'meta_comp' || kind === 'meta_grp' || kind === 'meta_cat') {
@@ -8539,6 +8791,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const tokens = q.split(/\s+/).filter(Boolean);
       const compactQ = q.replace(/[^a-z0-9]/g, '');
       const scored = [];
+      let bestDirectScore = 0;
 
       for (let idx = 0; idx < sourceArr.length; idx++) {
         const it = sourceArr[idx];
@@ -8555,51 +8808,82 @@ Kya aap waqai Restore karna chahte hain?`);
         const compactShort = shortN ? shortN.replace(/[^a-z0-9]/g, '') : '';
 
         let score = 0;
+        let isDirect = false;
+        let matchedLen = name.length;
 
-        // 1. Exact & partial barcode match (works seamlessly inside Item Name & Search Bar!)
-        if (bars.some(b => b === q)) score = 15000;
-        else if (q.length >= 2 && bars.some(b => b.startsWith(q))) score = 13500;
-        else if (q.length >= 3 && bars.some(b => b.includes(q))) score = 11500;
-
-        // 2. Main Item Name (9000..10000) vs Short Name (7500..8500):
-        //    - Main Item Name always wins on equal match quality
-        //    - If Main Item Name doesn't match closely, closest Short Name match is automatically picked!
-        if (!score) {
-          const mainScore = scoreFieldProximity(name, nameWords, compactName, q, tokens, compactQ, 9000);
-          const shortScore = shortN ? scoreFieldProximity(shortN, shortWords, compactShort, q, tokens, compactQ, 7500) : 0;
-          score = Math.max(mainScore, shortScore);
+        // 1. Unified Barcode Match (Exact > Prefix > Contains)
+        if (bars.some(b => b === q)) {
+          score = 15000; isDirect = true; matchedLen = q.length;
+        } else if (q.length >= 2 && bars.some(b => b.startsWith(q))) {
+          score = 13500; isDirect = true; matchedLen = q.length + 2;
+        } else if (q.length >= 3 && bars.some(b => b.includes(q))) {
+          score = 11500; isDirect = true; matchedLen = q.length + 5;
         }
 
-        // 3. Cross-field multi-word match (Main Name + Short Name + Company + Category + Barcode)
+        // 2. Unified Item Name & Short Name Competition (SAME closeness scale!)
+        //    - Equal match quality: Item Name wins cleanly (+40 tie-breaker)
+        //    - Closer Short Name match (e.g. exact/prefix/word-start on Short Name vs loose contains on Item Name): Short Name wins!
+        if (!score) {
+          const rawMain = scoreFieldProximity(name, nameWords, compactName, q, tokens, compactQ, 0);
+          const rawShort = shortN ? scoreFieldProximity(shortN, shortWords, compactShort, q, tokens, compactQ, 0) : 0;
+
+          // Keep only strong direct matches (490+) OR close 1-2 typo matches (350+)
+          const mainEff = rawMain >= 350 ? (9000 + rawMain + 40) : 0;
+          const shortEff = rawShort >= 350 ? (9000 + rawShort) : 0;
+
+          if (mainEff > 0 || shortEff > 0) {
+            if (mainEff >= shortEff) {
+              score = mainEff;
+              isDirect = rawMain >= 490;
+              matchedLen = name.length;
+            } else {
+              score = shortEff;
+              isDirect = rawShort >= 490;
+              matchedLen = shortN.length;
+            }
+          }
+        }
+
+        // 3. Combined Barcode + Item Name + Short Name multi-word match (e.g., typing words across both)
         if (!score && tokens.length > 1) {
-          const fullHay = `${name} ${shortN} ${comp} ${cat} ${grp} ${bars.join(' ')}`;
-          const compactFull = fullHay.replace(/[^a-z0-9]/g, '');
-          if (tokens.every(t => fullHay.includes(t) || (t.length >= 2 && compactFull.includes(t.replace(/[^a-z0-9]/g, ''))))) {
-            score = 3400;
+          const trioHay = `${name} ${shortN} ${bars.join(' ')}`;
+          const compactTrio = trioHay.replace(/[^a-z0-9]/g, '');
+          if (tokens.every(t => trioHay.includes(t) || (t.length >= 2 && compactTrio.includes(t.replace(/[^a-z0-9]/g, ''))))) {
+            score = 8600;
+            isDirect = true;
             tokens.forEach(t => {
-              if (name.includes(t)) score += 350;
-              else if (shortN && shortN.includes(t)) score += 220;
+              if (name.includes(t)) score += 120;
+              else if (shortN && shortN.includes(t)) score += 100;
+              else if (bars.some(b => b.includes(t))) score += 90;
             });
           }
         }
 
-        // 4. Short Barcode prefix or contains query
-        if (!score && bars.some(b => b.startsWith(q))) score = 3000;
-        else if (!score && bars.some(b => b.includes(q))) score = 2400;
+        // 4. Short 1-char barcode prefix fallback
+        if (!score && bars.some(b => b.startsWith(q))) { score = 4200; isDirect = true; }
 
-        // 5. Company / Category / Group fallback
+        // 5. Company / Category / Group low-priority fallback (only kept if no closer direct hits dominate)
         if (!score && (comp.startsWith(q) || cat.startsWith(q))) score = 1600;
         else if (!score && (comp.includes(q) || cat.includes(q) || grp.includes(q))) score = 1000;
 
         if (score > 0) {
-          score += Math.max(0, 120 - Math.abs(name.length - q.length));
-          if (Number(it.stk || 0) > 0) score += 45;
-          scored.push({ it, score, name });
+          score += Math.max(0, 120 - Math.abs(matchedLen - q.length));
+          if (Number(it.stk || 0) > 0) score += 25;
+          if (isDirect && score > bestDirectScore) bestDirectScore = score;
+          scored.push({ it, score, isDirect, name });
         }
       }
 
-      scored.sort((a, b) => (b.score - a.score) || a.name.localeCompare(b.name));
-      return scored.map(x => x.it);
+      // Tight closest-only filter: if direct Barcode/Name/ShortName matches exist, drop noisy typo/category fallbacks!
+      let finalList = scored;
+      if (bestDirectScore >= 9490) {
+        finalList = scored.filter(x => x.isDirect);
+      } else if (bestDirectScore > 0) {
+        finalList = scored.filter(x => x.score >= 8600);
+      }
+
+      finalList.sort((a, b) => (b.score - a.score) || a.name.localeCompare(b.name));
+      return finalList.map(x => x.it);
     }
 
     function getFilteredItems(mode) {
@@ -8941,7 +9225,8 @@ Kya aap waqai Restore karna chahte hain?`);
       if (!draftSearch[mode].open) { pop.classList.remove('open'); return; }
       pop.classList.add('open');
       const fullList = getFilteredItems(mode);
-      const MAX_SEARCH_ROWS = 80;
+      const hasTyped = !!String((draftSearch[mode].searchMode === 'bar' ? draftSearch[mode].bar : draftSearch[mode].name) || '').trim();
+      const MAX_SEARCH_ROWS = hasTyped ? 30 : 50;
       const list = fullList.length > MAX_SEARCH_ROWS ? fullList.slice(0, MAX_SEARCH_ROWS) : fullList;
       if (draftSearch[mode].activeIdx >= list.length) draftSearch[mode].activeIdx = 0;
       const cntTxt = fullList.length > MAX_SEARCH_ROWS ? `Showing ${MAX_SEARCH_ROWS} of ${fullList.length} (type to narrow)` : `${fullList.length} items`;
@@ -8955,7 +9240,7 @@ Kya aap waqai Restore karna chahte hain?`);
         const cls = idx === draftSearch[mode].activeIdx ? 'active-row' : stkClass(stkNum);
         const exCnt = Array.isArray(i.extraBarcodes) ? i.extraBarcodes.length : 0;
         const shName = i.shortName ? i.shortName : '-';
-        return `<tr class="${cls}" onmousedown="event.preventDefault()" onclick="event.stopPropagation(); ${clickFn}('${escJs(i.barcode)}')"><td><strong>${i.barcode}</strong>${exCnt ? ` <span style="font-size:10px;opacity:0.85;">(+${exCnt})</span>` : ''}</td><td class="s-item-name">${i.name}</td><td class="s-col-short">${shName}</td><td class="s-comp s-col-comp">${i.company || 'LOCAL'}</td><td class="s-col-grp">${i.group || 'NONE'}</td><td class="s-cat s-col-cat">${i.category || 'GENERAL'}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r"><strong>${Number(i.sell || 0).toFixed(2)}</strong></td><td class="r"><strong>${stkNum}</strong></td></tr>`;
+        return `<tr class="${cls}" onmousedown="event.preventDefault()" onclick="event.stopPropagation(); ${clickFn}('${escJs(i.barcode)}')"><td><strong>${i.barcode}</strong>${exCnt ? ` <span style="font-size:10px;opacity:0.85;">(+${exCnt})</span>` : ''}</td><td class="s-item-name">${i.name}${i.shortName ? `<span class="s-mob-short-tag">${i.shortName}</span>` : ''}</td><td class="s-col-short">${shName}</td><td class="s-comp s-col-comp">${i.company || 'LOCAL'}</td><td class="s-col-grp">${i.group || 'NONE'}</td><td class="s-cat s-col-cat">${i.category || 'GENERAL'}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r"><strong>${Number(i.sell || 0).toFixed(2)}</strong></td><td class="r"><strong>${stkNum}</strong></td></tr>`;
       }).join('') : '<tr><td colspan="9" style="text-align:center;color:#b91c1c;font-weight:bold;padding:8px;">کوئی محفوظ آئٹم نہیں ملا — صرف سیو آئٹم سلیکٹ ہو سکتا ہے</td></tr>';
 
       positionSearchPopup(mode);
@@ -10592,7 +10877,8 @@ Kya aap waqai Restore karna chahte hain?`);
     function syncCfSaveBtn() {
       const btn = document.getElementById('saveCfBtn');
       if (!btn) return;
-      if (cfViewIdx >= 0 && kTxns[cfViewIdx]) {
+      const isSales = typeof isSalesmanRole === 'function' && isSalesmanRole();
+      if (!isSales && cfViewIdx >= 0 && kTxns[cfViewIdx]) {
         btn.innerText = 'Update Cash [F1]';
         btn.classList.remove('btn-save'); btn.classList.add('btn-update');
       } else {
@@ -10630,6 +10916,9 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function moveCashFlow(d) {
+      if (typeof isSalesmanRole === 'function' && isSalesmanRole()) {
+        return showBarcodeToast('⛔ Salesman account mein purani cash slip update/edit band hai.');
+      }
       if (!kTxns.length) return alert('Koi saved cash entry nahi hai.');
       if (cfViewIdx < 0) sortDocsNewestFirst(kTxns, 'cfNo');
       if (d === -1) cfViewIdx = cfViewIdx < 0 ? 0 : Math.min(kTxns.length - 1, cfViewIdx + 1);
@@ -10684,9 +10973,23 @@ Kya aap waqai Restore karna chahte hain?`);
       };
     }
 
-    function saveAndPrintCashFlow() { saveCashFlow(true); }
+    function saveAndPrintCashFlow() {
+      if (typeof isSalesmanRole === 'function' && isSalesmanRole()) {
+        return showBarcodeToast('⛔ Salesman account mein Cash Flow print band hai — sirf Save [F1] karein.');
+      }
+      saveCashFlow(true);
+    }
 
     function saveCashFlow(printAfter = false) {
+      const isSales = typeof isSalesmanRole === 'function' && isSalesmanRole();
+      if (isSales) {
+        printAfter = false;
+        if (cfViewIdx >= 0 && kTxns[cfViewIdx]) {
+          cfViewIdx = -1;
+          syncCfSaveBtn();
+          return showBarcodeToast('⛔ Salesman account mein Cash Flow Update band hai — sirf naya Save kar sakte hain.');
+        }
+      }
       const obj = getCurrentCfPreviewObj();
       if (!obj) return alert('Party Name aur Amount (0 se zyada) darj karein.');
       ensureParty(obj.type, obj.name, '', '', 0);
@@ -10737,18 +11040,27 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function loadCashFlowRow(idx) {
+      if (typeof isSalesmanRole === 'function' && isSalesmanRole()) {
+        return showBarcodeToast('⛔ Salesman account mein Cash Flow edit/update band hai.');
+      }
       if (!kTxns[idx]) return;
       cfViewIdx = idx;
       initCashFlowPage();
     }
 
     function printCashFlowRow(idx) {
+      if (typeof isSalesmanRole === 'function' && isSalesmanRole()) {
+        return showBarcodeToast('⛔ Salesman account mein Cash Flow print band hai.');
+      }
       const t = kTxns[idx];
       if (!t) return;
       trigger80mmPrint('cashflow', t);
     }
 
     function deleteCurrentCashFlow() {
+      if (typeof isSalesmanRole === 'function' && isSalesmanRole()) {
+        return showBarcodeToast('⛔ Salesman account mein Cash Flow delete band hai.');
+      }
       if (cfViewIdx >= 0 && kTxns[cfViewIdx]) {
         delCashFlowRow(cfViewIdx);
       } else {
@@ -10757,6 +11069,9 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function delCashFlowRow(idx) {
+      if (typeof isSalesmanRole === 'function' && isSalesmanRole()) {
+        return showBarcodeToast('⛔ Salesman account mein Cash Flow delete band hai.');
+      }
       authorizeSingleSlipDelete('Cash Slip #' + (kTxns[idx]?.cfNo || ''), () => {
         kTxns.splice(idx, 1);
         if (cfViewIdx === idx) cfViewIdx = -1;
@@ -10825,9 +11140,11 @@ Kya aap waqai Restore karna chahte hain?`);
           <td>${t.note || '-'}</td>
           <td class="r" style="font-weight:bold;color:${act === 'Cash Receive' ? '#15803d' : '#b91c1c'};">${Number(t.amt || 0).toFixed(2)}</td>
           <td>
-            <button type="button" class="mini-btn" onclick="loadCashFlowRow(${origIdx})">Edit</button>
-            <button type="button" class="mini-btn" style="background:#0f766e;" onclick="printCashFlowRow(${origIdx})">Print</button>
-            <button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delCashFlowRow(${origIdx})">X</button>
+            ${(typeof isSalesmanRole === 'function' && isSalesmanRole())
+              ? '<span style="font-size:11px;color:#64748b;font-weight:bold;">Saved ✓</span>'
+              : `<button type="button" class="mini-btn" onclick="loadCashFlowRow(${origIdx})">Edit</button>
+                 <button type="button" class="mini-btn" style="background:#0f766e;" onclick="printCashFlowRow(${origIdx})">Print</button>
+                 <button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delCashFlowRow(${origIdx})">X</button>`}
           </td>
         </tr>`).join('');
       if (filtered.length > cfSlice.length) {
@@ -11731,7 +12048,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const itEl = document.getElementById('camTotItems');
       const amtEl = document.getElementById('camTotAmt');
       if (!strip || !itEl || !amtEl) return;
-      if (mobileScanTarget === 'item' || mobileScanTarget === 'quick_item' || mobileScanTarget === 'extra_bar' || mobileScanTarget === 'col_flt_bar') {
+      if (mobileScanTarget === 'item' || mobileScanTarget === 'quick_item' || mobileScanTarget === 'extra_bar' || mobileScanTarget === 'col_flt_bar' || mobileScanTarget === 'price_list') {
         strip.style.display = 'none';
         return;
       }
@@ -11893,7 +12210,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const modal = document.getElementById('camScanModal');
       const stEl = document.getElementById('camScanStatus');
       const liveEl = document.getElementById('camLastScan');
-      const titleMap = { sale: 'Sale — Continuous Barcode Scanner', pur: 'Purchase — Continuous Barcode Scanner', ret: 'Return — Continuous Barcode Scanner', item: 'Item Add — Scan Barcode', quick_item: 'New Item [F5] — Scan Barcode', extra_bar: 'Extra Barcode — Scan', col_flt_bar: 'Barcode Filter — Scan' };
+      const titleMap = { sale: 'Sale — Continuous Barcode Scanner', pur: 'Purchase — Continuous Barcode Scanner', ret: 'Return — Continuous Barcode Scanner', item: 'Item Add — Scan Barcode', quick_item: 'New Item [F5] — Scan Barcode', extra_bar: 'Extra Barcode — Scan', col_flt_bar: 'Barcode Filter — Scan', price_list: 'Price List [F8] — Scan Barcode' };
       const titleEl = document.getElementById('camScanTitle');
       if (titleEl) titleEl.innerText = titleMap[mobileScanTarget] || 'Camera Barcode Scanner';
       if (liveEl) {
@@ -11976,6 +12293,18 @@ Kya aap waqai Restore karna chahte hain?`);
           renderColFilterChecklist();
           applyBarcodeSearchInstant(code);
         }
+        return;
+      }
+      if (targetMode === 'price_list') {
+        playScanBeep(true);
+        closeMobileScanner();
+        const inp = document.getElementById('plSearch');
+        if (inp) {
+          inp.value = code;
+          onPriceListSearch();
+          inp.focus();
+        }
+        showBarcodeToast(`Barcode scanned: ${code}`);
         return;
       }
       const exact = findExactBarcodeItem(code);
@@ -13159,6 +13488,7 @@ Kya aap waqai Restore karna chahte hain?`);
           it.extraBarcodes = [...extraBarDraft];
           saveAll();
           drawMaster();
+          if (typeof drawPriceList === 'function' && getActivePageId() === 'priceListPage') drawPriceList();
           showBarcodeToast(`${it.name} ke barcodes save ho gaye!`);
         }
         extraBarDraft = [];
@@ -13194,6 +13524,10 @@ Kya aap waqai Restore karna chahte hain?`);
       if (saveBtn) { saveBtn.innerText = 'Save Item'; saveBtn.classList.remove('btn-update'); saveBtn.classList.add('btn-save'); }
       const clrBtn = document.getElementById('mClearBtn');
       if (clrBtn) clrBtn.style.display = 'none';
+      ['mName', 'mPur'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.readOnly = false; el.classList.remove('pl-locked'); }
+      });
       syncExtraBarBtnBadge();
       onMasterBarInput();
       updateFactorPurposeLabel();
@@ -13259,10 +13593,11 @@ Kya aap waqai Restore karna chahte hain?`);
       }
 
       if (ex && isEditMode) {
+        const isSalesEd = typeof isSalesmanRole === 'function' && isSalesmanRole();
         const oldStk = Number(ex.stk || 0);
         ex.barcode = barcode;
         ex.extraBarcodes = cleanedExtras;
-        ex.pur = pur;
+        if (!isSalesEd) ex.pur = pur;
         ex.sell = sell;
         ex.sell2 = sell2;
         ex.mainQtyDisc = mainQtyDisc;
@@ -13274,7 +13609,7 @@ Kya aap waqai Restore karna chahte hain?`);
         ex.u1 = u1;
         ex.u2 = u2;
         ex.fact = fact;
-        ex.name = name;
+        if (!isSalesEd) ex.name = name;
         ex.shortName = shortName;
         ex.stk = parseFloat(stk.toFixed(4));
         if (oldStk <= 0 || ex.stk <= 0 || !Number(ex.avg || 0)) ex.avg = pur;
@@ -13314,6 +13649,9 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function deleteMasterRow(bar) {
+      if (typeof isSalesmanRole === 'function' && isSalesmanRole()) {
+        return showBarcodeToast('⛔ Salesman account mein Item Delete karna band hai!');
+      }
       const idx = items.findIndex(i => String(i.barcode || '') === String(bar || ''));
       if (idx === -1) return;
       const it = items[idx];
@@ -13358,6 +13696,11 @@ Kya aap waqai Restore karna chahte hain?`);
           const keyMap = { mBar:'barcode', mName:'name', mShortName:'shortName', mComp:'company', mGrp:'group', mCat:'category', mUnit1:'u1', mUnit2:'u2', mFact:'fact', mPur:'pur', mSell:'sell', mSell2:'sell2', mMainDisc:'mainQtyDisc', mSubDisc:'subQtyDisc', mStk:'stk' };
           const el = document.getElementById(id);
           if (el) el.value = it[keyMap[id]] ?? ((id === 'mMainDisc' || id === 'mSubDisc') ? 0 : '');
+        });
+        const isSalesEd = typeof isSalesmanRole === 'function' && isSalesmanRole();
+        ['mName', 'mPur'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) { el.readOnly = isSalesEd; el.classList.toggle('pl-locked', isSalesEd); }
         });
         const saveBtn = document.getElementById('mSaveBtn');
         if (saveBtn) { saveBtn.innerText = 'Update Item'; saveBtn.classList.remove('btn-save'); saveBtn.classList.add('btn-update'); }
@@ -13571,9 +13914,10 @@ Kya aap waqai Restore karna chahte hain?`);
           : `<span class="bar-badge" style="background:#64748b;" title="Add Extra Barcode" onclick="openItemBarcodesDirect('${escJs(i.barcode)}')">+</span>`;
         const allBars = getItemAllBarcodes(i);
         const linked = allBars.some(b => linkedSets.bars.has(b.toLowerCase())) || linkedSets.names.has(String(i.name || '').trim().toLowerCase());
-        const delBtn = linked
+        const isSales = typeof isSalesmanRole === 'function' && isSalesmanRole();
+        const delBtn = isSales ? '' : (linked
           ? `<button type="button" class="mini-btn btn-del-locked" title="Invoice mein istemal ho chuka hai — delete nahi ho sakta" onclick="deleteMasterRow('${escJs(i.barcode)}')">🔒</button>`
-          : `<button type="button" class="mini-btn" style="background:#b91c1c;" title="Unused item delete karein" onclick="deleteMasterRow('${escJs(i.barcode)}')">Del</button>`;
+          : `<button type="button" class="mini-btn" style="background:#b91c1c;" title="Unused item delete karein" onclick="deleteMasterRow('${escJs(i.barcode)}')">Del</button>`);
         return `<tr><td><strong>${i.barcode}</strong>${badgeHtml}</td><td class="m-col-name"><strong>${i.name}</strong></td><td>${i.shortName || '-'}</td><td>${i.company || 'LOCAL'}</td><td>${i.group || 'NONE'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r">${Number(i.avg || 0).toFixed(2)}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r ${stkClass(i.stk)}">${i.stk}</td><td><div class="m-act-cell"><button type="button" class="mini-btn" onclick="editMasterRow('${escJs(i.barcode)}')">Edit</button>${delBtn}</div></td></tr>`;
       }).join('');
 
@@ -14039,7 +14383,8 @@ Kya aap waqai Restore karna chahte hain?`);
       }
       else if (e.key === 'F2') { if (pageId === 'salePage') { e.preventDefault(); refreshSaleBill(); } else if (pageId === 'purPage') { e.preventDefault(); refreshPurBill(); } else if (pageId === 'saleRetPage') { e.preventDefault(); refreshSaleReturn(); } else if (pageId === 'cashFlowPage') { e.preventDefault(); refreshCashFlow(); } }
       else if (e.key === 'F5') { e.preventDefault(); openQuickItemModal(); }
-      else if (e.key === 'F6') { e.preventDefault(); if (pageId === 'cashFlowPage') saveAndPrintCashFlow(); else if (pageId === 'ledgerPage') printLedgerStatement(); else if (pageId === 'purPage') saveAndPrintPur(); else if (pageId === 'saleRetPage') saveAndPrintRet(); else saveAndPrintSale(); }
+      else if (e.key === 'F6') { e.preventDefault(); if (pageId === 'cashFlowPage') saveAndPrintCashFlow(); else if (pageId === 'ledgerPage') printLedgerStatement(); else if (pageId === 'purPage') saveAndPrintPur(); else if (pageId === 'saleRetPage') saveAndPrintRet(); else if (pageId === 'salePage') saveAndPrintSale(); }
+      else if (e.key === 'F8') { e.preventDefault(); showPage('priceListPage'); }
     });
 
     document.addEventListener('click', (e) => {
@@ -14954,6 +15299,407 @@ Kya aap waqai Restore karna chahte hain?`);
     window.addEventListener('offline', () => { updateFirebaseStatusUi(); });
 
 
+
+    /* ===================== V46: UPDATE PRICE LIST [F8] ENGINE ===================== */
+    let plDisplayLimit = 120;
+    let plSearchTimer = null;
+    let plMoreOrigBar = null;
+
+    function initPriceListPage() {
+      const isSales = typeof isSalesmanRole === 'function' && isSalesmanRole();
+      const pill = document.getElementById('plRolePill');
+      if (pill) {
+        if (isSales) {
+          pill.className = 'pl-role-pill pl-sales';
+          pill.innerText = '👤 Salesman: Item Name & Purchase Price Locked (Baqi Sab Update)';
+        } else {
+          pill.className = 'pl-role-pill pl-admin';
+          pill.innerText = '👑 Admin: Full Price List Update';
+        }
+      }
+      drawPriceList();
+      setTimeout(() => {
+        const s = document.getElementById('plSearch');
+        if (s) { s.focus(); s.select(); }
+      }, 30);
+    }
+
+    function onPriceListSearch() {
+      clearTimeout(plSearchTimer);
+      plSearchTimer = setTimeout(() => {
+        plDisplayLimit = parseInt(document.getElementById('plLimitSel')?.value || '120', 10) || 120;
+        drawPriceList();
+      }, 90);
+    }
+
+    function clearPriceListSearch() {
+      const s = document.getElementById('plSearch');
+      if (s) { s.value = ''; s.focus(); }
+      plDisplayLimit = parseInt(document.getElementById('plLimitSel')?.value || '120', 10) || 120;
+      drawPriceList();
+    }
+
+    function onPriceListLimitChange() {
+      plDisplayLimit = parseInt(document.getElementById('plLimitSel')?.value || '120', 10) || 120;
+      drawPriceList();
+    }
+
+    function loadMorePriceListRows(showAll = false) {
+      if (showAll) plDisplayLimit = 999999;
+      else plDisplayLimit = Math.max(120, plDisplayLimit) + 200;
+      drawPriceList();
+    }
+
+    function getPlEditableCols() {
+      return (typeof isSalesmanRole === 'function' && isSalesmanRole())
+        ? ['bar', 'short', 'sell', 'sell2', 'mainDisc', 'subDisc']
+        : ['bar', 'name', 'short', 'pur', 'pur2', 'sell', 'sell2', 'mainDisc', 'subDisc'];
+    }
+
+    function focusFirstPriceListRow() {
+      const cols = getPlEditableCols();
+      const el = document.getElementById(`pl_${cols[0]}_0`);
+      if (el) { el.focus(); el.select(); }
+    }
+
+    function handlePlKey(e, rowIdx, colKey, origBar) {
+      const cols = getPlEditableCols();
+      const pos = cols.indexOf(colKey);
+      if (e.key === 'Enter' || e.key === 'Tab') {
+        e.preventDefault();
+        savePriceListRow(rowIdx, origBar, true);
+        if (e.key === 'Tab' && e.shiftKey) {
+          if (pos > 0) {
+            const pEl = document.getElementById(`pl_${cols[pos - 1]}_${rowIdx}`);
+            if (pEl) { pEl.focus(); pEl.select(); }
+          } else if (rowIdx > 0) {
+            const pEl = document.getElementById(`pl_${cols[cols.length - 1]}_${rowIdx - 1}`);
+            if (pEl) { pEl.focus(); pEl.select(); }
+          }
+        } else {
+          if (pos >= 0 && pos < cols.length - 1) {
+            const nEl = document.getElementById(`pl_${cols[pos + 1]}_${rowIdx}`);
+            if (nEl) { nEl.focus(); nEl.select(); }
+          } else {
+            const nEl = document.getElementById(`pl_${cols[0]}_${rowIdx + 1}`);
+            if (nEl) { nEl.focus(); nEl.select(); }
+          }
+        }
+        return;
+      }
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const dEl = document.getElementById(`pl_${colKey}_${rowIdx + 1}`);
+        if (dEl) { dEl.focus(); dEl.select(); }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (rowIdx > 0) {
+          const uEl = document.getElementById(`pl_${colKey}_${rowIdx - 1}`);
+          if (uEl) { uEl.focus(); uEl.select(); }
+        } else {
+          document.getElementById('plSearch')?.focus();
+        }
+      }
+    }
+
+    function onPlPurInput(rowIdx, changedField, fact) {
+      if (typeof isSalesmanRole === 'function' && isSalesmanRole()) return;
+      const f = Math.max(1, Number(fact || 1));
+      const p1El = document.getElementById(`pl_pur_${rowIdx}`);
+      const p2El = document.getElementById(`pl_pur2_${rowIdx}`);
+      if (!p1El || !p2El) return;
+      if (changedField === 'pur') {
+        const v1 = parseFloat(p1El.value);
+        if (!isNaN(v1) && v1 >= 0) p2El.value = (v1 / f).toFixed(2);
+      } else if (changedField === 'pur2') {
+        const v2 = parseFloat(p2El.value);
+        if (!isNaN(v2) && v2 >= 0) p1El.value = (v2 * f).toFixed(2);
+      }
+    }
+
+    function openPriceListBarcodes(primaryBar) {
+      openExtraBarcodesModal(primaryBar);
+    }
+
+    function savePriceListRow(rowIdx, origBar, silentIfUnchanged = false) {
+      const it = items.find(x => String(x.barcode || '') === String(origBar || ''));
+      if (!it) return;
+      const isSales = typeof isSalesmanRole === 'function' && isSalesmanRole();
+
+      const newBar = (document.getElementById(`pl_bar_${rowIdx}`)?.value || '').trim();
+      const newName = (document.getElementById(`pl_name_${rowIdx}`)?.value || '').trim().toUpperCase();
+      const newShort = (document.getElementById(`pl_short_${rowIdx}`)?.value || '').trim().toUpperCase();
+      const newPur = parseFloat(document.getElementById(`pl_pur_${rowIdx}`)?.value);
+      const newSell = parseFloat(document.getElementById(`pl_sell_${rowIdx}`)?.value);
+      const rawSell2 = parseFloat(document.getElementById(`pl_sell2_${rowIdx}`)?.value);
+      const newSell2 = (!isNaN(rawSell2) && rawSell2 >= 0) ? rawSell2 : 0;
+      const newMainDisc = Math.max(0, parseFloat(document.getElementById(`pl_mainDisc_${rowIdx}`)?.value) || 0);
+      const newSubDisc = Math.max(0, parseFloat(document.getElementById(`pl_subDisc_${rowIdx}`)?.value) || 0);
+
+      if (!newBar) {
+        showBarcodeToast('⚠️ Barcode khali nahi ho sakta!');
+        document.getElementById(`pl_bar_${rowIdx}`)?.focus();
+        return;
+      }
+      if (newBar.toLowerCase() !== String(it.barcode || '').toLowerCase()) {
+        const dup = checkBarcodeConflict(newBar, it.barcode);
+        if (dup) {
+          showBarcodeToast(`⚠️ Barcode "${newBar}" pehle se "${dup.name}" par laga hua hai!`);
+          const bEl = document.getElementById(`pl_bar_${rowIdx}`);
+          if (bEl) { bEl.value = it.barcode; bEl.focus(); bEl.select(); }
+          return;
+        }
+      }
+      if (!isSales && !newName) {
+        showBarcodeToast('⚠️ Item Name khali nahi ho sakta!');
+        return;
+      }
+      if (isNaN(newSell) || newSell < 0) {
+        showBarcodeToast('⚠️ Sahi 1st Sale Price likhein!');
+        return;
+      }
+      if (!isSales && (isNaN(newPur) || newPur < 0)) {
+        showBarcodeToast('⚠️ Sahi Purchase Price likhein!');
+        return;
+      }
+
+      const barChanged = newBar !== String(it.barcode || '');
+      const changed = (
+        barChanged ||
+        (!isSales && newName !== String(it.name || '')) ||
+        newShort !== String(it.shortName || '') ||
+        (!isSales && Math.abs(newPur - Number(it.pur || 0)) > 0.0001) ||
+        Math.abs(newSell - Number(it.sell || 0)) > 0.0001 ||
+        Math.abs(newSell2 - Number(it.sell2 || 0)) > 0.0001 ||
+        Math.abs(newMainDisc - Number(it.mainQtyDisc || 0)) > 0.0001 ||
+        Math.abs(newSubDisc - Number(it.subQtyDisc || 0)) > 0.0001
+      );
+      if (!changed) {
+        if (!silentIfUnchanged) showBarcodeToast('Koi tabdeeli nahi ki gayi.');
+        return;
+      }
+
+      it.barcode = newBar;
+      if (Array.isArray(it.extraBarcodes)) {
+        it.extraBarcodes = it.extraBarcodes.filter(b => String(b || '').toLowerCase() !== newBar.toLowerCase());
+      }
+      if (!isSales) {
+        it.name = newName;
+        const oldStk = Number(it.stk || 0);
+        it.pur = parseFloat(newPur.toFixed(4));
+        if (oldStk <= 0 || !Number(it.avg || 0)) it.avg = it.pur;
+      }
+      it.shortName = newShort;
+      it.sell = parseFloat(newSell.toFixed(4));
+      it.sell2 = parseFloat(newSell2.toFixed(4));
+      it.mainQtyDisc = parseFloat(newMainDisc.toFixed(4));
+      it.subQtyDisc = parseFloat(newSubDisc.toFixed(4));
+
+      saveAll();
+      showBarcodeToast(`✅ ${it.name} update ho gaya!`);
+      if (barChanged) {
+        drawPriceList();
+      } else {
+        const tr = document.getElementById(`pl_row_${rowIdx}`);
+        if (tr) {
+          tr.classList.add('pl-saved-flash');
+          setTimeout(() => tr.classList.remove('pl-saved-flash'), 800);
+        }
+      }
+    }
+
+    function openPriceListMoreModal(origBar) {
+      const it = items.find(x => String(x.barcode || '') === String(origBar || ''));
+      if (!it) return;
+      plMoreOrigBar = it.barcode;
+      const isSales = typeof isSalesmanRole === 'function' && isSalesmanRole();
+
+      const u1List = (savedMeta.unit1 && savedMeta.unit1.length) ? savedMeta.unit1 : DEFAULT_UNIT1;
+      const u2List = (savedMeta.unit2 && savedMeta.unit2.length) ? savedMeta.unit2 : DEFAULT_UNIT2;
+      const s1 = document.getElementById('pleUnit1');
+      const s2 = document.getElementById('pleUnit2');
+      if (s1) {
+        s1.innerHTML = u1List.map(u => `<option value="${u}">${u}</option>`).join('');
+        if (it.u1 && !u1List.includes(it.u1)) s1.insertAdjacentHTML('beforeend', `<option value="${it.u1}">${it.u1}</option>`);
+        s1.value = it.u1 || 'PIECE';
+      }
+      if (s2) {
+        s2.innerHTML = u2List.map(u => `<option value="${u}">${u}</option>`).join('');
+        if (it.u2 && !u2List.includes(it.u2)) s2.insertAdjacentHTML('beforeend', `<option value="${it.u2}">${it.u2}</option>`);
+        s2.value = it.u2 || 'PIECE';
+      }
+
+      document.getElementById('plEditModalTitle').innerText = `Update Item — ${it.name}`;
+      document.getElementById('pleBar').value = it.barcode || '';
+      document.getElementById('pleShort').value = it.shortName || '';
+      document.getElementById('pleName').value = it.name || '';
+      document.getElementById('pleComp').value = it.company || 'LOCAL';
+      document.getElementById('pleGrp').value = it.group || 'NONE';
+      document.getElementById('pleCat').value = it.category || 'GENERAL';
+      document.getElementById('pleFact').value = Number(it.fact || 1);
+      document.getElementById('plePur').value = Number(it.pur || 0);
+      document.getElementById('pleStk').value = Number(it.stk || 0);
+      document.getElementById('pleSell').value = Number(it.sell || 0);
+      document.getElementById('pleSell2').value = Number(it.sell2 || 0);
+      document.getElementById('pleMainDisc').value = Number(it.mainQtyDisc || 0);
+      document.getElementById('pleSubDisc').value = Number(it.subQtyDisc || 0);
+      document.getElementById('pleErr').innerText = '';
+
+      const nEl = document.getElementById('pleName');
+      const pEl = document.getElementById('plePur');
+      if (nEl) { nEl.readOnly = isSales; nEl.disabled = isSales; nEl.classList.toggle('pl-locked', isSales); }
+      if (pEl) { pEl.readOnly = isSales; pEl.disabled = isSales; pEl.classList.toggle('pl-locked', isSales); }
+      const nl = document.getElementById('pleNameLockTag');
+      const pl = document.getElementById('plePurLockTag');
+      if (nl) nl.innerText = isSales ? '(🔒 Locked)' : '';
+      if (pl) pl.innerText = isSales ? '(🔒 Locked)' : '';
+
+      document.getElementById('plEditModal').classList.add('open');
+      setTimeout(() => document.getElementById(isSales ? 'pleSell' : 'pleName')?.focus(), 30);
+    }
+
+    function openExtraBarFromPlModal() {
+      if (!plMoreOrigBar) return;
+      openExtraBarcodesModal(plMoreOrigBar);
+    }
+
+    function closePriceListMoreModal() {
+      plMoreOrigBar = null;
+      document.getElementById('plEditModal')?.classList.remove('open');
+    }
+
+    function savePriceListMoreModal() {
+      const it = items.find(x => String(x.barcode || '') === String(plMoreOrigBar || ''));
+      if (!it) return closePriceListMoreModal();
+      const isSales = typeof isSalesmanRole === 'function' && isSalesmanRole();
+      const errEl = document.getElementById('pleErr');
+
+      const barcode = (document.getElementById('pleBar')?.value || '').trim();
+      const name = (document.getElementById('pleName')?.value || '').trim().toUpperCase();
+      const shortName = (document.getElementById('pleShort')?.value || '').trim().toUpperCase();
+      const company = (document.getElementById('pleComp')?.value || '').trim().toUpperCase() || 'LOCAL';
+      const group = (document.getElementById('pleGrp')?.value || '').trim().toUpperCase() || 'NONE';
+      const category = (document.getElementById('pleCat')?.value || '').trim().toUpperCase() || 'GENERAL';
+      const u1 = document.getElementById('pleUnit1')?.value || it.u1 || 'PIECE';
+      const u2 = document.getElementById('pleUnit2')?.value || it.u2 || 'PIECE';
+      const fact = Math.max(0.0001, parseFloat(document.getElementById('pleFact')?.value) || 1);
+      const pur = parseFloat(document.getElementById('plePur')?.value);
+      const stk = parseFloat(document.getElementById('pleStk')?.value);
+      const sell = parseFloat(document.getElementById('pleSell')?.value);
+      const rawSell2 = parseFloat(document.getElementById('pleSell2')?.value);
+      const sell2 = (!isNaN(rawSell2) && rawSell2 >= 0) ? rawSell2 : 0;
+      const mainQtyDisc = Math.max(0, parseFloat(document.getElementById('pleMainDisc')?.value) || 0);
+      const subQtyDisc = Math.max(0, parseFloat(document.getElementById('pleSubDisc')?.value) || 0);
+
+      if (!barcode || isNaN(sell) || isNaN(stk)) {
+        errEl.innerText = 'Barcode, Sale Price aur Stock sahi bharein!'; return;
+      }
+      if (!isSales && (!name || isNaN(pur))) {
+        errEl.innerText = 'Item Name aur Purchase Price bharein!'; return;
+      }
+      if (barcode.toLowerCase() !== String(it.barcode || '').toLowerCase()) {
+        const dup = checkBarcodeConflict(barcode, it.barcode);
+        if (dup) { errEl.innerText = `Barcode "${barcode}" pehle se "${dup.name}" par laga hai!`; return; }
+      }
+
+      // Ensure custom company/group/category exist in savedMeta
+      [['company', company], ['group', group], ['category', category]].forEach(([k, v]) => {
+        if (v && Array.isArray(savedMeta[k]) && !savedMeta[k].includes(v)) { savedMeta[k].push(v); savedMeta[k].sort(); saveMetaStore(); }
+      });
+
+      it.barcode = barcode;
+      if (!isSales) {
+        const oldStk = Number(it.stk || 0);
+        it.name = name;
+        it.pur = parseFloat(pur.toFixed(4));
+        if (oldStk <= 0 || !Number(it.avg || 0)) it.avg = it.pur;
+      }
+      it.shortName = shortName;
+      it.company = company;
+      it.group = group;
+      it.category = category;
+      it.u1 = u1;
+      it.u2 = u2;
+      it.fact = fact;
+      it.stk = parseFloat(stk.toFixed(4));
+      it.sell = parseFloat(sell.toFixed(4));
+      it.sell2 = parseFloat(sell2.toFixed(4));
+      it.mainQtyDisc = parseFloat(mainQtyDisc.toFixed(4));
+      it.subQtyDisc = parseFloat(subQtyDisc.toFixed(4));
+
+      saveAll();
+      closePriceListMoreModal();
+      drawPriceList();
+      showBarcodeToast(`✅ ${it.name} mukammal update ho gaya!`);
+    }
+
+    function drawPriceList() {
+      const bodyEl = document.getElementById('plBody');
+      if (!bodyEl) return;
+      const isSales = typeof isSalesmanRole === 'function' && isSalesmanRole();
+      const q = (document.getElementById('plSearch')?.value || '').trim();
+      const filtered = q ? rankAndFilterItems(q, items) : sortMasterItemsList(items, getMasterSortMode());
+      const lim = Math.max(50, Number(plDisplayLimit || 120));
+      const slice = filtered.length > lim ? filtered.slice(0, lim) : filtered;
+
+      const lblEl = document.getElementById('plCountLbl');
+      if (lblEl) {
+        lblEl.innerText = filtered.length > slice.length
+          ? `Showing ${slice.length} of ${filtered.length} (Total: ${items.length})`
+          : `${filtered.length} items (Total: ${items.length})`;
+      }
+
+      const lockAttr = isSales ? 'readonly disabled tabindex="-1"' : '';
+      const lockCls = isSales ? ' pl-locked' : '';
+
+      let rowsHtml = slice.map((it, idx) => {
+        const safeBar = String(it.barcode || '').replace(/"/g, '&quot;');
+        const safeName = String(it.name || '').replace(/"/g, '&quot;');
+        const safeShort = String(it.shortName || '').replace(/"/g, '&quot;');
+        const jsBar = escJs(it.barcode);
+        const fact = Math.max(1, Number(it.fact || 1));
+        const purVal = Number(it.pur || 0);
+        const pur2Val = parseFloat((purVal / fact).toFixed(2));
+        const sellVal = Number(it.sell || 0);
+        const sell2Val = Number(it.sell2 || 0);
+        const mDiscVal = Number(it.mainQtyDisc || 0);
+        const sDiscVal = Number(it.subQtyDisc || 0);
+        const exCnt = Array.isArray(it.extraBarcodes) ? it.extraBarcodes.length : 0;
+        const barBadgeTxt = exCnt > 0 ? `+${exCnt}` : '+';
+        const barBadgeBg = exCnt > 0 ? '#1d4ed8' : '#64748b';
+
+        return `<tr id="pl_row_${idx}">
+          <td>
+            <div class="pl-bar-cell">
+              <input id="pl_bar_${idx}" class="pl-in" type="text" value="${safeBar}" onchange="savePriceListRow(${idx},'${jsBar}',true)" onkeydown="handlePlKey(event,${idx},'bar','${jsBar}')" />
+              <button type="button" tabindex="-1" class="bar-badge" style="margin-left:0;background:${barBadgeBg};border:none;" title="Add / View Extra Barcodes" onclick="openPriceListBarcodes('${jsBar}')">${barBadgeTxt}</button>
+            </div>
+          </td>
+          <td><input id="pl_name_${idx}" class="pl-in${lockCls}" style="font-weight:bold;" type="text" value="${safeName}" ${lockAttr} title="${isSales ? 'Locked for Salesman' : 'Item Name'}" onchange="savePriceListRow(${idx},'${jsBar}',true)" onkeydown="handlePlKey(event,${idx},'name','${jsBar}')" /></td>
+          <td><input id="pl_short_${idx}" class="pl-in" type="text" value="${safeShort}" placeholder="Short Name" onchange="savePriceListRow(${idx},'${jsBar}',true)" onkeydown="handlePlKey(event,${idx},'short','${jsBar}')" /></td>
+          <td><input id="pl_pur_${idx}" class="pl-in r${lockCls}" type="number" step="0.01" value="${purVal}" ${lockAttr} title="${isSales ? 'Locked for Salesman' : 'Purchase Price'}" oninput="onPlPurInput(${idx},'pur',${fact})" onchange="savePriceListRow(${idx},'${jsBar}',true)" onkeydown="handlePlKey(event,${idx},'pur','${jsBar}')" /></td>
+          <td><input id="pl_pur2_${idx}" class="pl-in r${lockCls}" type="number" step="0.01" value="${pur2Val}" ${lockAttr} title="${isSales ? 'Locked for Salesman' : '2nd Qty Purchase Price (Pur / ' + fact + ')'}" oninput="onPlPurInput(${idx},'pur2',${fact})" onchange="savePriceListRow(${idx},'${jsBar}',true)" onkeydown="handlePlKey(event,${idx},'pur2','${jsBar}')" /></td>
+          <td><input id="pl_sell_${idx}" class="pl-in r" type="number" step="0.01" value="${sellVal}" onchange="savePriceListRow(${idx},'${jsBar}',true)" onkeydown="handlePlKey(event,${idx},'sell','${jsBar}')" /></td>
+          <td><input id="pl_sell2_${idx}" class="pl-in r" type="number" step="0.01" value="${sell2Val}" onchange="savePriceListRow(${idx},'${jsBar}',true)" onkeydown="handlePlKey(event,${idx},'sell2','${jsBar}')" /></td>
+          <td><input id="pl_mainDisc_${idx}" class="pl-in r" type="number" step="0.01" value="${mDiscVal}" onchange="savePriceListRow(${idx},'${jsBar}',true)" onkeydown="handlePlKey(event,${idx},'mainDisc','${jsBar}')" /></td>
+          <td><input id="pl_subDisc_${idx}" class="pl-in r" type="number" step="0.01" value="${sDiscVal}" onchange="savePriceListRow(${idx},'${jsBar}',true)" onkeydown="handlePlKey(event,${idx},'subDisc','${jsBar}')" /></td>
+          <td>
+            <div style="display:flex;gap:3px;align-items:center;">
+              <button type="button" tabindex="-1" class="mini-btn" style="background:#15803d;padding:0 6px;height:23px;font-size:11px;" onclick="savePriceListRow(${idx},'${jsBar}',false)">Save</button>
+              <button type="button" tabindex="-1" class="mini-btn" style="background:#1d4ed8;padding:0 6px;height:23px;font-size:11px;" title="Company, Category, Units, Stock aur Baaqi Details Update Karein" onclick="openPriceListMoreModal('${jsBar}')">⚙</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+
+      if (filtered.length > slice.length) {
+        const rem = filtered.length - slice.length;
+        rowsHtml += `<tr class="load-more-row"><td colspan="10">Showing ${slice.length} of ${filtered.length} items &nbsp; <button type="button" class="mini-btn" style="background:#1d4ed8;" onclick="loadMorePriceListRows(false)">Load +200 More</button> <button type="button" class="mini-btn" style="background:#475569;" onclick="loadMorePriceListRows(true)">Show All (${rem} more)</button></td></tr>`;
+      }
+
+      bodyEl.innerHTML = rowsHtml || '<tr><td colspan="10" style="text-align:center;color:#b91c1c;font-weight:bold;padding:12px;">Koi item nahi mila</td></tr>';
+    }
+
     /* ===================== V43 TWO-USER AUTH ENGINE (MAIN ADMIN & SALESMAN) ===================== */
     function getAppUsers() {
       const saved = safeLoad(K_USERS, null);
@@ -15034,8 +15780,13 @@ Kya aap waqai Restore karna chahte hain?`);
           showPage('salePage');
         } else if (pid === 'khataPage') {
           drawKhata();
-        } else if (pid === 'setPage' && document.getElementById('stockView')?.style.display !== 'none') {
-          closeStockView();
+        } else if (pid === 'cashFlowPage') {
+          cfViewIdx = -1; initCashFlowPage();
+        } else if (pid === 'priceListPage') {
+          initPriceListPage();
+        } else if (pid === 'setPage') {
+          if (document.getElementById('stockView')?.style.display !== 'none') closeStockView();
+          else drawMaster();
         }
         // Ensure Vault & Cloud folders are closed if somehow open
         ['cfgFldVault', 'cfgFldCloud'].forEach(fid => document.getElementById(fid)?.classList.remove('open'));
