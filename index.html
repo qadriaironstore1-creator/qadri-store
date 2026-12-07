@@ -2343,10 +2343,15 @@
     body[data-theme="dark"] .login-field label { color: #e2e8f0 !important; }
     body[data-theme="dark"] .login-hint { background: #1e293b !important; border-color: #334155 !important; color: #cbd5e1 !important; }
 
-    /* Compact numeric cells in Purchase Invoice so all extra columns fit smoothly */
-    #purPage .g-in { width: 62px; padding: 2px 4px; font-size: 12.5px; }
-    #purPage .col-item-name { width: 215px; min-width: 175px; }
+    /* Compact numeric cells in Purchase Invoice so all columns fit cleanly on PC desktop */
+    #purPage .g-in { width: 56px; padding: 2px 3px; font-size: 12px; }
+    #purPage .g-in.pur-qty-in { width: 48px; }
+    #purPage .g-in.pur-tot-in { width: 64px; }
+    #purPage .col-item-name { width: 205px; min-width: 165px; }
+    #purPage .pur-u-lbl { font-size: 10.5px; color: #475569; margin-left: 1px; }
+    #purPage td, #purPage th { padding: 3px 4px; font-size: 12px; }
     #purPage .pur-bonus-in { background: #ecfdf5 !important; border-color: #10b981 !important; color: #065f46 !important; font-weight: bold; }
+    body[data-theme="dark"] #purPage .pur-u-lbl { color: #94a3b8 !important; }
     body[data-theme="dark"] #purPage .pur-bonus-in { background: #064e3b !important; color: #a7f3d0 !important; border-color: #34d399 !important; }
 
     /* STRICT SALESMAN ROLE VISIBILITY RULES */
@@ -2716,15 +2721,15 @@
       <table>
         <thead>
           <tr>
-            <th class="col-sr">Sr</th><th style="width:118px;">Barcode</th><th class="col-item-name">Item Name</th>
-            <th class="r">Stock</th><th class="r">Main Qty</th><th class="r" title="Free Bonus Items (Stock mein jama, Cost 0)">Bonus Qty</th><th class="r">2nd Qty</th>
+            <th class="col-sr">Sr</th><th style="width:102px;">Barcode</th><th class="col-item-name">Item Name</th>
+            <th class="r">Stock</th><th class="r">Main Qty</th><th class="r">2nd Qty</th>
+            <th class="r" title="2nd Qty Free Bonus Pieces (Stock mein 2nd Qty se jama, Cost 0)">2nd Bonus</th>
             <th class="r" id="purPriceTh">Pur Price</th>
             <th class="r" id="purDiscPcTh" style="display:none;">Disc/Pc</th>
-            <th class="r" id="purDiscTh">Pur Disc</th>
-            <th class="r" title="Main / 1st Qty Sale Price">1st Price</th>
-            <th class="r" title="2nd Qty Sale Price">2nd Price</th>
-            <th class="r" title="Main / 1st Qty Sale Discount (Rs)">1st Disc</th>
-            <th class="r" title="2nd Qty Sale Discount (Rs)">2nd Disc</th>
+            <th class="r" title="Main Qty Sale Price">Main Price</th>
+            <th class="r" title="2nd Qty Sale Price (Per Piece / Sub Unit)">2nd Price/Pc</th>
+            <th class="r" title="Main Qty Sale Discount (Rs per Main Unit)">Main Disc</th>
+            <th class="r" id="purDiscTh" title="Item Total Purchase Discount (Rs)">Total Disc</th>
             <th class="r" id="purNetTh">Total Cost</th><th class="col-del">Del</th>
           </tr>
         </thead>
@@ -4694,7 +4699,7 @@ service cloud.firestore {
       setDisp('saleDiscRsRow', c.saleDiscTotal, 'flex');
 
       setDisp('purDiscPcTh', c.purDiscPc);
-      setDisp('purDiscTh', c.purDiscLine);
+      setDisp('purDiscTh', true);
       setDisp('purDiscRsRow', c.purDiscTotal, 'flex');
 
       setDisp('retDiscPcTh', c.retDiscPc);
@@ -5240,17 +5245,22 @@ service cloud.firestore {
         const billBal = netTotal - paid;
         const prevBal = (snap && snap.prevBal !== undefined) ? Number(snap.prevBal || 0) : (isCashPur ? 0 : getPartyStats(purPType, rawSupp, -1, ps.viewIdx).baqaya);
         const curBal = isCashPur ? billBal : (purPType === 'Customer' ? (prevBal - netTotal + paid) : (prevBal + netTotal - paid));
-        const purTotalPcs = lines.reduce((a, b) => a + Number(b.q1 || 0) + Number(b.bonusQty || 0), 0);
-        const rowsHtml = lines.map((l, idx) => `
+        const purTotalPcs = lines.reduce((a, b) => a + Number(b.q1 || 0), 0);
+        const rowsHtml = lines.map((l, idx) => {
+          const bQ2 = Number(l.bonusQ2 || 0);
+          const bLegacy = (l.bonusQ2 === undefined) ? Number(l.bonusQty || 0) : 0;
+          const bTag = bQ2 > 0 ? `+${fmtNum(bQ2)}B` : (bLegacy > 0 ? `+${fmtNum(bLegacy)}B` : '');
+          return `
           <tr>
             <td class="tr-c">${idx + 1}</td>
             <td class="tr-item-col">${l.name}</td>
-            <td class="tr-c tr-num-big">${fmtNum(l.q1)}${Number(l.bonusQty || 0) > 0 ? '+' + fmtNum(l.bonusQty) + 'B' : ''}</td>
+            <td class="tr-c tr-num-big">${fmtNum(l.q1)}${bTag}</td>
             <td class="tr-r tr-num-big">${fmtNum(l.purRate)}</td>
             ${showDiscCol ? `<td class="tr-r tr-num-big">${fmtNum(l.disc || 0)}</td>` : ''}
             <td class="tr-r tr-num-big">${fmtNum(l.tot)}</td>
           </tr>
-        `).join('');
+        `;
+        }).join('');
         el.innerHTML = `
           ${renderReceiptHeader('PURCHASE BILL')}
           <div class="tr-line"></div>
@@ -6153,7 +6163,7 @@ service cloud.firestore {
       storageDump[K_USERS] = JSON.stringify(getAppUsers());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v43-auth-purplus',
+        version: 'v44-auth-purplus',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -8238,10 +8248,9 @@ Kya aap waqai Restore karna chahte hain?`);
       if (rowIdx === totalSavedLines) return ['bar', 'name'];
       const df = getModeDiscFlags(mode);
       if (mode === 'pur') {
-        const arr = ['bar', 'name', 'q1', 'bonusQty', 'q2', 'purRate'];
+        const arr = ['bar', 'name', 'q1', 'q2', 'bonusQ2', 'purRate'];
         if (df.discPc) arr.push('discPc');
-        if (df.discLine) arr.push('disc');
-        arr.push('sell', 'sell2', 'mainQtyDisc', 'subQtyDisc', 'tot', 'del');
+        arr.push('sell', 'sell2', 'mainQtyDisc', 'disc', 'tot', 'del');
         return arr;
       }
       const arr = ['bar', 'name', 'q1', 'q2', 'sell'];
@@ -8517,9 +8526,10 @@ Kya aap waqai Restore karna chahte hain?`);
 
         let score = 0;
 
-        // 1. Exact barcode match
+        // 1. Exact & partial barcode match (works seamlessly inside Item Name & Search Bar!)
         if (bars.some(b => b === q)) score = 15000;
-        else if (q.length >= 4 && bars.some(b => b.startsWith(q))) score = 13500;
+        else if (q.length >= 2 && bars.some(b => b.startsWith(q))) score = 13500;
+        else if (q.length >= 3 && bars.some(b => b.includes(q))) score = 11500;
 
         // 2. Main Item Name (9000..10000) vs Short Name (7500..8500):
         //    - Main Item Name always wins on equal match quality
@@ -8565,8 +8575,15 @@ Kya aap waqai Restore karna chahte hain?`);
     function getFilteredItems(mode) {
       const st = draftSearch[mode];
       if (st.searchMode === 'bar') {
-        const exact = findExactBarcodeItem(st.bar);
-        return exact ? [exact] : [];
+        const clean = String(st.bar || '').trim();
+        if (!clean) return [];
+        const exact = findExactBarcodeItem(clean);
+        if (exact) return [exact];
+        if (clean.length >= 2) {
+          const low = clean.toLowerCase();
+          return items.filter(it => getItemAllBarcodes(it).some(b => b.toLowerCase().includes(low))).slice(0, 40);
+        }
+        return [];
       }
       return rankAndFilterItems(st.name || '', items);
     }
@@ -8583,9 +8600,13 @@ Kya aap waqai Restore karna chahte hain?`);
       st.editRowIdx = editRowIdx;
       if (field === 'bar') {
         st.bar = val; st.searchMode = 'bar'; st.anchorEl = el; st.activeIdx = 0;
-        const exact = findExactBarcodeItem(val);
-        if (exact) { st.open = true; drawSearchList(mode); positionSearchPopup(mode); }
-        else { st.open = false; closeSearch(mode); }
+        const clean = String(val || '').trim();
+        const exact = clean ? findExactBarcodeItem(clean) : null;
+        if (exact || (clean.length >= 2 && getFilteredItems(mode).length > 0)) {
+          st.open = true; drawSearchList(mode); positionSearchPopup(mode);
+        } else {
+          st.open = false; closeSearch(mode);
+        }
         return;
       }
       st.name = val; st.searchMode = 'name'; if (el) st.anchorEl = el;
@@ -8783,6 +8804,96 @@ Kya aap waqai Restore karna chahte hain?`);
         }
       }
 
+      const commitNumericIfNeeded = () => {
+        if (!isExisting) return false;
+        const numFields = ['q1','q2','bonusQ2','purRate','discPc','sell','sell2','mainQtyDisc','subQtyDisc','disc','tot'];
+        if (!numFields.includes(field)) return false;
+        const curVal = e.currentTarget.value;
+        if (field === 'q1') {
+          const qNum = parseFloat(curVal);
+          const linesArr = getModeLinesArray(mode);
+          const hasBonus = mode === 'pur' && linesArr[rowIdx] && Number(linesArr[rowIdx].bonusQ2 || 0) > 0;
+          if (!isNaN(qNum) && qNum === 0 && !hasBonus) {
+            removeLineAndFocusBarcode(mode, rowIdx);
+            return true;
+          }
+        }
+        if (mode === 'sale') editLine(rowIdx, field, curVal);
+        else if (mode === 'pur') editPurLine(rowIdx, field, curVal);
+        else editRetLine(rowIdx, field, curVal);
+        return false;
+      };
+
+      if (e.key === 'Tab') {
+        const totalSaved = getModeLineCount(mode);
+        if (!isExisting) {
+          if (field === 'bar' && !e.shiftKey) {
+            e.preventDefault();
+            const typedCode = String(e.currentTarget.value || '').trim();
+            if (typedCode) {
+              const exact = findExactBarcodeItem(typedCode);
+              if (exact) { st.editRowIdx = -1; selectItemByMode(mode, exact.barcode, true); return; }
+            }
+            closeSearch(mode);
+            focusGridTarget(mode, entryIdx, 'name');
+            return;
+          }
+          if (field === 'bar' && e.shiftKey && totalSaved > 0) {
+            e.preventDefault();
+            closeSearch(mode);
+            focusGridTarget(mode, totalSaved - 1, 'tot');
+            return;
+          }
+          if (field === 'name' && e.shiftKey) {
+            e.preventDefault();
+            closeSearch(mode);
+            focusGridTarget(mode, entryIdx, 'bar');
+            return;
+          }
+          if (field === 'name' && !e.shiftKey) {
+            const typedVal = String(e.currentTarget.value || '').trim();
+            if (typedVal) {
+              e.preventDefault();
+              const exactBar = findExactBarcodeItem(typedVal);
+              if (exactBar) { st.editRowIdx = -1; selectItemByMode(mode, exactBar.barcode, true, true); return; }
+              const list = getFilteredItems(mode);
+              if (list.length) { st.editRowIdx = -1; selectItemByMode(mode, (list[st.activeIdx] || list[0]).barcode, false); return; }
+            }
+            closeSearch(mode);
+            return;
+          }
+          return;
+        }
+
+        // Existing row: commit value first (so DOM rebuild never kills focus!), then move smoothly via Tab / Shift+Tab!
+        e.preventDefault();
+        closeSearch(mode);
+        if (field === 'bar' || field === 'name') {
+          restoreRowInput(mode, field, rowIdx, e.currentTarget);
+        } else {
+          if (commitNumericIfNeeded()) return;
+        }
+        const tabFields = getRowFields(mode, rowIdx, totalSaved).filter(f => f !== 'del');
+        const pos = tabFields.indexOf(field);
+        if (!e.shiftKey) {
+          if (pos >= 0 && pos < tabFields.length - 1) {
+            focusGridTarget(mode, rowIdx, tabFields[pos + 1]);
+          } else if (rowIdx + 1 < totalSaved) {
+            focusGridTarget(mode, rowIdx + 1, 'bar');
+          } else {
+            focusBottomBarcode(mode, totalSaved);
+          }
+        } else {
+          if (pos > 0) {
+            focusGridTarget(mode, rowIdx, tabFields[pos - 1]);
+          } else if (rowIdx > 0) {
+            const prevFields = getRowFields(mode, rowIdx - 1, totalSaved).filter(f => f !== 'del');
+            focusGridTarget(mode, rowIdx - 1, prevFields[prevFields.length - 1]);
+          }
+        }
+        return;
+      }
+
       if (e.key === 'ArrowUp') { e.preventDefault(); closeSearch(mode); moveGridFocus(mode, rowIdx, field, 'up'); return; }
       if (e.key === 'ArrowDown') { e.preventDefault(); closeSearch(mode); moveGridFocus(mode, rowIdx, field, 'down'); return; }
       if (e.key === 'ArrowLeft') { const el = e.currentTarget; if (el.tagName !== 'INPUT' || el.type === 'number' || (el.selectionStart === 0 && el.selectionEnd === 0)) { e.preventDefault(); closeSearch(mode); moveGridFocus(mode, rowIdx, field, 'left'); return; } }
@@ -8790,19 +8901,7 @@ Kya aap waqai Restore karna chahte hain?`);
       if (e.key === 'Enter') {
         e.preventDefault();
         closeSearch(mode);
-        if (isExisting && field === 'q1') {
-          const qNum = parseFloat(e.currentTarget.value);
-          if (!isNaN(qNum) && qNum === 0) {
-            removeLineAndFocusBarcode(mode, rowIdx);
-            return;
-          }
-        }
-        if (isExisting && ['q1','q2','sell','purRate','discPc','disc','tot'].includes(field)) {
-          const curVal = e.currentTarget.value;
-          if (mode === 'sale') editLine(rowIdx, field, curVal);
-          else if (mode === 'pur') editPurLine(rowIdx, field, curVal);
-          else editRetLine(rowIdx, field, curVal);
-        }
+        if (commitNumericIfNeeded()) return;
         focusNextInRow(mode, rowIdx, field);
       }
     }
@@ -9061,10 +9160,10 @@ Kya aap waqai Restore karna chahte hain?`);
         const dLineVal = Number(l.disc || 0);
         const tdDiscPc = df.discPc ? `<td class="r"><input id="sale_discPc_${i}" class="g-in" type="number" step="0.01" value="${dPcVal}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'discPc',this.value)" onkeydown="handleCellKey(event,'sale','discPc',${i})" /></td>` : '';
         const tdDiscLine = df.discLine ? `<td class="r"><input id="sale_disc_${i}" class="g-in" type="number" step="0.01" value="${dLineVal}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'disc',this.value)" onkeydown="handleCellKey(event,'sale','disc',${i})" /></td>` : '';
-        return `<tr onclick="setActiveSaleRow(${i})"><td class="col-sr">${i + 1}</td><td><input id="sale_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" onfocus="setActiveSaleRow(${i})" oninput="onEditRowBarcode('sale',${i},this.value,this)" onblur="onRowInputBlur('sale','bar',${i},this)" onkeydown="handleCellKey(event,'sale','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="sale_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" onfocus="setActiveSaleRow(${i})" oninput="onEditRowItemName('sale',${i},this.value,this)" onblur="onRowInputBlur('sale','name',${i},this)" onkeydown="handleCellKey(event,'sale','name',${i})" /><button type="button" class="item-dd-btn" data-mode="sale" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('sale',${i})">⇅</button></div></td><td class="r ${cls}">${l.stk} ${l.u1}</td><td class="r"><input id="sale_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'sale','q1',${i})" /> ${l.u1}</td><td class="r"><input id="sale_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'sale','q2',${i})" /> ${l.u2}</td><td class="r"><input id="sale_sell_${i}" class="g-in" type="number" step="0.01" value="${getLineDisplayRate(l)}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'sale','sell',${i})" /></td>${tdDiscPc}${tdDiscLine}<td class="r"><input id="sale_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'sale','tot',${i})" /></td><td class="col-del"><button id="sale_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onfocus="setActiveSaleRow(${i})" onclick="delLine(${i})" onkeydown="handleCellKey(event,'sale','del',${i})">X</button></td></tr>`;
+        return `<tr onclick="setActiveSaleRow(${i})"><td class="col-sr">${i + 1}</td><td><input id="sale_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" onfocus="setActiveSaleRow(${i})" oninput="onEditRowBarcode('sale',${i},this.value,this)" onblur="onRowInputBlur('sale','bar',${i},this)" onkeydown="handleCellKey(event,'sale','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="sale_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" onfocus="setActiveSaleRow(${i})" oninput="onEditRowItemName('sale',${i},this.value,this)" onblur="onRowInputBlur('sale','name',${i},this)" onkeydown="handleCellKey(event,'sale','name',${i})" /><button type="button" tabindex="-1" class="item-dd-btn" data-mode="sale" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('sale',${i})">⇅</button></div></td><td class="r ${cls}">${l.stk} ${l.u1}</td><td class="r"><input id="sale_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'sale','q1',${i})" /> ${l.u1}</td><td class="r"><input id="sale_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'sale','q2',${i})" /> ${l.u2}</td><td class="r"><input id="sale_sell_${i}" class="g-in" type="number" step="0.01" value="${getLineDisplayRate(l)}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'sale','sell',${i})" /></td>${tdDiscPc}${tdDiscLine}<td class="r"><input id="sale_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'sale','tot',${i})" /></td><td class="col-del"><button id="sale_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onfocus="setActiveSaleRow(${i})" onclick="delLine(${i})" onkeydown="handleCellKey(event,'sale','del',${i})">X</button></td></tr>`;
       }).join('');
       const entryIdx = lines.length;
-      html += `<tr style="background:#f8fbff;"><td class="col-sr">►</td><td><input id="sale_bar_${entryIdx}" type="text" class="cell-in" placeholder="Exact Barcode + Enter" value="${draftSearch.sale.bar}" onfocus="openAndFilter('sale','bar',this.value, document.getElementById('sale_name_${entryIdx}'), -1)" oninput="openAndFilter('sale','bar',this.value, document.getElementById('sale_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'sale','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="sale_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Item Name likhein..." value="${draftSearch.sale.name}" onfocus="openAndFilter('sale','name',this.value, this, -1, true)" oninput="openAndFilter('sale','name',this.value, this, -1)" onkeydown="handleCellKey(event,'sale','name',${entryIdx})" /><button type="button" class="item-dd-btn" data-mode="sale" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('sale','name','',document.getElementById('sale_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="${6 + extraCols}" style="font-size:12px;color:#334155;">${isViewing ? 'Purani invoice mein naya item add karein aur Update Bill [F1] dabayein' : 'Exact Barcode + Enter (ya khali Enter se Item Name)'}</td></tr>`;
+      html += `<tr style="background:#f8fbff;"><td class="col-sr">►</td><td><input id="sale_bar_${entryIdx}" type="text" class="cell-in" placeholder="Exact Barcode + Enter" value="${draftSearch.sale.bar}" onfocus="openAndFilter('sale','bar',this.value, document.getElementById('sale_name_${entryIdx}'), -1)" oninput="openAndFilter('sale','bar',this.value, document.getElementById('sale_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'sale','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="sale_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Item Name likhein..." value="${draftSearch.sale.name}" onfocus="openAndFilter('sale','name',this.value, this, -1, true)" oninput="openAndFilter('sale','name',this.value, this, -1)" onkeydown="handleCellKey(event,'sale','name',${entryIdx})" /><button type="button" tabindex="-1" class="item-dd-btn" data-mode="sale" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('sale','name','',document.getElementById('sale_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="${6 + extraCols}" style="font-size:12px;color:#334155;">${isViewing ? 'Purani invoice mein naya item add karein aur Update Bill [F1] dabayein' : 'Exact Barcode + Enter (ya khali Enter se Item Name)'}</td></tr>`;
       document.getElementById('gridBody').innerHTML = html; calcFoot(null, lines); if (draftSearch.sale.open) positionSearchPopup('sale');
     }
 
@@ -9550,6 +9649,24 @@ Kya aap waqai Restore karna chahte hain?`);
       } else refreshPurBill();
     }
 
+    function computeDefaultPurSell2(sellVal, factVal, savedSell2) {
+      const s2 = Number(savedSell2 || 0);
+      if (s2 > 0) return parseFloat(s2.toFixed(2));
+      const f = Math.max(1, Number(factVal || 1));
+      const s1 = Number(sellVal || 0);
+      if (f > 1 && s1 > 0) return parseFloat((s1 / f).toFixed(2));
+      return parseFloat(s1.toFixed(2));
+    }
+
+    function getPurLineBonusMain(l, fallbackFact = 1) {
+      if (!l) return 0;
+      const f = Math.max(1, Number(l.fact || fallbackFact || 1));
+      if (l.bonusQ2 !== undefined && l.bonusQ2 !== null) {
+        return Math.max(0, Number(l.bonusQ2 || 0)) / f;
+      }
+      return Math.max(0, Number(l.bonusQty || 0));
+    }
+
     function selectPurItem(bar, fromBarcode = false, fromNameBarScan = false) {
       const ps = purSlots[curPurSlot];
       const p = findExactBarcodeItem(bar); if (!p) return;
@@ -9557,6 +9674,8 @@ Kya aap waqai Restore karna chahte hain?`);
       const editIdx = draftSearch.pur.editRowIdx;
       const isBarScan = !!fromBarcode || draftSearch.pur.searchMode === 'bar';
       draftSearch.pur = { bar: '', name: '', searchMode: 'name', activeIdx: 0, open: false, anchorEl: null, editRowIdx: -1, barQtyJumpRow: -1 }; closeSearch('pur');
+      const initSell2 = computeDefaultPurSell2(p.sell, p.fact, p.sell2);
+      const initSell2Manual = Number(p.sell2 || 0) > 0;
       if (editIdx >= 0 && editIdx < lines.length) {
         const old = lines[editIdx];
         if (itemHasBarcode(p, old.bar)) {
@@ -9566,9 +9685,9 @@ Kya aap waqai Restore karna chahte hain?`);
           const q2 = parseFloat((q1 * p.fact).toFixed(2));
           lines[editIdx] = {
             bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk,
-            q1, bonusQty: 0, q2, purRate: p.pur, discPc: 0, disc: 0,
-            sell: Number(p.sell || 0), sell2: Number(p.sell2 || 0),
-            mainQtyDisc: Number(p.mainQtyDisc || 0), subQtyDisc: Number(p.subQtyDisc || 0),
+            q1, q2, bonusQ2: 0, purRate: p.pur, discPc: 0, disc: 0,
+            sell: Number(p.sell || 0), sell2: initSell2, sell2Manual: initSell2Manual,
+            mainQtyDisc: Number(p.mainQtyDisc || 0),
             tot: parseFloat((q1 * p.pur).toFixed(2))
           };
         }
@@ -9579,11 +9698,10 @@ Kya aap waqai Restore karna chahte hain?`);
       const existingIdx = lines.findIndex(x => itemHasBarcode(p, x.bar));
       if (existingIdx >= 0) {
         const l = lines[existingIdx]; l.q1 = parseFloat((Number(l.q1 || 0) + 1).toFixed(4)); l.q2 = parseFloat((l.q1 * l.fact).toFixed(2));
-        if (l.bonusQty === undefined) l.bonusQty = 0;
+        if (l.bonusQ2 === undefined) l.bonusQ2 = Number(l.bonusQty || 0) * Math.max(1, Number(l.fact || p.fact || 1));
         if (l.sell === undefined) l.sell = Number(p.sell || 0);
-        if (l.sell2 === undefined) l.sell2 = Number(p.sell2 || 0);
+        if (l.sell2 === undefined) { l.sell2 = initSell2; l.sell2Manual = initSell2Manual; }
         if (l.mainQtyDisc === undefined) l.mainQtyDisc = Number(p.mainQtyDisc || 0);
-        if (l.subQtyDisc === undefined) l.subQtyDisc = Number(p.subQtyDisc || 0);
         recalcLineWithDisc(l, 'purRate');
         saveAll(); drawPurGrid();
         applyPostSelectFocus('pur', existingIdx, lines.length, isBarScan, fromNameBarScan);
@@ -9592,9 +9710,9 @@ Kya aap waqai Restore karna chahte hain?`);
       const newIdx = lines.length;
       lines.push({
         bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk,
-        q1: 1, bonusQty: 0, q2: p.fact, purRate: p.pur, discPc: 0, disc: 0,
-        sell: Number(p.sell || 0), sell2: Number(p.sell2 || 0),
-        mainQtyDisc: Number(p.mainQtyDisc || 0), subQtyDisc: Number(p.subQtyDisc || 0),
+        q1: 1, q2: p.fact, bonusQ2: 0, purRate: p.pur, discPc: 0, disc: 0,
+        sell: Number(p.sell || 0), sell2: initSell2, sell2Manual: initSell2Manual,
+        mainQtyDisc: Number(p.mainQtyDisc || 0),
         tot: p.pur
       });
       saveAll(); drawPurGrid();
@@ -9605,20 +9723,31 @@ Kya aap waqai Restore karna chahte hain?`);
       const ps = purSlots[curPurSlot];
       const v = parseFloat(val); if (isNaN(v) || v < 0) return;
       const l = getActivePurLines(ps)[idx]; if (!l) return;
+      const fact = Math.max(1, Number(l.fact || 1));
       if (f === 'q1') {
-        if (v === 0 && Number(l.bonusQty || 0) <= 0) { removeLineAndFocusBarcode('pur', idx); return; }
-        l.q1 = v; l.q2 = parseFloat((v * l.fact).toFixed(2)); recalcLineWithDisc(l, 'purRate');
+        if (v === 0 && Number(l.bonusQ2 || 0) <= 0) { removeLineAndFocusBarcode('pur', idx); return; }
+        l.q1 = v; l.q2 = parseFloat((v * fact).toFixed(2)); recalcLineWithDisc(l, 'purRate');
       }
-      else if (f === 'bonusQty') { l.bonusQty = v; }
-      else if (f === 'q2') { l.q2 = v; l.q1 = l.fact > 0 ? parseFloat((v / l.fact).toFixed(4)) : v; recalcLineWithDisc(l, 'purRate'); }
+      else if (f === 'q2') {
+        if (v === 0 && Number(l.bonusQ2 || 0) <= 0) { removeLineAndFocusBarcode('pur', idx); return; }
+        l.q2 = v; l.q1 = fact > 0 ? parseFloat((v / fact).toFixed(4)) : v; recalcLineWithDisc(l, 'purRate');
+      }
+      else if (f === 'bonusQ2') { l.bonusQ2 = v; delete l.bonusQty; }
       else if (f === 'purRate') { l.purRate = v; recalcLineWithDisc(l, 'purRate'); }
       else if (f === 'discPc') { l.discPc = v; l.disc = parseFloat((Number(l.q1 || 0) * v).toFixed(2)); l.tot = parseFloat(Math.max(0, (l.q1 * l.purRate) - l.disc).toFixed(2)); }
       else if (f === 'disc') { l.disc = v; l.discPc = l.q1 > 0 ? parseFloat((v / l.q1).toFixed(2)) : 0; l.tot = parseFloat(Math.max(0, (l.q1 * l.purRate) - l.disc).toFixed(2)); }
-      else if (f === 'sell') { l.sell = v; }
-      else if (f === 'sell2') { l.sell2 = v; }
+      else if (f === 'sell') {
+        l.sell = v;
+        if (!l.sell2Manual) l.sell2 = fact > 1 ? parseFloat((v / fact).toFixed(2)) : v;
+      }
+      else if (f === 'sell2') { l.sell2 = v; l.sell2Manual = true; }
       else if (f === 'mainQtyDisc') { l.mainQtyDisc = v; }
-      else if (f === 'subQtyDisc') { l.subQtyDisc = v; }
-      else if (f === 'tot') { l.tot = v; const need = v + Number(l.disc || 0); if (l.purRate > 0) { l.q1 = parseFloat((need / l.purRate).toFixed(4)); l.q2 = parseFloat((l.q1 * l.fact).toFixed(2)); } }
+      else if (f === 'tot') {
+        l.tot = v;
+        const need = v + Number(l.disc || 0);
+        if (l.purRate > 0) { l.q1 = parseFloat((need / l.purRate).toFixed(4)); l.q2 = parseFloat((l.q1 * fact).toFixed(2)); }
+        else if (l.q1 > 0) { l.purRate = parseFloat((need / l.q1).toFixed(4)); }
+      }
       saveAll(); drawPurGrid();
     }
 
@@ -9635,22 +9764,21 @@ Kya aap waqai Restore karna chahte hain?`);
       const isViewing = ps.viewIdx >= 0 && purs[ps.viewIdx];
       const lines = getActivePurLines(ps);
       const df = getModeDiscFlags('pur');
-      const extraCols = (df.discPc ? 1 : 0) + (df.discLine ? 1 : 0);
+      const extraCols = df.discPc ? 1 : 0;
       let html = lines.map((l, i) => {
         const safeName = String(l.name || '').replace(/"/g, '&quot;');
         const safeBar = String(l.bar || '').replace(/"/g, '&quot;');
         const mIt = findExactBarcodeItem(l.bar);
+        const fact = Math.max(1, Number(l.fact || mIt?.fact || 1));
         const effSell = l.sell !== undefined ? Number(l.sell || 0) : Number(mIt?.sell || 0);
-        const effSell2 = l.sell2 !== undefined ? Number(l.sell2 || 0) : Number(mIt?.sell2 || 0);
+        const effSell2 = l.sell2 !== undefined ? Number(l.sell2 || 0) : computeDefaultPurSell2(effSell, fact, mIt?.sell2 || 0);
         const effMainDisc = l.mainQtyDisc !== undefined ? Number(l.mainQtyDisc || 0) : Number(mIt?.mainQtyDisc || 0);
-        const effSubDisc = l.subQtyDisc !== undefined ? Number(l.subQtyDisc || 0) : Number(mIt?.subQtyDisc || 0);
-        const effBonus = Number(l.bonusQty || 0);
+        const effBonusQ2 = l.bonusQ2 !== undefined ? Number(l.bonusQ2 || 0) : parseFloat((Number(l.bonusQty || 0) * fact).toFixed(2));
         const tdDiscPc = df.discPc ? `<td class="r"><input id="pur_discPc_${i}" class="g-in" type="number" step="0.01" value="${Number(l.discPc || 0)}" onchange="editPurLine(${i},'discPc',this.value)" onkeydown="handleCellKey(event,'pur','discPc',${i})" /></td>` : '';
-        const tdDiscLine = df.discLine ? `<td class="r"><input id="pur_disc_${i}" class="g-in" type="number" step="0.01" value="${Number(l.disc || 0)}" onchange="editPurLine(${i},'disc',this.value)" onkeydown="handleCellKey(event,'pur','disc',${i})" /></td>` : '';
-        return `<tr class="${stkClass(l.stk)}"><td class="col-sr">${i + 1}</td><td><input id="pur_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" oninput="onEditRowBarcode('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','bar',${i},this)" onkeydown="handleCellKey(event,'pur','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="pur_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" oninput="onEditRowItemName('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','name',${i},this)" onkeydown="handleCellKey(event,'pur','name',${i})" /><button type="button" class="item-dd-btn" data-mode="pur" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('pur',${i})">⇅</button></div></td><td class="r">${l.stk} ${l.u1}</td><td class="r"><input id="pur_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onchange="editPurLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'pur','q1',${i})" /> ${l.u1}</td><td class="r"><input id="pur_bonusQty_${i}" class="g-in pur-bonus-in" type="number" step="0.01" value="${effBonus}" title="Free Bonus Items (Stock mein add, Bill 0)" onchange="editPurLine(${i},'bonusQty',this.value)" onkeydown="handleCellKey(event,'pur','bonusQty',${i})" /></td><td class="r"><input id="pur_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onchange="editPurLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'pur','q2',${i})" /> ${l.u2}</td><td class="r"><input id="pur_purRate_${i}" class="g-in" type="number" step="0.01" value="${l.purRate}" onchange="editPurLine(${i},'purRate',this.value)" onkeydown="handleCellKey(event,'pur','purRate',${i})" /></td>${tdDiscPc}${tdDiscLine}<td class="r"><input id="pur_sell_${i}" class="g-in" type="number" step="0.01" value="${effSell}" title="Main / 1st Qty Sale Price" onchange="editPurLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'pur','sell',${i})" /></td><td class="r"><input id="pur_sell2_${i}" class="g-in" type="number" step="0.01" value="${effSell2}" title="2nd Qty Sale Price" onchange="editPurLine(${i},'sell2',this.value)" onkeydown="handleCellKey(event,'pur','sell2',${i})" /></td><td class="r"><input id="pur_mainQtyDisc_${i}" class="g-in" type="number" step="0.01" value="${effMainDisc}" title="1st Qty Sale Discount (Rs)" onchange="editPurLine(${i},'mainQtyDisc',this.value)" onkeydown="handleCellKey(event,'pur','mainQtyDisc',${i})" /></td><td class="r"><input id="pur_subQtyDisc_${i}" class="g-in" type="number" step="0.01" value="${effSubDisc}" title="2nd Qty Sale Discount (Rs)" onchange="editPurLine(${i},'subQtyDisc',this.value)" onkeydown="handleCellKey(event,'pur','subQtyDisc',${i})" /></td><td class="r"><input id="pur_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editPurLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'pur','tot',${i})" /></td><td class="col-del"><button id="pur_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onclick="delPurLine(${i})" onkeydown="handleCellKey(event,'pur','del',${i})">X</button></td></tr>`;
+        return `<tr class="${stkClass(l.stk)}"><td class="col-sr">${i + 1}</td><td><input id="pur_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" oninput="onEditRowBarcode('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','bar',${i},this)" onkeydown="handleCellKey(event,'pur','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="pur_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" oninput="onEditRowItemName('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','name',${i},this)" onkeydown="handleCellKey(event,'pur','name',${i})" /><button type="button" tabindex="-1" class="item-dd-btn" data-mode="pur" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('pur',${i})">⇅</button></div></td><td class="r">${l.stk}<span class="pur-u-lbl"> ${l.u1}</span></td><td class="r"><input id="pur_q1_${i}" class="g-in pur-qty-in" type="number" step="1" value="${l.q1}" onchange="editPurLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'pur','q1',${i})" /><span class="pur-u-lbl">${l.u1}</span></td><td class="r"><input id="pur_q2_${i}" class="g-in pur-qty-in" type="number" step="1" value="${l.q2}" onchange="editPurLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'pur','q2',${i})" /><span class="pur-u-lbl">${l.u2}</span></td><td class="r"><input id="pur_bonusQ2_${i}" class="g-in pur-qty-in pur-bonus-in" type="number" step="1" value="${effBonusQ2}" title="2nd Qty Bonus (${l.u2}) — Stock mein add, Cost 0" onchange="editPurLine(${i},'bonusQ2',this.value)" onkeydown="handleCellKey(event,'pur','bonusQ2',${i})" /><span class="pur-u-lbl">${l.u2}</span></td><td class="r"><input id="pur_purRate_${i}" class="g-in" type="number" step="0.01" value="${l.purRate}" onchange="editPurLine(${i},'purRate',this.value)" onkeydown="handleCellKey(event,'pur','purRate',${i})" /></td>${tdDiscPc}<td class="r"><input id="pur_sell_${i}" class="g-in" type="number" step="0.01" value="${effSell}" title="Main Qty Sale Price (${l.u1})" onchange="editPurLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'pur','sell',${i})" /></td><td class="r"><input id="pur_sell2_${i}" class="g-in" type="number" step="0.01" value="${effSell2}" title="2nd Qty Sale Price (Per ${l.u2})" onchange="editPurLine(${i},'sell2',this.value)" onkeydown="handleCellKey(event,'pur','sell2',${i})" /></td><td class="r"><input id="pur_mainQtyDisc_${i}" class="g-in" type="number" step="0.01" value="${effMainDisc}" title="Main Qty Sale Discount (Rs per ${l.u1})" onchange="editPurLine(${i},'mainQtyDisc',this.value)" onkeydown="handleCellKey(event,'pur','mainQtyDisc',${i})" /></td><td class="r"><input id="pur_disc_${i}" class="g-in" type="number" step="0.01" value="${Number(l.disc || 0)}" title="Item Total Purchase Discount (Rs)" onchange="editPurLine(${i},'disc',this.value)" onkeydown="handleCellKey(event,'pur','disc',${i})" /></td><td class="r"><input id="pur_tot_${i}" class="g-in pur-tot-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editPurLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'pur','tot',${i})" /></td><td class="col-del"><button id="pur_del_${i}" type="button" tabindex="-1" class="mini-btn" style="background:#b91c1c;" onclick="delPurLine(${i})" onkeydown="handleCellKey(event,'pur','del',${i})">X</button></td></tr>`;
       }).join('');
       const entryIdx = lines.length;
-      html += `<tr style="background:#f8fbff;"><td class="col-sr">►</td><td><input id="pur_bar_${entryIdx}" type="text" class="cell-in" placeholder="Exact Barcode + Enter" value="${draftSearch.pur.bar}" onfocus="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'), -1)" oninput="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'pur','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="pur_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Item Name likhein..." value="${draftSearch.pur.name}" onfocus="openAndFilter('pur','name',this.value, this, -1, true)" oninput="openAndFilter('pur','name',this.value, this, -1)" onkeydown="handleCellKey(event,'pur','name',${entryIdx})" /><button type="button" class="item-dd-btn" data-mode="pur" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('pur','name','',document.getElementById('pur_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="${11 + extraCols}" style="font-size:12px;color:#334155;">${isViewing ? 'Purani purchase mein tabdeeli kar ke Update Purchase [F1] dabayein' : 'Exact Barcode + Enter (ya khali Enter se Item Name)'}</td></tr>`;
+      html += `<tr style="background:#f8fbff;"><td class="col-sr">►</td><td><input id="pur_bar_${entryIdx}" type="text" class="cell-in" placeholder="Barcode + Enter" value="${draftSearch.pur.bar}" onfocus="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'), -1)" oninput="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'pur','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="pur_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Item Name / Barcode..." value="${draftSearch.pur.name}" onfocus="openAndFilter('pur','name',this.value, this, -1, true)" oninput="openAndFilter('pur','name',this.value, this, -1)" onkeydown="handleCellKey(event,'pur','name',${entryIdx})" /><button type="button" tabindex="-1" class="item-dd-btn" data-mode="pur" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('pur','name','',document.getElementById('pur_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="${11 + extraCols}" style="font-size:12px;color:#334155;">${isViewing ? 'Purani purchase mein tabdeeli kar ke Update Purchase [F1] dabayein' : 'Barcode ya Item Name likhein • Tab / Enter se aage jayein'}</td></tr>`;
       document.getElementById('purGridBody').innerHTML = html; calcPurFoot(); if (draftSearch.pur.open) positionSearchPopup('pur');
     }
 
@@ -9695,16 +9823,17 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function applyPurchaseLinesToStock(linesList, ntnTaxAmt, isReverse = false) {
-      const validLines = (linesList || []).filter(l => (Number(l.q1 || 0) + Number(l.bonusQty || 0)) > 0);
+      const validLines = (linesList || []).filter(l => (Number(l.q1 || 0) + getPurLineBonusMain(l)) > 0);
       const totalLinesAmt = validLines.reduce((acc, l) => acc + Number(l.tot || 0), 0);
       const taxNum = Math.max(0, Number(ntnTaxAmt || 0));
 
       validLines.forEach(l => {
         const p = findExactBarcodeItem(l.bar);
         if (!p) return;
+        const fact = Math.max(1, Number(l.fact || p.fact || 1));
         const q1 = Number(l.q1 || 0);
-        const bonusQ = Math.max(0, Number(l.bonusQty || 0));
-        const totalQty = parseFloat((q1 + bonusQ).toFixed(4));
+        const bonusMain = getPurLineBonusMain(l, fact);
+        const totalQty = parseFloat((q1 + bonusMain).toFixed(4));
         const lineTot = Number(l.tot || 0);
         const basePurRate = totalQty > 0 ? (lineTot / totalQty) : Number(l.purRate || p.pur || 0);
         const allocTax = (taxNum > 0 && totalLinesAmt > 0) ? (taxNum * (lineTot / totalLinesAmt)) : 0;
@@ -9723,12 +9852,13 @@ Kya aap waqai Restore karna chahte hain?`);
           const oldVal = oldStk * Number(p.avg || p.pur || 0);
           p.avg = newStk > 0 ? (oldVal + (totalQty * taxedUnitRate)) / newStk : taxedUnitRate;
         }
-        // Effective purchase rate accounts for bonus free items & line discount; also sync updated 1st/2nd sale prices & discounts
+        // Effective purchase rate accounts for 2nd Qty bonus free pieces & item Total Disc; sync updated Main/2nd sale prices & Main Qty Disc
         p.pur = parseFloat(basePurRate.toFixed(4));
         if (l.sell !== undefined && !isNaN(parseFloat(l.sell)) && parseFloat(l.sell) >= 0) p.sell = parseFloat(l.sell);
-        if (l.sell2 !== undefined && !isNaN(parseFloat(l.sell2)) && parseFloat(l.sell2) >= 0) p.sell2 = parseFloat(l.sell2);
+        if (l.sell2 !== undefined && !isNaN(parseFloat(l.sell2)) && parseFloat(l.sell2) >= 0) {
+          if (fact > 1 || l.sell2Manual) p.sell2 = parseFloat(l.sell2);
+        }
         if (l.mainQtyDisc !== undefined && !isNaN(parseFloat(l.mainQtyDisc)) && parseFloat(l.mainQtyDisc) >= 0) p.mainQtyDisc = parseFloat(l.mainQtyDisc);
-        if (l.subQtyDisc !== undefined && !isNaN(parseFloat(l.subQtyDisc)) && parseFloat(l.subQtyDisc) >= 0) p.subQtyDisc = parseFloat(l.subQtyDisc);
         l.taxedUnitCost = taxedUnitRate;
         p.stk = newStk;
       });
@@ -10062,10 +10192,10 @@ Kya aap waqai Restore karna chahte hain?`);
         const safeBar = String(l.bar || '').replace(/"/g, '&quot;');
         const tdDiscPc = df.discPc ? `<td class="r"><input id="ret_discPc_${i}" class="g-in" type="number" step="0.01" value="${Number(l.discPc || 0)}" onchange="editRetLine(${i},'discPc',this.value)" onkeydown="handleCellKey(event,'ret','discPc',${i})" /></td>` : '';
         const tdDiscLine = df.discLine ? `<td class="r"><input id="ret_disc_${i}" class="g-in" type="number" step="0.01" value="${Number(l.disc || 0)}" onchange="editRetLine(${i},'disc',this.value)" onkeydown="handleCellKey(event,'ret','disc',${i})" /></td>` : '';
-        return `<tr><td class="col-sr">${i + 1}</td><td><input id="ret_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" oninput="onEditRowBarcode('ret',${i},this.value,this)" onblur="onRowInputBlur('ret','bar',${i},this)" onkeydown="handleCellKey(event,'ret','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="ret_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" oninput="onEditRowItemName('ret',${i},this.value,this)" onblur="onRowInputBlur('ret','name',${i},this)" onkeydown="handleCellKey(event,'ret','name',${i})" /><button type="button" class="item-dd-btn" data-mode="ret" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('ret',${i})">⇅</button></div></td><td class="r ${stkClass(l.stk)}">${l.stk} ${l.u1}</td><td class="r"><input id="ret_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onchange="editRetLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'ret','q1',${i})" /> ${l.u1}</td><td class="r"><input id="ret_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onchange="editRetLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'ret','q2',${i})" /> ${l.u2}</td><td class="r"><input id="ret_sell_${i}" class="g-in" type="number" step="0.01" value="${l.sell}" onchange="editRetLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'ret','sell',${i})" /></td>${tdDiscPc}${tdDiscLine}<td class="r"><input id="ret_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editRetLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'ret','tot',${i})" /></td><td class="col-del"><button id="ret_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onclick="delRetLine(${i})" onkeydown="handleCellKey(event,'ret','del',${i})">X</button></td></tr>`;
+        return `<tr><td class="col-sr">${i + 1}</td><td><input id="ret_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" oninput="onEditRowBarcode('ret',${i},this.value,this)" onblur="onRowInputBlur('ret','bar',${i},this)" onkeydown="handleCellKey(event,'ret','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="ret_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" oninput="onEditRowItemName('ret',${i},this.value,this)" onblur="onRowInputBlur('ret','name',${i},this)" onkeydown="handleCellKey(event,'ret','name',${i})" /><button type="button" tabindex="-1" class="item-dd-btn" data-mode="ret" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('ret',${i})">⇅</button></div></td><td class="r ${stkClass(l.stk)}">${l.stk} ${l.u1}</td><td class="r"><input id="ret_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onchange="editRetLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'ret','q1',${i})" /> ${l.u1}</td><td class="r"><input id="ret_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onchange="editRetLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'ret','q2',${i})" /> ${l.u2}</td><td class="r"><input id="ret_sell_${i}" class="g-in" type="number" step="0.01" value="${l.sell}" onchange="editRetLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'ret','sell',${i})" /></td>${tdDiscPc}${tdDiscLine}<td class="r"><input id="ret_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editRetLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'ret','tot',${i})" /></td><td class="col-del"><button id="ret_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onclick="delRetLine(${i})" onkeydown="handleCellKey(event,'ret','del',${i})">X</button></td></tr>`;
       }).join('');
       const entryIdx = retLines.length;
-      html += `<tr style="background:#f8fbff;"><td class="col-sr">►</td><td><input id="ret_bar_${entryIdx}" type="text" class="cell-in" placeholder="Exact Barcode + Enter" value="${draftSearch.ret.bar}" onfocus="openAndFilter('ret','bar',this.value, document.getElementById('ret_name_${entryIdx}'), -1)" oninput="openAndFilter('ret','bar',this.value, document.getElementById('ret_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'ret','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="ret_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Return Item Name likhein..." value="${draftSearch.ret.name}" onfocus="openAndFilter('ret','name',this.value, this, -1, true)" oninput="openAndFilter('ret','name',this.value, this, -1)" onkeydown="handleCellKey(event,'ret','name',${entryIdx})" /><button type="button" class="item-dd-btn" data-mode="ret" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('ret','name','',document.getElementById('ret_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="${6 + extraCols}" style="font-size:12px;color:#334155;">${isViewing ? 'Purane sale return mein tabdeeli kar ke Update Return [F1] dabayein' : 'Exact Barcode + Enter (ya khali Enter se Item Name)'}</td></tr>`;
+      html += `<tr style="background:#f8fbff;"><td class="col-sr">►</td><td><input id="ret_bar_${entryIdx}" type="text" class="cell-in" placeholder="Exact Barcode + Enter" value="${draftSearch.ret.bar}" onfocus="openAndFilter('ret','bar',this.value, document.getElementById('ret_name_${entryIdx}'), -1)" oninput="openAndFilter('ret','bar',this.value, document.getElementById('ret_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'ret','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="ret_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Return Item Name likhein..." value="${draftSearch.ret.name}" onfocus="openAndFilter('ret','name',this.value, this, -1, true)" oninput="openAndFilter('ret','name',this.value, this, -1)" onkeydown="handleCellKey(event,'ret','name',${entryIdx})" /><button type="button" tabindex="-1" class="item-dd-btn" data-mode="ret" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('ret','name','',document.getElementById('ret_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="${6 + extraCols}" style="font-size:12px;color:#334155;">${isViewing ? 'Purane sale return mein tabdeeli kar ke Update Return [F1] dabayein' : 'Exact Barcode + Enter (ya khali Enter se Item Name)'}</td></tr>`;
       document.getElementById('retGridBody').innerHTML = html; calcRetFoot(); if (draftSearch.ret.open) positionSearchPopup('ret');
     }
 
