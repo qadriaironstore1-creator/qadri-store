@@ -1537,19 +1537,21 @@
       .s-list th:nth-child(9), .s-list td:nth-child(9) { width: 6% !important; }
       body[data-theme="dark"] .s-list td.s-col-short { color: #5eead4 !important; }
 
-      /* Desktop Item Add Table with Short Name column (11 columns total, 100% single-screen fit) */
-      #itemAddView .grid-wrap th:nth-child(1), #itemAddView .grid-wrap td:nth-child(1) { width: 11.5% !important; }
-      #itemAddView .grid-wrap th:nth-child(2), #itemAddView .grid-wrap td:nth-child(2) { width: 20.5% !important; }
-      #itemAddView .grid-wrap th:nth-child(3), #itemAddView .grid-wrap td:nth-child(3) { width: 11% !important; white-space: normal; word-break: break-word; color: #0f766e; font-weight: bold; font-size: calc(var(--pc-item-font) - 0.5px) !important; }
-      #itemAddView .grid-wrap th:nth-child(4), #itemAddView .grid-wrap td:nth-child(4) { width: 8.5% !important; white-space: normal; word-break: break-word; }
-      #itemAddView .grid-wrap th:nth-child(5), #itemAddView .grid-wrap td:nth-child(5) { width: 5.5% !important; }
-      #itemAddView .grid-wrap th:nth-child(6), #itemAddView .grid-wrap td:nth-child(6) { width: 8.5% !important; white-space: normal; word-break: break-word; }
-      #itemAddView .grid-wrap th:nth-child(7), #itemAddView .grid-wrap td:nth-child(7) { width: 6.5% !important; }
-      #itemAddView .grid-wrap th:nth-child(8), #itemAddView .grid-wrap td:nth-child(8) { width: 6.5% !important; }
-      #itemAddView .grid-wrap th:nth-child(9), #itemAddView .grid-wrap td:nth-child(9) { width: 6.5% !important; }
+      /* Desktop Item Add Table with Sr # + Short Name column (12 columns total, 100% single-screen fit) */
+      #itemAddView .grid-wrap th:nth-child(1), #itemAddView .grid-wrap td:nth-child(1) { width: 4.5% !important; text-align: center; font-family: monospace; font-weight: bold; color: #1e3a8a; }
+      #itemAddView .grid-wrap th:nth-child(2), #itemAddView .grid-wrap td:nth-child(2) { width: 11% !important; white-space: normal; word-break: break-all; font-size: calc(var(--pc-item-font) - 1px) !important; }
+      #itemAddView .grid-wrap th:nth-child(3), #itemAddView .grid-wrap td:nth-child(3) { width: 19.5% !important; white-space: normal; word-break: break-word; line-height: 1.22; }
+      #itemAddView .grid-wrap th:nth-child(4), #itemAddView .grid-wrap td:nth-child(4) { width: 10% !important; white-space: normal; word-break: break-word; color: #0f766e; font-weight: bold; font-size: calc(var(--pc-item-font) - 0.5px) !important; }
+      #itemAddView .grid-wrap th:nth-child(5), #itemAddView .grid-wrap td:nth-child(5) { width: 8% !important; white-space: normal; word-break: break-word; }
+      #itemAddView .grid-wrap th:nth-child(6), #itemAddView .grid-wrap td:nth-child(6) { width: 5% !important; }
+      #itemAddView .grid-wrap th:nth-child(7), #itemAddView .grid-wrap td:nth-child(7) { width: 8% !important; white-space: normal; word-break: break-word; }
+      #itemAddView .grid-wrap th:nth-child(8), #itemAddView .grid-wrap td:nth-child(8) { width: 6% !important; }
+      #itemAddView .grid-wrap th:nth-child(9), #itemAddView .grid-wrap td:nth-child(9) { width: 6% !important; }
       #itemAddView .grid-wrap th:nth-child(10), #itemAddView .grid-wrap td:nth-child(10) { width: 6.5% !important; }
-      #itemAddView .grid-wrap th:nth-child(11), #itemAddView .grid-wrap td:nth-child(11) { width: 8.5% !important; overflow: visible; }
-      body[data-theme="dark"] #itemAddView .grid-wrap td:nth-child(3) { color: #5eead4 !important; }
+      #itemAddView .grid-wrap th:nth-child(11), #itemAddView .grid-wrap td:nth-child(11) { width: 6.5% !important; }
+      #itemAddView .grid-wrap th:nth-child(12), #itemAddView .grid-wrap td:nth-child(12) { width: 9% !important; overflow: visible; }
+      body[data-theme="dark"] #itemAddView .grid-wrap td:nth-child(1) { color: #93c5fd !important; }
+      body[data-theme="dark"] #itemAddView .grid-wrap td:nth-child(4) { color: #5eead4 !important; }
     }
 
     /* Mobile Search Popup: Hide Short Name, Company, Group, Category -> Show ONLY Barcode, Item Name, Pur, Sale, Stock! */
@@ -2529,6 +2531,89 @@
       background: #1e293b !important; color: #64748b !important; border-color: #334155 !important;
     }
 
+
+    /* ===================== V48: LEDGER CLEAN 3-TAB BAR, KHATA DETAIL, 6-MONTH UNUSED MANAGER ===================== */
+    body.role-salesman #btnOpenUnused6m,
+    body.role-salesman #unused6mModal {
+      display: none !important;
+    }
+    .k-detail-sub {
+      font-size: 10.5px; color: #0f766e; font-weight: bold; margin-top: 1px;
+      line-height: 1.15; white-space: normal; word-break: break-word;
+    }
+    body[data-theme="dark"] .k-detail-sub { color: #5eead4 !important; }
+
+    /* Clean Redesigned Ledger Top Tabs & Context Banner */
+    .ldg-main-tabs {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      margin-bottom: 5px; flex-shrink: 0;
+    }
+    .ldg-mtab-btn {
+      padding: 6px 14px; border: 1.5px solid #94a3b8; border-radius: 6px;
+      background: #ffffff; color: #1e293b; font-weight: bold; font-size: 13px;
+      cursor: pointer; transition: all 0.12s;
+    }
+    .ldg-mtab-btn:hover { border-color: #2563eb; background: #eff6ff; }
+    .ldg-mtab-btn.active {
+      background: linear-gradient(135deg, #16324f 0%, #1d4ed8 100%);
+      color: #ffffff; border-color: #1e3a8a; box-shadow: 0 2px 6px rgba(29,78,216,0.28);
+    }
+    .ldg-context-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      background: #eff6ff; border: 1px solid #93c5fd; border-left: 4px solid #1d4ed8;
+      border-radius: 4px; padding: 5px 10px; margin-bottom: 5px; font-size: 12.5px;
+      color: #0f172a; flex-shrink: 0;
+    }
+    .ldg-context-bar strong { color: #1e3a8a; }
+    .ldg-date-pill {
+      padding: 2px 8px; border-radius: 12px; background: #dbeafe; color: #1e40af;
+      font-weight: bold; font-size: 11.5px; font-family: monospace;
+    }
+    body[data-theme="dark"] .ldg-mtab-btn { background: #1e293b !important; color: #e2e8f0 !important; border-color: #475569 !important; }
+    body[data-theme="dark"] .ldg-mtab-btn.active { background: linear-gradient(135deg, #0284c7, #1d4ed8) !important; color: #fff !important; border-color: #38bdf8 !important; }
+    body[data-theme="dark"] .ldg-context-bar { background: #102038 !important; border-color: #2563eb !important; border-left-color: #38bdf8 !important; color: #e2e8f0 !important; }
+    body[data-theme="dark"] .ldg-context-bar strong { color: #38bdf8 !important; }
+    body[data-theme="dark"] .ldg-date-pill { background: #1e3a8a !important; color: #bfdbfe !important; }
+
+    /* 6-Month Unused Items Manager Modal */
+    .u6m-modal-box {
+      background: #f8fafc; border: 2px solid #9a3412; width: 100%; max-width: 1040px;
+      max-height: 90vh; display: flex; flex-direction: column; border-radius: 5px; overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.4);
+    }
+    .u6m-hdr {
+      background: linear-gradient(90deg, #7c2d12 0%, #c2410c 100%);
+      color: #ffffff; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center;
+      font-weight: bold; font-size: 14px;
+    }
+    .u6m-toolbar {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
+      padding: 8px 10px; background: #fff7ed; border-bottom: 1px solid #fdba74;
+    }
+    .u6m-table-wrap {
+      flex: 1 1 auto; min-height: 220px; max-height: 54vh; overflow: auto; background: #ffffff;
+    }
+    .u6m-table-wrap th, .u6m-table-wrap td { padding: 4px 6px; font-size: 12px; }
+    .u6m-footer {
+      background: #fef3c7; border-top: 2px solid #f59e0b; padding: 8px 12px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .u6m-totals-grid {
+      display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font-size: 12.5px; color: #0f172a;
+    }
+    .u6m-tot-pill {
+      background: #ffffff; border: 1px solid #f59e0b; border-radius: 4px; padding: 4px 9px;
+      display: inline-flex; flex-direction: column; line-height: 1.2;
+    }
+    .u6m-tot-pill span { font-size: 10.5px; color: #78350f; font-weight: bold; }
+    .u6m-tot-pill strong { font-size: 14px; font-family: monospace; color: #9a3412; }
+    body[data-theme="dark"] .u6m-modal-box { background: #0f172a !important; border-color: #f97316 !important; }
+    body[data-theme="dark"] .u6m-toolbar { background: #1e293b !important; border-color: #334155 !important; }
+    body[data-theme="dark"] .u6m-footer { background: #1e293b !important; border-top-color: #f59e0b !important; }
+    body[data-theme="dark"] .u6m-tot-pill { background: #0f172a !important; border-color: #f59e0b !important; }
+    body[data-theme="dark"] .u6m-tot-pill span { color: #fde68a !important; }
+    body[data-theme="dark"] .u6m-tot-pill strong { color: #fbbf24 !important; }
+
     @media print {
       @page { size: 80mm auto; margin: 0mm; }
       html, body {
@@ -3154,7 +3239,8 @@
         <input type="number" id="kAccNo" placeholder="Acc #" title="Auto next serial number (editable)" style="width:68px;font-weight:bold;background:#fffbe6;text-align:center;" />
         <input type="text" id="kName" placeholder="Name" style="width:140px;" />
         <input type="text" id="kPhone" placeholder="Mobile Number" style="width:115px;" />
-        <input type="text" id="kAddr" placeholder="Address" style="width:140px;" />
+        <input type="text" id="kAddr" placeholder="Address" style="width:125px;" />
+        <input type="text" id="kDetail" placeholder="Detail / Note" style="width:120px;" />
         <input type="number" id="kOpen" placeholder="Opening Bal" step="0.01" style="width:95px;" />
         <button type="button" class="btn btn-save" onclick="addKhataParty()">+ Add Khata</button>
         <span style="border-left:1px solid #94a3b8;height:20px;margin:0 4px;"></span>
@@ -3197,44 +3283,65 @@
       <div class="s-card"><span id="ldgCard4Lbl">Total Entries</span><strong id="ldgTotCnt" style="color:#1d4ed8;">0</strong></div>
     </div>
 
-    <div class="set-form">
-      <select id="ldgType" onchange="onLedgerTypeChange()">
+    <!-- ROW 1: 3 CLEAR MAIN LEDGER TABS + VIEW SWITCHER -->
+    <div class="ldg-main-tabs">
+      <select id="ldgType" onchange="onLedgerTypeChange()" style="display:none;">
         <option value="Customer">CUSTOMER LEDGER</option>
         <option value="Supplier">SUPPLIER LEDGER</option>
         <option value="Item">ITEM LEDGER</option>
       </select>
-      <span class="meta-combo">
-        <input type="text" id="ldgSearch" autocomplete="off" placeholder="Acc # ya Party Name..."
-          onfocus="openUniSearch('ldg_search',this,null,true)" oninput="openUniSearch('ldg_search',this);drawLedger()" onkeydown="onUniKey(event)" style="width:170px;" />
-        <button type="button" class="meta-dd-btn" title="Tamam Accounts aur Baqaya List dekhein" onmousedown="event.preventDefault()" onclick="openLedgerPartyDropdown()">▾</button>
-        <button type="button" class="meta-dd-btn" title="Search Clear Karein (All Parties)" onclick="clearLedgerSearchOnly()">✕</button>
-      </span>
-      <span id="ldgMetaFilters" style="display:none;gap:5px;align-items:center;flex-wrap:wrap;">
-        <input type="text" id="ldgComp" autocomplete="off" placeholder="Company..." style="width:100px;"
-          onfocus="openUniSearch('meta_comp',this,drawLedger)" oninput="openUniSearch('meta_comp',this,drawLedger);drawLedger()" onkeydown="onUniKey(event)" />
-        <input type="text" id="ldgGrp" autocomplete="off" placeholder="Group..." style="width:90px;"
-          onfocus="openUniSearch('meta_grp',this,drawLedger)" oninput="openUniSearch('meta_grp',this,drawLedger);drawLedger()" onkeydown="onUniKey(event)" />
-        <input type="text" id="ldgCat" autocomplete="off" placeholder="Category..." style="width:100px;"
-          onfocus="openUniSearch('meta_cat',this,drawLedger)" oninput="openUniSearch('meta_cat',this,drawLedger);drawLedger()" onkeydown="onUniKey(event)" />
-      </span>
-      <label><strong>Start:</strong></label><input type="date" id="ldgFromDate" onchange="drawLedger()" />
-      <label><strong>End:</strong></label><input type="date" id="ldgToDate" onchange="drawLedger()" />
-      <button type="button" class="mini-btn" style="background:#0f766e;" onclick="setLedgerOneMonth()">1 Month</button>
-      <button type="button" class="mini-btn" style="background:#555;" onclick="clearLedgerFilters()">All Dates</button>
-      <label class="inv-cfg-chk" id="ldgShowZeroWrap" style="font-size:12px;display:none;" title="Zero (0.00) balance wale accounts bhi dikhayein"><input type="checkbox" id="ldgShowZeroChk" onchange="drawLedger()" /> Show Zero</label>
+      <button type="button" class="ldg-mtab-btn active" id="ldgTabCust" onclick="selectLedgerMainTab('Customer')">👤 Customer Ledger</button>
+      <button type="button" class="ldg-mtab-btn" id="ldgTabSupp" onclick="selectLedgerMainTab('Supplier')">🚚 Supplier Ledger</button>
+      <button type="button" class="ldg-mtab-btn" id="ldgTabItem" onclick="selectLedgerMainTab('Item')">📦 Item Ledger</button>
+
       <div class="view-toggle-group" id="ldgPartyToggle" style="margin-left:auto;">
-        <button type="button" class="view-toggle-btn active" id="ldgBtnSummary" onclick="setLedgerMode('summary', true)">All Baqaya (Lene/Dene)</button>
-        <button type="button" class="view-toggle-btn" id="ldgBtnSlip" onclick="setLedgerMode('slip')">Slip-wise</button>
-        <button type="button" class="view-toggle-btn" id="ldgBtnItem" onclick="setLedgerMode('item')">Item-wise</button>
+        <button type="button" class="view-toggle-btn active" id="ldgBtnSummary" onclick="setLedgerMode('summary', true)" title="Tamam Customers/Suppliers ka Baqaya">📋 Baqaya List</button>
+        <button type="button" class="view-toggle-btn" id="ldgBtnSlip" onclick="setLedgerMode('slip')" title="Bill aur Cash Wasooli/Adaigi ki tafseel">🧾 Slip Ledger</button>
+        <button type="button" class="view-toggle-btn" id="ldgBtnItem" onclick="setLedgerMode('item')" title="Party ne kon kon se item khareede/beche">📦 Item Detail</button>
       </div>
       <div class="view-toggle-group" id="ldgItemToggle" style="margin-left:auto;display:none;">
-        <button type="button" class="view-toggle-btn active" id="ldgItemAll" onclick="setItemLedgerMode('all')">All</button>
-        <button type="button" class="view-toggle-btn" id="ldgItemSale" onclick="setItemLedgerMode('sale')">Sale-wise</button>
-        <button type="button" class="view-toggle-btn" id="ldgItemPur" onclick="setItemLedgerMode('pur')">Purchase-wise</button>
-        <button type="button" class="view-toggle-btn" id="ldgItemCust" onclick="setItemLedgerMode('cust')">Customer-wise</button>
+        <button type="button" class="view-toggle-btn active" id="ldgItemAll" onclick="setItemLedgerMode('all')" title="Item ki Sale aur Purchase dono history">📊 Sale + Purchase</button>
+        <button type="button" class="view-toggle-btn" id="ldgItemSale" onclick="setItemLedgerMode('sale')" title="Sirf Sale history">🛒 Sale Only</button>
+        <button type="button" class="view-toggle-btn" id="ldgItemPur" onclick="setItemLedgerMode('pur')" title="Sirf Purchase history">📥 Purchase Only</button>
+        <button type="button" class="view-toggle-btn" id="ldgItemCust" onclick="setItemLedgerMode('cust')" title="Kis kis customer ne kitna liya">👥 Customer-wise</button>
       </div>
-      <button type="button" class="mini-btn" style="background:#15803d;" onclick="printLedgerStatement()">Print [F6]</button>
-      <button type="button" class="mini-btn" onclick="drawLedger()">Refresh</button>
+    </div>
+
+    <!-- ROW 2: SEARCH + SAFE DATE RANGE (TODAY / 7 DAYS / 1 MONTH / 3 MONTHS / CUSTOM START-END) -->
+    <div class="set-form" style="margin-bottom:4px;">
+      <span class="meta-combo">
+        <input type="text" id="ldgSearch" autocomplete="off" placeholder="Acc # ya Customer Name..."
+          onfocus="openUniSearch('ldg_search',this,null,true)" oninput="openUniSearch('ldg_search',this);drawLedger()" onkeydown="onUniKey(event)" style="width:185px;" />
+        <button type="button" class="meta-dd-btn" title="List kholein" onmousedown="event.preventDefault()" onclick="openLedgerPartyDropdown()">▾</button>
+        <button type="button" class="meta-dd-btn" title="Search Clear Karein" onclick="clearLedgerSearchOnly()">✕</button>
+      </span>
+      <span id="ldgMetaFilters" style="display:none;gap:5px;align-items:center;flex-wrap:wrap;">
+        <input type="text" id="ldgComp" autocomplete="off" placeholder="Company..." style="width:95px;"
+          onfocus="openUniSearch('meta_comp',this,drawLedger)" oninput="openUniSearch('meta_comp',this,drawLedger);drawLedger()" onkeydown="onUniKey(event)" />
+        <input type="text" id="ldgGrp" autocomplete="off" placeholder="Group..." style="width:85px;"
+          onfocus="openUniSearch('meta_grp',this,drawLedger)" oninput="openUniSearch('meta_grp',this,drawLedger);drawLedger()" onkeydown="onUniKey(event)" />
+        <input type="text" id="ldgCat" autocomplete="off" placeholder="Category..." style="width:95px;"
+          onfocus="openUniSearch('meta_cat',this,drawLedger)" oninput="openUniSearch('meta_cat',this,drawLedger);drawLedger()" onkeydown="onUniKey(event)" />
+      </span>
+      <span id="ldgDateControls" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;">
+        <label><strong>From:</strong></label><input type="date" id="ldgFromDate" onchange="onLedgerDateInputChange()" />
+        <label><strong>To:</strong></label><input type="date" id="ldgToDate" onchange="onLedgerDateInputChange()" />
+        <button type="button" class="mini-btn" style="background:#475569;" onclick="setLedgerPreset('today')">Today</button>
+        <button type="button" class="mini-btn" style="background:#0369a1;" onclick="setLedgerPreset('7days')">7 Days</button>
+        <button type="button" class="mini-btn" style="background:#0f766e;" onclick="setLedgerPreset('1month')">1 Month</button>
+        <button type="button" class="mini-btn" style="background:#6d28d9;" onclick="setLedgerPreset('3months')">3 Months</button>
+      </span>
+      <label class="inv-cfg-chk" id="ldgShowZeroWrap" style="font-size:12px;display:none;" title="Zero (0.00) balance wale accounts bhi dikhayein"><input type="checkbox" id="ldgShowZeroChk" onchange="drawLedger()" /> Show Zero</label>
+      <span style="margin-left:auto;display:inline-flex;gap:5px;align-items:center;">
+        <button type="button" class="mini-btn" style="background:#15803d;" onclick="printLedgerStatement()">Print [F6]</button>
+        <button type="button" class="mini-btn" onclick="drawLedger()">Refresh</button>
+      </span>
+    </div>
+
+    <!-- ROW 3: CRYSTAL CLEAR LIVE STATUS BANNER -->
+    <div class="ldg-context-bar" id="ldgContextBanner">
+      <span id="ldgContextText">📌 <strong>Customer Ledger</strong> ➔ Baqaya List</span>
+      <span id="ldgContextDatePill" class="ldg-date-pill">1 Month</span>
     </div>
 
     <div class="grid-wrap" id="ldgGridWrap">
@@ -3480,6 +3587,7 @@
           <button type="button" id="mSaveBtn" class="btn btn-save" onclick="saveItem()">Save Item</button>
           <button type="button" id="mClearBtn" class="btn" style="display:none;" onclick="resetMasterForm()">Cancel Edit</button>
           <button type="button" id="btnOpenStockRpt" class="btn btn-update" onclick="openStockView()">🔒 Stock Report</button>
+          <button type="button" id="btnOpenUnused6m" class="btn btn-del" style="background:linear-gradient(180deg,#c2410c 0%,#9a3412 100%);border-color:#7c2d12;" title="Sirf Admin + Extra 6-Char Mix Master Password — 6 Mahine se Unused Items" onclick="openUnused6mGate()">🧹 6m Unused</button>
         </div>
       </div>
       <div class="m-speed-bar">
@@ -3491,12 +3599,13 @@
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <strong id="mRowCountLbl" style="color:#1e3a8a;">0 items</strong>
           <label for="mSortMode" style="font-weight:bold;">Sort:</label>
-          <select id="mSortMode" onchange="onMasterSortChange()" title="Stock sorting order">
-            <option value="pos_zero_neg" selected>Stock (+ → 0 → -)</option>
+          <select id="mSortMode" onchange="onMasterSortChange()" title="Item sorting order">
+            <option value="newest_first" selected>Latest First (Naya Upar)</option>
+            <option value="serial_asc">Serial # (1 → End)</option>
+            <option value="pos_zero_neg">Stock (+ → 0 → -)</option>
             <option value="pos_asc_zero_neg">Stock (1,2,3 → 0 → -)</option>
             <option value="neg_first">Minus First (- → 0 → +)</option>
             <option value="name_az">Name (A → Z)</option>
-            <option value="original">Default Order</option>
           </select>
           <label for="mPageLimit" style="font-weight:bold;">Show:</label>
           <select id="mPageLimit" onchange="onMasterLimitChange()">
@@ -3511,7 +3620,7 @@
         <table>
           <thead>
             <tr>
-              <th>Barcode</th><th>Item Name</th><th>Short Name</th><th>Company</th><th>Group</th><th>Category</th>
+              <th>Sr #</th><th>Barcode</th><th>Item Name</th><th>Short Name</th><th>Company</th><th>Group</th><th>Category</th>
               <th class="r">Purchase</th><th class="r">Avg Pur</th>
               <th class="r">Sale</th><th class="r">Qty (Stock)</th><th>Action</th>
             </tr>
@@ -4179,6 +4288,10 @@ service cloud.firestore {
           <input type="text" id="epAddr" style="text-align:left;letter-spacing:0;font-size:13px;height:30px;" />
         </div>
         <div class="cfg-row" style="margin-bottom:0;">
+          <label>Detail / Note</label>
+          <input type="text" id="epDetail" placeholder="Extra Detail / Remarks" style="text-align:left;letter-spacing:0;font-size:13px;height:30px;" />
+        </div>
+        <div class="cfg-row" style="margin-bottom:0;">
           <label>Opening Balance</label>
           <input type="number" id="epOpenBal" step="0.01" style="text-align:left;letter-spacing:0;font-size:13px;height:30px;" />
         </div>
@@ -4298,9 +4411,13 @@ service cloud.firestore {
             <label for="qpOpenBal">Opening Balance</label>
             <input type="number" id="qpOpenBal" step="0.01" value="0" onkeydown="handleQuickPartyKey(event,'qpOpenBal')" />
           </div>
-          <div class="cfg-row qmodal-full">
+          <div class="cfg-row">
             <label for="qpAddr">Address</label>
             <input type="text" id="qpAddr" placeholder="Shehar / Mohalla / Address" autocomplete="off" onkeydown="handleQuickPartyKey(event,'qpAddr')" />
+          </div>
+          <div class="cfg-row">
+            <label for="qpDetail">Detail / Note</label>
+            <input type="text" id="qpDetail" placeholder="Chhoti detail / reference..." autocomplete="off" onkeydown="handleQuickPartyKey(event,'qpDetail')" />
           </div>
         </div>
         <div id="qpErr" style="color:#b91c1c;font-size:12px;font-weight:bold;min-height:14px;"></div>
@@ -4618,6 +4735,85 @@ service cloud.firestore {
         <div style="display:flex;gap:8px;justify-content:flex-end;">
           <button type="button" class="btn" onclick="closePriceListMoreModal()">Cancel</button>
           <button type="button" class="btn btn-save" onclick="savePriceListMoreModal()">💾 Update Item</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXTRA MASTER 6-CHAR MIX PASSWORD MODAL (FOR 6-MONTH UNUSED ITEMS & SENSITIVE DELETE) -->
+  <div class="modal-backdrop" id="extraMasterPinModal" style="z-index:2900;">
+    <div class="pin-modal-box" style="max-width:370px;border-color:#9a3412;">
+      <div class="modal-hdr" style="background:linear-gradient(90deg,#7c2d12 0%,#c2410c 100%);">
+        <span id="extraPinTitle">🔐 Extra Master Password (6-Char Mix)</span>
+        <button type="button" class="mini-btn" style="background:#1e293b;" onclick="closeExtraMasterPinModal()">X</button>
+      </div>
+      <div class="pin-modal-body" style="gap:10px;">
+        <div id="extraPinDesc" style="font-size:12.5px;color:#334155;font-weight:bold;">
+          6-Character Extra Master Password (Numbers + Letters Mix) darj karein:
+        </div>
+        <input type="password" id="extraPinInput" maxlength="6" placeholder="6-Char Code" autocomplete="off"
+          onkeydown="if(event.key==='Enter'){event.preventDefault();submitExtraMasterPin();}else if(event.key==='Escape'){closeExtraMasterPinModal();}" />
+        <div id="extraPinErr" style="color:#b91c1c;font-size:12px;font-weight:bold;min-height:15px;"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn" onclick="closeExtraMasterPinModal()">Cancel</button>
+          <button type="button" class="btn btn-del" onclick="submitExtraMasterPin()">Verify Code</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6-MONTH UNUSED ITEMS MANAGER MODAL (ADMIN ONLY + EXTRA 6-CHAR PASSWORD) -->
+  <div class="modal-backdrop" id="unused6mModal" style="z-index:2600;">
+    <div class="u6m-modal-box">
+      <div class="u6m-hdr">
+        <span id="u6mTitle">🧹 Last 6 Months Unused Items Manager (Admin Only)</span>
+        <button type="button" class="mini-btn" style="background:#1e293b;" onclick="closeUnused6mModal()">Close</button>
+      </div>
+      <div class="u6m-toolbar">
+        <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+          <input type="text" id="u6mSearch" placeholder="🔍 Sr # / Barcode / Name / Comp / Cat..." autocomplete="off"
+            style="height:28px;padding:2px 8px;border:1px solid #94a3b8;border-radius:4px;width:230px;font-size:12.5px;" oninput="renderUnused6mList()" />
+          <div class="view-toggle-group">
+            <button type="button" class="view-toggle-btn active" id="u6mFltAll" onclick="setUnused6mFilter('all')">All 6m Unused</button>
+            <button type="button" class="view-toggle-btn" id="u6mFltZero" onclick="setUnused6mFilter('zero')">Zero Stock (Delete Ready)</button>
+            <button type="button" class="view-toggle-btn" id="u6mFltNonZero" onclick="setUnused6mFilter('nonzero')">Non-Zero Stock (Zero Ready)</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;">
+          <strong id="u6mCutoffLbl" style="color:#9a3412;"></strong>
+          <button type="button" class="mini-btn" style="background:#1d4ed8;" onclick="u6mToggleSelectAll(true)">☑ Select All</button>
+          <button type="button" class="mini-btn" style="background:#64748b;" onclick="u6mToggleSelectAll(false)">☐ Clear</button>
+        </div>
+      </div>
+      <div class="u6m-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:30px;text-align:center;"><input type="checkbox" id="u6mChkAll" onchange="u6mToggleSelectAll(this.checked)" /></th>
+              <th style="width:52px;text-align:center;">Sr #</th>
+              <th>Barcode</th>
+              <th>Item Name (Comp / Cat)</th>
+              <th>Last Used</th>
+              <th class="r">Stock</th>
+              <th class="r">Pur Price</th>
+              <th class="r">Pur Value</th>
+              <th class="r">Sale Value</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="u6mBody"></tbody>
+        </table>
+      </div>
+      <div class="u6m-footer">
+        <div class="u6m-totals-grid">
+          <div class="u6m-tot-pill"><span>Selected Items</span><strong id="u6mSelCnt">0</strong></div>
+          <div class="u6m-tot-pill"><span>Zero hone wala Stock Qty</span><strong id="u6mZeroQty">0</strong></div>
+          <div class="u6m-tot-pill" style="border-color:#dc2626;"><span>Zero hone wali Total Purchase Price</span><strong id="u6mZeroPurVal" style="color:#b91c1c;">Rs 0.00</strong></div>
+          <div class="u6m-tot-pill" style="border-color:#0f766e;"><span>Zero hone wali Total Sale Price</span><strong id="u6mZeroSaleVal" style="color:#0f766e;">Rs 0.00</strong></div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn btn-refresh" onclick="u6mZeroSelectedBulk()">0️⃣ Selected Stock Zero Karein</button>
+          <button type="button" class="btn btn-del" onclick="u6mDeleteSelectedZeroBulk()">🗑️ Selected Zero-Stock Delete Karein</button>
         </div>
       </div>
     </div>
@@ -6468,7 +6664,7 @@ service cloud.firestore {
       storageDump[K_USERS] = JSON.stringify(getAppUsers());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v47-nospin-units',
+        version: 'v48-serial-unused-ledger',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -6684,6 +6880,7 @@ Kya aap waqai Restore karna chahte hain?`);
             while (!Array.isArray(slots) || slots.length < 4) { if (!Array.isArray(slots)) slots = []; slots.push(blankSlot()); }
             while (!Array.isArray(purSlots) || purSlots.length < 3) { if (!Array.isArray(purSlots)) purSlots = []; purSlots.push(blankPurSlot()); }
             initSavedMetaStore();
+            ensureItemSerialNos();
             ensurePartyAccNos();
             ensureCashFlowNumbers();
             await openErpIndexedDb();
@@ -6847,10 +7044,10 @@ Kya aap waqai Restore karna chahte hain?`);
 
     let cachedLinkedSets = null;
     let masterSearchTimer = null;
-    const K_MSORT = 'qsm_master_sort_fixed';
+    const K_MSORT = 'qsm_master_sort_v48';
 
     function getMasterSortMode() {
-      try { return localStorage.getItem(K_MSORT) || 'pos_zero_neg'; } catch (e) { return 'pos_zero_neg'; }
+      try { return localStorage.getItem(K_MSORT) || 'newest_first'; } catch (e) { return 'newest_first'; }
     }
 
     function onMasterSortChange() {
@@ -7010,6 +7207,86 @@ Kya aap waqai Restore karna chahte hain?`);
         if (!isNaN(n) && n > maxAcc) maxAcc = n;
       });
       return maxAcc + 1;
+    }
+
+
+    /* ===================== V48: PERMANENT ITEM SERIAL NUMBERS (1..N GAP REUSE) & INVOICE SNAPSHOTS ===================== */
+    function ensureItemSerialNos() {
+      const used = new Set();
+      let changed = false;
+      for (let i = 0; i < items.length; i++) {
+        const s = parseInt(items[i].serialNo, 10);
+        if (!isNaN(s) && s > 0 && !used.has(s)) {
+          items[i].serialNo = s;
+          used.add(s);
+        } else {
+          items[i].serialNo = 0;
+        }
+      }
+      let nextCandidate = 1;
+      for (let i = 0; i < items.length; i++) {
+        if (!items[i].serialNo) {
+          while (used.has(nextCandidate)) nextCandidate++;
+          items[i].serialNo = nextCandidate;
+          used.add(nextCandidate);
+          nextCandidate++;
+          changed = true;
+        }
+        if (!items[i].createdTs) {
+          items[i].createdTs = Number(items[i].serialNo);
+        }
+      }
+      return changed;
+    }
+
+    function getNextAvailableItemSerial() {
+      ensureItemSerialNos();
+      const used = new Set();
+      for (let i = 0; i < items.length; i++) {
+        const s = parseInt(items[i].serialNo, 10);
+        if (!isNaN(s) && s > 0) used.add(s);
+      }
+      let n = 1;
+      while (used.has(n)) n++;
+      return n;
+    }
+
+    function snapshotItemIntoHistory(it) {
+      if (!it) return;
+      const allBars = new Set(getItemAllBarcodes(it).map(b => b.toLowerCase()));
+      const nLow = String(it.name || '').trim().toLowerCase();
+      const comp = String(it.company || 'LOCAL').trim().toUpperCase() || 'LOCAL';
+      const grp = String(it.group || 'NONE').trim().toUpperCase() || 'NONE';
+      const cat = String(it.category || 'GENERAL').trim().toUpperCase() || 'GENERAL';
+      const u1 = it.u1 || 'PIECE';
+      const u2 = it.u2 || 'PIECE';
+      const fact = Number(it.fact || 1);
+
+      const stampLines = (linesArr) => {
+        if (!Array.isArray(linesArr)) return;
+        for (let i = 0; i < linesArr.length; i++) {
+          const l = linesArr[i];
+          if (!l) continue;
+          const lb = String(l.bar || '').trim().toLowerCase();
+          const ln = String(l.name || '').trim().toLowerCase();
+          if ((lb && allBars.has(lb)) || (nLow && ln === nLow)) {
+            if (!l.name) l.name = it.name;
+            if (!l.company) l.company = comp;
+            if (!l.group) l.group = grp;
+            if (!l.category) l.category = cat;
+            if (!l.u1) l.u1 = u1;
+            if (!l.u2) l.u2 = u2;
+            if (!l.fact) l.fact = fact;
+            l.archivedItem = true;
+          }
+        }
+      };
+
+      invs.forEach(iv => stampLines(iv.lines));
+      purs.forEach(pr => stampLines(pr.lines));
+      saleRets.forEach(rt => stampLines(rt.lines));
+      slots.forEach(sl => { stampLines(sl.lines); stampLines(sl.editLines); });
+      purSlots.forEach(ps => { stampLines(ps.lines); stampLines(ps.editLines); });
     }
 
     function ensurePartyAccNos() {
@@ -7792,7 +8069,7 @@ Kya aap waqai Restore karna chahte hain?`);
 
     /* ===================== SINGLE-WINDOW QUICK ADD PARTY MODAL ===================== */
     let quickPartyTargetMode = 'sale';
-    const QP_ORDER = ['qpType', 'qpAccNo', 'qpName', 'qpPhone', 'qpOpenBal', 'qpAddr'];
+    const QP_ORDER = ['qpType', 'qpAccNo', 'qpName', 'qpPhone', 'qpOpenBal', 'qpAddr', 'qpDetail'];
 
     function openQuickPartyModal(targetMode = 'sale', defaultType = 'Customer') {
       closeCustSearch(); closeUniSearch();
@@ -7804,6 +8081,7 @@ Kya aap waqai Restore karna chahte hain?`);
       document.getElementById('qpName').value = '';
       document.getElementById('qpPhone').value = '';
       document.getElementById('qpAddr').value = '';
+      if (document.getElementById('qpDetail')) document.getElementById('qpDetail').value = '';
       document.getElementById('qpOpenBal').value = '0';
       document.getElementById('qpErr').innerText = '';
       document.getElementById('quickPartyModal').classList.add('open');
@@ -7835,6 +8113,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const name = (document.getElementById('qpName').value || '').trim().toUpperCase();
       const phone = (document.getElementById('qpPhone').value || '').trim();
       const addr = (document.getElementById('qpAddr').value || '').trim().toUpperCase();
+      const detail = (document.getElementById('qpDetail')?.value || '').trim();
       const openBal = parseFloat(document.getElementById('qpOpenBal').value) || 0;
 
       if (!name) { errEl.innerText = 'Naam likhna zaroori hai!'; document.getElementById('qpName')?.focus(); return; }
@@ -7844,7 +8123,7 @@ Kya aap waqai Restore karna chahte hain?`);
         errEl.innerText = `${type} "${name}" pehle se maujood hai!`; document.getElementById('qpName')?.focus(); return;
       }
 
-      ensureParty(type, name, phone, addr, openBal, accNo);
+      ensureParty(type, name, phone, addr, openBal, accNo, detail);
       saveAll();
       closeQuickPartyModal();
 
@@ -8130,7 +8409,7 @@ Kya aap waqai Restore karna chahte hain?`);
         const hit = findExactBarcodeItem(c);
         if (hit) { errEl.innerText = `Extra Barcode "${c}" pehle se "${hit.name}" par laga hua hai!`; return; }
       }
-      items.push({ barcode, extraBarcodes: cleanedQiExtras, name, shortName, company, group, category, pur, avg: pur, sell, sell2: useSubSale ? sell2 : 0, useSubSale, mainQtyDisc, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
+      items.push({ serialNo: getNextAvailableItemSerial(), createdTs: Date.now(), barcode, extraBarcodes: cleanedQiExtras, name, shortName, company, group, category, pur, avg: pur, sell, sell2: useSubSale ? sell2 : 0, useSubSale, mainQtyDisc, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
       quickExtraBarDraft = [];
       syncQuickExtraBarBtnBadge();
       saveAll();
@@ -9372,7 +9651,7 @@ Kya aap waqai Restore karna chahte hain?`);
           const q1 = Math.max(1, Number(old.q1 || 1));
           const q2 = parseFloat((q1 * p.fact).toFixed(2));
           const autoD = mDiscUnit > 0 ? parseFloat((Math.floor(q1 + 1e-9) * mDiscUnit).toFixed(2)) : 0;
-          targetLines[editIdx] = { bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, mainSell: Number(p.sell || 0), sell2: pSell2, useSubSale: pUseSubSale, autoMainDiscUnit: mDiscUnit, q1, q2, sell: p.sell, discPc: 0, disc: autoD, tot: parseFloat(Math.max(0, (q1 * p.sell) - autoD).toFixed(2)) };
+          targetLines[editIdx] = { bar: p.barcode, name: p.name, company: p.company || 'LOCAL', group: p.group || 'NONE', category: p.category || 'GENERAL', u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, mainSell: Number(p.sell || 0), sell2: pSell2, useSubSale: pUseSubSale, autoMainDiscUnit: mDiscUnit, q1, q2, sell: p.sell, discPc: 0, disc: autoD, tot: parseFloat(Math.max(0, (q1 * p.sell) - autoD).toFixed(2)) };
         }
         activeSaleRowIdx = editIdx;
         saveAll(); drawGrid();
@@ -9398,7 +9677,7 @@ Kya aap waqai Restore karna chahte hain?`);
       }
       const newIdx = targetLines.length;
       const initDisc = mDiscUnit > 0 ? parseFloat(mDiscUnit.toFixed(2)) : 0;
-      targetLines.push({ bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, mainSell: Number(p.sell || 0), sell2: pSell2, useSubSale: pUseSubSale, autoMainDiscUnit: mDiscUnit, q1: 1, q2: p.fact, sell: p.sell, discPc: 0, disc: initDisc, tot: parseFloat(Math.max(0, p.sell - initDisc).toFixed(2)) });
+      targetLines.push({ bar: p.barcode, name: p.name, company: p.company || 'LOCAL', group: p.group || 'NONE', category: p.category || 'GENERAL', u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, mainSell: Number(p.sell || 0), sell2: pSell2, useSubSale: pUseSubSale, autoMainDiscUnit: mDiscUnit, q1: 1, q2: p.fact, sell: p.sell, discPc: 0, disc: initDisc, tot: parseFloat(Math.max(0, p.sell - initDisc).toFixed(2)) });
       activeSaleRowIdx = newIdx;
       saveAll(); drawGrid();
       applyPostSelectFocus('sale', newIdx, targetLines.length, isBarScan, fromNameBarScan);
@@ -10037,7 +10316,7 @@ Kya aap waqai Restore karna chahte hain?`);
           const q1 = Math.max(1, Number(old.q1 || 1));
           const q2 = parseFloat((q1 * p.fact).toFixed(2));
           lines[editIdx] = {
-            bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk,
+            bar: p.barcode, name: p.name, company: p.company || 'LOCAL', group: p.group || 'NONE', category: p.category || 'GENERAL', u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk,
             q1, q2, bonusQ2: 0, purRate: p.pur, discPc: 0, disc: 0,
             sell: Number(p.sell || 0), useSubSale: initUseSub, sell2: initSell2, sell2Manual: initSell2Manual,
             mainQtyDisc: Number(p.mainQtyDisc || 0),
@@ -10063,7 +10342,7 @@ Kya aap waqai Restore karna chahte hain?`);
       }
       const newIdx = lines.length;
       lines.push({
-        bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk,
+        bar: p.barcode, name: p.name, company: p.company || 'LOCAL', group: p.group || 'NONE', category: p.category || 'GENERAL', u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk,
         q1: 1, q2: p.fact, bonusQ2: 0, purRate: p.pur, discPc: 0, disc: 0,
         sell: Number(p.sell || 0), useSubSale: initUseSub, sell2: initSell2, sell2Manual: initSell2Manual,
         mainQtyDisc: Number(p.mainQtyDisc || 0),
@@ -10454,7 +10733,7 @@ Kya aap waqai Restore karna chahte hain?`);
         } else {
           const q1 = Math.max(1, Number(old.q1 || 1));
           const q2 = parseFloat((q1 * p.fact).toFixed(2));
-          retLines[editIdx] = { bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, q1, q2, sell: p.sell, discPc: 0, disc: 0, tot: parseFloat((q1 * p.sell).toFixed(2)) };
+          retLines[editIdx] = { bar: p.barcode, name: p.name, company: p.company || 'LOCAL', group: p.group || 'NONE', category: p.category || 'GENERAL', u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, q1, q2, sell: p.sell, discPc: 0, disc: 0, tot: parseFloat((q1 * p.sell).toFixed(2)) };
         }
         drawRetGrid();
         applyPostSelectFocus('ret', editIdx, retLines.length, isBarScan, fromNameBarScan);
@@ -10469,7 +10748,7 @@ Kya aap waqai Restore karna chahte hain?`);
         applyPostSelectFocus('ret', existingIdx, retLines.length, isBarScan, fromNameBarScan);
         return;
       }
-      const newIdx = retLines.length; retLines.push({ bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, q1: 1, q2: p.fact, sell: p.sell, discPc: 0, disc: 0, tot: p.sell });
+      const newIdx = retLines.length; retLines.push({ bar: p.barcode, name: p.name, company: p.company || 'LOCAL', group: p.group || 'NONE', category: p.category || 'GENERAL', u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, q1: 1, q2: p.fact, sell: p.sell, discPc: 0, disc: 0, tot: p.sell });
       drawRetGrid();
       applyPostSelectFocus('ret', newIdx, retLines.length, isBarScan, fromNameBarScan);
     }
@@ -11217,12 +11496,12 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     /* ===================== KHATA MODULE ===================== */
-    function ensureParty(type, name, phone, addr, openBal, customAccNo) {
+    function ensureParty(type, name, phone, addr, openBal, customAccNo, detail = '') {
       if (!name) return;
       if (type === 'Customer' && isCounterSale(name)) return;
       if (!parties.some(p => p.type === type && p.name.toLowerCase() === name.toLowerCase())) {
         const accNo = (customAccNo && !isNaN(parseInt(customAccNo, 10))) ? parseInt(customAccNo, 10) : getNextPartyAccNo();
-        parties.push({ accNo, type, name, phone: phone || '', addr: addr || '', openBal: Number(openBal || 0), settled: 0 });
+        parties.push({ accNo, type, name, phone: phone || '', addr: addr || '', detail: detail || '', openBal: Number(openBal || 0), settled: 0 });
       }
     }
     function addKhataParty() {
@@ -11235,6 +11514,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const name = document.getElementById('kName').value.trim();
       const phone = document.getElementById('kPhone').value.trim();
       const addr = document.getElementById('kAddr').value.trim();
+      const detail = (document.getElementById('kDetail')?.value || '').trim();
       const openBal = parseFloat(document.getElementById('kOpen').value) || 0;
       if (!name) return alert('Name likhein.');
       if (parties.some(p => Number(p.accNo) === accNo)) {
@@ -11243,8 +11523,8 @@ Kya aap waqai Restore karna chahte hain?`);
       if (parties.some(p => p.type === type && p.name.toLowerCase() === name.toLowerCase())) {
         return alert(`${type} "${name}" pehle se maujood hai!`);
       }
-      ensureParty(type, name, phone, addr, openBal, accNo);
-      ['kName','kPhone','kAddr','kOpen'].forEach(id => document.getElementById(id).value = '');
+      ensureParty(type, name, phone, addr, openBal, accNo, detail);
+      ['kName','kPhone','kAddr','kDetail','kOpen'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
       saveAll(); drawKhata();
       refreshKhataNextAccNo();
     }
@@ -11293,7 +11573,7 @@ Kya aap waqai Restore karna chahte hain?`);
           <td>${p.type}</td>
           <td><strong>${p.name}</strong></td>
           <td>${p.phone || '-'}</td>
-          <td>${p.addr || '-'}</td>
+          <td title="${String(p.detail || '').replace(/"/g, '&quot;')}">${p.addr || '-'}${p.detail ? `<div class="k-detail-sub">📝 ${p.detail}</div>` : ''}</td>
           <td class="r">${Number(p.openBal || 0).toFixed(2)}</td>
           <td class="r">${st.bill.toFixed(2)}</td>
           <td class="r" style="color:#15803d;">${st.cashDone.toFixed(2)}</td>
@@ -11341,6 +11621,7 @@ Kya aap waqai Restore karna chahte hain?`);
         document.getElementById('epName').value = p.name || '';
         document.getElementById('epPhone').value = p.phone || '';
         document.getElementById('epAddr').value = p.addr || '';
+        if (document.getElementById('epDetail')) document.getElementById('epDetail').value = p.detail || '';
         document.getElementById('epOpenBal').value = Number(p.openBal || 0);
         document.getElementById('epErr').innerText = '';
         document.getElementById('editPartyModal').classList.add('open');
@@ -11361,6 +11642,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const newName = (document.getElementById('epName').value || '').trim();
       const newPhone = (document.getElementById('epPhone').value || '').trim();
       const newAddr = (document.getElementById('epAddr').value || '').trim();
+      const newDetail = (document.getElementById('epDetail')?.value || '').trim();
       const newOpenBal = parseFloat(document.getElementById('epOpenBal').value) || 0;
 
       if (!newName) { errEl.innerText = 'Name khali nahi ho sakta!'; return; }
@@ -11373,7 +11655,7 @@ Kya aap waqai Restore karna chahte hain?`);
         errEl.innerText = `${type} "${newName}" pehle se maujood hai!`; return;
       }
 
-      parties[idx] = { ...parties[idx], accNo: newAccNo, name: newName, phone: newPhone, addr: newAddr, openBal: newOpenBal };
+      parties[idx] = { ...parties[idx], accNo: newAccNo, name: newName, phone: newPhone, addr: newAddr, detail: newDetail, openBal: newOpenBal };
 
       // Cascade name change across all invoices, returns, purchases, cash flow & held slots so history/balance stays intact!
       const oldLow = oldName.toLowerCase();
@@ -11407,12 +11689,73 @@ Kya aap waqai Restore karna chahte hain?`);
       if (t && !t.value) t.value = getLocalTodayIso();
     }
 
+    function getMonthsAgoIso(months) {
+      const d = new Date();
+      d.setMonth(d.getMonth() - Math.max(1, Number(months || 1)));
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
     function setLedgerOneMonth() {
+      setLedgerPreset('1month');
+    }
+
+    function setLedgerPreset(preset) {
       const f = document.getElementById('ldgFromDate');
       const t = document.getElementById('ldgToDate');
-      if (f) f.value = getOneMonthAgoIso();
-      if (t) t.value = getLocalTodayIso();
+      const today = getLocalTodayIso();
+      if (t) t.value = today;
+      if (f) {
+        if (preset === 'today') f.value = today;
+        else if (preset === '7days') f.value = getDaysAgoIso(6);
+        else if (preset === '3months') f.value = getMonthsAgoIso(3);
+        else f.value = getOneMonthAgoIso();
+      }
       drawLedger();
+    }
+
+    function onLedgerDateInputChange() {
+      const f = document.getElementById('ldgFromDate');
+      const t = document.getElementById('ldgToDate');
+      if (f && !f.value) f.value = getOneMonthAgoIso();
+      if (t && !t.value) t.value = getLocalTodayIso();
+      drawLedger();
+    }
+
+    function selectLedgerMainTab(type) {
+      const lt = document.getElementById('ldgType');
+      if (lt) lt.value = type;
+      onLedgerTypeChange();
+    }
+
+    function syncLedgerMainTabBtns() {
+      const type = document.getElementById('ldgType')?.value || 'Customer';
+      document.getElementById('ldgTabCust')?.classList.toggle('active', type === 'Customer');
+      document.getElementById('ldgTabSupp')?.classList.toggle('active', type === 'Supplier');
+      document.getElementById('ldgTabItem')?.classList.toggle('active', type === 'Item');
+      const dc = document.getElementById('ldgDateControls');
+      if (dc) dc.style.display = (type !== 'Item' && ldgMode === 'summary') ? 'none' : 'inline-flex';
+    }
+
+    function updateLedgerContextBanner(type, searchTxt, fromD, toD) {
+      const txtEl = document.getElementById('ldgContextText');
+      const pillEl = document.getElementById('ldgContextDatePill');
+      if (!txtEl) return;
+      const dateStr = (fromD || toD) ? `${fmtDateDMY(fromD || getOneMonthAgoIso())} تا ${fmtDateDMY(toD || getLocalTodayIso())}` : 'Live Balance';
+      if (type === 'Item') {
+        const mLbl = itemLdgMode === 'sale' ? 'صرف سیل (Sale Only)' : (itemLdgMode === 'pur' ? 'صرف پرچیز (Purchase Only)' : (itemLdgMode === 'cust' ? 'کسٹمر وائز (Customer-wise)' : 'مکمل ہسٹری (Sale + Purchase)'));
+        txtEl.innerHTML = `📌 <strong>Item Ledger</strong> ➔ <strong>${searchTxt || 'تمام آئٹمز (Filtered)'}</strong> ➔ ${mLbl}`;
+        if (pillEl) pillEl.innerText = `📅 ${dateStr}`;
+      } else {
+        const pLbl = type === 'Supplier' ? 'Supplier Ledger' : 'Customer Ledger';
+        if (ldgMode === 'summary') {
+          txtEl.innerHTML = `📌 <strong>${pLbl}</strong> ➔ <strong>${searchTxt || (type === 'Supplier' ? 'تمام سپلائرز کی بقایا لسٹ' : 'تمام کسٹمرز کی بقایا لسٹ')}</strong> ➔ Baqaya List (کلک کریں تو مکمل کھاتہ کھلے گا)`;
+          if (pillEl) pillEl.innerText = '📊 Live Overall Baqaya';
+        } else {
+          const mLbl = ldgMode === 'item' ? 'آئٹم تفصیل (Item Detail)' : 'بل اور کیش (Slip Ledger)';
+          txtEl.innerHTML = `📌 <strong>${pLbl}</strong> ➔ <strong>${searchTxt || ('تمام ' + type + 's')}</strong> ➔ ${mLbl}`;
+          if (pillEl) pillEl.innerText = `📅 ${dateStr}`;
+        }
+      }
     }
 
     function clearTableColFiltersBySelector(sel) {
@@ -11466,24 +11809,29 @@ Kya aap waqai Restore karna chahte hain?`);
       clearTableColFiltersBySelector('#ldgGridWrap table');
       if (inp) inp.value = '';
       if (type === 'Item') {
-        if (inp) inp.placeholder = 'Item Name / Barcode...';
+        if (inp) inp.placeholder = 'Barcode, Item ya Short Name...';
         if (pTog) pTog.style.display = 'none';
         if (iTog) iTog.style.display = 'inline-flex';
         if (mFilt) mFilt.style.display = 'inline-flex';
       } else {
-        if (inp) inp.placeholder = 'Acc # ya Party Name...';
+        if (inp) inp.placeholder = type === 'Supplier' ? 'Acc # ya Supplier Name...' : 'Acc # ya Customer Name...';
         if (pTog) pTog.style.display = 'inline-flex';
         if (iTog) iTog.style.display = 'none';
         if (mFilt) mFilt.style.display = 'none';
       }
+      syncLedgerMainTabBtns();
       syncLedgerZeroToggleUi();
       drawLedger();
     }
 
     function clearLedgerFilters() {
-      ['ldgComp','ldgGrp','ldgCat','ldgFromDate','ldgToDate'].forEach(id => {
+      ['ldgComp','ldgGrp','ldgCat'].forEach(id => {
         const el = document.getElementById(id); if (el) el.value = '';
       });
+      const f = document.getElementById('ldgFromDate');
+      const t = document.getElementById('ldgToDate');
+      if (f) f.value = getOneMonthAgoIso();
+      if (t) t.value = getLocalTodayIso();
       clearTableColFiltersBySelector('#ldgGridWrap table');
       closeUniSearch();
       drawLedger();
@@ -11499,6 +11847,7 @@ Kya aap waqai Restore karna chahte hain?`);
       document.getElementById('ldgBtnSlip')?.classList.toggle('active', mode === 'slip');
       document.getElementById('ldgBtnItem')?.classList.toggle('active', mode === 'item');
       document.getElementById('ldgBtnSummary')?.classList.toggle('active', mode === 'summary');
+      syncLedgerMainTabBtns();
       syncLedgerZeroToggleUi();
       drawLedger();
     }
@@ -11598,12 +11947,14 @@ Kya aap waqai Restore karna chahte hain?`);
       const fGrp = (document.getElementById('ldgGrp')?.value || '').trim().toUpperCase();
       const fCat = (document.getElementById('ldgCat')?.value || '').trim().toUpperCase();
       const matchItem = (line) => {
-        const meta = getItemMeta(line.bar, line.name);
+        const meta = getItemMeta(line.bar, line.name, line);
         if (fComp && !meta.company.includes(fComp)) return false;
         if (fGrp && !meta.group.includes(fGrp)) return false;
         if (fCat && !meta.category.includes(fCat)) return false;
         if (!q) return true;
-        return String(line.name || '').toLowerCase().includes(q) || String(line.bar || '').toLowerCase().includes(q);
+        const mIt = findExactBarcodeItem(line.bar);
+        const sName = mIt ? String(mIt.shortName || '').toLowerCase() : '';
+        return String(line.name || '').toLowerCase().includes(q) || String(line.bar || '').toLowerCase().includes(q) || (sName && sName.includes(q));
       };
 
       const saleEvents = [];
@@ -11748,10 +12099,16 @@ Kya aap waqai Restore karna chahte hain?`);
       const type = document.getElementById('ldgType').value;
       const rawSearch = (document.getElementById('ldgSearch').value || '').trim();
       const q = rawSearch.toLowerCase();
-      let fromD = document.getElementById('ldgFromDate')?.value || '';
-      let toD = document.getElementById('ldgToDate')?.value || '';
+      const fEl = document.getElementById('ldgFromDate');
+      const tEl = document.getElementById('ldgToDate');
+      if (fEl && !fEl.value) fEl.value = getOneMonthAgoIso();
+      if (tEl && !tEl.value) tEl.value = getLocalTodayIso();
+      let fromD = fEl?.value || getOneMonthAgoIso();
+      let toD = tEl?.value || getLocalTodayIso();
       if (fromD && toD && fromD > toD) { const x = fromD; fromD = toD; toD = x; }
       const hasRange = !!(fromD || toD);
+      syncLedgerMainTabBtns();
+      updateLedgerContextBanner(type, rawSearch, fromD, toD);
 
       if (type === 'Item') {
         drawItemLedger(q, fromD, toD, hasRange);
@@ -12619,16 +12976,16 @@ Kya aap waqai Restore karna chahte hain?`);
     }
     function delExpense(id) { requirePin(() => { exps = exps.filter(e => e.id !== id); saveAll(); drawIncomeExp(); }); }
 
-    function getItemMeta(bar, nameHint = '') {
+    function getItemMeta(bar, nameHint = '', lineObj = null) {
       const bStr = String(bar || '').trim().toLowerCase();
       const nStr = String(nameHint || '').trim().toLowerCase();
       let it = bStr ? findExactBarcodeItem(bStr) : null;
       if (!it && nStr) it = items.find(x => String(x.name || '').trim().toLowerCase() === nStr);
       return {
-        company: ((it && it.company) || 'LOCAL').toUpperCase(),
-        group: ((it && it.group) || 'NONE').toUpperCase(),
-        category: ((it && it.category) || 'GENERAL').toUpperCase(),
-        name: (it && it.name) || nameHint || ''
+        company: ((it && it.company) || (lineObj && lineObj.company) || 'LOCAL').toUpperCase(),
+        group: ((it && it.group) || (lineObj && lineObj.group) || 'NONE').toUpperCase(),
+        category: ((it && it.category) || (lineObj && lineObj.category) || 'GENERAL').toUpperCase(),
+        name: (it && it.name) || (lineObj && lineObj.name) || nameHint || ''
       };
     }
 
@@ -12669,7 +13026,7 @@ Kya aap waqai Restore karna chahte hain?`);
         const lineSum = lines.reduce((a, b) => a + Number(b.tot || 0), 0);
         const invDisc = Number(iv.dRs || 0);
         lines.forEach(l => {
-          const meta = getItemMeta(l.bar, l.name);
+          const meta = getItemMeta(l.bar, l.name, l);
           if (!passFilter(meta, l.name, l.bar)) return;
           const shareDisc = lineSum > 0 ? (Number(l.tot || 0) / lineSum) * invDisc : 0;
           const netSale = Math.max(0, Number(l.tot || 0) - shareDisc);
@@ -12681,7 +13038,7 @@ Kya aap waqai Restore karna chahte hain?`);
 
       saleRets.filter(rt => !hasRange || isDateInRange(rt.date, fromD, toD)).forEach(rt => {
         (rt.lines || []).forEach(l => {
-          const meta = getItemMeta(l.bar, l.name);
+          const meta = getItemMeta(l.bar, l.name, l);
           if (!passFilter(meta, l.name, l.bar)) return;
           const netRet = Number(l.tot || 0);
           const cost = Number(l.q1 || 0) * getEffectiveLineUnitCost(l);
@@ -12692,7 +13049,7 @@ Kya aap waqai Restore karna chahte hain?`);
 
       purs.filter(pr => !hasRange || isDateInRange(pr.date, fromD, toD)).forEach(pr => {
         (pr.lines || []).forEach(l => {
-          const meta = getItemMeta(l.bar, l.name);
+          const meta = getItemMeta(l.bar, l.name, l);
           if (!passFilter(meta, l.name, l.bar)) return;
           const key = mode === 'item' ? `${l.bar} — ${l.name}` : (mode === 'company' ? meta.company : (mode === 'group' ? meta.group : meta.category));
           addEntry(key, { bar: l.bar, name: l.name, company: meta.company, group: meta.group, category: meta.category }, 0, 0, 0, Number(l.q1 || 0), Number(l.tot || 0));
@@ -12747,7 +13104,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const matchDocSearch = (docNo, party, dev, lines) => {
         if (fComp || fGrp || fCat) {
           const anyLine = (lines || []).some(l => {
-            const m = getItemMeta(l.bar, l.name);
+            const m = getItemMeta(l.bar, l.name, l);
             return (!fComp || m.company.includes(fComp)) && (!fGrp || m.group.includes(fGrp)) && (!fCat || m.category.includes(fCat));
           });
           if (!anyLine) return false;
@@ -12755,7 +13112,7 @@ Kya aap waqai Restore karna chahte hain?`);
         if (!pSearch) return true;
         if (String(docNo || '').toLowerCase().includes(pSearch) || String(party || '').toLowerCase().includes(pSearch) || String(dev || '').toLowerCase().includes(pSearch)) return true;
         return (lines || []).some(l => {
-          const m = getItemMeta(l.bar, l.name);
+          const m = getItemMeta(l.bar, l.name, l);
           return String(l.name || '').toLowerCase().includes(pSearch) || String(l.bar || '').toLowerCase().includes(pSearch) || m.company.toLowerCase().includes(pSearch) || m.group.toLowerCase().includes(pSearch) || m.category.toLowerCase().includes(pSearch);
         });
       };
@@ -13683,7 +14040,7 @@ Kya aap waqai Restore karna chahte hain?`);
         ex.stk = parseFloat(stk.toFixed(4));
         if (oldStk <= 0 || ex.stk <= 0 || !Number(ex.avg || 0)) ex.avg = pur;
       } else {
-        items.push({ barcode, extraBarcodes: cleanedExtras, name, shortName, company, group, category, pur, avg: pur, sell, useSubSale, sell2: useSubSale ? sell2 : 0, mainQtyDisc, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
+        items.push({ serialNo: getNextAvailableItemSerial(), createdTs: Date.now(), barcode, extraBarcodes: cleanedExtras, name, shortName, company, group, category, pur, avg: pur, sell, useSubSale, sell2: useSubSale ? sell2 : 0, mainQtyDisc, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
       }
       saveAll(); drawMaster();
       resetMasterForm();
@@ -13724,14 +14081,9 @@ Kya aap waqai Restore karna chahte hain?`);
       const idx = items.findIndex(i => String(i.barcode || '') === String(bar || ''));
       if (idx === -1) return;
       const it = items[idx];
-      const u = getItemLinkUsage(it);
-      if (u.total > 0) {
-        const parts = [];
-        if (u.sale) parts.push(`Sale (${u.sale})`);
-        if (u.pur) parts.push(`Purchase (${u.pur})`);
-        if (u.ret) parts.push(`Return (${u.ret})`);
-        if (u.hold) parts.push(`Hold Bill (${u.hold})`);
-        const msg = `"${it.name}" pehle se ${parts.join(', ')} mein istemal ho chuka hai — is liye delete nahi ho sakta!`;
+      const stkNum = Number(it.stk || 0);
+      if (Math.abs(stkNum) >= 1e-9) {
+        const msg = `⛔ "${it.name}" ka Stock ${stkNum} hai! Sirf 0 (Zero) stock wala item hi delete ho sakta hai (+ ya - stock delete nahi ho sakta).`;
         showBarcodeToast(msg);
         alert(msg);
         return;
@@ -13740,12 +14092,22 @@ Kya aap waqai Restore karna chahte hain?`);
         const curIdx = items.findIndex(i => String(i.barcode || '') === String(bar || ''));
         if (curIdx === -1) return;
         const curIt = items[curIdx];
-        if (!confirm(`Kya aap unused item "${curIt.name}" (${curIt.barcode}) ko hamesha ke liye delete karna chahte hain?`)) return;
+        if (Math.abs(Number(curIt.stk || 0)) >= 1e-9) {
+          return alert('Sirf 0 stock wala item hi delete ho sakta hai!');
+        }
+        const ok = confirm(
+          `Item #${curIt.serialNo || '-'} "${curIt.name}" (${curIt.barcode}) ka Stock 0 hai.\n\n` +
+          `✅ Purani Sale, Purchase, Return slips aur Khata/Profit mein is ka Naam, Company, Group aur Category mehfooz rahenge.\n` +
+          `✅ Ye sirf aage ki Item List se delete hoga aur Serial #${curIt.serialNo || '-'} naye item ke liye khali ho jayega.\n\n` +
+          `Kya aap delete karna chahte hain?`
+        );
+        if (!ok) return;
+        snapshotItemIntoHistory(curIt);
         items.splice(curIdx, 1);
         if (editingMasterOrigBar === curIt.barcode) resetMasterForm();
         saveAll();
         drawMaster();
-        showBarcodeToast(`Item "${curIt.name}" delete ho gaya!`);
+        showBarcodeToast(`Item #${curIt.serialNo || ''} "${curIt.name}" delete ho gaya (Slips mehfooz hain)!`);
       });
     }
 
@@ -13847,30 +14209,41 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function getMasterItemColValue(it, colIdx) {
-      if (colIdx === 0) return String(it.barcode || '').trim();
-      if (colIdx === 1) return String(it.name || '').trim();
-      if (colIdx === 2) return String(it.shortName || '').trim();
-      if (colIdx === 3) return String(it.company || 'LOCAL').trim();
-      if (colIdx === 4) return String(it.group || 'NONE').trim();
-      if (colIdx === 5) return String(it.category || 'GENERAL').trim();
-      if (colIdx === 6) return Number(it.pur || 0).toFixed(2);
-      if (colIdx === 7) return Number(it.avg || 0).toFixed(2);
-      if (colIdx === 8) return Number(it.sell || 0).toFixed(2);
-      if (colIdx === 9) return String(it.stk ?? 0);
+      if (colIdx === 0) return String(it.serialNo || '');
+      if (colIdx === 1) return String(it.barcode || '').trim();
+      if (colIdx === 2) return String(it.name || '').trim();
+      if (colIdx === 3) return String(it.shortName || '').trim();
+      if (colIdx === 4) return String(it.company || 'LOCAL').trim();
+      if (colIdx === 5) return String(it.group || 'NONE').trim();
+      if (colIdx === 6) return String(it.category || 'GENERAL').trim();
+      if (colIdx === 7) return Number(it.pur || 0).toFixed(2);
+      if (colIdx === 8) return Number(it.avg || 0).toFixed(2);
+      if (colIdx === 9) return Number(it.sell || 0).toFixed(2);
+      if (colIdx === 10) return String(it.stk ?? 0);
       return '';
     }
 
     function getMasterItemColNum(it, colIdx) {
-      if (colIdx === 6) return Number(it.pur || 0);
-      if (colIdx === 7) return Number(it.avg || 0);
-      if (colIdx === 8) return Number(it.sell || 0);
-      if (colIdx === 9) return Number(it.stk || 0);
+      if (colIdx === 0) return Number(it.serialNo || 0);
+      if (colIdx === 7) return Number(it.pur || 0);
+      if (colIdx === 8) return Number(it.avg || 0);
+      if (colIdx === 9) return Number(it.sell || 0);
+      if (colIdx === 10) return Number(it.stk || 0);
       return NaN;
     }
 
     function sortMasterItemsList(arr, mode) {
+      ensureItemSerialNos();
       if (mode === 'original') return arr;
       const copy = arr.slice();
+      if (mode === 'newest_first') {
+        copy.sort((a, b) => (Number(b.createdTs || 0) - Number(a.createdTs || 0)) || (Number(b.serialNo || 0) - Number(a.serialNo || 0)));
+        return copy;
+      }
+      if (mode === 'serial_asc') {
+        copy.sort((a, b) => Number(a.serialNo || 0) - Number(b.serialNo || 0));
+        return copy;
+      }
       if (mode === 'name_az') {
         copy.sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
         return copy;
@@ -13925,7 +14298,15 @@ Kya aap waqai Restore karna chahte hain?`);
       const activeCols = colMap ? Object.keys(colMap).map(Number) : [];
 
       const q = (document.getElementById('mFastSearch')?.value || '').trim().toLowerCase();
-      let filtered = q ? rankAndFilterItems(q, items) : items;
+      let filtered = items;
+      if (q) {
+        if (/^#\d+$/.test(q)) {
+          const sn = parseInt(q.slice(1), 10);
+          filtered = items.filter(it => Number(it.serialNo || 0) === sn);
+        } else {
+          filtered = rankAndFilterItems(q, items);
+        }
+      }
 
       // 1) Fast IN-MEMORY Data-Level Column Filtering (ZERO 4,256-row DOM lag!)
       if (activeCols.length) {
@@ -13944,7 +14325,7 @@ Kya aap waqai Restore karna chahte hain?`);
             if (rule.allowedSet) {
               if (rule.allowedSet.size === 0) return false;
               const key = getMasterItemColValue(it, cIdx) || '(Empty)';
-              if (cIdx === 0) {
+              if (cIdx === 1) {
                 // Match primary or any extra barcode if barcode column is filtered
                 if (!rule.allowedSet.has(key)) return false;
               } else if (!rule.allowedSet.has(key)) {
@@ -13979,25 +14360,25 @@ Kya aap waqai Restore karna chahte hain?`);
           : `${filtered.length}${fltTag} items (Total: ${items.length})`;
       }
 
+      ensureItemSerialNos();
       let rowsHtml = slice.map(i => {
         const exCnt = Array.isArray(i.extraBarcodes) ? i.extraBarcodes.length : 0;
         const badgeHtml = exCnt > 0
           ? `<span class="bar-badge" title="View/Add Extra Barcodes (${i.extraBarcodes.join(', ')})" onclick="openItemBarcodesDirect('${escJs(i.barcode)}')">+${exCnt}</span>`
           : `<span class="bar-badge" style="background:#64748b;" title="Add Extra Barcode" onclick="openItemBarcodesDirect('${escJs(i.barcode)}')">+</span>`;
-        const allBars = getItemAllBarcodes(i);
-        const linked = allBars.some(b => linkedSets.bars.has(b.toLowerCase())) || linkedSets.names.has(String(i.name || '').trim().toLowerCase());
+        const isZeroStk = Math.abs(Number(i.stk || 0)) < 1e-9;
         const isSales = typeof isSalesmanRole === 'function' && isSalesmanRole();
-        const delBtn = isSales ? '' : (linked
-          ? `<button type="button" class="mini-btn btn-del-locked" title="Invoice mein istemal ho chuka hai — delete nahi ho sakta" onclick="deleteMasterRow('${escJs(i.barcode)}')">🔒</button>`
-          : `<button type="button" class="mini-btn" style="background:#b91c1c;" title="Unused item delete karein" onclick="deleteMasterRow('${escJs(i.barcode)}')">Del</button>`);
-        return `<tr><td><strong>${i.barcode}</strong>${badgeHtml}</td><td class="m-col-name"><strong>${i.name}</strong></td><td>${i.shortName || '-'}</td><td>${i.company || 'LOCAL'}</td><td>${i.group || 'NONE'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r">${Number(i.avg || 0).toFixed(2)}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r ${stkClass(i.stk)}">${i.stk}</td><td><div class="m-act-cell"><button type="button" class="mini-btn" onclick="editMasterRow('${escJs(i.barcode)}')">Edit</button>${delBtn}</div></td></tr>`;
+        const delBtn = isSales ? '' : (!isZeroStk
+          ? `<button type="button" class="mini-btn btn-del-locked" title="Sirf 0 stock wala item delete ho sakta hai (+ ya - stock locked hai)" onclick="deleteMasterRow('${escJs(i.barcode)}')">🔒</button>`
+          : `<button type="button" class="mini-btn" style="background:#b91c1c;" title="0 stock item delete karein (Slips mein naam mehfooz rahega)" onclick="deleteMasterRow('${escJs(i.barcode)}')">Del</button>`);
+        return `<tr><td><strong>#${i.serialNo || '-'}</strong></td><td><strong>${i.barcode}</strong>${badgeHtml}</td><td class="m-col-name"><strong>${i.name}</strong></td><td>${i.shortName || '-'}</td><td>${i.company || 'LOCAL'}</td><td>${i.group || 'NONE'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r">${Number(i.avg || 0).toFixed(2)}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r ${stkClass(i.stk)}">${i.stk}</td><td><div class="m-act-cell"><button type="button" class="mini-btn" onclick="editMasterRow('${escJs(i.barcode)}')">Edit</button>${delBtn}</div></td></tr>`;
       }).join('');
 
       if (filtered.length > slice.length) {
         const rem = filtered.length - slice.length;
-        rowsHtml += `<tr class="load-more-row"><td colspan="10">Showing ${slice.length} of ${filtered.length} items &nbsp; <button type="button" class="mini-btn" style="background:#1d4ed8;" onclick="loadMoreMasterRows(false)">Load +200 More</button> <button type="button" class="mini-btn" style="background:#0f766e;" onclick="loadMoreMasterRows(true)">Show All (${rem} more)</button></td></tr>`;
+        rowsHtml += `<tr class="load-more-row"><td colspan="12">Showing ${slice.length} of ${filtered.length} items &nbsp; <button type="button" class="mini-btn" style="background:#1d4ed8;" onclick="loadMoreMasterRows(false)">Load +200 More</button> <button type="button" class="mini-btn" style="background:#0f766e;" onclick="loadMoreMasterRows(true)">Show All (${rem} more)</button></td></tr>`;
       }
-      bodyEl.innerHTML = rowsHtml || '<tr><td colspan="10" style="text-align:center;color:#64748b;padding:12px;">Koi item nahi mila</td></tr>';
+      bodyEl.innerHTML = rowsHtml || '<tr><td colspan="12" style="text-align:center;color:#64748b;padding:12px;">Koi item nahi mila</td></tr>';
       if (mTbl) enhanceTableColFilters(mTbl);
     }
 
@@ -14153,7 +14534,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const th = table.querySelector(`thead tr th:nth-child(${colIdx + 1})`);
       const colName = th ? (th.textContent || '').replace(/[▾⛛]/g, '').trim() : 'Column';
       const isBarCol = isBarcodeColumnHeader(colName);
-      const isNum = isMasterTbl ? (colIdx >= 5 && colIdx <= 8) : (!isBarCol && isNumericColumn(table, colIdx));
+      const isNum = isMasterTbl ? (colIdx === 0 || (colIdx >= 7 && colIdx <= 10)) : (!isBarCol && isNumericColumn(table, colIdx));
 
       // Collect unique values: for Item Add read directly from `items` array in memory (2ms, ZERO DOM freeze!)
       const valMap = {};
@@ -15844,6 +16225,344 @@ Kya aap waqai Restore karna chahte hain?`);
       bodyEl.innerHTML = rowsHtml || '<tr><td colspan="8" style="text-align:center;color:#b91c1c;font-weight:bold;padding:12px;">Koi item nahi mila</td></tr>';
     }
 
+
+    /* ===================== V48: EXTRA 6-CHAR MIX MASTER PASSWORD & 6-MONTH UNUSED ITEMS MANAGER ===================== */
+    let pendingExtraPinCb = null;
+    let u6mFilterMode = 'all';
+    let u6mSelectedBars = new Set();
+    let u6mCachedRows = [];
+
+    function getSixMonthsAgoIso() {
+      const d = new Date();
+      d.setMonth(d.getMonth() - 6);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function requireExtraMasterPin(titleTxt, descTxt, onSuccess) {
+      if (typeof isSalesmanRole === 'function' && isSalesmanRole()) {
+        return showBarcodeToast('⛔ Yeh section sirf Admin account ke liye hai!');
+      }
+      pendingExtraPinCb = onSuccess;
+      const modal = document.getElementById('extraMasterPinModal');
+      const tEl = document.getElementById('extraPinTitle');
+      const dEl = document.getElementById('extraPinDesc');
+      const inp = document.getElementById('extraPinInput');
+      const err = document.getElementById('extraPinErr');
+      if (tEl) tEl.innerText = titleTxt || '🔐 Extra Master Password (6-Char Mix)';
+      if (dEl) dEl.innerText = descTxt || '6-Character Extra Master Password (Numbers + Letters Mix) darj karein:';
+      if (err) err.innerText = '';
+      if (inp) inp.value = '';
+      if (modal) modal.classList.add('open');
+      setTimeout(() => { if (inp) inp.focus(); }, 30);
+    }
+
+    function closeExtraMasterPinModal() {
+      pendingExtraPinCb = null;
+      document.getElementById('extraMasterPinModal')?.classList.remove('open');
+    }
+
+    function submitExtraMasterPin() {
+      const inp = document.getElementById('extraPinInput');
+      const err = document.getElementById('extraPinErr');
+      const entered = (inp ? inp.value : '').trim();
+      if (entered !== getArchivePin()) {
+        if (err) err.innerText = '❌ Galat 6-Character Extra Master Password!';
+        if (inp) { inp.value = ''; inp.focus(); }
+        return;
+      }
+      const cb = pendingExtraPinCb;
+      closeExtraMasterPinModal();
+      if (typeof cb === 'function') cb();
+    }
+
+    function computeLastUsedItemDatesMap() {
+      const byBar = new Map();
+      const byName = new Map();
+      const touch = (bar, name, dateStr) => {
+        const d = String(dateStr || '').trim();
+        if (!d) return;
+        const b = String(bar || '').trim().toLowerCase();
+        const n = String(name || '').trim().toLowerCase();
+        if (b && (!byBar.has(b) || d > byBar.get(b))) byBar.set(b, d);
+        if (n && (!byName.has(n) || d > byName.get(n))) byName.set(n, d);
+      };
+      invs.forEach(iv => (iv.lines || []).forEach(l => touch(l.bar, l.name, iv.date)));
+      purs.forEach(pr => (pr.lines || []).forEach(l => touch(l.bar, l.name, pr.date)));
+      saleRets.forEach(rt => (rt.lines || []).forEach(l => touch(l.bar, l.name, rt.date)));
+      return { byBar, byName };
+    }
+
+    function buildUnused6mRows() {
+      ensureItemSerialNos();
+      const cutoff = getSixMonthsAgoIso();
+      const { byBar, byName } = computeLastUsedItemDatesMap();
+      const list = [];
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i];
+        let lastDate = '';
+        const bars = getItemAllBarcodes(it);
+        for (let bi = 0; bi < bars.length; bi++) {
+          const d = byBar.get(bars[bi].toLowerCase()) || '';
+          if (d && (!lastDate || d > lastDate)) lastDate = d;
+        }
+        const nLow = String(it.name || '').trim().toLowerCase();
+        const dn = byName.get(nLow) || '';
+        if (dn && (!lastDate || dn > lastDate)) lastDate = dn;
+
+        if (!lastDate || lastDate <= cutoff) {
+          const stk = Number(it.stk || 0);
+          const pur = Number(it.pur || 0);
+          const sell = Number(it.sell || 0);
+          list.push({
+            it,
+            serialNo: it.serialNo || 0,
+            barcode: it.barcode,
+            name: it.name,
+            lastDate,
+            stk,
+            pur,
+            sell,
+            purVal: stk * pur,
+            saleVal: stk * sell
+          });
+        }
+      }
+      list.sort((a, b) => Number(b.serialNo || 0) - Number(a.serialNo || 0));
+      return { cutoff, list };
+    }
+
+    function openUnused6mGate() {
+      if (typeof isSalesmanRole === 'function' && isSalesmanRole()) {
+        return showBarcodeToast('⛔ Salesman account mein 6-Month Unused Items kholna band hai!');
+      }
+      requireExtraMasterPin(
+        '🔐 6-Month Unused Items — Extra Master Password',
+        '6 Mahine se Unused Items dekhne ke liye apna 6-Char Mix Extra Master Password darj karein:',
+        () => {
+          u6mFilterMode = 'all';
+          u6mSelectedBars.clear();
+          const s = document.getElementById('u6mSearch');
+          if (s) s.value = '';
+          setUnused6mFilter('all', false);
+          document.getElementById('unused6mModal')?.classList.add('open');
+          renderUnused6mList();
+        }
+      );
+    }
+
+    function closeUnused6mModal() {
+      document.getElementById('unused6mModal')?.classList.remove('open');
+    }
+
+    function setUnused6mFilter(mode, rerender = true) {
+      u6mFilterMode = mode;
+      document.getElementById('u6mFltAll')?.classList.toggle('active', mode === 'all');
+      document.getElementById('u6mFltZero')?.classList.toggle('active', mode === 'zero');
+      document.getElementById('u6mFltNonZero')?.classList.toggle('active', mode === 'nonzero');
+      if (rerender) renderUnused6mList();
+    }
+
+    function getVisibleUnused6mRows() {
+      const q = (document.getElementById('u6mSearch')?.value || '').trim().toLowerCase();
+      return u6mCachedRows.filter(r => {
+        const isZero = Math.abs(r.stk) < 1e-9;
+        if (u6mFilterMode === 'zero' && !isZero) return false;
+        if (u6mFilterMode === 'nonzero' && isZero) return false;
+        if (!q) return true;
+        const hay = `${r.serialNo} ${r.barcode} ${r.name} ${r.it.shortName || ''} ${r.it.company || ''} ${r.it.category || ''}`.toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function updateUnused6mSelectionTotals() {
+      const visible = getVisibleUnused6mRows();
+      let selCnt = 0, zeroReadyCnt = 0, nonZeroCnt = 0, zeroQty = 0, zeroPurVal = 0, zeroSaleVal = 0;
+      visible.forEach(r => {
+        if (!u6mSelectedBars.has(r.barcode)) return;
+        selCnt++;
+        if (Math.abs(r.stk) < 1e-9) {
+          zeroReadyCnt++;
+        } else {
+          nonZeroCnt++;
+          zeroQty += r.stk;
+          zeroPurVal += r.purVal;
+          zeroSaleVal += r.saleVal;
+        }
+      });
+      const elCnt = document.getElementById('u6mSelCnt');
+      const elQty = document.getElementById('u6mZeroQty');
+      const elPur = document.getElementById('u6mZeroPurVal');
+      const elSale = document.getElementById('u6mZeroSaleVal');
+      if (elCnt) elCnt.innerText = `${selCnt} (0-Stk: ${zeroReadyCnt} | Stock: ${nonZeroCnt})`;
+      if (elQty) elQty.innerText = fmtNum(zeroQty);
+      if (elPur) elPur.innerText = `Rs ${zeroPurVal.toFixed(2)}`;
+      if (elSale) elSale.innerText = `Rs ${zeroSaleVal.toFixed(2)}`;
+
+      const allChk = document.getElementById('u6mChkAll');
+      if (allChk) allChk.checked = visible.length > 0 && visible.every(r => u6mSelectedBars.has(r.barcode));
+    }
+
+    function u6mToggleRow(bar, checked) {
+      if (checked) u6mSelectedBars.add(bar);
+      else u6mSelectedBars.delete(bar);
+      updateUnused6mSelectionTotals();
+    }
+
+    function u6mToggleSelectAll(checked) {
+      const visible = getVisibleUnused6mRows();
+      visible.forEach(r => {
+        if (checked) u6mSelectedBars.add(r.barcode);
+        else u6mSelectedBars.delete(r.barcode);
+      });
+      renderUnused6mList(false);
+    }
+
+    function renderUnused6mList(recompute = true) {
+      if (recompute) {
+        const res = buildUnused6mRows();
+        u6mCachedRows = res.list;
+        const cEl = document.getElementById('u6mCutoffLbl');
+        if (cEl) cEl.innerText = `Unused since ${fmtDateDMY(res.cutoff)} (${res.list.length} items)`;
+        const existingSet = new Set(u6mCachedRows.map(r => r.barcode));
+        Array.from(u6mSelectedBars).forEach(b => { if (!existingSet.has(b)) u6mSelectedBars.delete(b); });
+      }
+      const visible = getVisibleUnused6mRows();
+      const bodyEl = document.getElementById('u6mBody');
+      if (!bodyEl) return;
+
+      if (!visible.length) {
+        bodyEl.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#15803d;font-weight:bold;padding:16px;">✅ Is filter mein koi 6-mahine purana unused item nahi mila.</td></tr>';
+        updateUnused6mSelectionTotals();
+        return;
+      }
+
+      bodyEl.innerHTML = visible.map(r => {
+        const isZero = Math.abs(r.stk) < 1e-9;
+        const checked = u6mSelectedBars.has(r.barcode);
+        const jsBar = escJs(r.barcode);
+        const actHtml = isZero
+          ? `<button type="button" class="mini-btn" style="background:#b91c1c;" onclick="u6mDeleteSingle('${jsBar}')">Del</button>`
+          : `<button type="button" class="mini-btn" style="background:#d97706;" onclick="u6mZeroSingle('${jsBar}')">Set 0</button>`;
+        return `<tr>
+          <td style="text-align:center;"><input type="checkbox" ${checked ? 'checked' : ''} onchange="u6mToggleRow('${jsBar}',this.checked)" /></td>
+          <td style="text-align:center;font-family:monospace;font-weight:bold;">#${r.serialNo}</td>
+          <td><strong>${r.barcode}</strong></td>
+          <td><strong>${r.name}</strong><div style="font-size:10.5px;color:#64748b;">${r.it.company || 'LOCAL'} • ${r.it.group || 'NONE'} • ${r.it.category || 'GENERAL'}</div></td>
+          <td>${r.lastDate ? fmtDateDMY(r.lastDate) : '<span style="color:#9a3412;font-weight:bold;">Never Used</span>'}</td>
+          <td class="r ${stkClass(r.stk)}">${fmtNum(r.stk)}</td>
+          <td class="r">${r.pur.toFixed(2)}</td>
+          <td class="r" style="font-weight:bold;color:#b91c1c;">${r.purVal.toFixed(2)}</td>
+          <td class="r" style="color:#0f766e;">${r.saleVal.toFixed(2)}</td>
+          <td>${actHtml}</td>
+        </tr>`;
+      }).join('');
+      updateUnused6mSelectionTotals();
+    }
+
+    function u6mZeroSingle(bar) {
+      const it = items.find(x => String(x.barcode || '') === String(bar || ''));
+      if (!it) return;
+      const stk = Number(it.stk || 0);
+      if (Math.abs(stk) < 1e-9) return;
+      const purV = (stk * Number(it.pur || 0)).toFixed(2);
+      const saleV = (stk * Number(it.sell || 0)).toFixed(2);
+      const ok = confirm(
+        `Item #${it.serialNo} "${it.name}" ka Stock (${fmtNum(stk)}) ZERO (0) kar rahe hain:\n\n` +
+        `• Purchase Value: Rs ${purV}\n` +
+        `• Sale Value: Rs ${saleV}\n\n` +
+        `Kya aap is item ka stock 0 karna chahte hain?`
+      );
+      if (!ok) return;
+      it.stk = 0;
+      saveAll();
+      drawMaster();
+      renderUnused6mList(true);
+      showBarcodeToast(`✅ "${it.name}" ka stock 0 ho gaya (Pur Val: Rs ${purV})`);
+    }
+
+    function u6mZeroSelectedBulk() {
+      const visible = getVisibleUnused6mRows();
+      const targets = visible.filter(r => u6mSelectedBars.has(r.barcode) && Math.abs(r.stk) >= 1e-9);
+      if (!targets.length) {
+        return alert('Pehle kam az kam aik non-zero stock wala item tick karein!');
+      }
+      const totQty = targets.reduce((a, r) => a + r.stk, 0);
+      const totPur = targets.reduce((a, r) => a + r.purVal, 0);
+      const totSale = targets.reduce((a, r) => a + r.saleVal, 0);
+      const ok = confirm(
+        `Aap ${targets.length} selected items ka stock ZERO (0) kar rahe hain:\n\n` +
+        `• Total Stock Qty: ${fmtNum(totQty)}\n` +
+        `• Total Purchase Price (Cost): Rs ${totPur.toFixed(2)}\n` +
+        `• Total Sale Price: Rs ${totSale.toFixed(2)}\n\n` +
+        `Kya aap in sab ka stock 0 karna chahte hain?`
+      );
+      if (!ok) return;
+      targets.forEach(r => { r.it.stk = 0; });
+      saveAll();
+      drawMaster();
+      renderUnused6mList(true);
+      showBarcodeToast(`✅ ${targets.length} items ka stock 0 ho gaya (Total Cost: Rs ${totPur.toFixed(2)})!`);
+    }
+
+    function u6mDeleteSingle(bar) {
+      const it = items.find(x => String(x.barcode || '') === String(bar || ''));
+      if (!it) return;
+      if (Math.abs(Number(it.stk || 0)) >= 1e-9) {
+        return alert('Sirf 0 stock wala item hi delete ho sakta hai! Pehle is ka stock 0 karein.');
+      }
+      requireExtraMasterPin(
+        '🗑️ Confirm Delete — Extra Master Password',
+        `Item #${it.serialNo} "${it.name}" delete karne ke liye dobara 6-Char Mix Extra Master Password darj karein (Slips mein naam, group aur category mehfooz rahenge):`,
+        () => {
+          const idx = items.findIndex(x => String(x.barcode || '') === String(bar || ''));
+          if (idx === -1) return;
+          if (Math.abs(Number(items[idx].stk || 0)) >= 1e-9) return alert('Stock 0 hona zaroori hai!');
+          snapshotItemIntoHistory(items[idx]);
+          const delName = items[idx].name;
+          items.splice(idx, 1);
+          u6mSelectedBars.delete(bar);
+          if (editingMasterOrigBar === bar) resetMasterForm();
+          saveAll();
+          drawMaster();
+          renderUnused6mList(true);
+          showBarcodeToast(`🗑️ "${delName}" delete ho gaya — purani slips mehfooz hain!`);
+        }
+      );
+    }
+
+    function u6mDeleteSelectedZeroBulk() {
+      const visible = getVisibleUnused6mRows();
+      const targets = visible.filter(r => u6mSelectedBars.has(r.barcode) && Math.abs(r.stk) < 1e-9);
+      const skippedNonZero = visible.filter(r => u6mSelectedBars.has(r.barcode) && Math.abs(r.stk) >= 1e-9).length;
+      if (!targets.length) {
+        return alert(skippedNonZero
+          ? `Selected ${skippedNonZero} items ka stock 0 nahi hai! Pehle unhein "Set 0" karein — sirf 0 stock wale items hi delete ho sakte hain.`
+          : 'Delete karne ke liye kam az kam aik 0-stock item tick karein!');
+      }
+      requireExtraMasterPin(
+        '🗑️ Confirm Bulk Delete — Extra Master Password',
+        `${targets.length} Zero-Stock unused items delete karne ke liye dobara 6-Char Mix Extra Master Password darj karein${skippedNonZero ? ` (${skippedNonZero} non-zero items chhod diye jayenge)` : ''}:`,
+        () => {
+          const barSet = new Set(targets.map(r => r.barcode));
+          let delCnt = 0;
+          for (let i = items.length - 1; i >= 0; i--) {
+            const it = items[i];
+            if (barSet.has(it.barcode) && Math.abs(Number(it.stk || 0)) < 1e-9) {
+              snapshotItemIntoHistory(it);
+              if (editingMasterOrigBar === it.barcode) resetMasterForm();
+              items.splice(i, 1);
+              u6mSelectedBars.delete(it.barcode);
+              delCnt++;
+            }
+          }
+          saveAll();
+          drawMaster();
+          renderUnused6mList(true);
+          showBarcodeToast(`🗑️ ${delCnt} Zero-Stock unused items safely delete ho gaye (Tamam Slips & Khata mehfooz hain)!`);
+        }
+      );
+    }
+
     /* ===================== V43 TWO-USER AUTH ENGINE (MAIN ADMIN & SALESMAN) ===================== */
     function getAppUsers() {
       const saved = safeLoad(K_USERS, null);
@@ -16040,6 +16759,7 @@ Kya aap waqai Restore karna chahte hain?`);
       showBarcodeToast('✅ Main Admin & Salesman Login Accounts update ho gaye!');
     }
 
+    ensureItemSerialNos();
     applyActiveUserRoleUi();
     initPwaSystem();
     const tickClock = () => { document.getElementById('clockTxt').innerText = fmtDateDMY(getLocalTodayIso()) + '  ' + new Date().toLocaleTimeString(); };
