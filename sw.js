@@ -1,4 +1,4 @@
-const QSM_CACHE = 'qsm-pos-shell-v46';
+const QSM_CACHE = 'qsm-pos-shell-v47';
 const CORE_ASSETS = [
   './',
   './index.html',
