@@ -2894,7 +2894,7 @@
     </div>
 
     <div class="set-form">
-      <select id="khataType" onchange="drawKhata()"><option value="Customer">CUSTOMER</option><option value="Supplier">SUPPLIER</option></select>
+      <select id="khataType" onchange="onKhataTypeChange()"><option value="Customer">CUSTOMER</option><option value="Supplier">SUPPLIER</option></select>
       <input type="number" id="kAccNo" placeholder="Acc #" title="Auto next serial number (editable)" style="width:68px;font-weight:bold;background:#fffbe6;text-align:center;" />
       <input type="text" id="kName" placeholder="Name" style="width:140px;" />
       <input type="text" id="kPhone" placeholder="Mobile Number" style="width:115px;" />
@@ -2902,12 +2902,16 @@
       <input type="number" id="kOpen" placeholder="Opening Bal" step="0.01" style="width:95px;" />
       <button type="button" class="btn btn-save" onclick="addKhataParty()">+ Add Khata</button>
       <span style="border-left:1px solid #94a3b8;height:20px;margin:0 4px;"></span>
-      <input type="text" id="kSearch" autocomplete="off" placeholder="Search Acc # / Name..."
-        onfocus="openUniSearch('khata_search',this)" oninput="openUniSearch('khata_search',this);drawKhata()" onkeydown="onUniKey(event)" style="width:155px;" />
+      <span class="meta-combo">
+        <input type="text" id="kSearch" autocomplete="off" placeholder="Search Acc # / Name..."
+          onfocus="openUniSearch('khata_search',this,null,true)" oninput="openUniSearch('khata_search',this);drawKhata()" onkeydown="onUniKey(event)" style="width:155px;" />
+        <button type="button" class="meta-dd-btn" title="Clear Search & Show All" onclick="document.getElementById('kSearch').value='';closeUniSearch();drawKhata();">✕</button>
+      </span>
       <label><strong>Start:</strong></label><input type="date" id="kFromDate" />
       <label><strong>End:</strong></label><input type="date" id="kToDate" />
       <button type="button" class="mini-btn" style="background:#15803d;" onclick="drawKhata()">🔍 Search</button>
       <button type="button" class="mini-btn" style="background:#475569;" onclick="document.getElementById('kFromDate').value=getDaysAgoIso(6);document.getElementById('kToDate').value=getLocalTodayIso();drawKhata();">Last 7 Days</button>
+      <button type="button" class="mini-btn" style="background:#0f766e;" title="Dates aur filters hata kar tamam Baqaya Accounts dobara dekhein" onclick="resetKhataFilters()">All Dates (All Baqaya)</button>
       <label class="inv-cfg-chk" style="font-size:12px;margin-left:3px;" title="Zero (0.00) balance wale accounts bhi dikhayein"><input type="checkbox" id="kShowZeroChk" onchange="drawKhata()" /> Show Zero Balance</label>
       <button type="button" class="mini-btn" style="background:#7c3aed;" onclick="openBaqayaSummaryFromKhata()">All Baqaya List</button>
     </div>
@@ -2942,8 +2946,12 @@
         <option value="Supplier">SUPPLIER LEDGER</option>
         <option value="Item">ITEM LEDGER</option>
       </select>
-      <input type="text" id="ldgSearch" autocomplete="off" placeholder="Acc # ya Party Name..."
-        onfocus="openUniSearch('ldg_search',this)" oninput="openUniSearch('ldg_search',this);drawLedger()" onkeydown="onUniKey(event)" style="width:175px;" />
+      <span class="meta-combo">
+        <input type="text" id="ldgSearch" autocomplete="off" placeholder="Acc # ya Party Name..."
+          onfocus="openUniSearch('ldg_search',this,null,true)" oninput="openUniSearch('ldg_search',this);drawLedger()" onkeydown="onUniKey(event)" style="width:170px;" />
+        <button type="button" class="meta-dd-btn" title="Tamam Accounts aur Baqaya List dekhein" onmousedown="event.preventDefault()" onclick="openLedgerPartyDropdown()">▾</button>
+        <button type="button" class="meta-dd-btn" title="Search Clear Karein (All Parties)" onclick="clearLedgerSearchOnly()">✕</button>
+      </span>
       <span id="ldgMetaFilters" style="display:none;gap:5px;align-items:center;flex-wrap:wrap;">
         <input type="text" id="ldgComp" autocomplete="off" placeholder="Company..." style="width:100px;"
           onfocus="openUniSearch('meta_comp',this,drawLedger)" oninput="openUniSearch('meta_comp',this,drawLedger);drawLedger()" onkeydown="onUniKey(event)" />
@@ -2956,10 +2964,11 @@
       <label><strong>End:</strong></label><input type="date" id="ldgToDate" onchange="drawLedger()" />
       <button type="button" class="mini-btn" style="background:#0f766e;" onclick="setLedgerOneMonth()">1 Month</button>
       <button type="button" class="mini-btn" style="background:#555;" onclick="clearLedgerFilters()">All Dates</button>
+      <label class="inv-cfg-chk" id="ldgShowZeroWrap" style="font-size:12px;display:none;" title="Zero (0.00) balance wale accounts bhi dikhayein"><input type="checkbox" id="ldgShowZeroChk" onchange="drawLedger()" /> Show Zero</label>
       <div class="view-toggle-group" id="ldgPartyToggle" style="margin-left:auto;">
-        <button type="button" class="view-toggle-btn active" id="ldgBtnSlip" onclick="setLedgerMode('slip')">Slip-wise</button>
+        <button type="button" class="view-toggle-btn active" id="ldgBtnSummary" onclick="setLedgerMode('summary', true)">All Baqaya (Lene/Dene)</button>
+        <button type="button" class="view-toggle-btn" id="ldgBtnSlip" onclick="setLedgerMode('slip')">Slip-wise</button>
         <button type="button" class="view-toggle-btn" id="ldgBtnItem" onclick="setLedgerMode('item')">Item-wise</button>
-        <button type="button" class="view-toggle-btn" id="ldgBtnSummary" onclick="setLedgerMode('summary')">All Baqaya</button>
       </div>
       <div class="view-toggle-group" id="ldgItemToggle" style="margin-left:auto;display:none;">
         <button type="button" class="view-toggle-btn active" id="ldgItemAll" onclick="setItemLedgerMode('all')">All</button>
@@ -4831,7 +4840,7 @@ service cloud.firestore {
     let retViewIdx = -1;
     let retPartyType = 'Customer';
     let cfViewIdx = -1;
-    let ldgMode = 'slip';
+    let ldgMode = 'summary';
     let ldgDatesInited = false;
     let profitDatesInited = false;
     let profitViewMode = 'invoice';
@@ -5959,7 +5968,7 @@ service cloud.firestore {
       storageDump[K_BKP_PREF] = JSON.stringify(getPcBackupPrefs());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v41-pwa-firebase',
+        version: 'v42-pwa-firebase',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -6577,10 +6586,11 @@ Kya aap waqai Restore karna chahte hain?`);
       }
     }
 
-    function openUniSearch(kind, anchorEl, onSelectCb) {
+    function openUniSearch(kind, anchorEl, onSelectCb, showAllOnFocus = false) {
       uniSearchState.kind = kind;
       uniSearchState.anchorEl = anchorEl;
       uniSearchState.onSelectCb = onSelectCb || null;
+      uniSearchState.showAllOnFocus = !!showAllOnFocus;
       uniSearchState.activeIdx = 0;
       uniSearchState.open = true;
       renderUniSearch();
@@ -6855,7 +6865,8 @@ Kya aap waqai Restore karna chahte hain?`);
         const multiType = allowedTypes.length > 1;
         title = `${allowedTypes.join(' / ').toUpperCase()} SEARCH (Acc # / Name / Mobile)`;
         headHtml = '<tr><th>Acc #</th><th>Name</th><th>Mobile #</th><th>Address</th><th class="r">Balance</th></tr>';
-        const mq = (q === '1 * counter sale' || q === '1 * local purchase' || q === 'general supplier') ? '' : q;
+        const isExactPartyFocus = !!uniSearchState.showAllOnFocus && q && parties.some(p => allowedTypes.includes(p.type) && String(p.name || '').trim().toLowerCase() === q);
+        const mq = (isExactPartyFocus || q === '1 * counter sale' || q === '1 * local purchase' || q === 'general supplier') ? '' : q;
 
         // Shortcut "1": Purchase -> 1 * LOCAL PURCHASE | Sale Return -> 1 * COUNTER SALE
         if (kind === 'party_supp_pur' && (!mq || mq === '1' || 'local purchase'.includes(mq))) {
@@ -6919,7 +6930,8 @@ Kya aap waqai Restore karna chahte hain?`);
         if (lType === 'Item') {
           title = 'ITEM SEARCH (Barcode / Name / Company / Category)';
           headHtml = '<tr><th>Barcode</th><th>Item Name</th><th>Company</th><th>Cat</th><th class="r">Sale</th><th class="r">Stock</th></tr>';
-          rankAndFilterItems(q, items)
+          const mq = (uniSearchState.showAllOnFocus && q && items.some(i => String(i.name || '').trim().toLowerCase() === q)) ? '' : q;
+          rankAndFilterItems(mq, items)
             .slice(0, 60).forEach(i => {
               rows.push({
                 cells: `<td><strong>${i.barcode}</strong></td><td><strong>${i.name}</strong></td><td>${i.company || 'LOCAL'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r"><strong>${i.stk}</strong></td>`,
@@ -6927,17 +6939,37 @@ Kya aap waqai Restore karna chahte hain?`);
               });
             });
         } else {
-          title = `${lType.toUpperCase()} SEARCH (Acc # / Name)`;
+          title = `${lType.toUpperCase()} LIST (Zyada Baqaya Upar • Click for Ledger)`;
           headHtml = '<tr><th>Acc #</th><th>Name</th><th>Mobile #</th><th class="r">Balance</th></tr>';
-          parties.filter(p => p.type === lType && !(lType === 'Customer' && isCounterSale(p.name)))
-            .filter(p => !q || String(p.accNo || '').includes(q) || String(p.name || '').toLowerCase().includes(q) || String(p.phone || '').toLowerCase().includes(q))
-            .forEach(p => {
-              const st = getPartyStats(lType, p.name);
-              rows.push({
-                cells: `<td><strong>#${p.accNo || '-'}</strong></td><td><strong>${p.name}</strong></td><td>${p.phone || '-'}</td><td class="r" style="color:${st.baqaya > 0 ? '#c81e1e' : '#15803d'};font-weight:bold;">${st.baqaya.toFixed(2)}</td>`,
-                apply: () => { anchorEl.value = p.name; drawLedger(); }
-              });
+          const isExactFocus = !!uniSearchState.showAllOnFocus && q && parties.some(p => p.type === lType && String(p.name || '').trim().toLowerCase() === q);
+          const mq = isExactFocus ? '' : q;
+          // Top shortcut row to show All Baqaya (Lene/Dene) list immediately
+          rows.push({
+            cells: `<td><strong>ALL</strong></td><td><strong style="color:#7c3aed;">📋 ALL ${lType.toUpperCase()}S BAQAYA (Lene / Dene List)</strong></td><td>-</td><td class="r" style="color:#7c3aed;font-weight:bold;">LIST</td>`,
+            apply: () => {
+              anchorEl.value = '';
+              setLedgerMode('summary', true);
+            }
+          });
+          const matched = parties
+            .filter(p => p.type === lType && !(lType === 'Customer' && isCounterSale(p.name)))
+            .map(p => ({ p, score: scorePartyMatch(p, mq) }))
+            .filter(x => x.score > 0)
+            .map(x => ({ p: x.p, score: x.score, st: getPartyStats(lType, x.p.name) }));
+          matched.sort((a, b) => {
+            if (mq && a.score !== b.score) return b.score - a.score;
+            return comparePartyByBalanceDesc(a.p.accNo, a.st.baqaya, b.p.accNo, b.st.baqaya);
+          });
+          matched.forEach(({ p, st }) => {
+            rows.push({
+              cells: `<td><strong>#${p.accNo || '-'}</strong></td><td><strong>${p.name}</strong></td><td>${p.phone || '-'}</td><td class="r" style="color:${st.baqaya > 0 ? '#c81e1e' : '#15803d'};font-weight:bold;">${st.baqaya.toFixed(2)}</td>`,
+              apply: () => {
+                anchorEl.value = p.name;
+                if (ldgMode === 'summary') setLedgerMode('slip');
+                else drawLedger();
+              }
             });
+          });
         }
       } else if (kind === 'prof_search') {
         const pMode = profitViewMode || 'invoice';
@@ -10581,6 +10613,47 @@ Kya aap waqai Restore karna chahte hain?`);
       drawLedger();
     }
 
+    function clearTableColFiltersBySelector(sel) {
+      const tbl = document.querySelector(sel);
+      if (tbl && typeof colFilterStore !== 'undefined') colFilterStore.delete(tbl);
+    }
+
+    function onKhataTypeChange() {
+      clearTableColFiltersBySelector('#khataPage .grid-wrap table');
+      drawKhata();
+    }
+
+    function resetKhataFilters() {
+      ['kSearch', 'kFromDate', 'kToDate'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      clearTableColFiltersBySelector('#khataPage .grid-wrap table');
+      closeUniSearch();
+      drawKhata();
+    }
+
+    function openLedgerPartyDropdown() {
+      const inp = document.getElementById('ldgSearch');
+      if (!inp) return;
+      inp.focus();
+      openUniSearch('ldg_search', inp, null, true);
+    }
+
+    function clearLedgerSearchOnly() {
+      const inp = document.getElementById('ldgSearch');
+      if (inp) inp.value = '';
+      clearTableColFiltersBySelector('#ldgGridWrap table');
+      closeUniSearch();
+      drawLedger();
+    }
+
+    function syncLedgerZeroToggleUi() {
+      const type = document.getElementById('ldgType')?.value || 'Customer';
+      const wrap = document.getElementById('ldgShowZeroWrap');
+      if (wrap) wrap.style.display = (type !== 'Item' && ldgMode === 'summary') ? 'inline-flex' : 'none';
+    }
+
     function onLedgerTypeChange() {
       const type = document.getElementById('ldgType').value;
       const inp = document.getElementById('ldgSearch');
@@ -10588,6 +10661,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const iTog = document.getElementById('ldgItemToggle');
       const mFilt = document.getElementById('ldgMetaFilters');
       closeUniSearch();
+      clearTableColFiltersBySelector('#ldgGridWrap table');
       if (inp) inp.value = '';
       if (type === 'Item') {
         if (inp) inp.placeholder = 'Item Name / Barcode...';
@@ -10600,6 +10674,7 @@ Kya aap waqai Restore karna chahte hain?`);
         if (iTog) iTog.style.display = 'none';
         if (mFilt) mFilt.style.display = 'none';
       }
+      syncLedgerZeroToggleUi();
       drawLedger();
     }
 
@@ -10607,15 +10682,22 @@ Kya aap waqai Restore karna chahte hain?`);
       ['ldgComp','ldgGrp','ldgCat','ldgFromDate','ldgToDate'].forEach(id => {
         const el = document.getElementById(id); if (el) el.value = '';
       });
+      clearTableColFiltersBySelector('#ldgGridWrap table');
       closeUniSearch();
       drawLedger();
     }
 
-    function setLedgerMode(mode) {
+    function setLedgerMode(mode, clearSearch = false) {
       ldgMode = mode;
+      clearTableColFiltersBySelector('#ldgGridWrap table');
+      if (clearSearch) {
+        const inp = document.getElementById('ldgSearch');
+        if (inp) inp.value = '';
+      }
       document.getElementById('ldgBtnSlip')?.classList.toggle('active', mode === 'slip');
       document.getElementById('ldgBtnItem')?.classList.toggle('active', mode === 'item');
       document.getElementById('ldgBtnSummary')?.classList.toggle('active', mode === 'summary');
+      syncLedgerZeroToggleUi();
       drawLedger();
     }
 
@@ -10626,7 +10708,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const lt = document.getElementById('ldgType');
       if (lt) lt.value = kType;
       onLedgerTypeChange();
-      setLedgerMode('summary');
+      setLedgerMode('summary', true);
     }
 
     function openPartyFullLedger(type, partyName) {
@@ -10634,11 +10716,12 @@ Kya aap waqai Restore karna chahte hain?`);
       if (lt) lt.value = type;
       const inp = document.getElementById('ldgSearch');
       if (inp) inp.value = partyName;
-      setLedgerMode('slip');
+      setLedgerMode('slip', false);
     }
 
     function setItemLedgerMode(mode) {
       itemLdgMode = mode;
+      clearTableColFiltersBySelector('#ldgGridWrap table');
       ['all', 'sale', 'pur', 'cust'].forEach(k => {
         const el = document.getElementById('ldgItem' + k.charAt(0).toUpperCase() + k.slice(1));
         if (el) el.classList.toggle('active', k === mode);
@@ -10881,21 +10964,25 @@ Kya aap waqai Restore karna chahte hain?`);
       }
       const matchParty = (partyName) => !resolvedNameLow || String(partyName || '').toLowerCase().includes(resolvedNameLow);
 
+      syncLedgerZeroToggleUi();
       if (ldgMode === 'summary') {
         ensurePartyAccNos();
         const isCust = type === 'Customer';
-        const list = parties.filter(p => p.type === type && !(isCust && isCounterSale(p.name)) && matchParty(p.name))
-          .sort((a, b) => Number(a.accNo || 0) - Number(b.accNo || 0));
+        const showZero = !!document.getElementById('ldgShowZeroChk')?.checked || !!rawSearch;
+        const allRows = parties
+          .filter(p => p.type === type && !(isCust && isCounterSale(p.name)) && matchParty(p.name))
+          .map(p => {
+            const st = getPartyStats(type, p.name);
+            const bal = Number(st.baqaya || 0);
+            const colA = bal > 0 ? bal : 0;
+            const colB = bal < 0 ? Math.abs(bal) : 0;
+            return { accNo: p.accNo || '-', name: p.name, phone: p.phone || '-', addr: p.addr || '-', colA, colB, net: bal };
+          });
 
-        const sRows = list.map(p => {
-          const st = getPartyStats(type, p.name);
-          const bal = Number(st.baqaya || 0);
-          // For Customer: +bal => Lene Hain (Receivable), -bal => Dene Hain (Advance/Payable)
-          // For Supplier: +bal => Dene Hain (Payable), -bal => Lene Hain (Advance/Receivable)
-          const colA = bal > 0 ? bal : 0;
-          const colB = bal < 0 ? Math.abs(bal) : 0;
-          return { accNo: p.accNo || '-', name: p.name, phone: p.phone || '-', addr: p.addr || '-', colA, colB, net: bal };
-        });
+        const hiddenZeroCnt = showZero ? 0 : allRows.filter(r => Math.abs(r.net) < 0.005).length;
+        const sRows = allRows.filter(r => showZero || Math.abs(r.net) >= 0.005);
+        // Sort highest positive remaining balance first -> minus (advance) -> zero at bottom
+        sRows.sort((a, b) => comparePartyByBalanceDesc(a.accNo, a.net, b.accNo, b.net));
 
         const totA = sRows.reduce((a, b) => a + b.colA, 0);
         const totB = sRows.reduce((a, b) => a + b.colB, 0);
@@ -10907,7 +10994,7 @@ Kya aap waqai Restore karna chahte hain?`);
         document.getElementById('ldgCard1Lbl').innerText = isCust ? 'Total Lene Hain (Customers)' : 'Total Dene Hain (Suppliers)';
         document.getElementById('ldgCard2Lbl').innerText = isCust ? 'Total Dene Hain (Advance)' : 'Total Lene Hain (Advance)';
         document.getElementById('ldgCard3Lbl').innerText = isCust ? 'Net Customer Baqaya' : 'Net Supplier Baqaya';
-        document.getElementById('ldgCard4Lbl').innerText = isCust ? 'Total Customers' : 'Total Suppliers';
+        document.getElementById('ldgCard4Lbl').innerText = (isCust ? 'Baqaya Customers' : 'Baqaya Suppliers') + (hiddenZeroCnt ? ` (${hiddenZeroCnt} Zero Hidden)` : '');
 
         document.getElementById('ldgTotDeb').innerText = totA.toFixed(2);
         document.getElementById('ldgTotCred').innerText = totB.toFixed(2);
