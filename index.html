@@ -244,7 +244,7 @@
        MOBILE VIEW (max-width: 900px) — ALL PC DATA & TABS VISIBLE
        + CAMERA BARCODE BUTTON SHOWN ONLY ON MOBILE
        ============================================================ */
-    @media (max-width: 900px) {
+    @media screen and (max-width: 900px) {
       html, body {
         width: 100% !important;
         max-width: 100% !important;
@@ -1011,7 +1011,7 @@
       background: #f59e0b !important; color: #111 !important; border-color: #b45309 !important;
       font-weight: bold; box-shadow: 0 0 0 1px rgba(180,83,9,0.35);
     }
-    @media (max-width: 900px) {
+    @media screen and (max-width: 900px) {
       .th-flt-btn { opacity: 0.72; width: 20px; height: 20px; font-size: 11px; }
     }
     .col-flt-popup {
@@ -1138,7 +1138,7 @@
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .meta-add-btn:hover { background: #166534; }
-    @media (max-width: 900px) {
+    @media screen and (max-width: 900px) {
       .meta-dd-btn, .meta-add-btn { height: 34px !important; width: 28px !important; }
     }
 
@@ -1183,7 +1183,7 @@
     body[data-theme="dark"] .inv-cfg-chk, body[data-theme="dark"] .inv-cfg-flow-row label { color: #e2e8f0 !important; }
     body[data-theme="dark"] .pt-cust { background: #1e3a8a !important; color: #bfdbfe !important; }
     body[data-theme="dark"] .pt-supp { background: #7c2d12 !important; color: #fed7aa !important; }
-    @media (max-width: 600px) {
+    @media screen and (max-width: 600px) {
       .qmodal-grid { grid-template-columns: 1fr; }
     }
 
@@ -1333,7 +1333,7 @@
     .s-list td.s-item-name { font-size: var(--pc-sale-item-font); font-weight: bold; }
 
     /* Desktop Item Add Table: 100% Width Single-Screen Fit — ZERO Left-Right Horizontal Scroll! */
-    @media (min-width: 901px) {
+    @media screen and (min-width: 901px) {
       #itemAddView .m-item-form { padding: 5px 6px; gap: 4px 6px; margin-bottom: 4px; }
       #itemAddView .m-speed-bar { padding: 3px 7px; margin-bottom: 4px; }
       #itemAddView .grid-wrap { overflow-x: hidden !important; overflow-y: auto !important; }
@@ -1372,7 +1372,7 @@
     /* Dark Theme support for new center purchase badge */
     body[data-theme="dark"] .active-pur-strip { background: #1e293b !important; border-color: #f59e0b !important; color: #fde68a !important; }
 
-    @media (max-width: 900px) {
+    @media screen and (max-width: 900px) {
       .slot-controls { flex-wrap: wrap !important; }
       .sale-pur-center { order: 4 !important; width: 100% !important; justify-content: flex-start !important; }
       .profit-unified-box { order: 3 !important; width: 100% !important; justify-content: space-between !important; }
@@ -1492,7 +1492,7 @@
     .cfg-folder-cols {
       display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start;
     }
-    @media (max-width: 900px) {
+    @media screen and (max-width: 900px) {
       .theme-grid { grid-template-columns: repeat(2, 1fr) !important; }
       .cfg-folder-cols { grid-template-columns: 1fr !important; }
     }
@@ -1525,7 +1525,7 @@
     }
 
     /* Desktop Search Popup columns: Barcode (13%), Item Name (30%), Short Name (15%), Comp (9%), Grp (6%), Cat (8%), Pur (6%), Sale (7%), Stock (6%) */
-    @media (min-width: 901px) {
+    @media screen and (min-width: 901px) {
       .s-list th:nth-child(1), .s-list td:nth-child(1) { width: 13% !important; font-size: 11px !important; }
       .s-list th:nth-child(2), .s-list td:nth-child(2) { width: 30% !important; }
       .s-list th.s-col-short, .s-list td.s-col-short { width: 15% !important; color: #0f766e; font-size: 11.5px; font-weight: bold; }
@@ -1553,7 +1553,7 @@
     }
 
     /* Mobile Search Popup: Hide Short Name, Company, Group, Category -> Show ONLY Barcode, Item Name, Pur, Sale, Stock! */
-    @media (max-width: 900px) {
+    @media screen and (max-width: 900px) {
       .s-col-short, .s-col-comp, .s-col-grp, .s-col-cat {
         display: none !important;
       }
@@ -1658,7 +1658,7 @@
     body[data-theme="dark"] .qi-section-box { background: #0f172a !important; border-color: #334155 !important; }
     body[data-theme="dark"] .qi-section-hdr { color: #38bdf8 !important; border-bottom-color: #1e293b !important; }
 
-    @media (max-width: 1120px) {
+    @media screen and (max-width: 1120px) {
       .m-item-cards-wrap {
         grid-template-columns: 1fr 1fr;
       }
@@ -1667,7 +1667,7 @@
         grid-column: 1 / -1;
       }
     }
-    @media (max-width: 900px) {
+    @media screen and (max-width: 900px) {
       .m-item-cards-wrap {
         grid-template-columns: 1fr !important;
       }
@@ -1679,7 +1679,7 @@
     /* V37 #purTotGrid moved to unified V39 final rules below */
 
     /* 3. Mobile Item Search List: Strictly hide Short Name, Company, Group, Category -> Show ONLY Barcode, Item Name, Pur, Sale, Stock */
-    @media (max-width: 900px) {
+    @media screen and (max-width: 900px) {
       #saleSearchPopup .s-col-short, #saleSearchPopup .s-col-comp, #saleSearchPopup .s-col-grp, #saleSearchPopup .s-col-cat,
       #purSearchPopup .s-col-short, #purSearchPopup .s-col-comp, #purSearchPopup .s-col-grp, #purSearchPopup .s-col-cat,
       #retSearchPopup .s-col-short, #retSearchPopup .s-col-comp, #retSearchPopup .s-col-grp, #retSearchPopup .s-col-cat {
@@ -1711,7 +1711,7 @@
        - 2-row compact footer totals (Grand | Disc | Cash ; Total | Balance)
        - Larger, readable Profit / Ledger / Khata / Income&Expense / CashFlow boxes & filters
        ========================================================================= */
-    @media (max-width: 900px) {
+    @media screen and (max-width: 900px) {
       html, body {
         width: 100% !important;
         max-width: 100% !important;
@@ -2207,7 +2207,7 @@
     /* When Total Bill Discount is OFF (.m-no-disc): Cash Paid takes Top-Right cleanly (3x2 = 6 boxes!) */
     #purPage #purTotGrid.m-no-disc .m-tot-recv { grid-column: 3 / span 1 !important; grid-row: 1 !important; }
 
-    @media (max-width: 900px) {
+    @media screen and (max-width: 900px) {
       #purPage #purTotGrid {
         display: grid !important;
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -2290,7 +2290,7 @@
     body[data-theme="dark"] .pwa-panel-box { background: #0a241c !important; border-color: #34d399 !important; }
     body[data-theme="dark"] .cloud-status-strip { background: #0b1222 !important; border-color: #1e3a5f !important; color: #bae6fd !important; }
     body[data-theme="dark"] .cloud-prog-strip { background: #2e1065 !important; border-color: #a78bfa !important; color: #ede9fe !important; }
-    @media (max-width: 600px) {
+    @media screen and (max-width: 600px) {
       .cloud-grid-2 { grid-template-columns: 1fr; }
     }
 
@@ -2386,7 +2386,21 @@
         margin: 0 !important; padding: 0 !important;
         -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
       }
-      body > *:not(#thermalReceipt) { display: none !important; }
+      body > *:not(#thermalReceipt),
+      body > .page,
+      body > .page.active,
+      body > #salePage.active,
+      body > #purPage.active,
+      body > #saleRetPage.active,
+      body > .top-bar,
+      body > .tabs,
+      body > .modal-backdrop,
+      body > #appLoginOverlay,
+      body > .search-popup,
+      body > .cust-popup,
+      body > .uni-popup,
+      body > .col-flt-popup,
+      body > .barcode-toast { display: none !important; }
       body[data-theme="dark"] #thermalReceipt, body[data-theme="dark"] #thermalReceipt * {
         color: #000000 !important; background: transparent !important; border-color: #000000 !important;
       }
@@ -5509,7 +5523,22 @@ service cloud.firestore {
       }
     }
 
+    window._qsmPrintingPrepared = false;
+    window.addEventListener('beforeprint', () => {
+      if (window._qsmPrintingPrepared) return;
+      const pid = typeof getActivePageId === 'function' ? getActivePageId() : 'salePage';
+      if (pid === 'purPage') build80mmReceipt('pur');
+      else if (pid === 'saleRetPage') build80mmReceipt('ret');
+      else if (pid === 'cashFlowPage') build80mmReceipt('cashflow');
+      else if (pid === 'ledgerPage') build80mmReceipt('ledger');
+      else build80mmReceipt('sale');
+    });
+    window.addEventListener('afterprint', () => {
+      window._qsmPrintingPrepared = false;
+    });
+
     function trigger80mmPrint(mode, payload) {
+      window._qsmPrintingPrepared = true;
       build80mmReceipt(mode, payload);
       const el = document.getElementById('thermalReceipt');
       const img = el ? el.querySelector('img.tr-logo-landscape') : null;
@@ -5517,6 +5546,7 @@ service cloud.firestore {
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
             window.print();
+            setTimeout(() => { window._qsmPrintingPrepared = false; }, 1200);
           });
         });
       };
@@ -6163,7 +6193,7 @@ service cloud.firestore {
       storageDump[K_USERS] = JSON.stringify(getAppUsers());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v44-auth-purplus',
+        version: 'v45-print-fix',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
