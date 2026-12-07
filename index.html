@@ -2294,6 +2294,84 @@
       .cloud-grid-2 { grid-template-columns: 1fr; }
     }
 
+
+    /* ===================== V43 TWO-USER AUTH (ADMIN / SALESMAN) & PURCHASE COLUMNS ===================== */
+    .top-user-btn {
+      padding: 2px 9px; border-radius: 10px; font-size: 11px; font-weight: bold;
+      border: 1px solid rgba(255,255,255,0.55); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; transition: filter 0.12s;
+    }
+    .top-user-btn:hover { filter: brightness(1.08); }
+    .top-user-admin { background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%); color: #111111; border-color: #fde68a; }
+    .top-user-sales { background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%); color: #ffffff; border-color: #99f6e4; }
+
+    #appLoginOverlay {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: linear-gradient(135deg, #0f172a 0%, #16324f 52%, #0e7490 100%);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    #appLoginOverlay.open { display: flex; }
+    .login-card {
+      width: 100%; max-width: 390px; background: #ffffff; color: #0f172a;
+      border-radius: 10px; border: 2px solid #38bdf8;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45); overflow: hidden;
+    }
+    .login-card-hdr {
+      background: linear-gradient(90deg, #16324f 0%, #1d4ed8 100%);
+      color: #ffffff; padding: 14px 16px; text-align: center;
+    }
+    .login-card-hdr h2 { font-size: 17px; margin-bottom: 3px; }
+    .login-card-hdr p { font-size: 11.5px; opacity: 0.9; }
+    .login-card-body { padding: 16px; display: flex; flex-direction: column; gap: 11px; }
+    .login-field label { display: block; font-size: 12px; font-weight: bold; color: #1e293b; margin-bottom: 4px; }
+    .login-field input {
+      width: 100%; height: 38px; padding: 6px 10px; border: 1.5px solid #94a3b8;
+      border-radius: 5px; font-size: 14px; background: #f8fafc; color: #0f172a;
+    }
+    .login-field input:focus { outline: 2px solid #2563eb; background: #ffffff; }
+    .login-err { color: #b91c1c; font-size: 12.5px; font-weight: bold; min-height: 16px; text-align: center; }
+    .login-hint {
+      background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 5px;
+      padding: 8px 10px; font-size: 11.5px; color: #334155; line-height: 1.45;
+    }
+    .user-mgmt-box {
+      background: #eff6ff; border: 1.5px solid #2563eb; border-radius: 6px; padding: 10px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    body[data-theme="dark"] .user-mgmt-box { background: #102038 !important; border-color: #38bdf8 !important; }
+    body[data-theme="dark"] .login-card { background: #0f172a !important; color: #f1f5f9 !important; }
+    body[data-theme="dark"] .login-field label { color: #e2e8f0 !important; }
+    body[data-theme="dark"] .login-hint { background: #1e293b !important; border-color: #334155 !important; color: #cbd5e1 !important; }
+
+    /* Compact numeric cells in Purchase Invoice so all extra columns fit smoothly */
+    #purPage .g-in { width: 62px; padding: 2px 4px; font-size: 12.5px; }
+    #purPage .col-item-name { width: 215px; min-width: 175px; }
+    #purPage .pur-bonus-in { background: #ecfdf5 !important; border-color: #10b981 !important; color: #065f46 !important; font-weight: bold; }
+    body[data-theme="dark"] #purPage .pur-bonus-in { background: #064e3b !important; color: #a7f3d0 !important; border-color: #34d399 !important; }
+
+    /* STRICT SALESMAN ROLE VISIBILITY RULES */
+    body.role-salesman #tLedger,
+    body.role-salesman #tProfit,
+    body.role-salesman #tIncomeExp,
+    body.role-salesman #ledgerPage,
+    body.role-salesman #profitPage,
+    body.role-salesman #incomeExpPage,
+    body.role-salesman #cfgFldVault,
+    body.role-salesman #cfgFldCloud,
+    body.role-salesman #topBackupBtn,
+    body.role-salesman #topCloudPill,
+    body.role-salesman #salePage .profit-unified-box,
+    body.role-salesman #salePage #saleProfitDropBar,
+    body.role-salesman #saleRetPage #retLedProfRow,
+    body.role-salesman #saleRetPage #retProfMinusRow,
+    body.role-salesman #btnOpenStockRpt,
+    body.role-salesman #khataAddControls,
+    body.role-salesman #khataType,
+    body.role-salesman #btnKhataAllBaqaya,
+    body.role-salesman .sales-hide {
+      display: none !important;
+    }
+
     @media print {
       @page { size: 80mm auto; margin: 0mm; }
       html, body {
@@ -2416,6 +2494,7 @@
   <div class="top-bar">
     <strong id="appHeaderTitle">Qadri Super Mart — POS & ERP</strong>
     <div class="top-bar-right">
+      <button type="button" id="topUserBadge" class="top-user-btn top-user-admin" title="Active Account (Click to Switch User / Logout)" onclick="openUserSwitchModal()">👑 Admin</button>
       <button type="button" id="topInstallAppBtn" class="top-bkp-btn top-inst-btn" style="display:none;" title="Mobile Home Screen ya PC Desktop par alag App Icon install karein" onclick="triggerPwaInstall()">📲 Install App</button>
       <button type="button" id="topCloudPill" class="top-bkp-btn top-cloud-local" title="Firebase Cloud Sync (PC ↔ Mobile) Settings kholein" onclick="openSettingsFolder('cloud')">☁️ Local</button>
       <button type="button" id="topBackupBtn" class="top-bkp-btn top-bkp-ok" title="PC Backup File mein data copy/save karein (Shop band karne se pehle click karein)" onclick="runPcBackupNow(true)">💾 Backup</button>
@@ -2637,11 +2716,15 @@
       <table>
         <thead>
           <tr>
-            <th class="col-sr">Sr</th><th style="width:130px;">Barcode</th><th class="col-item-name">Item Name</th>
-            <th class="r">Stock</th><th class="r">Main Qty</th><th class="r">2nd Qty</th>
-            <th class="r" id="purPriceTh">Purchase Price</th>
+            <th class="col-sr">Sr</th><th style="width:118px;">Barcode</th><th class="col-item-name">Item Name</th>
+            <th class="r">Stock</th><th class="r">Main Qty</th><th class="r" title="Free Bonus Items (Stock mein jama, Cost 0)">Bonus Qty</th><th class="r">2nd Qty</th>
+            <th class="r" id="purPriceTh">Pur Price</th>
             <th class="r" id="purDiscPcTh" style="display:none;">Disc/Pc</th>
-            <th class="r" id="purDiscTh" style="display:none;">Disc</th>
+            <th class="r" id="purDiscTh">Pur Disc</th>
+            <th class="r" title="Main / 1st Qty Sale Price">1st Price</th>
+            <th class="r" title="2nd Qty Sale Price">2nd Price</th>
+            <th class="r" title="Main / 1st Qty Sale Discount (Rs)">1st Disc</th>
+            <th class="r" title="2nd Qty Sale Discount (Rs)">2nd Disc</th>
             <th class="r" id="purNetTh">Total Cost</th><th class="col-del">Del</th>
           </tr>
         </thead>
@@ -2723,7 +2806,7 @@
       </div>
       <div class="led">
         <div class="led-row"><span>RETURN NET</span><span class="led-num" id="ledRet">0.00</span></div>
-        <div class="led-row"><span>PROFIT DEDUCT</span><span class="led-num" id="ledRetProf" style="color:#b91c1c;">0.00</span></div>
+        <div class="led-row" id="retLedProfRow"><span>PROFIT DEDUCT</span><span class="led-num" id="ledRetProf" style="color:#b91c1c;">0.00</span></div>
       </div>
     </div>
 
@@ -2767,7 +2850,7 @@
     <div class="foot-box">
       <div class="tot-grid" id="retTotGrid">
         <div class="tot-row m-tot-grand"><span>Return Total</span><input type="text" id="retGrand" class="big-num" readonly value="0.00" style="color:#c81e1e;" /></div>
-        <div class="tot-row m-tot-recv"><span>Profit Minus</span><input type="text" id="retProfMinus" class="big-num" readonly value="0.00" style="color:#b91c1c;" /></div>
+        <div class="tot-row m-tot-recv" id="retProfMinusRow"><span>Profit Minus</span><input type="text" id="retProfMinus" class="big-num" readonly value="0.00" style="color:#b91c1c;" /></div>
         <div class="tot-row m-tot-disc" id="retDiscRsRow" style="display:none;"><span>Discount (Rs)</span><input type="number" id="retDiscRs" class="big-num" value="0" oninput="calcRetFoot()" onchange="calcRetFoot()" /></div>
         <div class="tot-row m-tot-prev" id="retPrevBalRow" style="display:none;"><span>Previous Balance</span><input type="text" id="retPrevBalFoot" class="big-num" readonly value="0.00" style="color:#0f172a;" /></div>
         <div class="tot-row m-tot-bal" id="retCurBalRow" style="display:none;"><span>Current Balance</span><input type="text" id="retCurBalFoot" class="big-num" readonly value="0.00" style="color:#15803d;" /></div>
@@ -2895,13 +2978,15 @@
 
     <div class="set-form">
       <select id="khataType" onchange="onKhataTypeChange()"><option value="Customer">CUSTOMER</option><option value="Supplier">SUPPLIER</option></select>
-      <input type="number" id="kAccNo" placeholder="Acc #" title="Auto next serial number (editable)" style="width:68px;font-weight:bold;background:#fffbe6;text-align:center;" />
-      <input type="text" id="kName" placeholder="Name" style="width:140px;" />
-      <input type="text" id="kPhone" placeholder="Mobile Number" style="width:115px;" />
-      <input type="text" id="kAddr" placeholder="Address" style="width:140px;" />
-      <input type="number" id="kOpen" placeholder="Opening Bal" step="0.01" style="width:95px;" />
-      <button type="button" class="btn btn-save" onclick="addKhataParty()">+ Add Khata</button>
-      <span style="border-left:1px solid #94a3b8;height:20px;margin:0 4px;"></span>
+      <span id="khataAddControls" style="display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        <input type="number" id="kAccNo" placeholder="Acc #" title="Auto next serial number (editable)" style="width:68px;font-weight:bold;background:#fffbe6;text-align:center;" />
+        <input type="text" id="kName" placeholder="Name" style="width:140px;" />
+        <input type="text" id="kPhone" placeholder="Mobile Number" style="width:115px;" />
+        <input type="text" id="kAddr" placeholder="Address" style="width:140px;" />
+        <input type="number" id="kOpen" placeholder="Opening Bal" step="0.01" style="width:95px;" />
+        <button type="button" class="btn btn-save" onclick="addKhataParty()">+ Add Khata</button>
+        <span style="border-left:1px solid #94a3b8;height:20px;margin:0 4px;"></span>
+      </span>
       <span class="meta-combo">
         <input type="text" id="kSearch" autocomplete="off" placeholder="Search Acc # / Name..."
           onfocus="openUniSearch('khata_search',this,null,true)" oninput="openUniSearch('khata_search',this);drawKhata()" onkeydown="onUniKey(event)" style="width:155px;" />
@@ -2913,7 +2998,7 @@
       <button type="button" class="mini-btn" style="background:#475569;" onclick="document.getElementById('kFromDate').value=getDaysAgoIso(6);document.getElementById('kToDate').value=getLocalTodayIso();drawKhata();">Last 7 Days</button>
       <button type="button" class="mini-btn" style="background:#0f766e;" title="Dates aur filters hata kar tamam Baqaya Accounts dobara dekhein" onclick="resetKhataFilters()">All Dates (All Baqaya)</button>
       <label class="inv-cfg-chk" style="font-size:12px;margin-left:3px;" title="Zero (0.00) balance wale accounts bhi dikhayein"><input type="checkbox" id="kShowZeroChk" onchange="drawKhata()" /> Show Zero Balance</label>
-      <button type="button" class="mini-btn" style="background:#7c3aed;" onclick="openBaqayaSummaryFromKhata()">All Baqaya List</button>
+      <button type="button" id="btnKhataAllBaqaya" class="mini-btn" style="background:#7c3aed;" onclick="openBaqayaSummaryFromKhata()">All Baqaya List</button>
     </div>
 
     <div class="grid-wrap">
@@ -3205,8 +3290,12 @@
           </div>
           <div class="m-subcard-row">
             <div class="m-field">
-              <label for="mMainDisc" style="color:#b45309;">Main Qty Disc (Rs)</label>
+              <label for="mMainDisc" style="color:#b45309;">1st Qty Disc (Rs)</label>
               <input type="number" id="mMainDisc" step="0.01" value="0" placeholder="0" title="Main Qty (1st Unit) par auto discount (Rs per Main Unit)" onkeydown="handleMasterFormKey(event,'mMainDisc')" />
+            </div>
+            <div class="m-field">
+              <label for="mSubDisc" style="color:#7c3aed;">2nd Qty Disc (Rs)</label>
+              <input type="number" id="mSubDisc" step="0.01" value="0" placeholder="0" title="2nd Qty (Sub Unit) par auto discount (Rs per 2nd Unit)" onkeydown="handleMasterFormKey(event,'mSubDisc')" />
             </div>
             <div class="m-field">
               <label for="mStk">Stock Qty *</label>
@@ -3219,7 +3308,7 @@
         <div class="m-subcard m-subcard-acts">
           <button type="button" id="mSaveBtn" class="btn btn-save" onclick="saveItem()">Save Item</button>
           <button type="button" id="mClearBtn" class="btn" style="display:none;" onclick="resetMasterForm()">Cancel Edit</button>
-          <button type="button" class="btn btn-update" onclick="openStockView()">🔒 Stock Report</button>
+          <button type="button" id="btnOpenStockRpt" class="btn btn-update" onclick="openStockView()">🔒 Stock Report</button>
         </div>
       </div>
       <div class="m-speed-bar">
@@ -3555,6 +3644,41 @@
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;font-size:11.5px;color:#475569;">
                   <span>PC Chrome/Edge mein aik baar file set kar dein — phir rozana usi file mein sara data copy ho kar update hota rahega.</span>
                   <a href="qadri-backup.html" style="color:#1d4ed8;font-weight:bold;">Backup Utility ↗</a>
+                </div>
+              </div>
+
+              <hr class="cfg-divider" />
+
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+                <h3 style="color:#1e3a8a;">👥 App Login Accounts (Main Admin &amp; Salesman)</h3>
+                <span class="code-hint-pill">Default: admin / 123 &amp; salesman / 123</span>
+              </div>
+              <div class="user-mgmt-box">
+                <div class="cloud-grid-2">
+                  <div class="cfg-row" style="margin-bottom:0;">
+                    <label for="cfgAdminUser">👑 Main Account Username</label>
+                    <input type="text" id="cfgAdminUser" autocomplete="off" placeholder="admin" />
+                  </div>
+                  <div class="cfg-row" style="margin-bottom:0;">
+                    <label for="cfgAdminPass">👑 Main Account Password</label>
+                    <input type="text" id="cfgAdminPass" autocomplete="off" placeholder="123" />
+                  </div>
+                  <div class="cfg-row" style="margin-bottom:0;">
+                    <label for="cfgSalesUser">👤 Salesman Username</label>
+                    <input type="text" id="cfgSalesUser" autocomplete="off" placeholder="salesman" />
+                  </div>
+                  <div class="cfg-row" style="margin-bottom:0;">
+                    <label for="cfgSalesPass">👤 Salesman Password</label>
+                    <input type="text" id="cfgSalesPass" autocomplete="off" placeholder="123" />
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-save" onclick="saveAppUserCredentials()">💾 Save Login Accounts</button>
+                  <button type="button" class="btn btn-update" onclick="openUserSwitchModal()">🔄 Switch Account</button>
+                  <span id="userCredMsg" style="font-weight:bold;font-size:12px;"></span>
+                </div>
+                <div style="font-size:11px;color:#334155;">
+                  ✅ Main (Admin) dono accounts ka username aur password yahan se change kar sakta hai. Salesman ko Settings mein sirf Themes, Invoice aur Shop/Print nazar aate hain.
                 </div>
               </div>
 
@@ -4066,8 +4190,12 @@ service cloud.firestore {
               <input type="number" id="qiSell2" step="0.01" placeholder="2nd Unit Rate" onkeydown="handleQuickItemKey(event,'qiSell2')" />
             </div>
             <div class="cfg-row">
-              <label for="qiMainDisc" style="color:#b45309;">Main Qty Disc (Rs)</label>
+              <label for="qiMainDisc" style="color:#b45309;">1st Qty Disc (Rs)</label>
               <input type="number" id="qiMainDisc" step="0.01" value="0" placeholder="0" onkeydown="handleQuickItemKey(event,'qiMainDisc')" />
+            </div>
+            <div class="cfg-row">
+              <label for="qiSubDisc" style="color:#7c3aed;">2nd Qty Disc (Rs)</label>
+              <input type="number" id="qiSubDisc" step="0.01" value="0" placeholder="0" onkeydown="handleQuickItemKey(event,'qiSubDisc')" />
             </div>
             <div class="cfg-row">
               <label for="qiStk">Stock Qty *</label>
@@ -4155,6 +4283,52 @@ service cloud.firestore {
     </div>
   </div>
 
+  <!-- IN-APP LOGIN OVERLAY (MAIN ADMIN / SALESMAN) -->
+  <div id="appLoginOverlay">
+    <div class="login-card">
+      <div class="login-card-hdr">
+        <h2 id="loginShopTitle">QADRI SUPER MART — POS</h2>
+        <p>Account Login (Main Admin ya Salesman)</p>
+      </div>
+      <div class="login-card-body">
+        <div class="login-field">
+          <label for="loginUserInp">Username (یوزر نیم)</label>
+          <input type="text" id="loginUserInp" placeholder="admin ya salesman" autocomplete="username"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('loginPassInp').focus();}" />
+        </div>
+        <div class="login-field">
+          <label for="loginPassInp">Password (پاسورڈ)</label>
+          <input type="password" id="loginPassInp" placeholder="••••" autocomplete="current-password"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();submitAppLogin();}" />
+        </div>
+        <div id="loginErrMsg" class="login-err"></div>
+        <button type="button" class="btn btn-save" style="height:40px;font-size:14.5px;" onclick="submitAppLogin()">🔓 Login Karein</button>
+        <div class="login-hint">
+          <strong>Default Accounts:</strong><br/>
+          👑 <strong>Main (Admin):</strong> Username: <code>admin</code> | Password: <code>123</code><br/>
+          👤 <strong>Salesman:</strong> Username: <code>salesman</code> | Password: <code>123</code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USER SWITCH / ACCOUNT INFO MODAL -->
+  <div class="modal-backdrop" id="userSwitchModal">
+    <div class="pin-modal-box" style="max-width:370px;">
+      <div class="modal-hdr">
+        <span>Account Status &amp; Switch User</span>
+        <button type="button" class="mini-btn" style="background:#b91c1c;" onclick="closeUserSwitchModal()">X</button>
+      </div>
+      <div class="pin-modal-body" style="gap:10px;">
+        <div id="userSwitchInfoBox" style="background:#fff;border:1px solid #cbd5e1;border-radius:5px;padding:10px;font-size:13px;line-height:1.5;"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+          <button type="button" class="btn" onclick="closeUserSwitchModal()">Cancel</button>
+          <button type="button" class="btn btn-update" onclick="logoutAndSwitchUser()">🔄 Switch Account / Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="barcode-toast" id="barcodeToast"></div>
   <div id="thermalReceipt"></div>
 
@@ -4189,6 +4363,12 @@ service cloud.firestore {
     const K_FB_CFG    = 'qsm_fb_config_fixed';
     const K_FB_HASHES = 'qsm_fb_synced_hashes_fixed';
     const K_FB_PULL   = 'qsm_fb_last_pull_ts_fixed';
+    const K_USERS     = 'qsm_users_auth_fixed';
+    const K_AUTH_SESS = 'qsm_active_user_session_fixed';
+    const DEFAULT_APP_USERS = {
+      admin: { user: 'admin', pass: '123' },
+      salesman: { user: 'salesman', pass: '123' }
+    };
     const IDB_NAME    = 'qsm_erp_db_v1';
     const IDB_VER    = 1;
 
@@ -4201,7 +4381,7 @@ service cloud.firestore {
       saleDiscTotal: true,
       purShowCustomers: false,
       purDiscPc: false,
-      purDiscLine: false,
+      purDiscLine: true,
       purDiscTotal: false,
       retShowCustomers: true,
       retShowSuppliers: false,
@@ -4381,6 +4561,7 @@ service cloud.firestore {
     }
 
     function toggleSettingsFolder(key) {
+      if (typeof isSalesmanRole === 'function' && isSalesmanRole() && (key === 'vault' || key === 'cloud')) return;
       const map = { inv: 'cfgFldInv', shop: 'cfgFldShop', vault: 'cfgFldVault', cloud: 'cfgFldCloud' };
       const targetId = map[key];
       Object.values(map).forEach(id => {
@@ -4392,6 +4573,7 @@ service cloud.firestore {
     }
 
     function openSettingsFolder(key) {
+      if (typeof isSalesmanRole === 'function' && isSalesmanRole() && (key === 'vault' || key === 'cloud')) key = 'shop';
       showPage('shopCfgPage');
       const map = { inv: 'cfgFldInv', shop: 'cfgFldShop', vault: 'cfgFldVault', cloud: 'cfgFldCloud' };
       Object.keys(map).forEach(k => {
@@ -4424,6 +4606,7 @@ service cloud.firestore {
       refreshSystemHealthUi();
       if (typeof loadFirebaseFormUi === 'function') loadFirebaseFormUi();
       if (typeof refreshPwaStatusUi === 'function') refreshPwaStatusUi();
+      if (typeof loadAppUserCredentialsUi === 'function') loadAppUserCredentialsUi();
     }
 
     function getInvCfg() {
@@ -5057,12 +5240,12 @@ service cloud.firestore {
         const billBal = netTotal - paid;
         const prevBal = (snap && snap.prevBal !== undefined) ? Number(snap.prevBal || 0) : (isCashPur ? 0 : getPartyStats(purPType, rawSupp, -1, ps.viewIdx).baqaya);
         const curBal = isCashPur ? billBal : (purPType === 'Customer' ? (prevBal - netTotal + paid) : (prevBal + netTotal - paid));
-        const purTotalPcs = lines.reduce((a, b) => a + Number(b.q1 || 0), 0);
+        const purTotalPcs = lines.reduce((a, b) => a + Number(b.q1 || 0) + Number(b.bonusQty || 0), 0);
         const rowsHtml = lines.map((l, idx) => `
           <tr>
             <td class="tr-c">${idx + 1}</td>
             <td class="tr-item-col">${l.name}</td>
-            <td class="tr-c tr-num-big">${fmtNum(l.q1)}</td>
+            <td class="tr-c tr-num-big">${fmtNum(l.q1)}${Number(l.bonusQty || 0) > 0 ? '+' + fmtNum(l.bonusQty) + 'B' : ''}</td>
             <td class="tr-r tr-num-big">${fmtNum(l.purRate)}</td>
             ${showDiscCol ? `<td class="tr-r tr-num-big">${fmtNum(l.disc || 0)}</td>` : ''}
             <td class="tr-r tr-num-big">${fmtNum(l.tot)}</td>
@@ -5944,6 +6127,7 @@ service cloud.firestore {
         store.put(getArchivePin(), K_ARCH_PIN);
         store.put(isPinProtectionDisabled() ? '1' : '0', K_PIN_OFF);
         store.put(document.body.getAttribute('data-theme') || 'classic', K_THEME);
+        store.put(getAppUsers(), K_USERS);
         tx.onerror = () => {
           idbQuotaWarning = true;
           logSystemError('IndexedDB batch save failed: ' + (tx.error?.message || 'Error'));
@@ -5966,9 +6150,10 @@ service cloud.firestore {
       storageDump[K_PIN_OFF] = isPinProtectionDisabled() ? '1' : '0';
       storageDump[K_THEME] = document.body.getAttribute('data-theme') || 'classic';
       storageDump[K_BKP_PREF] = JSON.stringify(getPcBackupPrefs());
+      storageDump[K_USERS] = JSON.stringify(getAppUsers());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v42-pwa-firebase',
+        version: 'v43-auth-purplus',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -6179,6 +6364,7 @@ Kya aap waqai Restore karna chahte hain?`);
             if (dump[K_META]) { savedMeta = parseVal(dump[K_META], savedMeta); saveMetaStore(); }
             if (dump[K_CFG]) { try { localStorage.setItem(K_CFG, typeof dump[K_CFG] === 'string' ? dump[K_CFG] : JSON.stringify(dump[K_CFG])); } catch (e) {} }
             if (dump[K_INV_CFG]) { try { localStorage.setItem(K_INV_CFG, typeof dump[K_INV_CFG] === 'string' ? dump[K_INV_CFG] : JSON.stringify(dump[K_INV_CFG])); } catch (e) {} }
+            if (dump[K_USERS]) { try { localStorage.setItem(K_USERS, typeof dump[K_USERS] === 'string' ? dump[K_USERS] : JSON.stringify(dump[K_USERS])); } catch (e) {} }
 
             while (!Array.isArray(slots) || slots.length < 4) { if (!Array.isArray(slots)) slots = []; slots.push(blankSlot()); }
             while (!Array.isArray(purSlots) || purSlots.length < 3) { if (!Array.isArray(purSlots)) purSlots = []; purSlots.push(blankPurSlot()); }
@@ -6319,6 +6505,7 @@ Kya aap waqai Restore karna chahte hain?`);
           if (kv[K_META] && typeof kv[K_META] === 'object') savedMeta = kv[K_META];
           if (kv[K_CFG]) { try { localStorage.setItem(K_CFG, JSON.stringify(kv[K_CFG])); } catch (e) {} }
           if (kv[K_INV_CFG]) { try { localStorage.setItem(K_INV_CFG, JSON.stringify(kv[K_INV_CFG])); } catch (e) {} }
+          if (kv[K_USERS]) { try { localStorage.setItem(K_USERS, JSON.stringify(kv[K_USERS])); } catch (e) {} }
           while (slots.length < 4) slots.push(blankSlot());
           while (purSlots.length < 3) purSlots.push(blankPurSlot());
           initSavedMetaStore();
@@ -6408,6 +6595,12 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function showPage(id) {
+      if (typeof isSalesmanRole === 'function' && isSalesmanRole()) {
+        if (id === 'ledgerPage' || id === 'profitPage' || id === 'incomeExpPage') {
+          showBarcodeToast('⛔ Yeh section sirf Main (Admin) account ke liye hai.');
+          id = 'salePage';
+        }
+      }
       closeMobileScanner();
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -7364,7 +7557,7 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     /* ===================== SINGLE-WINDOW QUICK NEW ITEM MODAL [F5] ===================== */
-    const QI_ORDER = ['qiBar', 'qiName', 'qiShortName', 'qiComp', 'qiGrp', 'qiCat', 'qiUnit1', 'qiUnit2', 'qiFact', 'qiPur', 'qiSell', 'qiSell2', 'qiMainDisc', 'qiStk'];
+    const QI_ORDER = ['qiBar', 'qiName', 'qiShortName', 'qiComp', 'qiGrp', 'qiCat', 'qiUnit1', 'qiUnit2', 'qiFact', 'qiPur', 'qiSell', 'qiSell2', 'qiMainDisc', 'qiSubDisc', 'qiStk'];
 
     let quickExtraBarDraft = [];
     let extraBarTargetContext = 'master'; // 'master' | 'quick' | 'direct'
@@ -7425,6 +7618,7 @@ Kya aap waqai Restore karna chahte hain?`);
       });
       const stkEl = document.getElementById('qiStk'); if (stkEl) stkEl.value = '0';
       const qmdEl = document.getElementById('qiMainDisc'); if (qmdEl) qmdEl.value = '0';
+      const qsdEl = document.getElementById('qiSubDisc'); if (qsdEl) qsdEl.value = '0';
       const u1El = document.getElementById('qiUnit1');
       if (u1El && Array.from(u1El.options).some(o => o.value === 'PIECE')) u1El.value = 'PIECE';
       setQuickItemRatio();
@@ -7580,6 +7774,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const rawQiSell2 = parseFloat(document.getElementById('qiSell2')?.value);
       const sell2 = (!isNaN(rawQiSell2) && rawQiSell2 > 0) ? rawQiSell2 : 0;
       const mainQtyDisc = Math.max(0, parseFloat(document.getElementById('qiMainDisc')?.value) || 0);
+      const subQtyDisc = Math.max(0, parseFloat(document.getElementById('qiSubDisc')?.value) || 0);
       const stk = parseFloat(document.getElementById('qiStk').value);
 
       if (!barcode || !name || isNaN(pur) || isNaN(sell) || isNaN(stk)) {
@@ -7614,7 +7809,7 @@ Kya aap waqai Restore karna chahte hain?`);
         const hit = findExactBarcodeItem(c);
         if (hit) { errEl.innerText = `Extra Barcode "${c}" pehle se "${hit.name}" par laga hua hai!`; return; }
       }
-      items.push({ barcode, extraBarcodes: cleanedQiExtras, name, shortName, company, group, category, pur, avg: pur, sell, sell2, mainQtyDisc, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
+      items.push({ barcode, extraBarcodes: cleanedQiExtras, name, shortName, company, group, category, pur, avg: pur, sell, sell2, mainQtyDisc, subQtyDisc, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
       quickExtraBarDraft = [];
       syncQuickExtraBarBtnBadge();
       saveAll();
@@ -7640,6 +7835,7 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function setPartyModalMode(mode) {
+      if (typeof isSalesmanRole === 'function' && isSalesmanRole() && mode === 'item') mode = 'slip';
       custModalState.mode = mode;
       renderPartyStatementModal();
     }
@@ -7913,7 +8109,7 @@ Kya aap waqai Restore karna chahte hain?`);
           <div style="display:flex;gap:6px;align-items:center;">
             <div class="view-toggle-group">
               <button type="button" class="view-toggle-btn ${mode === 'slip' ? 'active' : ''}" onclick="setPartyModalMode('slip')">Slip-wise</button>
-              <button type="button" class="view-toggle-btn ${mode === 'item' ? 'active' : ''}" onclick="setPartyModalMode('item')">Item-wise</button>
+              ${(typeof isSalesmanRole === 'function' && isSalesmanRole()) ? '' : `<button type="button" class="view-toggle-btn ${mode === 'item' ? 'active' : ''}" onclick="setPartyModalMode('item')">Item-wise</button>`}
             </div>
             <button type="button" class="mini-btn" style="background:#15803d;" onclick="printPartyModalStatement()">Print</button>
           </div>
@@ -7985,10 +8181,18 @@ Kya aap waqai Restore karna chahte hain?`);
       saveAll(); loadSlot(); closeSearch('sale');
     }
 
+    function authorizeSingleSlipDelete(slipLabel, onConfirm) {
+      if (typeof isSalesmanRole === 'function' && isSalesmanRole()) {
+        if (confirm(`Kya aap waqai yeh aik slip (${slipLabel}) delete karna chahte hain?`)) onConfirm();
+        return;
+      }
+      requirePin(onConfirm);
+    }
+
     function deleteSaleBill() {
       const s = slots[curSlot];
       if (s.viewIdx >= 0 && invs[s.viewIdx]) {
-        requirePin(() => {
+        authorizeSingleSlipDelete('Sale Bill #' + (invs[s.viewIdx].invNo || ''), () => {
           const iv = invs[s.viewIdx];
           if (!iv) return;
           (iv.lines || []).forEach(l => { const p = findExactBarcodeItem(l.bar); if (p) p.stk = parseFloat((Number(p.stk || 0) + Number(l.q1 || 0)).toFixed(4)); });
@@ -8033,8 +8237,14 @@ Kya aap waqai Restore karna chahte hain?`);
     function getRowFields(mode, rowIdx, totalSavedLines) {
       if (rowIdx === totalSavedLines) return ['bar', 'name'];
       const df = getModeDiscFlags(mode);
-      const rateF = mode === 'pur' ? 'purRate' : 'sell';
-      const arr = ['bar', 'name', 'q1', 'q2', rateF];
+      if (mode === 'pur') {
+        const arr = ['bar', 'name', 'q1', 'bonusQty', 'q2', 'purRate'];
+        if (df.discPc) arr.push('discPc');
+        if (df.discLine) arr.push('disc');
+        arr.push('sell', 'sell2', 'mainQtyDisc', 'subQtyDisc', 'tot', 'del');
+        return arr;
+      }
+      const arr = ['bar', 'name', 'q1', 'q2', 'sell'];
       if (df.discPc) arr.push('discPc');
       if (df.discLine) arr.push('disc');
       arr.push('tot', 'del');
@@ -8699,17 +8909,18 @@ Kya aap waqai Restore karna chahte hain?`);
       const unitCostEff = Number(p.stk || 0) <= 0 ? Number(p.pur || p.avg || 0) : Number(p.avg || p.pur || 0);
       draftSearch.sale = { bar: '', name: '', searchMode: 'name', activeIdx: 0, open: false, anchorEl: null, editRowIdx: -1, barQtyJumpRow: -1 }; closeSearch('sale');
       const mDiscUnit = Math.max(0, Number(p.mainQtyDisc || 0));
+      const sDiscUnit = Math.max(0, Number(p.subQtyDisc || 0));
       const pSell2 = Number(p.sell2 || 0);
       if (editIdx >= 0 && editIdx < targetLines.length) {
         const old = targetLines[editIdx];
         if (itemHasBarcode(p, old.bar)) {
           old.bar = p.barcode; old.name = p.name; old.stk = p.stk; old.pur = Number(p.pur || 0); old.avg = unitCostEff;
-          old.mainSell = Number(p.sell || 0); old.sell2 = pSell2; old.autoMainDiscUnit = mDiscUnit;
+          old.mainSell = Number(p.sell || 0); old.sell2 = pSell2; old.autoMainDiscUnit = mDiscUnit; old.autoSubDiscUnit = sDiscUnit;
         } else {
           const q1 = Math.max(1, Number(old.q1 || 1));
           const q2 = parseFloat((q1 * p.fact).toFixed(2));
           const autoD = mDiscUnit > 0 ? parseFloat((Math.floor(q1 + 1e-9) * mDiscUnit).toFixed(2)) : 0;
-          targetLines[editIdx] = { bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, mainSell: Number(p.sell || 0), sell2: pSell2, autoMainDiscUnit: mDiscUnit, q1, q2, sell: p.sell, discPc: 0, disc: autoD, tot: parseFloat(Math.max(0, (q1 * p.sell) - autoD).toFixed(2)) };
+          targetLines[editIdx] = { bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, mainSell: Number(p.sell || 0), sell2: pSell2, autoMainDiscUnit: mDiscUnit, autoSubDiscUnit: sDiscUnit, q1, q2, sell: p.sell, discPc: 0, disc: autoD, tot: parseFloat(Math.max(0, (q1 * p.sell) - autoD).toFixed(2)) };
         }
         activeSaleRowIdx = editIdx;
         saveAll(); drawGrid();
@@ -8720,7 +8931,7 @@ Kya aap waqai Restore karna chahte hain?`);
       if (existingIdx >= 0) {
         const l = targetLines[existingIdx];
         l.bar = p.barcode; l.stk = p.stk; l.pur = Number(p.pur || 0); l.avg = unitCostEff;
-        l.mainSell = Number(p.sell || 0); l.sell2 = pSell2; l.autoMainDiscUnit = mDiscUnit;
+        l.mainSell = Number(p.sell || 0); l.sell2 = pSell2; l.autoMainDiscUnit = mDiscUnit; l.autoSubDiscUnit = sDiscUnit;
         l.sell = Number(p.sell || 0);
         l.q1 = parseFloat((Number(l.q1 || 0) + 1).toFixed(4)); l.q2 = parseFloat((l.q1 * l.fact).toFixed(2));
         if (mDiscUnit > 0) {
@@ -8735,7 +8946,7 @@ Kya aap waqai Restore karna chahte hain?`);
       }
       const newIdx = targetLines.length;
       const initDisc = mDiscUnit > 0 ? parseFloat(mDiscUnit.toFixed(2)) : 0;
-      targetLines.push({ bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, mainSell: Number(p.sell || 0), sell2: pSell2, autoMainDiscUnit: mDiscUnit, q1: 1, q2: p.fact, sell: p.sell, discPc: 0, disc: initDisc, tot: parseFloat(Math.max(0, p.sell - initDisc).toFixed(2)) });
+      targetLines.push({ bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, pur: Number(p.pur || 0), avg: unitCostEff, mainSell: Number(p.sell || 0), sell2: pSell2, autoMainDiscUnit: mDiscUnit, autoSubDiscUnit: sDiscUnit, q1: 1, q2: p.fact, sell: p.sell, discPc: 0, disc: initDisc, tot: parseFloat(Math.max(0, p.sell - initDisc).toFixed(2)) });
       activeSaleRowIdx = newIdx;
       saveAll(); drawGrid();
       applyPostSelectFocus('sale', newIdx, targetLines.length, isBarScan, fromNameBarScan);
@@ -8777,18 +8988,23 @@ Kya aap waqai Restore karna chahte hain?`);
       const mainRate = Number(l.mainSell || (masterIt ? masterIt.sell : l.sell) || 0);
       const subRate = Number(l.sell2 || (masterIt ? masterIt.sell2 : 0) || 0);
       const autoDiscPerMain = Number(l.autoMainDiscUnit !== undefined ? l.autoMainDiscUnit : (masterIt ? masterIt.mainQtyDisc : 0) || 0);
+      const autoDiscPerSub = Number(l.autoSubDiscUnit !== undefined ? l.autoSubDiscUnit : (masterIt ? masterIt.subQtyDisc : 0) || 0);
 
       const syncSubOrMainPrice = () => {
         if (l.q1 > 0 && l.q1 < 1 - 1e-9 && fact > 1) {
           const perPiece = subRate > 0 ? subRate : (mainRate / fact);
           l.sell2 = parseFloat(perPiece.toFixed(4));
           l.sell = parseFloat((perPiece * fact).toFixed(4));
-          if (autoDiscPerMain > 0) { l.discPc = 0; l.disc = 0; }
+          l.discPc = 0;
+          l.disc = autoDiscPerSub > 0 ? parseFloat((Number(l.q2 || 0) * autoDiscPerSub).toFixed(2)) : 0;
         } else {
           if (mainRate > 0) l.sell = mainRate;
           if (autoDiscPerMain > 0) {
             l.discPc = 0;
             l.disc = parseFloat((Math.floor(l.q1 + 1e-9) * autoDiscPerMain).toFixed(2));
+          } else if (autoDiscPerSub > 0) {
+            l.discPc = 0;
+            l.disc = 0;
           }
         }
         recalcLineWithDisc(l, 'sell');
@@ -9321,13 +9537,10 @@ Kya aap waqai Restore karna chahte hain?`);
     function deletePurBill() {
       const ps = purSlots[curPurSlot];
       if (ps.viewIdx >= 0 && purs[ps.viewIdx]) {
-        requirePin(() => {
+        authorizeSingleSlipDelete('Purchase Bill #' + (purs[ps.viewIdx].purNo || ''), () => {
           const pr = purs[ps.viewIdx];
           if (pr) {
-            (pr.lines || []).forEach(l => {
-              const p = findExactBarcodeItem(l.bar);
-              if (p) p.stk = parseFloat((Number(p.stk || 0) - Number(l.q1 || 0)).toFixed(4));
-            });
+            applyPurchaseLinesToStock(pr.lines || [], Number(pr.ntnTax || 0), true);
             purs.splice(ps.viewIdx, 1);
           }
           purSlots[curPurSlot] = blankPurSlot();
@@ -9351,7 +9564,13 @@ Kya aap waqai Restore karna chahte hain?`);
         } else {
           const q1 = Math.max(1, Number(old.q1 || 1));
           const q2 = parseFloat((q1 * p.fact).toFixed(2));
-          lines[editIdx] = { bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, q1, q2, purRate: p.pur, discPc: 0, disc: 0, tot: parseFloat((q1 * p.pur).toFixed(2)) };
+          lines[editIdx] = {
+            bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk,
+            q1, bonusQty: 0, q2, purRate: p.pur, discPc: 0, disc: 0,
+            sell: Number(p.sell || 0), sell2: Number(p.sell2 || 0),
+            mainQtyDisc: Number(p.mainQtyDisc || 0), subQtyDisc: Number(p.subQtyDisc || 0),
+            tot: parseFloat((q1 * p.pur).toFixed(2))
+          };
         }
         saveAll(); drawPurGrid();
         applyPostSelectFocus('pur', editIdx, lines.length, isBarScan, fromNameBarScan);
@@ -9360,12 +9579,24 @@ Kya aap waqai Restore karna chahte hain?`);
       const existingIdx = lines.findIndex(x => itemHasBarcode(p, x.bar));
       if (existingIdx >= 0) {
         const l = lines[existingIdx]; l.q1 = parseFloat((Number(l.q1 || 0) + 1).toFixed(4)); l.q2 = parseFloat((l.q1 * l.fact).toFixed(2));
+        if (l.bonusQty === undefined) l.bonusQty = 0;
+        if (l.sell === undefined) l.sell = Number(p.sell || 0);
+        if (l.sell2 === undefined) l.sell2 = Number(p.sell2 || 0);
+        if (l.mainQtyDisc === undefined) l.mainQtyDisc = Number(p.mainQtyDisc || 0);
+        if (l.subQtyDisc === undefined) l.subQtyDisc = Number(p.subQtyDisc || 0);
         recalcLineWithDisc(l, 'purRate');
         saveAll(); drawPurGrid();
         applyPostSelectFocus('pur', existingIdx, lines.length, isBarScan, fromNameBarScan);
         return;
       }
-      const newIdx = lines.length; lines.push({ bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk, q1: 1, q2: p.fact, purRate: p.pur, discPc: 0, disc: 0, tot: p.pur });
+      const newIdx = lines.length;
+      lines.push({
+        bar: p.barcode, name: p.name, u1: p.u1, u2: p.u2, fact: p.fact, stk: p.stk,
+        q1: 1, bonusQty: 0, q2: p.fact, purRate: p.pur, discPc: 0, disc: 0,
+        sell: Number(p.sell || 0), sell2: Number(p.sell2 || 0),
+        mainQtyDisc: Number(p.mainQtyDisc || 0), subQtyDisc: Number(p.subQtyDisc || 0),
+        tot: p.pur
+      });
       saveAll(); drawPurGrid();
       applyPostSelectFocus('pur', newIdx, lines.length, isBarScan, fromNameBarScan);
     }
@@ -9374,11 +9605,19 @@ Kya aap waqai Restore karna chahte hain?`);
       const ps = purSlots[curPurSlot];
       const v = parseFloat(val); if (isNaN(v) || v < 0) return;
       const l = getActivePurLines(ps)[idx]; if (!l) return;
-      if (f === 'q1') { if (v === 0) { removeLineAndFocusBarcode('pur', idx); return; } l.q1 = v; l.q2 = parseFloat((v * l.fact).toFixed(2)); recalcLineWithDisc(l, 'purRate'); }
+      if (f === 'q1') {
+        if (v === 0 && Number(l.bonusQty || 0) <= 0) { removeLineAndFocusBarcode('pur', idx); return; }
+        l.q1 = v; l.q2 = parseFloat((v * l.fact).toFixed(2)); recalcLineWithDisc(l, 'purRate');
+      }
+      else if (f === 'bonusQty') { l.bonusQty = v; }
       else if (f === 'q2') { l.q2 = v; l.q1 = l.fact > 0 ? parseFloat((v / l.fact).toFixed(4)) : v; recalcLineWithDisc(l, 'purRate'); }
       else if (f === 'purRate') { l.purRate = v; recalcLineWithDisc(l, 'purRate'); }
       else if (f === 'discPc') { l.discPc = v; l.disc = parseFloat((Number(l.q1 || 0) * v).toFixed(2)); l.tot = parseFloat(Math.max(0, (l.q1 * l.purRate) - l.disc).toFixed(2)); }
       else if (f === 'disc') { l.disc = v; l.discPc = l.q1 > 0 ? parseFloat((v / l.q1).toFixed(2)) : 0; l.tot = parseFloat(Math.max(0, (l.q1 * l.purRate) - l.disc).toFixed(2)); }
+      else if (f === 'sell') { l.sell = v; }
+      else if (f === 'sell2') { l.sell2 = v; }
+      else if (f === 'mainQtyDisc') { l.mainQtyDisc = v; }
+      else if (f === 'subQtyDisc') { l.subQtyDisc = v; }
       else if (f === 'tot') { l.tot = v; const need = v + Number(l.disc || 0); if (l.purRate > 0) { l.q1 = parseFloat((need / l.purRate).toFixed(4)); l.q2 = parseFloat((l.q1 * l.fact).toFixed(2)); } }
       saveAll(); drawPurGrid();
     }
@@ -9400,12 +9639,18 @@ Kya aap waqai Restore karna chahte hain?`);
       let html = lines.map((l, i) => {
         const safeName = String(l.name || '').replace(/"/g, '&quot;');
         const safeBar = String(l.bar || '').replace(/"/g, '&quot;');
+        const mIt = findExactBarcodeItem(l.bar);
+        const effSell = l.sell !== undefined ? Number(l.sell || 0) : Number(mIt?.sell || 0);
+        const effSell2 = l.sell2 !== undefined ? Number(l.sell2 || 0) : Number(mIt?.sell2 || 0);
+        const effMainDisc = l.mainQtyDisc !== undefined ? Number(l.mainQtyDisc || 0) : Number(mIt?.mainQtyDisc || 0);
+        const effSubDisc = l.subQtyDisc !== undefined ? Number(l.subQtyDisc || 0) : Number(mIt?.subQtyDisc || 0);
+        const effBonus = Number(l.bonusQty || 0);
         const tdDiscPc = df.discPc ? `<td class="r"><input id="pur_discPc_${i}" class="g-in" type="number" step="0.01" value="${Number(l.discPc || 0)}" onchange="editPurLine(${i},'discPc',this.value)" onkeydown="handleCellKey(event,'pur','discPc',${i})" /></td>` : '';
         const tdDiscLine = df.discLine ? `<td class="r"><input id="pur_disc_${i}" class="g-in" type="number" step="0.01" value="${Number(l.disc || 0)}" onchange="editPurLine(${i},'disc',this.value)" onkeydown="handleCellKey(event,'pur','disc',${i})" /></td>` : '';
-        return `<tr class="${stkClass(l.stk)}"><td class="col-sr">${i + 1}</td><td><input id="pur_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" oninput="onEditRowBarcode('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','bar',${i},this)" onkeydown="handleCellKey(event,'pur','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="pur_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" oninput="onEditRowItemName('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','name',${i},this)" onkeydown="handleCellKey(event,'pur','name',${i})" /><button type="button" class="item-dd-btn" data-mode="pur" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('pur',${i})">⇅</button></div></td><td class="r">${l.stk} ${l.u1}</td><td class="r"><input id="pur_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onchange="editPurLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'pur','q1',${i})" /> ${l.u1}</td><td class="r"><input id="pur_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onchange="editPurLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'pur','q2',${i})" /> ${l.u2}</td><td class="r"><input id="pur_purRate_${i}" class="g-in" type="number" step="0.01" value="${l.purRate}" onchange="editPurLine(${i},'purRate',this.value)" onkeydown="handleCellKey(event,'pur','purRate',${i})" /></td>${tdDiscPc}${tdDiscLine}<td class="r"><input id="pur_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editPurLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'pur','tot',${i})" /></td><td class="col-del"><button id="pur_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onclick="delPurLine(${i})" onkeydown="handleCellKey(event,'pur','del',${i})">X</button></td></tr>`;
+        return `<tr class="${stkClass(l.stk)}"><td class="col-sr">${i + 1}</td><td><input id="pur_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" oninput="onEditRowBarcode('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','bar',${i},this)" onkeydown="handleCellKey(event,'pur','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="pur_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" oninput="onEditRowItemName('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','name',${i},this)" onkeydown="handleCellKey(event,'pur','name',${i})" /><button type="button" class="item-dd-btn" data-mode="pur" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('pur',${i})">⇅</button></div></td><td class="r">${l.stk} ${l.u1}</td><td class="r"><input id="pur_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onchange="editPurLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'pur','q1',${i})" /> ${l.u1}</td><td class="r"><input id="pur_bonusQty_${i}" class="g-in pur-bonus-in" type="number" step="0.01" value="${effBonus}" title="Free Bonus Items (Stock mein add, Bill 0)" onchange="editPurLine(${i},'bonusQty',this.value)" onkeydown="handleCellKey(event,'pur','bonusQty',${i})" /></td><td class="r"><input id="pur_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onchange="editPurLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'pur','q2',${i})" /> ${l.u2}</td><td class="r"><input id="pur_purRate_${i}" class="g-in" type="number" step="0.01" value="${l.purRate}" onchange="editPurLine(${i},'purRate',this.value)" onkeydown="handleCellKey(event,'pur','purRate',${i})" /></td>${tdDiscPc}${tdDiscLine}<td class="r"><input id="pur_sell_${i}" class="g-in" type="number" step="0.01" value="${effSell}" title="Main / 1st Qty Sale Price" onchange="editPurLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'pur','sell',${i})" /></td><td class="r"><input id="pur_sell2_${i}" class="g-in" type="number" step="0.01" value="${effSell2}" title="2nd Qty Sale Price" onchange="editPurLine(${i},'sell2',this.value)" onkeydown="handleCellKey(event,'pur','sell2',${i})" /></td><td class="r"><input id="pur_mainQtyDisc_${i}" class="g-in" type="number" step="0.01" value="${effMainDisc}" title="1st Qty Sale Discount (Rs)" onchange="editPurLine(${i},'mainQtyDisc',this.value)" onkeydown="handleCellKey(event,'pur','mainQtyDisc',${i})" /></td><td class="r"><input id="pur_subQtyDisc_${i}" class="g-in" type="number" step="0.01" value="${effSubDisc}" title="2nd Qty Sale Discount (Rs)" onchange="editPurLine(${i},'subQtyDisc',this.value)" onkeydown="handleCellKey(event,'pur','subQtyDisc',${i})" /></td><td class="r"><input id="pur_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editPurLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'pur','tot',${i})" /></td><td class="col-del"><button id="pur_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onclick="delPurLine(${i})" onkeydown="handleCellKey(event,'pur','del',${i})">X</button></td></tr>`;
       }).join('');
       const entryIdx = lines.length;
-      html += `<tr style="background:#f8fbff;"><td class="col-sr">►</td><td><input id="pur_bar_${entryIdx}" type="text" class="cell-in" placeholder="Exact Barcode + Enter" value="${draftSearch.pur.bar}" onfocus="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'), -1)" oninput="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'pur','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="pur_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Item Name likhein..." value="${draftSearch.pur.name}" onfocus="openAndFilter('pur','name',this.value, this, -1, true)" oninput="openAndFilter('pur','name',this.value, this, -1)" onkeydown="handleCellKey(event,'pur','name',${entryIdx})" /><button type="button" class="item-dd-btn" data-mode="pur" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('pur','name','',document.getElementById('pur_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="${6 + extraCols}" style="font-size:12px;color:#334155;">${isViewing ? 'Purani purchase mein tabdeeli kar ke Update Purchase [F1] dabayein' : 'Exact Barcode + Enter (ya khali Enter se Item Name)'}</td></tr>`;
+      html += `<tr style="background:#f8fbff;"><td class="col-sr">►</td><td><input id="pur_bar_${entryIdx}" type="text" class="cell-in" placeholder="Exact Barcode + Enter" value="${draftSearch.pur.bar}" onfocus="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'), -1)" oninput="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'pur','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="pur_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Item Name likhein..." value="${draftSearch.pur.name}" onfocus="openAndFilter('pur','name',this.value, this, -1, true)" oninput="openAndFilter('pur','name',this.value, this, -1)" onkeydown="handleCellKey(event,'pur','name',${entryIdx})" /><button type="button" class="item-dd-btn" data-mode="pur" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('pur','name','',document.getElementById('pur_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="${11 + extraCols}" style="font-size:12px;color:#334155;">${isViewing ? 'Purani purchase mein tabdeeli kar ke Update Purchase [F1] dabayein' : 'Exact Barcode + Enter (ya khali Enter se Item Name)'}</td></tr>`;
       document.getElementById('purGridBody').innerHTML = html; calcPurFoot(); if (draftSearch.pur.open) positionSearchPopup('pur');
     }
 
@@ -9450,7 +9695,7 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function applyPurchaseLinesToStock(linesList, ntnTaxAmt, isReverse = false) {
-      const validLines = (linesList || []).filter(l => Number(l.q1 || 0) > 0);
+      const validLines = (linesList || []).filter(l => (Number(l.q1 || 0) + Number(l.bonusQty || 0)) > 0);
       const totalLinesAmt = validLines.reduce((acc, l) => acc + Number(l.tot || 0), 0);
       const taxNum = Math.max(0, Number(ntnTaxAmt || 0));
 
@@ -9458,26 +9703,32 @@ Kya aap waqai Restore karna chahte hain?`);
         const p = findExactBarcodeItem(l.bar);
         if (!p) return;
         const q1 = Number(l.q1 || 0);
+        const bonusQ = Math.max(0, Number(l.bonusQty || 0));
+        const totalQty = parseFloat((q1 + bonusQ).toFixed(4));
         const lineTot = Number(l.tot || 0);
-        const basePurRate = q1 > 0 ? (lineTot / q1) : Number(l.purRate || p.pur || 0);
+        const basePurRate = totalQty > 0 ? (lineTot / totalQty) : Number(l.purRate || p.pur || 0);
         const allocTax = (taxNum > 0 && totalLinesAmt > 0) ? (taxNum * (lineTot / totalLinesAmt)) : 0;
-        const taxedUnitRate = q1 > 0 ? ((lineTot + allocTax) / q1) : basePurRate;
+        const taxedUnitRate = totalQty > 0 ? ((lineTot + allocTax) / totalQty) : basePurRate;
 
         if (isReverse) {
-          p.stk = parseFloat((Number(p.stk || 0) - q1).toFixed(4));
+          p.stk = parseFloat((Number(p.stk || 0) - totalQty).toFixed(4));
           return;
         }
 
         const oldStk = Number(p.stk || 0);
-        const newStk = parseFloat((oldStk + q1).toFixed(4));
+        const newStk = parseFloat((oldStk + totalQty).toFixed(4));
         if (oldStk <= 0) {
           p.avg = taxedUnitRate;
         } else {
           const oldVal = oldStk * Number(p.avg || p.pur || 0);
-          p.avg = newStk > 0 ? (oldVal + (q1 * taxedUnitRate)) / newStk : taxedUnitRate;
+          p.avg = newStk > 0 ? (oldVal + (totalQty * taxedUnitRate)) / newStk : taxedUnitRate;
         }
-        // Keep base purchase rate clean (without tax) for item/sale price display, while p.avg reflects tax-inclusive cost
-        p.pur = basePurRate;
+        // Effective purchase rate accounts for bonus free items & line discount; also sync updated 1st/2nd sale prices & discounts
+        p.pur = parseFloat(basePurRate.toFixed(4));
+        if (l.sell !== undefined && !isNaN(parseFloat(l.sell)) && parseFloat(l.sell) >= 0) p.sell = parseFloat(l.sell);
+        if (l.sell2 !== undefined && !isNaN(parseFloat(l.sell2)) && parseFloat(l.sell2) >= 0) p.sell2 = parseFloat(l.sell2);
+        if (l.mainQtyDisc !== undefined && !isNaN(parseFloat(l.mainQtyDisc)) && parseFloat(l.mainQtyDisc) >= 0) p.mainQtyDisc = parseFloat(l.mainQtyDisc);
+        if (l.subQtyDisc !== undefined && !isNaN(parseFloat(l.subQtyDisc)) && parseFloat(l.subQtyDisc) >= 0) p.subQtyDisc = parseFloat(l.subQtyDisc);
         l.taxedUnitCost = taxedUnitRate;
         p.stk = newStk;
       });
@@ -9666,7 +9917,7 @@ Kya aap waqai Restore karna chahte hain?`);
 
     function deleteSaleReturn() {
       if (retViewIdx >= 0 && saleRets[retViewIdx]) {
-        requirePin(() => {
+        authorizeSingleSlipDelete('Sale Return #' + (saleRets[retViewIdx].retNo || ''), () => {
           const rt = saleRets[retViewIdx];
           if (rt) {
             (rt.lines || []).forEach(l => {
@@ -10346,7 +10597,7 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function delCashFlowRow(idx) {
-      requirePin(() => {
+      authorizeSingleSlipDelete('Cash Slip #' + (kTxns[idx]?.cfNo || ''), () => {
         kTxns.splice(idx, 1);
         if (cfViewIdx === idx) cfViewIdx = -1;
         else if (cfViewIdx > idx) cfViewIdx--;
@@ -10435,6 +10686,9 @@ Kya aap waqai Restore karna chahte hain?`);
       }
     }
     function addKhataParty() {
+      if (typeof isSalesmanRole === 'function' && isSalesmanRole()) {
+        return showBarcodeToast('⛔ Salesman account mein Khata edit/add band hai.');
+      }
       const type = document.getElementById('khataType').value;
       const accRaw = document.getElementById('kAccNo')?.value;
       const accNo = (accRaw && !isNaN(parseInt(accRaw, 10))) ? parseInt(accRaw, 10) : getNextPartyAccNo();
@@ -10458,7 +10712,12 @@ Kya aap waqai Restore karna chahte hain?`);
     function drawKhata() {
       ensurePartyAccNos();
       refreshKhataNextAccNo();
-      const type = document.getElementById('khataType').value;
+      const isSales = typeof isSalesmanRole === 'function' && isSalesmanRole();
+      if (isSales) {
+        const kt = document.getElementById('khataType');
+        if (kt) kt.value = 'Customer';
+      }
+      const type = isSales ? 'Customer' : document.getElementById('khataType').value;
       const q = (document.getElementById('kSearch')?.value || '').trim().toLowerCase();
       let fromD = document.getElementById('kFromDate')?.value || '';
       let toD = document.getElementById('kToDate')?.value || '';
@@ -10500,8 +10759,8 @@ Kya aap waqai Restore karna chahte hain?`);
           <td class="r" style="color:#15803d;">${st.cashDone.toFixed(2)}</td>
           <td class="r" style="font-weight:bold;color:${st.baqaya > 0 ? '#c81e1e' : '#15803d'};">${st.baqaya.toFixed(2)}</td>
           <td>
-            <button type="button" class="mini-btn" style="background:#b45309;" onclick="openEditPartyModal('${type}','${escJs(p.name)}')">Edit</button>
-            <button type="button" class="mini-btn" style="background:#1d4ed8;" onclick="openCustomerModal('${type}','${escJs(p.name)}')">Slip / Item</button>
+            ${isSales ? '' : `<button type="button" class="mini-btn" style="background:#b45309;" onclick="openEditPartyModal('${type}','${escJs(p.name)}')">Edit</button>`}
+            <button type="button" class="mini-btn" style="background:#1d4ed8;" onclick="openCustomerModal('${type}','${escJs(p.name)}')">${isSales ? 'Slip Detail' : 'Slip / Item'}</button>
             <button type="button" class="mini-btn" style="background:#15803d;" onclick="jumpToCashFlow('${type}','${escJs(p.name)}')">Cash Flow</button>
           </td>
         </tr>`;
@@ -10529,6 +10788,9 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function openEditPartyModal(type, name) {
+      if (typeof isSalesmanRole === 'function' && isSalesmanRole()) {
+        return showBarcodeToast('⛔ Salesman account mein Khata edit karne ki ijazat nahi hai.');
+      }
       requirePin(() => {
         const idx = parties.findIndex(p => p.type === type && p.name.toLowerCase() === String(name || '').toLowerCase());
         if (idx === -1) return alert('Account record nahi mila.');
@@ -12083,6 +12345,9 @@ Kya aap waqai Restore karna chahte hain?`);
 
     /* ===================== STOCK REPORT MODULE (INSIDE ITEM ADD) ===================== */
     function openStockView() {
+      if (typeof isSalesmanRole === 'function' && isSalesmanRole()) {
+        return showBarcodeToast('⛔ Stock Report sirf Main (Admin) account mein khulta hai.');
+      }
       const showStockNow = () => {
         stockUnlocked = true;
         document.getElementById('itemAddView').style.display = 'none';
@@ -12322,7 +12587,7 @@ Kya aap waqai Restore karna chahte hain?`);
         : '<tr><td colspan="4" style="text-align:center;">Is date range mein koi expense record nahi</td></tr>';
     }
 
-    const MASTER_FIELD_ORDER = ['mBar','mName','mShortName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mPur','mSell','mSell2','mMainDisc','mStk'];
+    const MASTER_FIELD_ORDER = ['mBar','mName','mShortName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mPur','mSell','mSell2','mMainDisc','mSubDisc','mStk'];
     function moveMasterFocusNext(curId) {
       const idx = MASTER_FIELD_ORDER.indexOf(curId);
       if (idx === -1) return;
@@ -12764,6 +13029,7 @@ Kya aap waqai Restore karna chahte hain?`);
       extraBarDraft = [];
       ['mBar','mName','mShortName','mComp','mGrp','mCat','mPur','mSell','mSell2','mStk'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
       const mdEl = document.getElementById('mMainDisc'); if (mdEl) mdEl.value = '0';
+      const sdEl = document.getElementById('mSubDisc'); if (sdEl) sdEl.value = '0';
       const saveBtn = document.getElementById('mSaveBtn');
       if (saveBtn) { saveBtn.innerText = 'Save Item'; saveBtn.classList.remove('btn-update'); saveBtn.classList.add('btn-save'); }
       const clrBtn = document.getElementById('mClearBtn');
@@ -12793,6 +13059,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const rawSell2 = parseFloat(document.getElementById('mSell2')?.value);
       const sell2 = (!isNaN(rawSell2) && rawSell2 > 0) ? rawSell2 : 0;
       const mainQtyDisc = Math.max(0, parseFloat(document.getElementById('mMainDisc')?.value) || 0);
+      const subQtyDisc = Math.max(0, parseFloat(document.getElementById('mSubDisc')?.value) || 0);
       const stk = parseFloat(document.getElementById('mStk').value);
       if (!barcode || !name || isNaN(pur) || isNaN(sell) || isNaN(stk)) return alert('Sari zaroori fields bharein.');
       if (!company || !(savedMeta.company || []).includes(company)) {
@@ -12839,6 +13106,7 @@ Kya aap waqai Restore karna chahte hain?`);
         ex.sell = sell;
         ex.sell2 = sell2;
         ex.mainQtyDisc = mainQtyDisc;
+        ex.subQtyDisc = subQtyDisc;
         delete ex.exp;
         ex.company = company;
         ex.group = group;
@@ -12851,7 +13119,7 @@ Kya aap waqai Restore karna chahte hain?`);
         ex.stk = parseFloat(stk.toFixed(4));
         if (oldStk <= 0 || ex.stk <= 0 || !Number(ex.avg || 0)) ex.avg = pur;
       } else {
-        items.push({ barcode, extraBarcodes: cleanedExtras, name, shortName, company, group, category, pur, avg: pur, sell, sell2, mainQtyDisc, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
+        items.push({ barcode, extraBarcodes: cleanedExtras, name, shortName, company, group, category, pur, avg: pur, sell, sell2, mainQtyDisc, subQtyDisc, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
       }
       saveAll(); drawMaster();
       resetMasterForm();
@@ -12926,10 +13194,10 @@ Kya aap waqai Restore karna chahte hain?`);
         if (it.u2 && !Array.from(document.getElementById('mUnit2').options).some(o => o.value === it.u2)) {
           document.getElementById('mUnit2').insertAdjacentHTML('beforeend', `<option value="${it.u2}">${it.u2}</option>`);
         }
-        ['mBar','mName','mShortName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mPur','mSell','mSell2','mMainDisc','mStk'].forEach(id => {
-          const keyMap = { mBar:'barcode', mName:'name', mShortName:'shortName', mComp:'company', mGrp:'group', mCat:'category', mUnit1:'u1', mUnit2:'u2', mFact:'fact', mPur:'pur', mSell:'sell', mSell2:'sell2', mMainDisc:'mainQtyDisc', mStk:'stk' };
+        ['mBar','mName','mShortName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mPur','mSell','mSell2','mMainDisc','mSubDisc','mStk'].forEach(id => {
+          const keyMap = { mBar:'barcode', mName:'name', mShortName:'shortName', mComp:'company', mGrp:'group', mCat:'category', mUnit1:'u1', mUnit2:'u2', mFact:'fact', mPur:'pur', mSell:'sell', mSell2:'sell2', mMainDisc:'mainQtyDisc', mSubDisc:'subQtyDisc', mStk:'stk' };
           const el = document.getElementById(id);
-          if (el) el.value = it[keyMap[id]] ?? (id === 'mMainDisc' ? 0 : '');
+          if (el) el.value = it[keyMap[id]] ?? ((id === 'mMainDisc' || id === 'mSubDisc') ? 0 : '');
         });
         const saveBtn = document.getElementById('mSaveBtn');
         if (saveBtn) { saveBtn.innerText = 'Update Item'; saveBtn.classList.remove('btn-save'); saveBtn.classList.add('btn-update'); }
@@ -13579,7 +13847,7 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function installAutoUppercaseSystem() {
-      const skipIds = new Set(['cfgLogoSrc', 'cfgThanks', 'cfgExtraNote', 'fbRawConfig', 'fbApiKey', 'fbAuthDomain', 'fbProjectId', 'fbAppId', 'fbShopId', 'fbEmail', 'fbPassword']);
+      const skipIds = new Set(['cfgLogoSrc', 'cfgThanks', 'cfgExtraNote', 'fbRawConfig', 'fbApiKey', 'fbAuthDomain', 'fbProjectId', 'fbAppId', 'fbShopId', 'fbEmail', 'fbPassword', 'loginUserInp', 'loginPassInp', 'cfgAdminUser', 'cfgAdminPass', 'cfgSalesUser', 'cfgSalesPass']);
       document.addEventListener('input', (e) => {
         const el = e.target;
         if (!el || el.tagName !== 'INPUT') return;
@@ -13845,7 +14113,8 @@ Kya aap waqai Restore karna chahte hain?`);
         savedMeta: savedMeta,
         seqCounters: seqCounters,
         archivedMonthly: archivedMonthly,
-        archiveLog: archiveLog
+        archiveLog: archiveLog,
+        appUsers: getAppUsers()
       };
     }
 
@@ -14240,6 +14509,7 @@ Kya aap waqai Restore karna chahte hain?`);
           if (Array.isArray(p.archiveLog)) archiveLog = p.archiveLog;
           if (p.shopCfg) { try { localStorage.setItem(K_CFG, JSON.stringify(p.shopCfg)); } catch (e) {} applyShopCfgToHeader(); }
           if (p.invCfg) { try { localStorage.setItem(K_INV_CFG, JSON.stringify(p.invCfg)); } catch (e) {} applyInvoiceSettingsUI(); }
+          if (p.appUsers) { try { localStorage.setItem(K_USERS, JSON.stringify(p.appUsers)); } catch (e) {} }
           if (!fbRuntime.lastSyncedHashes) fbRuntime.lastSyncedHashes = fbBuildCurrentHashSnapshot();
           fbRuntime.lastSyncedHashes.meta = fbFastHash(fbGetMetaPayload());
           saveAll();
@@ -14523,6 +14793,199 @@ Kya aap waqai Restore karna chahte hain?`);
     });
     window.addEventListener('offline', () => { updateFirebaseStatusUi(); });
 
+
+    /* ===================== V43 TWO-USER AUTH ENGINE (MAIN ADMIN & SALESMAN) ===================== */
+    function getAppUsers() {
+      const saved = safeLoad(K_USERS, null);
+      if (!saved || typeof saved !== 'object') {
+        return {
+          admin: { ...DEFAULT_APP_USERS.admin },
+          salesman: { ...DEFAULT_APP_USERS.salesman }
+        };
+      }
+      return {
+        admin: {
+          user: String(saved.admin?.user || DEFAULT_APP_USERS.admin.user).trim() || 'admin',
+          pass: String(saved.admin?.pass || DEFAULT_APP_USERS.admin.pass).trim() || '123'
+        },
+        salesman: {
+          user: String(saved.salesman?.user || DEFAULT_APP_USERS.salesman.user).trim() || 'salesman',
+          pass: String(saved.salesman?.pass || DEFAULT_APP_USERS.salesman.pass).trim() || '123'
+        }
+      };
+    }
+
+    function saveAppUsersStore(obj) {
+      try { localStorage.setItem(K_USERS, JSON.stringify(obj)); } catch (e) {}
+      idbPutValue('kv', K_USERS, obj);
+    }
+
+    function getActiveUserSession() {
+      const s = safeLoad(K_AUTH_SESS, null);
+      if (s && (s.role === 'admin' || s.role === 'salesman') && s.username) return s;
+      return null;
+    }
+
+    function isSalesmanRole() {
+      const s = getActiveUserSession();
+      return !!(s && s.role === 'salesman');
+    }
+
+    function isAdminRole() {
+      const s = getActiveUserSession();
+      return !!(s && s.role === 'admin');
+    }
+
+    function applyActiveUserRoleUi() {
+      const sess = getActiveUserSession();
+      const overlay = document.getElementById('appLoginOverlay');
+      const badge = document.getElementById('topUserBadge');
+
+      if (!sess) {
+        document.body.classList.remove('role-salesman', 'role-admin');
+        const cfg = getShopCfg();
+        const tEl = document.getElementById('loginShopTitle');
+        if (tEl) tEl.innerText = `${cfg.name} — POS`;
+        if (overlay) overlay.classList.add('open');
+        setTimeout(() => { const u = document.getElementById('loginUserInp'); if (u) u.focus(); }, 40);
+        return;
+      }
+
+      if (overlay) overlay.classList.remove('open');
+      const isSales = sess.role === 'salesman';
+      document.body.classList.toggle('role-salesman', isSales);
+      document.body.classList.toggle('role-admin', !isSales);
+
+      if (badge) {
+        if (isSales) {
+          badge.className = 'top-user-btn top-user-sales';
+          badge.innerText = `👤 Salesman (${sess.username})`;
+        } else {
+          badge.className = 'top-user-btn top-user-admin';
+          badge.innerText = `👑 Admin (${sess.username})`;
+        }
+      }
+
+      if (isSales) {
+        const chk = document.getElementById('showSaleProfitChk');
+        if (chk) chk.checked = false;
+        const pid = getActivePageId();
+        if (pid === 'ledgerPage' || pid === 'profitPage' || pid === 'incomeExpPage') {
+          showPage('salePage');
+        } else if (pid === 'khataPage') {
+          drawKhata();
+        } else if (pid === 'setPage' && document.getElementById('stockView')?.style.display !== 'none') {
+          closeStockView();
+        }
+        // Ensure Vault & Cloud folders are closed if somehow open
+        ['cfgFldVault', 'cfgFldCloud'].forEach(fid => document.getElementById(fid)?.classList.remove('open'));
+      }
+    }
+
+    function submitAppLogin() {
+      const uVal = (document.getElementById('loginUserInp')?.value || '').trim();
+      const pVal = (document.getElementById('loginPassInp')?.value || '').trim();
+      const errEl = document.getElementById('loginErrMsg');
+      if (errEl) errEl.innerText = '';
+      const users = getAppUsers();
+
+      let matchedRole = null;
+      let matchedUser = '';
+      if (uVal.toLowerCase() === users.admin.user.toLowerCase() && pVal === users.admin.pass) {
+        matchedRole = 'admin';
+        matchedUser = users.admin.user;
+      } else if (uVal.toLowerCase() === users.salesman.user.toLowerCase() && pVal === users.salesman.pass) {
+        matchedRole = 'salesman';
+        matchedUser = users.salesman.user;
+      }
+
+      if (!matchedRole) {
+        if (errEl) errEl.innerText = '❌ Galat Username ya Password! Dobara koshish karein.';
+        const pEl = document.getElementById('loginPassInp');
+        if (pEl) { pEl.value = ''; pEl.focus(); }
+        return;
+      }
+
+      const sessObj = { role: matchedRole, username: matchedUser, loginAt: Date.now() };
+      try { localStorage.setItem(K_AUTH_SESS, JSON.stringify(sessObj)); } catch (e) {}
+      document.getElementById('loginUserInp').value = '';
+      document.getElementById('loginPassInp').value = '';
+      applyActiveUserRoleUi();
+      showPage('salePage');
+      showBarcodeToast(matchedRole === 'admin' ? `👑 Welcome Main Admin (${matchedUser})!` : `👤 Welcome Salesman (${matchedUser})!`);
+    }
+
+    function openUserSwitchModal() {
+      const sess = getActiveUserSession();
+      const box = document.getElementById('userSwitchInfoBox');
+      if (box) {
+        if (sess) {
+          const roleLabel = sess.role === 'admin'
+            ? '<strong style="color:#b45309;">👑 Main Account (Admin — Full Access)</strong>'
+            : '<strong style="color:#0f766e;">👤 Salesman Account (Limited Access)</strong>';
+          box.innerHTML = `<strong>Active Account:</strong> ${roleLabel}<br/><strong>Username:</strong> <code>${sess.username}</code><br/><span style="font-size:11.5px;color:#475569;">Doosre account (Admin ya Salesman) mein jaane ke liye neeche <strong>Switch Account / Logout</strong> dabayein.</span>`;
+        } else {
+          box.innerHTML = 'Koi account login nahi hai.';
+        }
+      }
+      document.getElementById('userSwitchModal')?.classList.add('open');
+    }
+
+    function closeUserSwitchModal() {
+      document.getElementById('userSwitchModal')?.classList.remove('open');
+    }
+
+    function logoutAndSwitchUser() {
+      closeUserSwitchModal();
+      try { localStorage.removeItem(K_AUTH_SESS); } catch (e) {}
+      profitUnlocked = false;
+      incomeExpUnlocked = false;
+      stockUnlocked = false;
+      applyActiveUserRoleUi();
+    }
+
+    function loadAppUserCredentialsUi() {
+      if (isSalesmanRole()) return;
+      const u = getAppUsers();
+      const setV = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+      setV('cfgAdminUser', u.admin.user);
+      setV('cfgAdminPass', u.admin.pass);
+      setV('cfgSalesUser', u.salesman.user);
+      setV('cfgSalesPass', u.salesman.pass);
+      const m = document.getElementById('userCredMsg');
+      if (m) m.innerText = '';
+    }
+
+    function saveAppUserCredentials() {
+      if (isSalesmanRole()) return;
+      const au = (document.getElementById('cfgAdminUser')?.value || '').trim();
+      const ap = (document.getElementById('cfgAdminPass')?.value || '').trim();
+      const su = (document.getElementById('cfgSalesUser')?.value || '').trim();
+      const sp = (document.getElementById('cfgSalesPass')?.value || '').trim();
+      const msg = document.getElementById('userCredMsg');
+      if (!au || !ap || !su || !sp) {
+        if (msg) { msg.style.color = '#b91c1c'; msg.innerText = 'Dono accounts ka Username aur Password bharein!'; }
+        return;
+      }
+      if (au.toLowerCase() === su.toLowerCase()) {
+        if (msg) { msg.style.color = '#b91c1c'; msg.innerText = 'Main Admin aur Salesman ka Username alag alag rakhein!'; }
+        return;
+      }
+      const next = { admin: { user: au, pass: ap }, salesman: { user: su, pass: sp } };
+      saveAppUsersStore(next);
+      // Update active admin session username if currently logged in as admin
+      const curSess = getActiveUserSession();
+      if (curSess && curSess.role === 'admin') {
+        curSess.username = au;
+        try { localStorage.setItem(K_AUTH_SESS, JSON.stringify(curSess)); } catch (e) {}
+        applyActiveUserRoleUi();
+      }
+      saveAll();
+      if (msg) { msg.style.color = '#15803d'; msg.innerText = '✅ Dono Login Accounts save ho gaye!'; }
+      showBarcodeToast('✅ Main Admin & Salesman Login Accounts update ho gaye!');
+    }
+
+    applyActiveUserRoleUi();
     initPwaSystem();
     const tickClock = () => { document.getElementById('clockTxt').innerText = fmtDateDMY(getLocalTodayIso()) + '  ' + new Date().toLocaleTimeString(); };
     tickClock();
