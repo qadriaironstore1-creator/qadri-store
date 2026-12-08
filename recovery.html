@@ -106,6 +106,23 @@
     }
     .pill span { font-size: 10.5px; color: #78350f; font-weight: bold; }
     .pill strong { font-size: 14px; font-family: monospace; color: #9a3412; }
+    .sess-bar {
+      background: #ecfdf5; border: 1.5px solid #16a34a; border-radius: 6px;
+      padding: 8px 12px; margin-top: 8px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .sess-bar-top {
+      display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between;
+    }
+    .sess-pill {
+      background: #ffffff; border: 1px solid #16a34a; border-radius: 4px; padding: 4px 10px;
+      display: inline-flex; flex-direction: column;
+    }
+    .sess-pill span { font-size: 10.5px; color: #166534; font-weight: bold; }
+    .sess-pill strong { font-size: 14px; font-family: monospace; color: #14532d; }
+    .sess-log-list {
+      max-height: 92px; overflow-y: auto; background: #ffffff; border: 1px solid #bbf7d0;
+      border-radius: 4px; padding: 5px 8px; font-size: 11.5px; color: #1e293b; line-height: 1.45;
+    }
     .note-box {
       background: #eff6ff; border: 1px solid #93c5fd; border-left: 4px solid #1d4ed8;
       border-radius: 5px; padding: 8px 10px; font-size: 12px; line-height: 1.5; margin-bottom: 10px;
@@ -212,28 +229,30 @@
       </div>
     </div>
 
-    <!-- TAB 2: 6-MONTH UNUSED ITEMS -->
+    <!-- TAB 2: 6-MONTH UNUSED ITEMS (SEPARATE ZERO vs NON-ZERO — NO ALL TAB, NO SELECT-ALL ON NON-ZERO) -->
     <div id="pane_unused6m" class="tab-pane">
       <div class="toolbar">
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-          <input type="text" id="u6Search" placeholder="🔍 Sr # / Barcode / Name / Comp / Cat..." style="width:240px;" oninput="renderU6Table()" />
+          <input type="text" id="u6Search" placeholder="🔍 Sr # / Barcode / Name / Comp / Cat..." style="width:240px;" oninput="renderU6Table(false)" />
           <div class="sub-tabs">
-            <button type="button" class="sub-btn active" id="u6All" onclick="setU6Filter('all')">All 6m Unused</button>
-            <button type="button" class="sub-btn" id="u6Zero" onclick="setU6Filter('zero')">Zero Stock (Delete Ready)</button>
-            <button type="button" class="sub-btn" id="u6NonZero" onclick="setU6Filter('nonzero')">Non-Zero Stock (Zero Ready)</button>
+            <button type="button" class="sub-btn active" id="u6Zero" onclick="setU6Filter('zero')">🗑️ Zero Stock (Delete Ready)</button>
+            <button type="button" class="sub-btn" id="u6NonZero" onclick="setU6Filter('nonzero')">0️⃣ Non-Zero Stock (Single-Select Only)</button>
           </div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <strong id="u6CutoffInfo" style="color:#9a3412;"></strong>
-          <button type="button" class="btn btn-blue mini" onclick="u6SelectAll(true)">☑ Select All</button>
-          <button type="button" class="btn mini" onclick="u6SelectAll(false)">☐ Clear</button>
+          <button type="button" id="u6BtnSelAll" class="btn btn-blue mini" onclick="u6SelectAll(true)">☑ Select All (Zero Stock)</button>
+          <button type="button" id="u6BtnClearSel" class="btn mini" onclick="u6SelectAll(false)">☐ Clear Selection</button>
         </div>
       </div>
-      <div class="tbl-wrap">
+      <div class="tbl-wrap" style="max-height:44vh;">
         <table>
           <thead>
             <tr>
-              <th class="c" style="width:32px;"><input type="checkbox" id="u6ChkAll" onchange="u6SelectAll(this.checked)" /></th>
+              <th class="c" style="width:34px;">
+                <input type="checkbox" id="u6ChkAll" onchange="u6SelectAll(this.checked)" title="Select All (Sirf Zero Stock mein)" />
+                <span id="u6SingleHint" style="display:none;font-size:10px;color:#9a3412;" title="Non-Zero mein sirf akela akela select hota hai">1-by-1</span>
+              </th>
               <th class="c" style="width:54px;">Sr #</th>
               <th>Barcode</th>
               <th>Item Name (Comp • Grp • Cat)</th>
@@ -248,17 +267,35 @@
           <tbody id="u6Body"></tbody>
         </table>
       </div>
+
+      <!-- LIVE SELECTION PREVIEW BAR (CHANGES BY TAB: ZERO vs NON-ZERO) -->
       <div class="pill-bar">
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <div class="pill"><span>Selected Items</span><strong id="u6SelCnt">0</strong></div>
-          <div class="pill"><span>Zero hone wala Stock Qty</span><strong id="u6ZeroQty">0</strong></div>
-          <div class="pill" style="border-color:#dc2626;"><span>Zero hone wali Total Purchase Price</span><strong id="u6ZeroPur" style="color:#b91c1c;">Rs 0.00</strong></div>
-          <div class="pill" style="border-color:#0f766e;"><span>Zero hone wali Total Sale Price</span><strong id="u6ZeroSale" style="color:#0f766e;">Rs 0.00</strong></div>
+          <div class="pill"><span id="u6SelLbl">Selected Items</span><strong id="u6SelCnt">0</strong></div>
+          <div class="pill" id="u6PillQty"><span>Selected Stock Qty</span><strong id="u6ZeroQty">0</strong></div>
+          <div class="pill" id="u6PillPur" style="border-color:#dc2626;"><span>Selected Purchase Price</span><strong id="u6ZeroPur" style="color:#b91c1c;">Rs 0.00</strong></div>
+          <div class="pill" id="u6PillSale" style="border-color:#0f766e;"><span>Selected Sale Price</span><strong id="u6ZeroSale" style="color:#0f766e;">Rs 0.00</strong></div>
         </div>
         <div style="display:flex;gap:7px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-amber" onclick="u6BulkZero()">0️⃣ Selected Stock Zero Karein</button>
-          <button type="button" class="btn btn-red" onclick="u6BulkDeleteZero()">🗑️ Selected Zero-Stock Delete Karein</button>
+          <button type="button" id="u6BtnDoZero" class="btn btn-amber" style="display:none;" onclick="u6BulkZero()">0️⃣ Ticked Items Zero Karein</button>
+          <button type="button" id="u6BtnDoDel" class="btn btn-red" onclick="u6BulkDeleteZero()">🗑️ Selected Zero-Stock Delete Karein</button>
         </div>
+      </div>
+
+      <!-- CUMULATIVE SESSION RUNNING TOTAL (SAVES WHILE VAULT IS OPEN — ADDS UP EVERY ZEROED ITEM!) -->
+      <div class="sess-bar" id="u6SessionBar">
+        <div class="sess-bar-top">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <strong style="color:#14532d;font-size:12.5px;">📊 Session Running Total (Jab se Vault khula hai — Jama hota rahega):</strong>
+            <div class="sess-pill"><span>Total Zeroed Items</span><strong id="sessZeroCnt">0</strong></div>
+            <div class="sess-pill"><span>Total Zeroed Stock Qty</span><strong id="sessZeroQty">0</strong></div>
+            <div class="sess-pill" style="border-color:#dc2626;"><span>Total Zeroed Purchase Price</span><strong id="sessZeroPur" style="color:#b91c1c;">Rs 0.00</strong></div>
+            <div class="sess-pill" style="border-color:#0f766e;"><span>Total Zeroed Sale Price</span><strong id="sessZeroSale" style="color:#0f766e;">Rs 0.00</strong></div>
+            <div class="sess-pill" style="border-color:#1d4ed8;"><span>Zero-Stock Deleted</span><strong id="sessDelCnt" style="color:#1e3a8a;">0</strong></div>
+          </div>
+          <button type="button" class="btn mini" onclick="resetVaultSessionLog()">↺ Reset Session Total</button>
+        </div>
+        <div class="sess-log-list" id="sessLogList">Abhi is session mein koi item zero ya delete nahi kiya gaya. Jaise hi aap aik aik kar ke item Zero karenge, us ka naam aur Purchase/Sale price yahan jama hota rahega jab tak aap Vault band na karein.</div>
       </div>
     </div>
 
@@ -400,7 +437,86 @@
   let items = [], invs = [], purs = [], saleRets = [], parties = [], kTxns = [], exps = [], slots = [], purSlots = [];
   let archivedMonthly = {}, archiveLog = [];
   let pendingRestoreObj = null;
-  let u6Mode = 'all', u6Selected = new Set(), u6Rows = [];
+  const K_VAULT_SESS_LOG = 'qsm_vault_session_zero_log';
+  let u6Mode = 'zero', u6Selected = new Set(), u6Rows = [];
+  let vaultSess = { zeroedItems: [], zeroQty: 0, zeroPur: 0, zeroSale: 0, deletedCount: 0 };
+
+  function loadVaultSessionLog() {
+    try {
+      const raw = sessionStorage.getItem(K_VAULT_SESS_LOG);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && typeof p === 'object') {
+          vaultSess = {
+            zeroedItems: Array.isArray(p.zeroedItems) ? p.zeroedItems : [],
+            zeroQty: Number(p.zeroQty || 0),
+            zeroPur: Number(p.zeroPur || 0),
+            zeroSale: Number(p.zeroSale || 0),
+            deletedCount: Number(p.deletedCount || 0)
+          };
+        }
+      }
+    } catch (e) {}
+  }
+
+  function saveVaultSessionLog() {
+    try { sessionStorage.setItem(K_VAULT_SESS_LOG, JSON.stringify(vaultSess)); } catch (e) {}
+    renderVaultSessionBar();
+  }
+
+  function clearVaultSessionLog() {
+    vaultSess = { zeroedItems: [], zeroQty: 0, zeroPur: 0, zeroSale: 0, deletedCount: 0 };
+    try { sessionStorage.removeItem(K_VAULT_SESS_LOG); } catch (e) {}
+    renderVaultSessionBar();
+  }
+
+  function resetVaultSessionLog() {
+    if (!confirm('Is session ka running total (Zeroed / Deleted summary) 0 par reset karein?')) return;
+    clearVaultSessionLog();
+  }
+
+  function recordSessionZeroed(it, oldStk) {
+    const purVal = oldStk * Number(it.pur || 0);
+    const saleVal = oldStk * Number(it.sell || 0);
+    vaultSess.zeroedItems.push({
+      serialNo: it.serialNo || '-',
+      name: it.name || it.barcode,
+      stkTxt: fmtDualStock(oldStk, it.u1, it.u2, it.fact),
+      qty: oldStk,
+      purVal,
+      saleVal
+    });
+    vaultSess.zeroQty += oldStk;
+    vaultSess.zeroPur += purVal;
+    vaultSess.zeroSale += saleVal;
+    saveVaultSessionLog();
+  }
+
+  function recordSessionDeleted(count) {
+    vaultSess.deletedCount += Number(count || 0);
+    saveVaultSessionLog();
+  }
+
+  function renderVaultSessionBar() {
+    const cEl = document.getElementById('sessZeroCnt');
+    if (!cEl) return;
+    cEl.innerText = String(vaultSess.zeroedItems.length);
+    document.getElementById('sessZeroQty').innerText = fmtCleanNum(vaultSess.zeroQty);
+    document.getElementById('sessZeroPur').innerText = `Rs ${vaultSess.zeroPur.toFixed(2)}`;
+    document.getElementById('sessZeroSale').innerText = `Rs ${vaultSess.zeroSale.toFixed(2)}`;
+    document.getElementById('sessDelCnt').innerText = String(vaultSess.deletedCount);
+    const logEl = document.getElementById('sessLogList');
+    if (logEl) {
+      if (!vaultSess.zeroedItems.length) {
+        logEl.innerHTML = 'Abhi is session mein koi item zero nahi kiya gaya. Jaise hi aap aik aik kar ke item Zero karenge, us ka naam, stock aur Purchase/Sale price yahan jama hota rahega jab tak aap Vault band/lock na karein.';
+      } else {
+        logEl.innerHTML = vaultSess.zeroedItems.map((x, idx) =>
+          `<div><strong>${idx + 1}.</strong> [#${x.serialNo}] <strong>${x.name}</strong> — Zeroed Stock: <code>${x.stkTxt}</code> | Pur: <strong style="color:#b91c1c;">Rs ${x.purVal.toFixed(2)}</strong> | Sale: <strong style="color:#0f766e;">Rs ${x.saleVal.toFixed(2)}</strong></div>`
+        ).join('');
+        logEl.scrollTop = logEl.scrollHeight;
+      }
+    }
+  }
   let vwData = null, vwTab = 'sale';
 
   // Pure JS SHA-256 (works identically on https://, localhost, and file://)
@@ -658,13 +774,16 @@
       document.getElementById('vaultPinInp').focus();
       return;
     }
+    loadVaultSessionLog();
     document.getElementById('lockScreen').style.display = 'none';
     document.getElementById('vaultApp').classList.add('open');
     renderAllVaultViews();
+    renderVaultSessionBar();
   }
 
   function lockAndExit() {
     keyVerified = false;
+    clearVaultSessionLog();
     document.getElementById('vaultPinInp').value = '';
     document.getElementById('keyFileInp').value = '';
     const drop = document.getElementById('keyDropZone');
@@ -880,11 +999,37 @@
   }
 
   function setU6Filter(m) {
-    u6Mode = m;
-    document.getElementById('u6All')?.classList.toggle('active', m === 'all');
-    document.getElementById('u6Zero')?.classList.toggle('active', m === 'zero');
-    document.getElementById('u6NonZero')?.classList.toggle('active', m === 'nonzero');
+    u6Mode = (m === 'nonzero') ? 'nonzero' : 'zero';
+    u6Selected.clear();
+    document.getElementById('u6Zero')?.classList.toggle('active', u6Mode === 'zero');
+    document.getElementById('u6NonZero')?.classList.toggle('active', u6Mode === 'nonzero');
+    syncU6ModeControls();
     renderU6Table(false);
+  }
+
+  function syncU6ModeControls() {
+    const isZeroTab = (u6Mode === 'zero');
+    // Select All ONLY allowed on Zero Stock tab — STRICTLY HIDDEN on Non-Zero Stock tab!
+    const btnSelAll = document.getElementById('u6BtnSelAll');
+    const chkAll = document.getElementById('u6ChkAll');
+    const singleHint = document.getElementById('u6SingleHint');
+    if (btnSelAll) btnSelAll.style.display = isZeroTab ? 'inline-block' : 'none';
+    if (chkAll) chkAll.style.display = isZeroTab ? 'inline-block' : 'none';
+    if (singleHint) singleHint.style.display = isZeroTab ? 'none' : 'inline-block';
+
+    // Action buttons strictly match active tab
+    const btnDoDel = document.getElementById('u6BtnDoDel');
+    const btnDoZero = document.getElementById('u6BtnDoZero');
+    if (btnDoDel) btnDoDel.style.display = isZeroTab ? 'inline-block' : 'none';
+    if (btnDoZero) btnDoZero.style.display = isZeroTab ? 'none' : 'inline-block';
+
+    // Show stock/price preview pills on Non-Zero tab, hide empty zero-price pills on Zero tab
+    ['u6PillQty', 'u6PillPur', 'u6PillSale'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = isZeroTab ? 'none' : 'inline-flex';
+    });
+    const selLbl = document.getElementById('u6SelLbl');
+    if (selLbl) selLbl.innerText = isZeroTab ? 'Selected Zero-Stock Items' : 'Ticked Non-Zero Items';
   }
 
   function getVisibleU6Rows() {
@@ -900,19 +1045,24 @@
 
   function updateU6Totals() {
     const vis = getVisibleU6Rows();
-    let sel = 0, zReady = 0, nz = 0, qty = 0, pVal = 0, sVal = 0;
+    let sel = 0, qty = 0, pVal = 0, sVal = 0;
     vis.forEach(r => {
       if (!u6Selected.has(r.barcode)) return;
       sel++;
-      if (Math.abs(r.stk) < 1e-9) zReady++;
-      else { nz++; qty += r.stk; pVal += r.purVal; sVal += r.saleVal; }
+      if (Math.abs(r.stk) >= 1e-9) {
+        qty += r.stk;
+        pVal += r.purVal;
+        sVal += r.saleVal;
+      }
     });
-    document.getElementById('u6SelCnt').innerText = `${sel} (0-Stk: ${zReady} | Stock: ${nz})`;
+    document.getElementById('u6SelCnt').innerText = String(sel);
     document.getElementById('u6ZeroQty').innerText = fmtCleanNum(qty);
     document.getElementById('u6ZeroPur').innerText = `Rs ${pVal.toFixed(2)}`;
     document.getElementById('u6ZeroSale').innerText = `Rs ${sVal.toFixed(2)}`;
     const chk = document.getElementById('u6ChkAll');
-    if (chk) chk.checked = vis.length > 0 && vis.every(r => u6Selected.has(r.barcode));
+    if (chk && u6Mode === 'zero') {
+      chk.checked = vis.length > 0 && vis.every(r => u6Selected.has(r.barcode));
+    }
   }
 
   function u6Toggle(bar, ck) {
@@ -921,16 +1071,32 @@
   }
 
   function u6SelectAll(ck) {
-    getVisibleU6Rows().forEach(r => { if (ck) u6Selected.add(r.barcode); else u6Selected.delete(r.barcode); });
+    // STRICT GUARD: Select All is NEVER allowed on Non-Zero Stock tab (only Clear is allowed!)
+    if (ck && u6Mode !== 'zero') {
+      alert('⛔ Non-Zero Stock mein Select All band hai — hifazat ke liye sirf akela akela item tick ya Set 0 karein!');
+      return;
+    }
+    if (!ck) {
+      u6Selected.clear();
+    } else {
+      getVisibleU6Rows().forEach(r => u6Selected.add(r.barcode));
+    }
     renderU6Table(false);
   }
 
   function renderU6Table(recompute = false) {
+    syncU6ModeControls();
     if (recompute) {
       const res = buildU6Data();
       u6Rows = res.list;
+      const zCnt = res.list.filter(r => Math.abs(r.stk) < 1e-9).length;
+      const nzCnt = res.list.length - zCnt;
       const lbl = document.getElementById('u6CutoffInfo');
-      if (lbl) lbl.innerText = `Unused since ${fmtDateDMY(res.cutoff)} (${res.list.length} items)`;
+      if (lbl) lbl.innerText = `Since ${fmtDateDMY(res.cutoff)} • Zero: ${zCnt} | Non-Zero: ${nzCnt}`;
+      const zBtn = document.getElementById('u6Zero');
+      const nzBtn = document.getElementById('u6NonZero');
+      if (zBtn) zBtn.innerText = `🗑️ Zero Stock (${zCnt})`;
+      if (nzBtn) nzBtn.innerText = `0️⃣ Non-Zero Stock (${nzCnt})`;
       const validSet = new Set(u6Rows.map(r => r.barcode));
       Array.from(u6Selected).forEach(b => { if (!validSet.has(b)) u6Selected.delete(b); });
     }
@@ -956,8 +1122,9 @@
         <td class="r" style="color:#0f766e;">${r.saleVal.toFixed(2)}</td>
         <td>${act}</td>
       </tr>`;
-    }).join('') : '<tr><td colspan="10" class="c" style="padding:16px;color:#15803d;font-weight:bold;">✅ Is filter mein koi 6-month unused item nahi mila.</td></tr>';
+    }).join('') : `<tr><td colspan="10" class="c" style="padding:16px;color:#15803d;font-weight:bold;">✅ ${u6Mode === 'zero' ? 'Koi 0-stock unused item baqi nahi.' : 'Koi non-zero stock unused item baqi nahi.'}</td></tr>`;
     updateU6Totals();
+    renderVaultSessionBar();
   }
 
   async function u6ZeroOne(bar) {
@@ -967,19 +1134,26 @@
     if (Math.abs(stk) < 1e-9) return;
     const pv = (stk * Number(it.pur || 0)).toFixed(2), sv = (stk * Number(it.sell || 0)).toFixed(2);
     if (!confirm(`Item "${it.name}" ka stock (${fmtDualStock(stk, it.u1, it.u2, it.fact)}) ZERO kar rahe hain:\n• Purchase Value: Rs ${pv}\n• Sale Value: Rs ${sv}\n\nConfirm karein?`)) return;
+    recordSessionZeroed(it, stk);
     it.stk = 0;
-    await saveLiveChanges(`✅ "${it.name}" ka stock 0 ho gaya (Pur Val: Rs ${pv}).`);
+    u6Selected.delete(bar);
+    await saveLiveChanges(`✅ "${it.name}" ka stock 0 ho gaya (Pur Val: Rs ${pv}) — Session Total mein jama ho gaya!`);
   }
 
   async function u6BulkZero() {
+    if (u6Mode !== 'nonzero') return;
     const targets = getVisibleU6Rows().filter(r => u6Selected.has(r.barcode) && Math.abs(r.stk) >= 1e-9);
-    if (!targets.length) return alert('Pehle non-zero stock wale items tick karein!');
+    if (!targets.length) return alert('Pehle akela akela kar ke woh Non-Zero items tick karein jinhein 0 karna hai!');
     const qty = targets.reduce((a, r) => a + r.stk, 0);
     const pv = targets.reduce((a, r) => a + r.purVal, 0);
     const sv = targets.reduce((a, r) => a + r.saleVal, 0);
-    if (!confirm(`${targets.length} items ka stock ZERO kar rahe hain:\n• Total Qty: ${fmtCleanNum(qty)}\n• Total Purchase Price: Rs ${pv.toFixed(2)}\n• Total Sale Price: Rs ${sv.toFixed(2)}\n\nConfirm karein?`)) return;
-    targets.forEach(r => { r.it.stk = 0; });
-    await saveLiveChanges(`✅ ${targets.length} items ka stock 0 ho gaya (Total Purchase Cost: Rs ${pv.toFixed(2)}).`);
+    if (!confirm(`Aap apne akele tick kiye gaye ${targets.length} items ka stock ZERO kar rahe hain:\n• Total Qty: ${fmtCleanNum(qty)}\n• Total Purchase Price: Rs ${pv.toFixed(2)}\n• Total Sale Price: Rs ${sv.toFixed(2)}\n\nConfirm karein?`)) return;
+    targets.forEach(r => {
+      recordSessionZeroed(r.it, r.stk);
+      r.it.stk = 0;
+      u6Selected.delete(r.barcode);
+    });
+    await saveLiveChanges(`✅ ${targets.length} items ka stock 0 ho gaya (Total Cost: Rs ${pv.toFixed(2)}) — Session Total mein jama ho gaya!`);
   }
 
   async function u6DelOne(bar) {
@@ -991,12 +1165,14 @@
     snapshotItemIntoHistory(it);
     items.splice(idx, 1);
     u6Selected.delete(bar);
+    recordSessionDeleted(1);
     await saveLiveChanges(`🗑️ "${it.name}" safely delete ho gaya!`);
   }
 
   async function u6BulkDeleteZero() {
+    if (u6Mode !== 'zero') return;
     const targets = getVisibleU6Rows().filter(r => u6Selected.has(r.barcode) && Math.abs(r.stk) < 1e-9);
-    if (!targets.length) return alert('Sirf 0-stock wale selected items delete ho sakte hain! Pehle non-zero items ko Set 0 karein.');
+    if (!targets.length) return alert('Delete karne ke liye pehle Zero-Stock items select karein!');
     if (!confirm(`${targets.length} Zero-Stock unused items delete karein?\n(Purani slips & Khata 100% mehfooz rahenge)`)) return;
     const bSet = new Set(targets.map(r => r.barcode));
     let cnt = 0;
@@ -1008,6 +1184,7 @@
         cnt++;
       }
     }
+    recordSessionDeleted(cnt);
     await saveLiveChanges(`🗑️ ${cnt} Zero-Stock unused items safely delete ho gaye!`);
   }
 
