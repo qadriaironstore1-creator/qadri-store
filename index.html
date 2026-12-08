@@ -1541,15 +1541,15 @@
       /* Desktop Item Add Table with Sr # + Short Name + Full Dual Stock (12 columns total, 100% single-screen fit) */
       #itemAddView .grid-wrap th:nth-child(1), #itemAddView .grid-wrap td:nth-child(1) { width: 4.5% !important; text-align: center; font-family: monospace; font-weight: bold; color: #1e3a8a; }
       #itemAddView .grid-wrap th:nth-child(2), #itemAddView .grid-wrap td:nth-child(2) { width: 10.5% !important; white-space: normal; word-break: break-all; font-size: calc(var(--pc-item-font) - 1px) !important; }
-      #itemAddView .grid-wrap th:nth-child(3), #itemAddView .grid-wrap td:nth-child(3) { width: 18% !important; white-space: normal; word-break: break-word; line-height: 1.22; }
-      #itemAddView .grid-wrap th:nth-child(4), #itemAddView .grid-wrap td:nth-child(4) { width: 9.5% !important; white-space: normal; word-break: break-word; color: #0f766e; font-weight: bold; font-size: calc(var(--pc-item-font) - 0.5px) !important; }
-      #itemAddView .grid-wrap th:nth-child(5), #itemAddView .grid-wrap td:nth-child(5) { width: 7.5% !important; white-space: normal; word-break: break-word; }
+      #itemAddView .grid-wrap th:nth-child(3), #itemAddView .grid-wrap td:nth-child(3) { width: 17.4% !important; white-space: normal; word-break: break-word; line-height: 1.22; }
+      #itemAddView .grid-wrap th:nth-child(4), #itemAddView .grid-wrap td:nth-child(4) { width: 9% !important; white-space: normal; word-break: break-word; color: #0f766e; font-weight: bold; font-size: calc(var(--pc-item-font) - 0.5px) !important; }
+      #itemAddView .grid-wrap th:nth-child(5), #itemAddView .grid-wrap td:nth-child(5) { width: 7.2% !important; white-space: normal; word-break: break-word; }
       #itemAddView .grid-wrap th:nth-child(6), #itemAddView .grid-wrap td:nth-child(6) { width: 4.5% !important; }
-      #itemAddView .grid-wrap th:nth-child(7), #itemAddView .grid-wrap td:nth-child(7) { width: 7.5% !important; white-space: normal; word-break: break-word; }
-      #itemAddView .grid-wrap th:nth-child(8), #itemAddView .grid-wrap td:nth-child(8) { width: 5.8% !important; }
-      #itemAddView .grid-wrap th:nth-child(9), #itemAddView .grid-wrap td:nth-child(9) { width: 5.8% !important; }
-      #itemAddView .grid-wrap th:nth-child(10), #itemAddView .grid-wrap td:nth-child(10) { width: 6% !important; }
-      #itemAddView .grid-wrap th:nth-child(11), #itemAddView .grid-wrap td:nth-child(11) { width: 11.4% !important; overflow: visible !important; text-overflow: clip !important; }
+      #itemAddView .grid-wrap th:nth-child(7), #itemAddView .grid-wrap td:nth-child(7) { width: 7.2% !important; white-space: normal; word-break: break-word; }
+      #itemAddView .grid-wrap th:nth-child(8), #itemAddView .grid-wrap td:nth-child(8) { width: 5.6% !important; }
+      #itemAddView .grid-wrap th:nth-child(9), #itemAddView .grid-wrap td:nth-child(9) { width: 5.6% !important; }
+      #itemAddView .grid-wrap th:nth-child(10), #itemAddView .grid-wrap td:nth-child(10) { width: 5.8% !important; }
+      #itemAddView .grid-wrap th:nth-child(11), #itemAddView .grid-wrap td:nth-child(11) { width: 13.7% !important; overflow: visible !important; text-overflow: clip !important; white-space: normal !important; }
       #itemAddView .grid-wrap th:nth-child(12), #itemAddView .grid-wrap td:nth-child(12) { width: 9% !important; overflow: visible; }
       body[data-theme="dark"] #itemAddView .grid-wrap td:nth-child(1) { color: #93c5fd !important; }
       body[data-theme="dark"] #itemAddView .grid-wrap td:nth-child(4) { color: #5eead4 !important; }
@@ -2531,10 +2531,10 @@
       #priceListPage .grid-wrap th, #priceListPage .grid-wrap td {
         padding: 3px 4px !important; font-size: 12px !important; overflow: hidden; text-overflow: ellipsis;
       }
-      #priceListPage .grid-wrap th:nth-child(1), #priceListPage .grid-wrap td:nth-child(1) { width: 13.5%; }
-      #priceListPage .grid-wrap th:nth-child(2), #priceListPage .grid-wrap td:nth-child(2) { width: 21%; }
-      #priceListPage .grid-wrap th:nth-child(3), #priceListPage .grid-wrap td:nth-child(3) { width: 11.5%; }
-      #priceListPage .grid-wrap th:nth-child(4), #priceListPage .grid-wrap td:nth-child(4) { width: 11%; overflow: visible; text-overflow: clip; }
+      #priceListPage .grid-wrap th:nth-child(1), #priceListPage .grid-wrap td:nth-child(1) { width: 12.8%; }
+      #priceListPage .grid-wrap th:nth-child(2), #priceListPage .grid-wrap td:nth-child(2) { width: 20.2%; }
+      #priceListPage .grid-wrap th:nth-child(3), #priceListPage .grid-wrap td:nth-child(3) { width: 10.8%; }
+      #priceListPage .grid-wrap th:nth-child(4), #priceListPage .grid-wrap td:nth-child(4) { width: 13.2%; overflow: visible; text-overflow: clip; white-space: normal !important; }
       #priceListPage .grid-wrap th:nth-child(5), #priceListPage .grid-wrap td:nth-child(5) { width: 8%; }
       #priceListPage .grid-wrap th:nth-child(6), #priceListPage .grid-wrap td:nth-child(6) { width: 8.5%; }
       #priceListPage .grid-wrap th:nth-child(7), #priceListPage .grid-wrap td:nth-child(7) { width: 10.5%; }
@@ -2675,13 +2675,22 @@
     }
     .dstk-wrap {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: flex-end;
-      gap: 4px;
+      gap: 2px 4px;
       white-space: nowrap;
       font-family: monospace;
       font-weight: bold;
       line-height: 1.15;
+    }
+    #itemAddView .dstk-cell, #priceListPage .dstk-cell {
+      white-space: normal !important;
+      min-width: 0 !important;
+    }
+    #itemAddView .dstk-wrap, #priceListPage .dstk-wrap {
+      width: 100%;
+      font-size: 11.5px;
     }
     .dstk-main { white-space: nowrap; }
     .dstk-sub {
@@ -3653,7 +3662,7 @@
             </div>
             <div class="m-field">
               <label for="mFact" id="mFactLbl" class="fact-lbl" title="1 Main Unit mein kitne 2nd Unit hote hain">1 KG = ? GRAM</label>
-              <input type="number" id="mFact" value="1000" step="0.01" placeholder="1000" onkeydown="handleMasterFormKey(event,'mFact')" />
+              <input type="number" id="mFact" value="1000" step="0.01" placeholder="1000" onchange="updateFactorPurposeLabel()" onkeydown="handleMasterFormKey(event,'mFact')" />
             </div>
           </div>
         </div>
@@ -3684,8 +3693,12 @@
               <input type="number" id="mMainDisc" step="0.01" value="0" placeholder="0" title="Main Unit par auto discount (Rs per Main Unit)" onkeydown="handleMasterFormKey(event,'mMainDisc')" />
             </div>
             <div class="m-field">
-              <label for="mStk">Stock Qty *</label>
-              <input type="number" id="mStk" step="0.001" placeholder="Stock Qty" onkeydown="handleMasterFormKey(event,'mStk')" />
+              <label for="mStk" id="mStkLbl">Stock (KG) *</label>
+              <input type="number" id="mStk" step="0.001" placeholder="Main Qty" onchange="normalizeMasterDualStk()" onkeydown="handleMasterFormKey(event,'mStk')" />
+            </div>
+            <div class="m-field" id="mStkSubWrap">
+              <label for="mStkSub" id="mStkSubLbl" style="color:#0f766e;">+ Stock (G)</label>
+              <input type="number" id="mStkSub" step="1" value="0" placeholder="0" onkeydown="handleMasterFormKey(event,'mStkSub')" />
             </div>
           </div>
         </div>
@@ -4592,7 +4605,7 @@ service cloud.firestore {
             </div>
             <div class="cfg-row">
               <label for="qiFact" id="qiFactLbl" style="color:#b45309;">1 KG = ? GRAM</label>
-              <input type="number" id="qiFact" value="1000" step="0.01" onkeydown="handleQuickItemKey(event,'qiFact')" />
+              <input type="number" id="qiFact" value="1000" step="0.01" onchange="updateQuickFactorLabel()" onkeydown="handleQuickItemKey(event,'qiFact')" />
             </div>
           </div>
 
@@ -4618,8 +4631,11 @@ service cloud.firestore {
               <input type="number" id="qiMainDisc" step="0.01" value="0" placeholder="0" onkeydown="handleQuickItemKey(event,'qiMainDisc')" />
             </div>
             <div class="cfg-row">
-              <label for="qiStk">Stock Qty *</label>
-              <input type="number" id="qiStk" step="0.001" value="0" onkeydown="handleQuickItemKey(event,'qiStk')" />
+              <label for="qiStk" id="qiStkLbl">Stock (Main) *</label>
+              <div style="display:flex;gap:4px;align-items:center;">
+                <input type="number" id="qiStk" step="0.001" value="0" style="flex:1;" onchange="normalizeQuickDualStk()" onkeydown="handleQuickItemKey(event,'qiStk')" />
+                <input type="number" id="qiStkSub" step="1" value="0" style="width:78px;display:none;" title="2nd Unit Stock (e.g. Gram / Piece)" placeholder="0 G" onkeydown="handleQuickItemKey(event,'qiStkSub')" />
+              </div>
             </div>
             <div class="cfg-row" style="display:flex;align-items:flex-end;">
               <label class="inv-cfg-chk" style="margin-bottom:6px;">
@@ -4787,23 +4803,26 @@ service cloud.firestore {
           </div>
           <div class="cfg-row">
             <label for="pleFact">Factor (Main → 2nd Unit)</label>
-            <input type="number" id="pleFact" step="0.01" />
+            <input type="number" id="pleFact" step="0.01" onchange="syncPleStockLabels()" />
           </div>
           <div class="cfg-row">
             <label for="pleUnit1">Main Unit</label>
-            <select id="pleUnit1"></select>
+            <select id="pleUnit1" onchange="syncPleStockLabels()"></select>
           </div>
           <div class="cfg-row">
             <label for="pleUnit2">2nd Unit</label>
-            <select id="pleUnit2"></select>
+            <select id="pleUnit2" onchange="syncPleStockLabels()"></select>
           </div>
           <div class="cfg-row">
             <label for="plePur">Purchase Price <span id="plePurLockTag" style="color:#b91c1c;font-size:11px;"></span></label>
             <input type="number" id="plePur" step="0.01" />
           </div>
           <div class="cfg-row">
-            <label for="pleStk">Stock Qty</label>
-            <input type="number" id="pleStk" step="0.001" />
+            <label for="pleStk" id="pleStkLbl">Stock Qty</label>
+            <div style="display:flex;gap:4px;align-items:center;">
+              <input type="number" id="pleStk" step="0.001" style="flex:1;" onchange="normalizePleDualStk()" />
+              <input type="number" id="pleStkSub" step="1" value="0" style="width:76px;display:none;" title="2nd Unit Stock (e.g. Gram / Piece)" placeholder="0 G" />
+            </div>
           </div>
           <div class="cfg-row">
             <label for="pleSell">Main Unit Sale</label>
@@ -5191,43 +5210,151 @@ service cloud.firestore {
       return Number.isInteger(r) ? String(r) : String(parseFloat(r.toFixed(2)));
     }
 
+    function getEffectiveDualUnitInfo(u1, u2, factVal) {
+      const u1Raw = String(u1 || 'PIECE').trim().toUpperCase();
+      let u2Raw = String(u2 || '').trim().toUpperCase();
+      let fact = Number(factVal || 1);
+      if (!isFinite(fact) || fact <= 0) fact = 1;
+
+      // Always treat KG as KG + GRAM (1000) and LTR as LTR + ML (1000), even for legacy imported items
+      if ((u1Raw === 'KG' || u1Raw === 'KILO' || u1Raw === 'KILOGRAM') && (!u2Raw || u2Raw === u1Raw || u2Raw === 'GRAM' || u2Raw === 'GM' || u2Raw === 'G')) {
+        u2Raw = 'GRAM';
+        if (fact <= 1) fact = 1000;
+      } else if ((u1Raw === 'LTR' || u1Raw === 'LITER' || u1Raw === 'LITRE' || u1Raw === 'L') && (!u2Raw || u2Raw === u1Raw || u2Raw === 'ML')) {
+        u2Raw = 'ML';
+        if (fact <= 1) fact = 1000;
+      }
+
+      if (!u2Raw) u2Raw = u1Raw;
+      const isDual = fact > 1 && u1Raw !== u2Raw && u2Raw !== 'PRICE';
+      return {
+        u1Raw,
+        u2Raw,
+        u1s: getShortUnitTag(u1Raw),
+        u2s: getShortUnitTag(u2Raw),
+        fact,
+        isDual
+      };
+    }
+
     function computeDualStockParts(stkVal, u1, u2, factVal) {
       const stk = Number(stkVal || 0);
-      const u1Raw = String(u1 || 'PIECE').trim().toUpperCase();
-      const u2Raw = String(u2 || u1Raw || 'PIECE').trim().toUpperCase();
-      const fact = Math.max(1, Number(factVal || 1));
-      const u1s = getShortUnitTag(u1Raw);
-      const u2s = getShortUnitTag(u2Raw);
+      const d = getEffectiveDualUnitInfo(u1, u2, factVal);
 
-      if (fact > 1 && u1Raw !== u2Raw && u2Raw !== 'PRICE') {
-        const sign = stk < -1e-9 ? '-' : '';
+      if (d.isDual) {
+        const isNeg = stk < -1e-9;
+        const sign = isNeg ? '-' : '';
         const absStk = Math.abs(stk);
         let whole = Math.floor(absStk + 1e-9);
         const remMain = Math.max(0, absStk - whole);
-        let subQty = remMain * fact;
-        if (u2Raw === 'GRAM' || u2Raw === 'GM' || u2Raw === 'G' || u2Raw === 'ML') {
+        let subQty = remMain * d.fact;
+        if (d.u2Raw === 'GRAM' || d.u2Raw === 'GM' || d.u2Raw === 'G' || d.u2Raw === 'ML') {
           subQty = Math.round(subQty);
         } else {
           subQty = Math.round(subQty * 100) / 100;
           if (Math.abs(subQty - Math.round(subQty)) < 0.015) subQty = Math.round(subQty);
         }
-        if (subQty >= fact - 1e-6) {
+        if (subQty >= d.fact - 1e-6) {
           whole += 1;
           subQty = 0;
         }
-        if (whole > 0 && subQty > 0) {
-          return { mainTxt: `${sign}${whole} ${u1s}`, subTxt: `${fmtCleanStockNum(subQty)} ${u2s}` };
-        }
-        if (whole > 0) {
-          return { mainTxt: `${sign}${whole} ${u1s}`, subTxt: '' };
-        }
-        if (subQty > 0) {
-          return { mainTxt: `${sign}${fmtCleanStockNum(subQty)} ${u2s}`, subTxt: '' };
-        }
-        return { mainTxt: `0 ${u1s}`, subTxt: '' };
+        // ALWAYS show BOTH Main Unit (e.g. KG) AND 2nd Unit (e.g. G) so nothing is ever hidden!
+        return {
+          mainTxt: `${sign}${whole} ${d.u1s}`,
+          subTxt: `${fmtCleanStockNum(subQty)} ${d.u2s}`
+        };
       }
 
-      return { mainTxt: `${fmtCleanStockNum(stk)} ${u1s}`, subTxt: '' };
+      return { mainTxt: `${fmtCleanStockNum(stk)} ${d.u1s}`, subTxt: '' };
+    }
+
+    function splitDualStockForInputs(stkVal, u1, u2, factVal) {
+      const stk = Number(stkVal || 0);
+      const d = getEffectiveDualUnitInfo(u1, u2, factVal);
+      if (!d.isDual) return { main: isFinite(stk) ? parseFloat(stk.toFixed(3)) : 0, sub: 0, isDual: false, d };
+      const isNeg = stk < -1e-9;
+      const absStk = Math.abs(stk);
+      let whole = Math.floor(absStk + 1e-9);
+      let subQty = Math.max(0, absStk - whole) * d.fact;
+      if (d.u2Raw === 'GRAM' || d.u2Raw === 'GM' || d.u2Raw === 'G' || d.u2Raw === 'ML') {
+        subQty = Math.round(subQty);
+      } else {
+        subQty = Math.round(subQty * 100) / 100;
+        if (Math.abs(subQty - Math.round(subQty)) < 0.015) subQty = Math.round(subQty);
+      }
+      if (subQty >= d.fact - 1e-6) { whole += 1; subQty = 0; }
+      if (isNeg && whole === 0 && subQty > 0) {
+        return { main: 0, sub: -subQty, isDual: true, d };
+      }
+      return { main: isNeg ? -whole : whole, sub: subQty, isDual: true, d };
+    }
+
+    function combineDualStockInputs(mainElId, subElId, u1, u2, factVal) {
+      const mRaw = parseFloat(document.getElementById(mainElId)?.value);
+      const sRaw = parseFloat(document.getElementById(subElId)?.value);
+      if (isNaN(mRaw) && isNaN(sRaw)) return NaN;
+      const m = isNaN(mRaw) ? 0 : mRaw;
+      const s = isNaN(sRaw) ? 0 : sRaw;
+      const d = getEffectiveDualUnitInfo(u1, u2, factVal);
+      if (!d.isDual) return m;
+      if (Math.abs(m - Math.trunc(m)) > 1e-9 && Math.abs(s) < 1e-9) return m;
+      if (m < 0) return parseFloat((m - Math.abs(s) / d.fact).toFixed(6));
+      if (m === 0 && s < 0) return parseFloat((s / d.fact).toFixed(6));
+      return parseFloat((m + s / d.fact).toFixed(6));
+    }
+
+    function syncDualStockFormFields(u1Id, u2Id, factId, mainId, subId, mainLblId, subLblId, subWrapId) {
+      const u1 = document.getElementById(u1Id)?.value || 'PIECE';
+      const u2 = document.getElementById(u2Id)?.value || 'PIECE';
+      const fact = parseFloat(document.getElementById(factId)?.value) || 1;
+      const d = getEffectiveDualUnitInfo(u1, u2, fact);
+      const mLbl = document.getElementById(mainLblId);
+      const sLbl = subLblId ? document.getElementById(subLblId) : null;
+      const sInp = document.getElementById(subId);
+      const sWrap = subWrapId ? document.getElementById(subWrapId) : null;
+      if (mLbl) mLbl.innerText = d.isDual ? `Stock (${d.u1s}) *` : `Stock (${d.u1s}) *`;
+      if (sLbl) sLbl.innerText = `+ Stock (${d.u2s})`;
+      if (sInp) {
+        sInp.disabled = !d.isDual;
+        sInp.placeholder = `0 ${d.u2s}`;
+        if (!d.isDual) sInp.value = '0';
+        if (!sWrap) sInp.style.display = d.isDual ? 'block' : 'none';
+      }
+      if (sWrap) sWrap.style.display = d.isDual ? 'flex' : 'none';
+    }
+
+    function normalizeMasterDualStk() {
+      const mEl = document.getElementById('mStk'), sEl = document.getElementById('mStkSub');
+      if (!mEl || !sEl || sEl.disabled) return;
+      const rawM = parseFloat(mEl.value);
+      const rawS = parseFloat(sEl.value) || 0;
+      if (!isNaN(rawM) && Math.abs(rawM - Math.trunc(rawM)) > 1e-9 && Math.abs(rawS) < 1e-9) {
+        const sp = splitDualStockForInputs(rawM, document.getElementById('mUnit1')?.value, document.getElementById('mUnit2')?.value, document.getElementById('mFact')?.value);
+        mEl.value = sp.main; sEl.value = sp.sub;
+      }
+    }
+    function normalizeQuickDualStk() {
+      const mEl = document.getElementById('qiStk'), sEl = document.getElementById('qiStkSub');
+      if (!mEl || !sEl || sEl.disabled) return;
+      const rawM = parseFloat(mEl.value);
+      const rawS = parseFloat(sEl.value) || 0;
+      if (!isNaN(rawM) && Math.abs(rawM - Math.trunc(rawM)) > 1e-9 && Math.abs(rawS) < 1e-9) {
+        const sp = splitDualStockForInputs(rawM, document.getElementById('qiUnit1')?.value, document.getElementById('qiUnit2')?.value, document.getElementById('qiFact')?.value);
+        mEl.value = sp.main; sEl.value = sp.sub;
+      }
+    }
+    function normalizePleDualStk() {
+      const mEl = document.getElementById('pleStk'), sEl = document.getElementById('pleStkSub');
+      if (!mEl || !sEl || sEl.disabled) return;
+      const rawM = parseFloat(mEl.value);
+      const rawS = parseFloat(sEl.value) || 0;
+      if (!isNaN(rawM) && Math.abs(rawM - Math.trunc(rawM)) > 1e-9 && Math.abs(rawS) < 1e-9) {
+        const sp = splitDualStockForInputs(rawM, document.getElementById('pleUnit1')?.value, document.getElementById('pleUnit2')?.value, document.getElementById('pleFact')?.value);
+        mEl.value = sp.main; sEl.value = sp.sub;
+      }
+    }
+    function syncPleStockLabels() {
+      syncDualStockFormFields('pleUnit1', 'pleUnit2', 'pleFact', 'pleStk', 'pleStkSub', 'pleStkLbl', null, null);
     }
 
     function formatDualStockText(stkVal, u1, u2, factVal) {
@@ -6879,7 +7006,7 @@ service cloud.firestore {
       storageDump[K_USERS] = JSON.stringify(getAppUsers());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v50-purfit-vault',
+        version: 'v51-dualstock-full',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -8362,7 +8489,7 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     /* ===================== SINGLE-WINDOW QUICK NEW ITEM MODAL [F5] ===================== */
-    const QI_ORDER = ['qiBar', 'qiName', 'qiShortName', 'qiComp', 'qiGrp', 'qiCat', 'qiUnit1', 'qiUnit2', 'qiFact', 'qiPur', 'qiSell', 'qiSell2', 'qiMainDisc', 'qiStk'];
+    const QI_ORDER = ['qiBar', 'qiName', 'qiShortName', 'qiComp', 'qiGrp', 'qiCat', 'qiUnit1', 'qiUnit2', 'qiFact', 'qiPur', 'qiSell', 'qiSell2', 'qiMainDisc', 'qiStk', 'qiStkSub'];
 
     let quickExtraBarDraft = [];
     let extraBarTargetContext = 'master'; // 'master' | 'quick' | 'direct'
@@ -8422,6 +8549,7 @@ Kya aap waqai Restore karna chahte hain?`);
         const el = document.getElementById(id); if (el) el.value = '';
       });
       const stkEl = document.getElementById('qiStk'); if (stkEl) stkEl.value = '0';
+      const stkSubEl = document.getElementById('qiStkSub'); if (stkSubEl) stkSubEl.value = '0';
       const qmdEl = document.getElementById('qiMainDisc'); if (qmdEl) qmdEl.value = '0';
       const qSubChk = document.getElementById('qiUseSubSale'); if (qSubChk) qSubChk.checked = false;
       syncQuickSubSaleToggle(false);
@@ -8449,6 +8577,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const u2 = document.getElementById('qiUnit2')?.value || 'SUB';
       const lbl = document.getElementById('qiFactLbl');
       if (lbl) lbl.innerText = `1 ${u1} = ? ${u2}`;
+      syncDualStockFormFields('qiUnit1', 'qiUnit2', 'qiFact', 'qiStk', 'qiStkSub', 'qiStkLbl', null, null);
     }
 
     function setQuickItemRatio() {
@@ -8585,7 +8714,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const sell2 = (!isNaN(rawQiSell2) && rawQiSell2 > 0) ? rawQiSell2 : 0;
       const useSubSale = !!document.getElementById('qiUseSubSale')?.checked;
       const mainQtyDisc = Math.max(0, parseFloat(document.getElementById('qiMainDisc')?.value) || 0);
-      const stk = parseFloat(document.getElementById('qiStk').value);
+      const stk = combineDualStockInputs('qiStk', 'qiStkSub', u1, u2, fact);
 
       if (!barcode || !name || isNaN(pur) || isNaN(sell) || isNaN(stk)) {
         errEl.innerText = 'Barcode, Item Name, Purchase, Sale aur Stock bharein!';
@@ -13838,7 +13967,7 @@ Kya aap waqai Restore karna chahte hain?`);
 
       document.getElementById('stkHead').innerHTML = '<tr><th>Barcode</th><th>Item Name</th><th>Company</th><th>Group</th><th>Category</th><th class="r">Pur Qty</th><th class="r">Pur Amt</th><th class="r">Sale Qty</th><th class="r">Sale Amt</th><th class="r">Curr Stock</th><th class="r">Cost Val</th><th class="r">Sale Val</th></tr>';
       document.getElementById('stkBody').innerHTML = rows.length
-        ? rows.map(r => `<tr><td>${r.barcode}</td><td><strong>${r.name}</strong></td><td>${r.company}</td><td>${r.group}</td><td>${r.category}</td><td class="r">${fmtNum(r.purQty)}</td><td class="r">${r.purAmt.toFixed(2)}</td><td class="r">${fmtNum(r.saleQty)}</td><td class="r">${r.saleAmt.toFixed(2)}</td><td class="r ${stkClass(r.stk)}">${fmtNum(r.stk)} ${r.u1}</td><td class="r">${r.stkCostVal.toFixed(2)}</td><td class="r">${r.stkSaleVal.toFixed(2)}</td></tr>`).join('')
+        ? rows.map(r => `<tr><td>${r.barcode}</td><td><strong>${r.name}</strong></td><td>${r.company}</td><td>${r.group}</td><td>${r.category}</td><td class="r">${fmtNum(r.purQty)}</td><td class="r">${r.purAmt.toFixed(2)}</td><td class="r">${fmtNum(r.saleQty)}</td><td class="r">${r.saleAmt.toFixed(2)}</td><td class="r dstk-cell ${stkClass(r.stk)}">${formatDualStockHtml(r.stk, r.u1, r.u2, r.fact)}</td><td class="r">${r.stkCostVal.toFixed(2)}</td><td class="r">${r.stkSaleVal.toFixed(2)}</td></tr>`).join('')
           + `<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="5">TOTAL (${rows.length} Items)</td><td class="r">${fmtNum(tPQ)}</td><td class="r">${tPA.toFixed(2)}</td><td class="r">${fmtNum(tSQ)}</td><td class="r">${tSA.toFixed(2)}</td><td class="r">${fmtNum(tStk)}</td><td class="r">${tCost.toFixed(2)}</td><td class="r">${tSaleV.toFixed(2)}</td></tr>`
         : '<tr><td colspan="12" style="text-align:center;">Koi stock record nahi</td></tr>';
     }
@@ -13927,7 +14056,7 @@ Kya aap waqai Restore karna chahte hain?`);
         : '<tr><td colspan="7" style="text-align:center;">Is date range mein koi expense voucher nahi</td></tr>';
     }
 
-    const MASTER_FIELD_ORDER = ['mBar','mName','mShortName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mPur','mSell','mSell2','mMainDisc','mStk'];
+    const MASTER_FIELD_ORDER = ['mBar','mName','mShortName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mPur','mSell','mSell2','mMainDisc','mStk','mStkSub'];
     function moveMasterFocusNext(curId) {
       const idx = MASTER_FIELD_ORDER.indexOf(curId);
       if (idx === -1) return;
@@ -14214,6 +14343,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const inp = document.getElementById('mFact');
       if (lbl) lbl.innerText = `1 ${u1} = ? ${u2}`;
       if (inp) inp.title = `1 ${u1} mein kitne ${u2} hote hain (Conversion)`;
+      syncDualStockFormFields('mUnit1', 'mUnit2', 'mFact', 'mStk', 'mStkSub', 'mStkLbl', 'mStkSubLbl', 'mStkSubWrap');
     }
 
     function setRatio() {
@@ -14373,6 +14503,7 @@ Kya aap waqai Restore karna chahte hain?`);
       editingMasterOrigBar = null;
       extraBarDraft = [];
       ['mBar','mName','mShortName','mComp','mGrp','mCat','mPur','mSell','mSell2','mStk'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      const mSubStkEl = document.getElementById('mStkSub'); if (mSubStkEl) mSubStkEl.value = '0';
       const mdEl = document.getElementById('mMainDisc'); if (mdEl) mdEl.value = '0';
       const subChk = document.getElementById('mUseSubSale'); if (subChk) subChk.checked = false;
       syncMasterSubSaleToggle(false);
@@ -14410,7 +14541,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const sell2 = (!isNaN(rawSell2) && rawSell2 > 0) ? rawSell2 : 0;
       const useSubSale = !!document.getElementById('mUseSubSale')?.checked;
       const mainQtyDisc = Math.max(0, parseFloat(document.getElementById('mMainDisc')?.value) || 0);
-      const stk = parseFloat(document.getElementById('mStk').value);
+      const stk = combineDualStockInputs('mStk', 'mStkSub', u1, u2, fact);
       if (!barcode || !name || isNaN(pur) || isNaN(sell) || isNaN(stk)) return alert('Sari zaroori fields bharein.');
       if (!company || !(savedMeta.company || []).includes(company)) {
         document.getElementById('mComp')?.focus();
@@ -14558,11 +14689,15 @@ Kya aap waqai Restore karna chahte hain?`);
         if (it.u2 && !Array.from(document.getElementById('mUnit2').options).some(o => o.value === it.u2)) {
           document.getElementById('mUnit2').insertAdjacentHTML('beforeend', `<option value="${it.u2}">${it.u2}</option>`);
         }
-        ['mBar','mName','mShortName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mPur','mSell','mSell2','mMainDisc','mStk'].forEach(id => {
-          const keyMap = { mBar:'barcode', mName:'name', mShortName:'shortName', mComp:'company', mGrp:'group', mCat:'category', mUnit1:'u1', mUnit2:'u2', mFact:'fact', mPur:'pur', mSell:'sell', mSell2:'sell2', mMainDisc:'mainQtyDisc', mStk:'stk' };
+        ['mBar','mName','mShortName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mPur','mSell','mSell2','mMainDisc'].forEach(id => {
+          const keyMap = { mBar:'barcode', mName:'name', mShortName:'shortName', mComp:'company', mGrp:'group', mCat:'category', mUnit1:'u1', mUnit2:'u2', mFact:'fact', mPur:'pur', mSell:'sell', mSell2:'sell2', mMainDisc:'mainQtyDisc' };
           const el = document.getElementById(id);
           if (el) el.value = it[keyMap[id]] ?? (id === 'mMainDisc' ? 0 : '');
         });
+        updateFactorPurposeLabel();
+        const mStkSp = splitDualStockForInputs(it.stk, it.u1, it.u2, it.fact);
+        const mStkEl = document.getElementById('mStk'); if (mStkEl) mStkEl.value = mStkSp.main;
+        const mStkSubEl = document.getElementById('mStkSub'); if (mStkSubEl) mStkSubEl.value = mStkSp.sub;
         const mSubChk = document.getElementById('mUseSubSale');
         if (mSubChk) mSubChk.checked = !!it.useSubSale;
         syncMasterSubSaleToggle(false);
@@ -16499,7 +16634,10 @@ Kya aap waqai Restore karna chahte hain?`);
       document.getElementById('pleCat').value = it.category || 'GENERAL';
       document.getElementById('pleFact').value = Number(it.fact || 1);
       document.getElementById('plePur').value = Number(it.pur || 0);
-      document.getElementById('pleStk').value = Number(it.stk || 0);
+      syncPleStockLabels();
+      const pleSp = splitDualStockForInputs(it.stk, it.u1, it.u2, it.fact);
+      document.getElementById('pleStk').value = pleSp.main;
+      const pleSubEl = document.getElementById('pleStkSub'); if (pleSubEl) pleSubEl.value = pleSp.sub;
       document.getElementById('pleSell').value = Number(it.sell || 0);
       document.getElementById('pleSell2').value = Number(it.sell2 || 0);
       const pleChk = document.getElementById('pleUseSubSale');
@@ -16547,7 +16685,7 @@ Kya aap waqai Restore karna chahte hain?`);
       const u2 = document.getElementById('pleUnit2')?.value || it.u2 || 'PIECE';
       const fact = Math.max(0.0001, parseFloat(document.getElementById('pleFact')?.value) || 1);
       const pur = parseFloat(document.getElementById('plePur')?.value);
-      const stk = parseFloat(document.getElementById('pleStk')?.value);
+      const stk = combineDualStockInputs('pleStk', 'pleStkSub', u1, u2, fact);
       const sell = parseFloat(document.getElementById('pleSell')?.value);
       const useSubSale = !!document.getElementById('pleUseSubSale')?.checked;
       const rawSell2 = parseFloat(document.getElementById('pleSell2')?.value);
