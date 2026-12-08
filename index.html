@@ -151,6 +151,36 @@
     .s-list tr:hover td, .s-list tr.active-row td { background: #1d4ed8 !important; color: #fff !important; }
     .search-scroll-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 4px 8px; background: #e2e8f0; border-top: 1px solid #94a3b8; font-size: 11.5px; }
 
+    .save-status-banner {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 4500;
+      pointer-events: none;
+      opacity: 0;
+      padding: 9px 24px;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
+      border: 2px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.30);
+      white-space: nowrap;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .save-status-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .save-status-banner.ssb-print {
+      background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+    }
+    .save-status-banner.ssb-del {
+      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+    }
     .barcode-toast {
       position: fixed; bottom: 14px; right: 14px; z-index: 3000;
       background: #991b1b; color: #ffffff; padding: 8px 14px; border-radius: 4px;
@@ -2750,7 +2780,8 @@
       body > .cust-popup,
       body > .uni-popup,
       body > .col-flt-popup,
-      body > .barcode-toast { display: none !important; }
+      body > .barcode-toast,
+      body > .save-status-banner { display: none !important; }
       body[data-theme="dark"] #thermalReceipt, body[data-theme="dark"] #thermalReceipt * {
         color: #000000 !important; background: transparent !important; border-color: #000000 !important;
       }
@@ -4975,6 +5006,7 @@ service cloud.firestore {
   </div>
 
   <div class="barcode-toast" id="barcodeToast"></div>
+  <div class="save-status-banner" id="saveStatusBanner" aria-live="polite"></div>
   <div id="thermalReceipt"></div>
 
   <script>
@@ -5888,6 +5920,35 @@ service cloud.firestore {
       toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
+    let saveBannerTimer = null;
+    function showSaveBanner(msg, variant = 'save', durationMs = 2000) {
+      const el = document.getElementById('saveStatusBanner');
+      if (!el) return;
+      el.innerText = msg;
+      el.classList.remove('ssb-print', 'ssb-del');
+      if (variant === 'print') el.classList.add('ssb-print');
+      else if (variant === 'del') el.classList.add('ssb-del');
+      el.classList.add('show');
+      clearTimeout(saveBannerTimer);
+      saveBannerTimer = setTimeout(() => {
+        el.classList.remove('show');
+      }, durationMs);
+    }
+
+    function focusNewBillBarcode(mode) {
+      const idMap = { sale: 'sale_bar_0', pur: 'pur_bar_0', ret: 'ret_bar_0', cf: 'cfPartyName', item: 'mBar' };
+      const targetId = idMap[mode] || 'sale_bar_0';
+      const doFocus = () => {
+        const el = document.getElementById(targetId);
+        if (el && !el.disabled && el.offsetParent !== null) {
+          el.focus();
+          if (typeof el.select === 'function') el.select();
+        }
+      };
+      requestAnimationFrame(doFocus);
+      setTimeout(doFocus, 50);
+    }
+
     function escJs(str) { return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
     function isCounterSale(custName) {
       const n = String(custName || '').trim().toLowerCase();
@@ -6348,6 +6409,11 @@ service cloud.firestore {
     });
     window.addEventListener('afterprint', () => {
       window._qsmPrintingPrepared = false;
+      const pid = typeof getActivePageId === 'function' ? getActivePageId() : 'salePage';
+      if (pid === 'salePage') focusNewBillBarcode('sale');
+      else if (pid === 'purPage') focusNewBillBarcode('pur');
+      else if (pid === 'saleRetPage') focusNewBillBarcode('ret');
+      else if (pid === 'cashFlowPage') focusNewBillBarcode('cf');
     });
 
     function trigger80mmPrint(mode, payload) {
@@ -7006,7 +7072,7 @@ service cloud.firestore {
       storageDump[K_USERS] = JSON.stringify(getAppUsers());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v51-dualstock-full',
+        version: 'v52-fast-autosave-banner',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -9136,7 +9202,8 @@ Kya aap waqai Restore karna chahte hain?`);
           if (!iv) return;
           (iv.lines || []).forEach(l => { const p = findExactBarcodeItem(l.bar); if (p) p.stk = parseFloat((Number(p.stk || 0) + Number(l.q1 || 0)).toFixed(4)); });
           invs.splice(s.viewIdx, 1); slots[curSlot] = blankSlot(); saveAll(); loadSlot();
-          alert('Bill Delete Ho Gaya aur Stock wapas aa gaya!');
+          showSaveBanner('🗑️ Bill Deleted!', 'del');
+          focusNewBillBarcode('sale');
         });
       } else refreshSaleBill();
     }
@@ -10320,14 +10387,17 @@ Kya aap waqai Restore karna chahte hain?`);
           draftSearch.sale = { bar: '', name: '', searchMode: 'name', activeIdx: 0, open: false, anchorEl: null, editRowIdx: -1 };
           saveAll(); loadSlot(); closeSearch('sale');
           if (printAfter) {
-            showBarcodeToast(`Cash Receive ${newCfNo} Save Ho Gaya!`);
+            showSaveBanner(`🖨️ Print & Saved! (${newCfNo})`, 'print');
             trigger80mmPrint('cashflow', cfObj);
           } else {
-            alert(`Cash Receive Rs ${recv.toFixed(2)} (${cust}) save ho gaya!`);
+            showSaveBanner(`✅ Cash Saved! (${newCfNo})`, 'save');
           }
+          focusNewBillBarcode('sale');
           return;
         }
-        return alert('Item add karein ya Customer ke liye Cash Receive likhein.');
+        showBarcodeToast('Item add karein ya Customer ke liye Cash Receive likhein.');
+        focusNewBillBarcode('sale');
+        return;
       }
 
       const mode = counterMode ? 'Cash' : document.getElementById('payMode').value;
@@ -10351,6 +10421,7 @@ Kya aap waqai Restore karna chahte hain?`);
             lines: JSON.parse(JSON.stringify(oldIv.lines || [])),
             billDisc: Number(oldIv.dRs || 0), cashRecv: Number(oldIv.paid || 0), prevBal
           };
+          showSaveBanner(`🖨️ Print & Saved! (${oldIv.invNo})`, 'print');
           trigger80mmPrint('sale', snap);
           return;
         }
@@ -10389,11 +10460,12 @@ Kya aap waqai Restore karna chahte hain?`);
           slots[curSlot] = blankSlot(); draftSearch.sale = { bar: '', name: '', searchMode: 'name', activeIdx: 0, open: false, anchorEl: null, editRowIdx: -1 };
           saveAll(); loadSlot(); closeSearch('sale');
           if (printAfter) {
-            showBarcodeToast(`Bill #${curOld.invNo} Update Ho Gaya!`);
+            showSaveBanner(`🖨️ Print & Saved! (${curOld.invNo})`, 'print');
             trigger80mmPrint('sale', snap);
           } else {
-            alert('Bill Update Ho Gaya!');
+            showSaveBanner(`✅ Bill Saved! (${curOld.invNo})`, 'save');
           }
+          focusNewBillBarcode('sale');
         });
         return;
       }
@@ -10431,11 +10503,12 @@ Kya aap waqai Restore karna chahte hain?`);
       slots[curSlot] = blankSlot(); draftSearch.sale = { bar: '', name: '', searchMode: 'name', activeIdx: 0, open: false, anchorEl: null, editRowIdx: -1 };
       saveAll(); loadSlot(); closeSearch('sale');
       if (printAfter) {
-        showBarcodeToast(`Bill #${assignedInvNo} Save Ho Gaya!`);
+        showSaveBanner(`🖨️ Print & Saved! (${assignedInvNo})`, 'print');
         trigger80mmPrint('sale', snap);
       } else {
-        alert(`Bill #${assignedInvNo} Save Ho Gaya!`);
+        showSaveBanner(`✅ Bill Saved! (${assignedInvNo})`, 'save');
       }
+      focusNewBillBarcode('sale');
     }
 
     function getActivePurLines(ps) {
@@ -10637,7 +10710,8 @@ Kya aap waqai Restore karna chahte hain?`);
           }
           purSlots[curPurSlot] = blankPurSlot();
           saveAll(); initPurPage();
-          alert('Purchase Bill Delete Ho Gaya aur Stock adjust ho gaya!');
+          showSaveBanner('🗑️ Purchase Deleted!', 'del');
+          focusNewBillBarcode('pur');
         });
       } else refreshPurBill();
     }
@@ -10925,14 +10999,17 @@ Kya aap waqai Restore karna chahte hain?`);
           draftSearch.pur = { bar: '', name: '', searchMode: 'name', activeIdx: 0, open: false, anchorEl: null, editRowIdx: -1, barQtyJumpRow: -1 };
           saveAll(); initPurPage(); closeSearch('pur');
           if (printAfter) {
-            showBarcodeToast(`Cash Pay ${newCfNo} Save Ho Gaya!`);
+            showSaveBanner(`🖨️ Print & Saved! (${newCfNo})`, 'print');
             trigger80mmPrint('cashflow', cfObj);
           } else {
-            alert(`Cash Pay Rs ${paid.toFixed(2)} (${supp}) save ho gaya!`);
+            showSaveBanner(`✅ Cash Saved! (${newCfNo})`, 'save');
           }
+          focusNewBillBarcode('pur');
           return;
         }
-        return alert('Purchase items add karein ya Supplier ke liye Cash Paid likhein.');
+        showBarcodeToast('Purchase items add karein ya Supplier ke liye Cash Paid likhein.');
+        focusNewBillBarcode('pur');
+        return;
       }
 
       const mode = isCashPur ? 'Cash' : document.getElementById('purMode').value;
@@ -10955,6 +11032,7 @@ Kya aap waqai Restore karna chahte hain?`);
         );
         if (printAfter && unchanged) {
           const prevBal = isCashPur ? 0 : getPartyStats(purPType, supp, -1, ps.viewIdx).baqaya;
+          showSaveBanner(`🖨️ Print & Saved! (${oldPr.purNo})`, 'print');
           trigger80mmPrint('pur', { billNo: oldPr.purNo, dateVal: oldPr.date, supp: oldPr.supp, partyType: purPType, lines: JSON.parse(JSON.stringify(oldPr.lines || [])), billDisc: Number(oldPr.dRs || 0), ntnTax: Number(oldPr.ntnTax || 0), paid: Number(oldPr.paid || 0), prevBal });
           return;
         }
@@ -10971,11 +11049,12 @@ Kya aap waqai Restore karna chahte hain?`);
           draftSearch.pur = { bar: '', name: '', searchMode: 'name', activeIdx: 0, open: false, anchorEl: null, editRowIdx: -1, barQtyJumpRow: -1 };
           saveAll(); initPurPage(); closeSearch('pur');
           if (printAfter) {
-            showBarcodeToast(`Purchase #${curOld.purNo} Update Ho Gaya!`);
+            showSaveBanner(`🖨️ Print & Saved! (${curOld.purNo})`, 'print');
             trigger80mmPrint('pur', snap);
           } else {
-            alert('Purchase Bill Update Ho Gaya!');
+            showSaveBanner(`✅ Bill Saved! (${curOld.purNo})`, 'save');
           }
+          focusNewBillBarcode('pur');
         });
         return;
       }
@@ -10991,11 +11070,12 @@ Kya aap waqai Restore karna chahte hain?`);
       draftSearch.pur = { bar: '', name: '', searchMode: 'name', activeIdx: 0, open: false, anchorEl: null, editRowIdx: -1, barQtyJumpRow: -1 };
       saveAll(); initPurPage(); closeSearch('pur');
       if (printAfter) {
-        showBarcodeToast(`Purchase #${assignedPurNo} Save Ho Gaya!`);
+        showSaveBanner(`🖨️ Print & Saved! (${assignedPurNo})`, 'print');
         trigger80mmPrint('pur', snap);
       } else {
-        alert(`Purchase #${assignedPurNo} Save Ho Gaya!`);
+        showSaveBanner(`✅ Bill Saved! (${assignedPurNo})`, 'save');
       }
+      focusNewBillBarcode('pur');
     }
 
     function syncRetSaveBtn() {
@@ -11085,7 +11165,8 @@ Kya aap waqai Restore karna chahte hain?`);
           }
           retViewIdx = -1; retLines = [];
           saveAll(); refreshSaleReturn();
-          alert('Sale Return Delete Ho Gaya aur Stock adjust ho gaya!');
+          showSaveBanner('🗑️ Return Deleted!', 'del');
+          focusNewBillBarcode('ret');
         });
       } else refreshSaleReturn();
     }
@@ -11227,7 +11308,7 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function saveSaleReturn(printAfter = false) {
-      if (!retLines.length) return alert('Return items add karein.');
+      if (!retLines.length) { showBarcodeToast('Return items add karein.'); focusNewBillBarcode('ret'); return; }
       const cust = document.getElementById('retCust').value.trim() || '1 * COUNTER SALE';
       const pType = isCounterSale(cust) ? 'Customer' : (retPartyType || detectPartyTypeByName(cust, getDefaultRetPartyType()));
       const phone = document.getElementById('retPhone').value.trim();
@@ -11249,6 +11330,7 @@ Kya aap waqai Restore karna chahte hain?`);
         );
         if (printAfter && unchanged) {
           const prevBal = isCounterSale(oldRt.cust) ? 0 : getPartyStats(pType, oldRt.cust, -1, -1, retViewIdx).baqaya;
+          showSaveBanner(`🖨️ Print & Saved! (${oldRt.retNo})`, 'print');
           trigger80mmPrint('ret', { billNo: oldRt.retNo, dateVal: oldRt.date, rawCust: oldRt.cust, partyType: pType, billDisc: Number(oldRt.dRs || 0), lines: JSON.parse(JSON.stringify(oldRt.lines || [])), prevBal });
           return;
         }
@@ -11275,11 +11357,12 @@ Kya aap waqai Restore karna chahte hain?`);
           const snap = { billNo: curOld.retNo, dateVal: date, rawCust: cust, partyType: pType, billDisc: dRs, lines: savedLines, prevBal };
           saveAll(); refreshSaleReturn();
           if (printAfter) {
-            showBarcodeToast(`Return #${curOld.retNo} Update Ho Gaya!`);
+            showSaveBanner(`🖨️ Print & Saved! (${curOld.retNo})`, 'print');
             trigger80mmPrint('ret', snap);
           } else {
-            alert('Sale Return Update Ho Gaya!');
+            showSaveBanner(`✅ Bill Saved! (${curOld.retNo})`, 'save');
           }
+          focusNewBillBarcode('ret');
         });
         return;
       }
@@ -11302,11 +11385,12 @@ Kya aap waqai Restore karna chahte hain?`);
       const snap = { billNo: assignedRetNo, dateVal: date, rawCust: cust, partyType: pType, billDisc: dRs, lines: savedLines, prevBal };
       saveAll(); refreshSaleReturn();
       if (printAfter) {
-        showBarcodeToast(`Return #${assignedRetNo} Save Ho Gaya!`);
+        showSaveBanner(`🖨️ Print & Saved! (${assignedRetNo})`, 'print');
         trigger80mmPrint('ret', snap);
       } else {
-        alert(`Sale Return #${assignedRetNo} Save Ho Gaya!`);
+        showSaveBanner(`✅ Bill Saved! (${assignedRetNo})`, 'save');
       }
+      focusNewBillBarcode('ret');
     }
 
     /* ===================== TODAY TOTAL SALE / PURCHASE MODAL ===================== */
@@ -11717,6 +11801,7 @@ Kya aap waqai Restore karna chahte hain?`);
           Number(oldT.amt || 0) === Number(obj.amt || 0)
         );
         if (printAfter && unchanged) {
+          showSaveBanner(`🖨️ Print & Saved! (${oldT.cfNo})`, 'print');
           trigger80mmPrint('cashflow', oldT);
           return;
         }
@@ -11727,11 +11812,12 @@ Kya aap waqai Restore karna chahte hain?`);
           refreshCashFlow();
           refreshCustBalance();
           if (printAfter) {
-            showBarcodeToast(`${updated.action} (${updated.cfNo}) Update Ho Gaya!`);
+            showSaveBanner(`🖨️ Print & Saved! (${updated.cfNo})`, 'print');
             trigger80mmPrint('cashflow', updated);
           } else {
-            alert(`${updated.action} (${updated.cfNo}) Update Ho Gaya!`);
+            showSaveBanner(`✅ Cash Saved! (${updated.cfNo})`, 'save');
           }
+          focusNewBillBarcode('cf');
         });
         return;
       }
@@ -11744,11 +11830,12 @@ Kya aap waqai Restore karna chahte hain?`);
       refreshCashFlow();
       refreshCustBalance();
       if (printAfter) {
-        showBarcodeToast(`${obj.action} (${obj.cfNo}) Save Ho Gaya!`);
+        showSaveBanner(`🖨️ Print & Saved! (${obj.cfNo})`, 'print');
         trigger80mmPrint('cashflow', obj);
       } else {
-        alert(`${obj.action} (${obj.cfNo}) Rs ${obj.amt.toFixed(2)} Save Ho Gaya!`);
+        showSaveBanner(`✅ Cash Saved! (${obj.cfNo})`, 'save');
       }
+      focusNewBillBarcode('cf');
     }
 
     function loadCashFlowRow(idx) {
@@ -14606,9 +14693,8 @@ Kya aap waqai Restore karna chahte hain?`);
       }
       saveAll(); drawMaster();
       resetMasterForm();
-      alert(isEditMode ? 'Item Update Ho Gaya!' : 'Item Save Ho Gaya!');
-      const barEl = document.getElementById('mBar');
-      if (barEl) barEl.focus();
+      showSaveBanner(isEditMode ? '✅ Item Updated!' : '✅ Item Saved!', 'save');
+      focusNewBillBarcode('item');
     }
 
     function getItemLinkUsage(item) {
