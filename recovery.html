@@ -184,7 +184,7 @@
     <div class="lock-card">
       <div class="lock-hdr">
         <h1>🔐 Qadri Super Mart — Backup &amp; Recovery Vault</h1>
-        <p>PC Auto-Backup • JSON/CSV Export • Restore • 6m Unused • Master Delete • 1-Year Clean • Archive Viewer</p>
+        <p>PC Auto-Backup • JSON/CSV Export • Restore • 6m Unused Items • 6m Unused Parties • 1-Year Clean • Archive Viewer</p>
       </div>
       <div class="lock-body">
         <div class="note-box" style="margin-bottom:0;">
@@ -231,7 +231,7 @@
     <div class="tabs">
       <button type="button" class="tab-btn active" id="tbRestore" onclick="switchTab('restore')">💾 Backup, PC File &amp; Restore</button>
       <button type="button" class="tab-btn" id="tbUnused6m" onclick="switchTab('unused6m')">🧹 6-Month Unused Items</button>
-      <button type="button" class="tab-btn" id="tbMasterDel" onclick="switchTab('masterdel')">🗑️ Master Item Delete</button>
+      <button type="button" class="tab-btn" id="tbUnusedParties" onclick="switchTab('unusedparties')">👥 6-Month Unused Khata (Cust / Supp)</button>
       <button type="button" class="tab-btn" id="tbArchive1y" onclick="switchTab('archive1y')">🗄️ Clear 1-Year+ Old Data</button>
       <button type="button" class="tab-btn" id="tbViewer" onclick="switchTab('viewer')">👁️ Old Archive Viewer (Read-Only)</button>
     </div>
@@ -373,39 +373,54 @@
       </div>
     </div>
 
-    <!-- TAB 3: MASTER ITEM DELETE (ANY ZERO-STOCK ITEM — INCLUDING USED ITEMS WITH SNAPSHOT) -->
-    <div id="pane_masterdel" class="tab-pane">
-      <div class="note-box">
-        ✅ Yahan se aap kisi bhi <strong>0-Stock Item</strong> ko delete kar sakte hain — chahe woh purani Sale/Purchase slips mein use ho chuka ho.<br/>
-        ✅ Delete hone se pehle is item ka <strong>Naam, Company, Group aur Category</strong> tamam purani slips mein mehfooz (Snapshot) kar diya jata hai, aur is ka <strong>Serial #</strong> naye item ke liye khali ho jata hai.
+    <!-- TAB 3: 6-MONTH UNUSED CUSTOMERS & SUPPLIERS (STRICT ZERO-BALANCE + REAL 6-MONTH LOCK — ANTI-BACKDATING) -->
+    <div id="pane_unusedparties" class="tab-pane">
+      <div class="warn-box">
+        🔒 <strong>Strict Khata Safety Rules (Anti-Backdating Active):</strong><br/>
+        1. Yahan sirf woh <strong>Customers</strong> aur <strong>Suppliers</strong> show hote hain jin ki pichhle <strong>6 mahine</strong> se koi slip, cash entry ya edit nahi hui.<br/>
+        2. <strong>Sirf 0.00 Remaining Balance</strong> wale account hi delete ho sakte hain. Jin ka baqaya 0 nahi, unhein yahan se zero ya delete nahi kiya ja sakta — unhein pehle <strong>Main POS</strong> mein ja kar zero karna hoga, aur zero hone ke <strong>6 haqeeqi mahine baad</strong> hi woh delete ke qabil honge.<br/>
+        3. Agar koi shakhs aaj kisi account ki purani 6 mahine pehle ki date daal kar entry kare ya edit kare to real system timestamp (<code>ts</code>) ki wajah se woh <strong>6 mahine tak lock</strong> rahega aur delete nahi ho sakega.
       </div>
       <div class="toolbar">
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-          <input type="text" id="mdSearch" placeholder="🔍 Sr # / Barcode / Item Name / Short Name / Comp..." style="width:290px;" oninput="renderMasterDelTable()" />
-          <select id="mdFilter" onchange="renderMasterDelTable()">
-            <option value="all">All Items</option>
-            <option value="zero">Only Zero Stock (0)</option>
-            <option value="nonzero">Non-Zero Stock (+ / -)</option>
+          <div class="sub-tabs">
+            <button type="button" class="sub-btn active" id="upTabCust" onclick="setUpPartyType('Customer')">👤 Unused Customers</button>
+            <button type="button" class="sub-btn" id="upTabSupp" onclick="setUpPartyType('Supplier')">🚚 Unused Suppliers</button>
+          </div>
+          <input type="text" id="upSearch" placeholder="🔍 Acc # / Name / Mobile / Address..." style="width:230px;" oninput="renderUnusedPartiesTable(false)" />
+          <select id="upBalFilter" onchange="renderUnusedPartiesTable(false)">
+            <option value="all">All 6m Unused (0 &amp; Non-Zero Bal)</option>
+            <option value="zero">Only 0.00 Balance (Delete Ready)</option>
+            <option value="nonzero">Only Non-Zero Balance (Locked)</option>
           </select>
         </div>
-        <strong id="mdCountLbl" style="color:#1e3a8a;">0 items</strong>
+        <strong id="upCutoffInfo" style="color:#9a3412;"></strong>
       </div>
-      <div class="tbl-wrap">
+      <div class="tbl-wrap" style="max-height:52vh;">
         <table>
           <thead>
             <tr>
-              <th class="c" style="width:54px;">Sr #</th>
-              <th>Barcode</th>
-              <th>Item Name (Short • Comp • Cat)</th>
-              <th class="r">Stock</th>
-              <th class="r">Pur Price</th>
-              <th class="r">Pur Value</th>
-              <th>Used In Slips</th>
-              <th>Action</th>
+              <th class="c" style="width:58px;">Acc #</th>
+              <th>Type</th>
+              <th>Name &amp; Detail</th>
+              <th>Mobile #</th>
+              <th>Address</th>
+              <th>Last Activity (Real)</th>
+              <th class="r">Remaining Balance</th>
+              <th>Status / Action</th>
             </tr>
           </thead>
-          <tbody id="mdBody"></tbody>
+          <tbody id="upBody"></tbody>
         </table>
+      </div>
+      <div class="pill-bar">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <div class="pill"><span>Total 6m Unused Shown</span><strong id="upTotShown">0</strong></div>
+          <div class="pill" style="border-color:#16a34a;"><span>0.00 Balance (Delete Ready)</span><strong id="upZeroCnt" style="color:#15803d;">0</strong></div>
+          <div class="pill" style="border-color:#dc2626;"><span>Non-Zero Balance (Locked)</span><strong id="upNonZeroCnt" style="color:#b91c1c;">0</strong></div>
+          <div class="pill" style="border-color:#1d4ed8;"><span>Total Remaining Baqaya</span><strong id="upTotBaqaya" style="color:#1e3a8a;">Rs 0.00</strong></div>
+        </div>
+        <a href="./index.html" class="btn btn-blue" style="text-decoration:none;">🏪 Main POS mein Khata Zero Karein ↗</a>
       </div>
     </div>
 
@@ -665,6 +680,21 @@
     d.setMonth(d.getMonth() - m);
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
+  function isoFromTs(ts) {
+    const n = Number(ts || 0);
+    if (!isFinite(n) || n < 946684800000) return '';
+    const d = new Date(n);
+    if (isNaN(d.getTime())) return '';
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  function maxIsoDate() {
+    let best = '';
+    for (let i = 0; i < arguments.length; i++) {
+      const s = String(arguments[i] || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s) && (!best || s > best)) best = s;
+    }
+    return best;
+  }
   function escJs(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
   function getShortUnitTag(u) {
     const s = String(u || 'PIECE').trim().toUpperCase();
@@ -875,20 +905,20 @@
   }
 
   function switchTab(name) {
-    const map = { restore: 'tbRestore', unused6m: 'tbUnused6m', masterdel: 'tbMasterDel', archive1y: 'tbArchive1y', viewer: 'tbViewer' };
+    const map = { restore: 'tbRestore', unused6m: 'tbUnused6m', unusedparties: 'tbUnusedParties', archive1y: 'tbArchive1y', viewer: 'tbViewer' };
     Object.keys(map).forEach(k => {
       document.getElementById(map[k])?.classList.toggle('active', k === name);
       document.getElementById('pane_' + k)?.classList.toggle('active', k === name);
     });
     if (name === 'unused6m') renderU6Table(true);
-    if (name === 'masterdel') renderMasterDelTable();
+    if (name === 'unusedparties') renderUnusedPartiesTable(true);
     if (name === 'archive1y') initArchive1yUi();
   }
 
   function renderAllVaultViews() {
     renderLiveSummary();
     renderU6Table(true);
-    renderMasterDelTable();
+    renderUnusedPartiesTable(true);
     initArchive1yUi();
   }
 
@@ -1252,24 +1282,33 @@
     purSlots.forEach(ps => { stamp(ps.lines); stamp(ps.editLines); });
   }
 
-  // TAB 2: 6-MONTH UNUSED ITEMS
+  // TAB 2: 6-MONTH UNUSED ITEMS (ANTI-BACKDATING: CHECKS REAL SYSTEM TS + UPDATED TS + ITEM MODIFIED TS)
   function buildU6Data() {
     const cutoff = getMonthsAgoIso(6);
     const byBar = new Map(), byName = new Map();
-    const touch = (bar, name, d) => {
-      if (!d) return;
+    const touch = (bar, name, effD) => {
+      if (!effD) return;
       const b = String(bar || '').trim().toLowerCase();
       const n = String(name || '').trim().toLowerCase();
-      if (b && (!byBar.has(b) || d > byBar.get(b))) byBar.set(b, d);
-      if (n && (!byName.has(n) || d > byName.get(n))) byName.set(n, d);
+      if (b && (!byBar.has(b) || effD > byBar.get(b))) byBar.set(b, effD);
+      if (n && (!byName.has(n) || effD > byName.get(n))) byName.set(n, effD);
     };
-    invs.forEach(iv => (iv.lines || []).forEach(l => touch(l.bar, l.name, iv.date)));
-    purs.forEach(pr => (pr.lines || []).forEach(l => touch(l.bar, l.name, pr.date)));
-    saleRets.forEach(rt => (rt.lines || []).forEach(l => touch(l.bar, l.name, rt.date)));
+    invs.forEach(iv => {
+      const effD = maxIsoDate(iv.date, isoFromTs(iv.ts), isoFromTs(iv.updatedTs));
+      (iv.lines || []).forEach(l => touch(l.bar, l.name, effD));
+    });
+    purs.forEach(pr => {
+      const effD = maxIsoDate(pr.date, isoFromTs(pr.ts), isoFromTs(pr.updatedTs));
+      (pr.lines || []).forEach(l => touch(l.bar, l.name, effD));
+    });
+    saleRets.forEach(rt => {
+      const effD = maxIsoDate(rt.date, isoFromTs(rt.ts), isoFromTs(rt.updatedTs));
+      (rt.lines || []).forEach(l => touch(l.bar, l.name, effD));
+    });
 
     const list = [];
     items.forEach((it, idx) => {
-      let lastD = '';
+      let lastD = maxIsoDate(isoFromTs(it.lastModifiedTs), isoFromTs(it.createdTs));
       getItemAllBarcodes(it).forEach(b => {
         const d = byBar.get(b.toLowerCase()) || '';
         if (d && (!lastD || d > lastD)) lastD = d;
@@ -1475,62 +1514,175 @@
     await saveLiveChanges(`🗑️ ${cnt} Zero-Stock unused items safely delete ho gaye!`);
   }
 
-  // TAB 3: MASTER ITEM DELETE (ALL ITEMS)
-  function buildUsageMap() {
-    const barCnt = new Map(), nameCnt = new Map();
-    const add = (l) => {
-      const b = String(l.bar || '').trim().toLowerCase();
-      const n = String(l.name || '').trim().toLowerCase();
-      if (b) barCnt.set(b, (barCnt.get(b) || 0) + 1);
-      if (n) nameCnt.set(n, (nameCnt.get(n) || 0) + 1);
-    };
-    invs.forEach(iv => (iv.lines || []).forEach(add));
-    purs.forEach(pr => (pr.lines || []).forEach(add));
-    saleRets.forEach(rt => (rt.lines || []).forEach(add));
-    return { barCnt, nameCnt };
+  // TAB 3: 6-MONTH UNUSED CUSTOMERS & SUPPLIERS (STRICT ZERO-BALANCE + REAL 6-MONTH LOCK — NO MASTER ITEM DELETE)
+  let upPartyType = 'Customer';
+  let upCachedRows = [];
+
+  function setUpPartyType(t) {
+    upPartyType = (t === 'Supplier') ? 'Supplier' : 'Customer';
+    document.getElementById('upTabCust')?.classList.toggle('active', upPartyType === 'Customer');
+    document.getElementById('upTabSupp')?.classList.toggle('active', upPartyType === 'Supplier');
+    renderUnusedPartiesTable(false);
   }
 
-  function renderMasterDelTable() {
-    const tb = document.getElementById('mdBody');
-    if (!tb) return;
-    const q = (document.getElementById('mdSearch')?.value || '').trim().toLowerCase();
-    const flt = document.getElementById('mdFilter')?.value || 'all';
-    const { barCnt, nameCnt } = buildUsageMap();
-    const filtered = items.filter((it, idx) => {
-      const isZ = Math.abs(Number(it.stk || 0)) < 1e-9;
-      if (flt === 'zero' && !isZ) return false;
-      if (flt === 'nonzero' && isZ) return false;
-      if (!q) return true;
-      return `#${it.serialNo || (idx + 1)} ${it.barcode} ${it.name} ${it.shortName || ''} ${it.company || ''} ${it.category || ''}`.toLowerCase().includes(q);
+  function normCfAct(act) {
+    const s = String(act || '').toLowerCase();
+    if (s.includes('pay') || s.includes('ada')) return 'Cash Pay';
+    return 'Cash Receive';
+  }
+
+  function computePartyBaqayaAndLastActivity(p) {
+    const pType = p.type === 'Supplier' ? 'Supplier' : 'Customer';
+    const pLow = String(p.name || '').trim().toLowerCase();
+    let bal = Number(p.openBal || 0);
+    let lastD = maxIsoDate(isoFromTs(p.lastModifiedTs), isoFromTs(p.createdTs));
+
+    if (pType === 'Customer') {
+      invs.forEach(iv => {
+        if ((iv.partyType || 'Customer') !== 'Supplier' && String(iv.cust || '').trim().toLowerCase() === pLow) {
+          bal += (Number(iv.grand || 0) - Number(iv.paid || 0));
+          lastD = maxIsoDate(lastD, iv.date, isoFromTs(iv.ts), isoFromTs(iv.updatedTs));
+        }
+      });
+      saleRets.forEach(rt => {
+        if ((rt.partyType || 'Customer') !== 'Supplier' && String(rt.cust || '').trim().toLowerCase() === pLow) {
+          bal -= Number(rt.grand || 0);
+          lastD = maxIsoDate(lastD, rt.date, isoFromTs(rt.ts), isoFromTs(rt.updatedTs));
+        }
+      });
+      purs.forEach(pr => {
+        if (pr.partyType === 'Customer' && String(pr.supp || '').trim().toLowerCase() === pLow) {
+          bal -= (Number(pr.grand || 0) - Number(pr.paid || 0));
+          lastD = maxIsoDate(lastD, pr.date, isoFromTs(pr.ts), isoFromTs(pr.updatedTs));
+        }
+      });
+      kTxns.forEach(t => {
+        if ((t.type || 'Customer') === 'Customer' && String(t.name || '').trim().toLowerCase() === pLow) {
+          const act = normCfAct(t.action);
+          bal += (act === 'Cash Receive' ? -Number(t.amt || 0) : Number(t.amt || 0));
+          lastD = maxIsoDate(lastD, t.date, isoFromTs(t.ts), isoFromTs(t.updatedTs));
+        }
+      });
+    } else {
+      purs.forEach(pr => {
+        if ((pr.partyType || 'Supplier') !== 'Customer' && String(pr.supp || '').trim().toLowerCase() === pLow) {
+          bal += (Number(pr.grand || 0) - Number(pr.paid || 0));
+          lastD = maxIsoDate(lastD, pr.date, isoFromTs(pr.ts), isoFromTs(pr.updatedTs));
+        }
+      });
+      invs.forEach(iv => {
+        if (iv.partyType === 'Supplier' && String(iv.cust || '').trim().toLowerCase() === pLow) {
+          bal -= (Number(iv.grand || 0) - Number(iv.paid || 0));
+          lastD = maxIsoDate(lastD, iv.date, isoFromTs(iv.ts), isoFromTs(iv.updatedTs));
+        }
+      });
+      saleRets.forEach(rt => {
+        if (rt.partyType === 'Supplier' && String(rt.cust || '').trim().toLowerCase() === pLow) {
+          bal -= Number(rt.grand || 0);
+          lastD = maxIsoDate(lastD, rt.date, isoFromTs(rt.ts), isoFromTs(rt.updatedTs));
+        }
+      });
+      kTxns.forEach(t => {
+        if (t.type === 'Supplier' && String(t.name || '').trim().toLowerCase() === pLow) {
+          const act = normCfAct(t.action);
+          bal += (act === 'Cash Pay' ? -Number(t.amt || 0) : Number(t.amt || 0));
+          lastD = maxIsoDate(lastD, t.date, isoFromTs(t.ts), isoFromTs(t.updatedTs));
+        }
+      });
+    }
+    return { baqaya: parseFloat(bal.toFixed(2)), lastD };
+  }
+
+  function buildUnusedPartiesData() {
+    const cutoff = getMonthsAgoIso(6);
+    const list = [];
+    parties.forEach((p, idx) => {
+      if (p.type === 'Customer' && isCounter(p.name)) return;
+      const st = computePartyBaqayaAndLastActivity(p);
+      if (!st.lastD || st.lastD <= cutoff) {
+        list.push({ p, origIdx: idx, accNo: p.accNo || (idx + 1), type: p.type === 'Supplier' ? 'Supplier' : 'Customer', name: p.name || '', phone: p.phone || '', addr: p.addr || '', detail: p.detail || '', lastD: st.lastD, baqaya: st.baqaya });
+      }
     });
-    const slice = filtered.slice(0, 200);
-    document.getElementById('mdCountLbl').innerText = `Showing ${slice.length} of ${filtered.length} (Total: ${items.length})`;
-    tb.innerHTML = slice.length ? slice.map((it, idx) => {
-      const stk = Number(it.stk || 0), isZ = Math.abs(stk) < 1e-9;
-      const pv = stk * Number(it.pur || 0);
-      let u = 0;
-      getItemAllBarcodes(it).forEach(b => { u = Math.max(u, barCnt.get(b.toLowerCase()) || 0); });
-      u = Math.max(u, nameCnt.get(String(it.name || '').trim().toLowerCase()) || 0);
-      const jb = escJs(it.barcode);
-      const sCls = stk > 0 ? 'stk-pos' : (stk < 0 ? 'stk-neg' : 'stk-zero');
+    list.sort((a, b) => Math.abs(a.baqaya) - Math.abs(b.baqaya) || Number(a.accNo) - Number(b.accNo));
+    return { cutoff, list };
+  }
+
+  function renderUnusedPartiesTable(recompute = false) {
+    if (recompute) {
+      const res = buildUnusedPartiesData();
+      upCachedRows = res.list;
+      const cCnt = res.list.filter(r => r.type === 'Customer').length;
+      const sCnt = res.list.filter(r => r.type === 'Supplier').length;
+      const cBtn = document.getElementById('upTabCust');
+      const sBtn = document.getElementById('upTabSupp');
+      if (cBtn) cBtn.innerText = `👤 Unused Customers (${cCnt})`;
+      if (sBtn) sBtn.innerText = `🚚 Unused Suppliers (${sCnt})`;
+      const lbl = document.getElementById('upCutoffInfo');
+      if (lbl) lbl.innerText = `Unused since ${fmtDateDMY(res.cutoff)} • Cust: ${cCnt} | Supp: ${sCnt}`;
+    }
+
+    const q = (document.getElementById('upSearch')?.value || '').trim().toLowerCase();
+    const bFlt = document.getElementById('upBalFilter')?.value || 'all';
+    const vis = upCachedRows.filter(r => {
+      if (r.type !== upPartyType) return false;
+      const isZ = Math.abs(r.baqaya) < 0.01;
+      if (bFlt === 'zero' && !isZ) return false;
+      if (bFlt === 'nonzero' && isZ) return false;
+      if (!q) return true;
+      return `#${r.accNo} ${r.name} ${r.phone} ${r.addr} ${r.detail}`.toLowerCase().includes(q);
+    });
+
+    const zCnt = vis.filter(r => Math.abs(r.baqaya) < 0.01).length;
+    const nzCnt = vis.length - zCnt;
+    const sumBaq = vis.reduce((a, r) => a + r.baqaya, 0);
+    const setT = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
+    setT('upTotShown', String(vis.length));
+    setT('upZeroCnt', String(zCnt));
+    setT('upNonZeroCnt', String(nzCnt));
+    setT('upTotBaqaya', `Rs ${sumBaq.toFixed(2)}`);
+
+    const tb = document.getElementById('upBody');
+    if (!tb) return;
+    tb.innerHTML = vis.length ? vis.map(r => {
+      const isZ = Math.abs(r.baqaya) < 0.01;
+      const bCls = r.baqaya > 0.009 ? 'stk-neg' : (r.baqaya < -0.009 ? 'stk-pos' : 'stk-zero');
       const act = isZ
-        ? `<button type="button" class="btn btn-red mini" onclick="mdDeleteItem('${jb}')">Delete</button>`
-        : `<button type="button" class="btn btn-amber mini" onclick="mdZeroItem('${jb}')">Set 0</button>`;
+        ? `<button type="button" class="btn btn-red mini" onclick="deleteUnusedParty(${r.origIdx})">🗑️ Delete</button>`
+        : `<button type="button" class="btn mini" style="background:#e2e8f0;color:#475569;cursor:not-allowed;" onclick="alert('🔒 Is ${r.type} (${escJs(r.name)}) ka Remaining Balance Rs ${r.baqaya.toFixed(2)} hai!\n\nYahan se balance zero ya delete nahi ho sakta. Pehle Main POS (Cash Flow / Khata) mein ja kar is ka khata 0.00 karein — phir us ke 6 mahine baad yahan se delete ho sakega.')">🔒 Bal ≠ 0 (Locked)</button>`;
       return `<tr>
-        <td class="c" style="font-family:monospace;font-weight:bold;">#${it.serialNo || (idx + 1)}</td>
-        <td><strong>${it.barcode}</strong></td>
-        <td><strong>${it.name}</strong><div style="font-size:10.5px;color:#64748b;">${it.shortName ? it.shortName + ' • ' : ''}${it.company || 'LOCAL'} • ${it.category || 'GENERAL'}</div></td>
-        <td class="r ${sCls}">${fmtDualStock(stk, it.u1, it.u2, it.fact)}</td>
-        <td class="r">${Number(it.pur || 0).toFixed(2)}</td>
-        <td class="r">${pv.toFixed(2)}</td>
-        <td>${u > 0 ? `<span style="color:#9a3412;font-weight:bold;">Used (${u} lines)</span>` : '<span style="color:#15803d;">Unused</span>'}</td>
+        <td class="c" style="font-family:monospace;font-weight:bold;">#${r.accNo}</td>
+        <td>${r.type}</td>
+        <td><strong>${r.name}</strong>${r.detail ? `<div style="font-size:10.5px;color:#0f766e;">${r.detail}</div>` : ''}</td>
+        <td>${r.phone || '-'}</td>
+        <td>${r.addr || '-'}</td>
+        <td>${r.lastD ? fmtDateDMY(r.lastD) : '<strong style="color:#9a3412;">Never Used</strong>'}</td>
+        <td class="r ${bCls}">Rs ${r.baqaya.toFixed(2)}</td>
         <td>${act}</td>
       </tr>`;
-    }).join('') : '<tr><td colspan="8" class="c" style="padding:14px;">Koi item nahi mila.</td></tr>';
+    }).join('') : `<tr><td colspan="8" class="c" style="padding:16px;color:#15803d;font-weight:bold;">✅ Is filter mein koi 6-month unused ${upPartyType} nahi mila.</td></tr>`;
   }
 
-  async function mdZeroItem(bar) { await u6ZeroOne(bar); }
-  async function mdDeleteItem(bar) { await u6DelOne(bar); }
+  async function deleteUnusedParty(origIdx) {
+    const p = parties[origIdx];
+    if (!p) return;
+    const cutoff = getMonthsAgoIso(6);
+    const st = computePartyBaqayaAndLastActivity(p);
+    if (Math.abs(st.baqaya) >= 0.01) {
+      return alert(`⛔ "${p.name}" ka Remaining Balance Rs ${st.baqaya.toFixed(2)} hai! Sirf 0.00 Balance wala account hi delete ho sakta hai.`);
+    }
+    if (st.lastD && st.lastD > cutoff) {
+      return alert(`⛔ "${p.name}" ki aakhri activity (${fmtDateDMY(st.lastD)}) pichhle 6 mahine ke andar hai! Real 6 mahine poore hone ke baad hi delete ho sakta hai.`);
+    }
+    const ok = confirm(
+      `Kya aap 6-Month Unused & 0-Balance ${p.type} #${p.accNo || '-'} "${p.name}" ko delete karna chahte hain?\n\n` +
+      `• Remaining Balance: Rs 0.00\n` +
+      `• Last Activity: ${st.lastD ? fmtDateDMY(st.lastD) : 'Never Used'}\n` +
+      `• Purani Sale / Purchase / Cash slips mein is ka Naam 100% mehfooz rahega.`
+    );
+    if (!ok) return;
+    parties.splice(origIdx, 1);
+    await saveLiveChanges(`🗑️ ${p.type} "${p.name}" safely delete ho gaya (Purani slips mehfooz hain)!`);
+  }
 
   // TAB 4: CLEAR 1-YEAR+ OLD DATA (SAFE AUTO-ARCHIVE)
   function initArchive1yUi() {

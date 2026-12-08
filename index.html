@@ -2757,6 +2757,332 @@
     }
     body[data-theme="dark"] .exp-v-hdr-bar { background: #1e293b !important; border-color: #f97316 !important; }
 
+
+    /* ===================== V53: DIRECT PRINT BAR & INTERACTIVE THERMAL RECEIPT STUDIO ===================== */
+    .act-col-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      justify-content: space-between;
+    }
+    .print-quick-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      border-left: 3px solid #7c3aed;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 11.5px;
+      min-height: 24px;
+    }
+    .pq-chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: bold;
+      color: #1e293b;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .pq-chk input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: #7c3aed;
+      cursor: pointer;
+      margin: 0;
+    }
+    .pq-set-btn {
+      padding: 2px 8px;
+      border-radius: 3px;
+      border: 1px solid #6d28d9;
+      background: linear-gradient(180deg, #ede9fe 0%, #ddd6fe 100%);
+      color: #4c1d95;
+      font-weight: bold;
+      font-size: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pq-set-btn:hover { background: #7c3aed; color: #ffffff; }
+    body[data-theme="dark"] .print-quick-bar { background: #0f172a !important; border-color: #475569 !important; border-left-color: #a78bfa !important; }
+    body[data-theme="dark"] .pq-chk { color: #e2e8f0 !important; }
+    body[data-theme="dark"] .pq-set-btn { background: #2e1065 !important; color: #ede9fe !important; border-color: #8b5cf6 !important; }
+
+    /* Receipt Studio Modal */
+    #receiptStudioModal { z-index: 3200; }
+    .rs-modal-box {
+      background: #f1f5f9;
+      border: 2px solid #4c1d95;
+      width: 100%;
+      max-width: 1060px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 7px;
+      overflow: hidden;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
+    }
+    .rs-hdr {
+      background: linear-gradient(90deg, #16324f 0%, #5b21b6 100%);
+      color: #ffffff;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rs-body {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 10px;
+      padding: 10px;
+      overflow: hidden;
+      flex: 1;
+      min-height: 0;
+    }
+    .rs-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      padding-right: 4px;
+      min-height: 0;
+    }
+    .rs-right {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #cbd5e1;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      padding: 8px;
+      overflow-y: auto;
+      align-items: center;
+      min-height: 0;
+    }
+    .rs-sec {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    .rs-sec-title {
+      font-size: 12px;
+      font-weight: bold;
+      color: #1e3a8a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    /* Scrollable Visual Receipt Template Gallery (12 Mini-Bill Cards) */
+    .rs-tpl-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+    .rs-tpl-card {
+      flex: 0 0 112px;
+      border: 2px solid #cbd5e1;
+      border-radius: 6px;
+      background: #f8fafc;
+      padding: 5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: center;
+      transition: transform 0.1s, border-color 0.12s, box-shadow 0.12s;
+    }
+    .rs-tpl-card:hover { transform: translateY(-2px); border-color: #7c3aed; }
+    .rs-tpl-card.active {
+      border-color: #15803d;
+      background: #f0fdf4;
+      box-shadow: 0 0 0 2px rgba(21,128,61,0.3);
+    }
+    .rs-tpl-thumb {
+      height: 76px;
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      border-radius: 3px;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+    .rs-th-logo { height: 10px; background: linear-gradient(90deg,#1e3a5f,#0f766e); border-radius: 2px; margin-bottom: 2px; }
+    .rs-th-title { font-size: 7px; font-weight: 900; color: #000; letter-spacing: 0.2px; border-bottom: 1px dashed #666; padding-bottom: 1px; }
+    .rs-th-hdr { height: 7px; background: #111; margin: 2px 0; border-radius: 1px; }
+    .rs-th-rows { display: flex; flex-direction: column; gap: 2px; }
+    .rs-th-r { height: 3px; background: #cbd5e1; border-radius: 1px; }
+    .rs-th-r.grid { border: 1px solid #64748b; background: #f8fafc; height: 5px; }
+    .rs-th-r.bold { background: #334155; height: 4px; }
+    .rs-th-foot { font-size: 6px; font-weight: bold; background: #111; color: #fff; border-radius: 1px; padding: 1px; }
+    .rs-tpl-name { font-size: 10.5px; font-weight: bold; color: #0f172a; line-height: 1.15; }
+
+    .rs-ctrl-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 10px;
+    }
+    .rs-slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 11.5px;
+    }
+    .rs-slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      color: #1e293b;
+    }
+    .rs-step-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .rs-step-wrap input[type="range"] { flex: 1; accent-color: #6d28d9; cursor: pointer; }
+    .rs-step-btn {
+      width: 22px; height: 22px; border: 1px solid #94a3b8; background: #f1f5f9;
+      color: #0f172a; font-weight: bold; border-radius: 3px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .rs-step-btn:hover { background: #6d28d9; color: #fff; border-color: #4c1d95; }
+    .rs-chk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 8px;
+    }
+    .rs-foot {
+      background: #e2e8f0;
+      border-top: 1px solid #94a3b8;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Live WYSIWYG 80mm Paper Sheet inside Preview Modal (Matches @media print 100%) */
+    #receiptStudioPaper {
+      background: #ffffff !important;
+      color: #000000 !important;
+      width: var(--rcpt-width-mm, 72mm);
+      max-width: 100%;
+      padding: var(--rcpt-top-mm, 2mm) 2mm 3mm 2mm;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.28);
+      border: 1px solid #94a3b8;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: var(--rcpt-base-fs, 10px);
+      line-height: 1.25;
+      box-sizing: border-box;
+    }
+    #receiptStudioPaper *, #thermalReceipt * { color: #000000; }
+    #receiptStudioPaper .tr-center, #thermalReceipt .tr-center { text-align: center; width: 100%; }
+    #receiptStudioPaper .tr-logo-landscape {
+      width: 100%; height: 22mm; object-fit: fill; display: block; margin: 0 0 3px 0;
+    }
+    #receiptStudioPaper .tr-shop-name-wide, #thermalReceipt .tr-shop-name-wide {
+      display: block; width: 100%; text-align: center;
+      font-family: Impact, "Arial Narrow", Arial, Helvetica, sans-serif;
+      font-size: var(--rcpt-hdr-fs, 22px); font-weight: 900;
+      letter-spacing: 0.1px; line-height: 1.05; text-transform: uppercase;
+      padding: 2px 0 3px 0; white-space: nowrap;
+    }
+    #receiptStudioPaper .tr-owners-line { font-size: 11px; font-weight: 900; text-align: center; line-height: 1.25; margin-bottom: 1px; }
+    #receiptStudioPaper .tr-shop-sub { font-size: 9.5px; font-weight: 700; text-align: center; line-height: 1.25; }
+    #receiptStudioPaper .tr-badge, #thermalReceipt .tr-badge {
+      display: inline-block; background: #000000 !important; color: #ffffff !important;
+      padding: 2px 14px; font-weight: 900; font-size: 10.5px; letter-spacing: 1px;
+      margin: 4px 0; border-radius: 2px;
+    }
+    #receiptStudioPaper .tr-line { border-top: 1px dashed #000; margin: 3.5px 0; }
+    #receiptStudioPaper .tr-black-bar { width: 100%; height: 3.5px; background: #000000; margin: 3.5px 0; }
+    #receiptStudioPaper .tr-meta-group { margin: 2.5px 0; width: 100%; }
+    #receiptStudioPaper .tr-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: 9.5px; font-weight: 700; margin: 2px 0; }
+    #receiptStudioPaper .tr-table, #thermalReceipt .tr-table {
+      width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 3px;
+    }
+    #receiptStudioPaper .tr-table th, #thermalReceipt .tr-table th {
+      position: static; background: #000000 !important; color: #ffffff !important;
+      border: 1px solid #000000; padding: var(--rcpt-row-pad, 2.5px) 1.5px;
+      font-size: calc(var(--rcpt-item-fs, 9px) - 1px); font-weight: 900;
+      white-space: nowrap; overflow: hidden; text-overflow: clip;
+    }
+    #receiptStudioPaper .tr-table td, #thermalReceipt .tr-table td {
+      background: transparent !important; color: #000000 !important;
+      border: none; border-bottom: 1px dashed #666;
+      padding: var(--rcpt-row-pad, 2.5px) 1.5px;
+      font-size: var(--rcpt-item-fs, 9px); font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle;
+    }
+    #receiptStudioPaper.tr-tbl-boxed .tr-table td, #thermalReceipt.tr-tbl-boxed .tr-table td {
+      border: 1px solid #000000 !important;
+    }
+    #receiptStudioPaper.tr-tbl-minimal .tr-table th, #thermalReceipt.tr-tbl-minimal .tr-table th {
+      background: transparent !important; color: #000000 !important;
+      border: none !important; border-top: 1.5px solid #000 !important; border-bottom: 1.5px solid #000 !important;
+    }
+    #receiptStudioPaper.tr-tbl-double .tr-black-bar, #thermalReceipt.tr-tbl-double .tr-black-bar {
+      height: 5px; background: transparent !important; border-top: 2px solid #000; border-bottom: 2px solid #000;
+    }
+    #receiptStudioPaper .tr-table td.tr-item-col, #thermalReceipt .tr-table td.tr-item-col {
+      font-size: var(--rcpt-item-fs, 9px); font-weight: 700; padding-right: 2px;
+    }
+    #receiptStudioPaper .tr-table td.tr-num-big, #thermalReceipt .tr-table td.tr-num-big {
+      font-family: "Courier New", Courier, monospace; font-size: var(--rcpt-item-fs, 9px); font-weight: 900; text-overflow: clip;
+    }
+    #receiptStudioPaper .tr-r { text-align: right; }
+    #receiptStudioPaper .tr-c { text-align: center; }
+    #receiptStudioPaper .tr-sum-row, #thermalReceipt .tr-sum-row {
+      display: flex; justify-content: space-between; align-items: center; width: 100%;
+      font-size: calc(var(--rcpt-item-fs, 9px) + 1.2px); font-weight: 700; padding: 2px 0;
+    }
+    #receiptStudioPaper .tr-sum-row .tr-pcs-inline { font-size: 8.5px; font-weight: 800; text-align: center; }
+    #receiptStudioPaper .tr-sum-row span:last-child { font-family: "Courier New", Courier, monospace; font-weight: 900; text-align: right; }
+    #receiptStudioPaper .tr-sum-row.bold, #thermalReceipt .tr-sum-row.bold {
+      font-weight: 900; font-size: calc(var(--rcpt-item-fs, 9px) + 2px);
+      border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 3px 0; margin: 2px 0;
+    }
+    #receiptStudioPaper .tr-baqaya-box, #thermalReceipt .tr-baqaya-box {
+      border: 1.5px solid #000; border-radius: 2px; padding: 2px 4px; margin-top: 3px;
+    }
+    #receiptStudioPaper .tr-thanks-bw, #thermalReceipt .tr-thanks-bw {
+      display: block; width: 100%; background: #000000 !important; color: #ffffff !important;
+      text-align: center; font-size: 10.5px; font-weight: 900; padding: 4px; margin-top: 4px; border-radius: 2px;
+    }
+    #receiptStudioPaper .tr-extra-note {
+      display: block; width: 100%; text-align: center; direction: auto;
+      font-size: 9.5px; font-weight: 800; line-height: 1.35;
+      border-top: 1px dashed #000; padding-top: 3px; margin-top: 4px;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    body[data-theme="dark"] .rs-modal-box { background: #0f172a !important; border-color: #a78bfa !important; }
+    body[data-theme="dark"] .rs-sec { background: #132038 !important; border-color: #334155 !important; }
+    body[data-theme="dark"] .rs-sec-title { color: #38bdf8 !important; border-bottom-color: #1e293b !important; }
+    body[data-theme="dark"] .rs-slider-top, body[data-theme="dark"] .rs-tpl-name { color: #e2e8f0 !important; }
+    body[data-theme="dark"] .rs-tpl-card { background: #1e293b !important; border-color: #475569 !important; }
+    body[data-theme="dark"] .rs-tpl-card.active { background: #064e3b !important; border-color: #34d399 !important; }
+    body[data-theme="dark"] .rs-right { background: #1e293b !important; border-color: #475569 !important; }
+    body[data-theme="dark"] .rs-foot { background: #132038 !important; border-top-color: #334155 !important; }
+    @media screen and (max-width: 820px) {
+      .rs-body { grid-template-columns: 1fr !important; overflow-y: auto !important; }
+      .rs-left, .rs-right { overflow: visible !important; }
+    }
+
     @media print {
       @page { size: 80mm auto; margin: 0mm; }
       html, body {
@@ -2794,7 +3120,7 @@
       #thermalReceipt {
         display: block !important; position: static !important;
         width: 74mm !important; max-width: 74mm !important;
-        margin: 0 auto !important; padding: 1.5mm 1.5mm 2mm 2mm !important;
+        margin: 0 auto !important; padding: var(--rcpt-top-mm, 1.5mm) 1.5mm 2mm 2mm !important;
         box-sizing: border-box !important;
         color: #000000; background: #ffffff;
         font-family: Arial, Helvetica, sans-serif; font-size: 10px; line-height: 1.25;
@@ -3052,11 +3378,20 @@
         <div class="m-tot-spacer"></div>
       </div>
 
-      <div class="act-grid">
-        <button type="button" class="btn btn-save" id="saveBillBtn" onclick="saveBill()">Save Bill [F1]</button>
-        <button type="button" class="btn btn-refresh" onclick="refreshSaleBill()">Refresh Bill [F2]</button>
-        <button type="button" class="btn btn-print-save" onclick="saveAndPrintSale()">Save & Print [F6]</button>
-        <button type="button" class="btn btn-del" onclick="deleteSaleBill()">Delete Bill</button>
+      <div class="act-col-wrap">
+        <div class="act-grid">
+          <button type="button" class="btn btn-save" id="saveBillBtn" onclick="saveBill()">Save Bill [F1]</button>
+          <button type="button" class="btn btn-refresh" onclick="refreshSaleBill()">Refresh Bill [F2]</button>
+          <button type="button" class="btn btn-print-save" onclick="saveAndPrintSale()">Save & Print [F6]</button>
+          <button type="button" class="btn btn-del" onclick="deleteSaleBill()">Delete Bill</button>
+        </div>
+        <div class="print-quick-bar">
+          <label class="pq-chk" title="Tick ON = Save &amp; Print par direct print | Tick OFF = Pehle Bill Preview show ho, phir print">
+            <input type="checkbox" class="direct-print-chk" id="saleDirectPrintChk" onchange="toggleDirectPrintFromBar(this.checked)" />
+            <span>Direct Print</span>
+          </label>
+          <button type="button" class="pq-set-btn" onclick="openReceiptStudio('sale', null, false)">🖨️ Printer Settings &amp; Preview</button>
+        </div>
       </div>
     </div>
   </div>
@@ -3167,11 +3502,20 @@
         <div class="tot-row m-tot-bal"><span>Current Bal</span><input type="text" id="purBal" class="big-num" readonly value="0.00" /></div>
         <div class="tot-row m-tot-disc" id="purDiscRsRow" style="display:none;"><span>Discount (Rs)</span><input type="number" id="purDiscRs" class="big-num" value="0" oninput="calcPurFoot()" onchange="calcPurFoot()" /></div>
       </div>
-      <div class="act-grid">
-        <button type="button" class="btn btn-save" id="savePurBtn" onclick="savePurchase()">Save Purchase [F1]</button>
-        <button type="button" class="btn btn-refresh" onclick="refreshPurBill()">Refresh Bill [F2]</button>
-        <button type="button" class="btn btn-print-save" onclick="saveAndPrintPur()">Save & Print [F6]</button>
-        <button type="button" class="btn btn-del" onclick="deletePurBill()">Delete Bill</button>
+      <div class="act-col-wrap">
+        <div class="act-grid">
+          <button type="button" class="btn btn-save" id="savePurBtn" onclick="savePurchase()">Save Purchase [F1]</button>
+          <button type="button" class="btn btn-refresh" onclick="refreshPurBill()">Refresh Bill [F2]</button>
+          <button type="button" class="btn btn-print-save" onclick="saveAndPrintPur()">Save & Print [F6]</button>
+          <button type="button" class="btn btn-del" onclick="deletePurBill()">Delete Bill</button>
+        </div>
+        <div class="print-quick-bar">
+          <label class="pq-chk" title="Tick ON = Save &amp; Print par direct print | Tick OFF = Pehle Bill Preview show ho, phir print">
+            <input type="checkbox" class="direct-print-chk" id="purDirectPrintChk" onchange="toggleDirectPrintFromBar(this.checked)" />
+            <span>Direct Print</span>
+          </label>
+          <button type="button" class="pq-set-btn" onclick="openReceiptStudio('pur', null, false)">🖨️ Printer Settings &amp; Preview</button>
+        </div>
       </div>
     </div>
   </div>
@@ -3262,11 +3606,20 @@
         <div class="tot-row m-tot-prev" id="retPrevBalRow" style="display:none;"><span>Previous Balance</span><input type="text" id="retPrevBalFoot" class="big-num" readonly value="0.00" style="color:#0f172a;" /></div>
         <div class="tot-row m-tot-bal" id="retCurBalRow" style="display:none;"><span>Current Balance</span><input type="text" id="retCurBalFoot" class="big-num" readonly value="0.00" style="color:#15803d;" /></div>
       </div>
-      <div class="act-grid">
-        <button type="button" class="btn btn-save" id="saveRetBtn" onclick="saveSaleReturn()">Save Return [F1]</button>
-        <button type="button" class="btn btn-refresh" onclick="refreshSaleReturn()">Refresh Bill [F2]</button>
-        <button type="button" class="btn btn-print-save" onclick="saveAndPrintRet()">Save & Print [F6]</button>
-        <button type="button" class="btn btn-del" onclick="deleteSaleReturn()">Delete Return</button>
+      <div class="act-col-wrap">
+        <div class="act-grid">
+          <button type="button" class="btn btn-save" id="saveRetBtn" onclick="saveSaleReturn()">Save Return [F1]</button>
+          <button type="button" class="btn btn-refresh" onclick="refreshSaleReturn()">Refresh Bill [F2]</button>
+          <button type="button" class="btn btn-print-save" onclick="saveAndPrintRet()">Save & Print [F6]</button>
+          <button type="button" class="btn btn-del" onclick="deleteSaleReturn()">Delete Return</button>
+        </div>
+        <div class="print-quick-bar">
+          <label class="pq-chk" title="Tick ON = Save &amp; Print par direct print | Tick OFF = Pehle Bill Preview show ho, phir print">
+            <input type="checkbox" class="direct-print-chk" id="retDirectPrintChk" onchange="toggleDirectPrintFromBar(this.checked)" />
+            <span>Direct Print</span>
+          </label>
+          <button type="button" class="pq-set-btn" onclick="openReceiptStudio('ret', null, false)">🖨️ Printer Settings &amp; Preview</button>
+        </div>
       </div>
     </div>
   </div>
@@ -4059,6 +4412,7 @@
 
               <div style="margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                 <button type="button" class="btn btn-save" onclick="saveShopCfg()">Save Shop & Print Settings</button>
+                <button type="button" class="btn btn-print-save" onclick="openReceiptStudio('sale', null, false)">🎨 Visual Printer Designer (12 Templates)</button>
                 <button type="button" class="btn" onclick="resetShopCfg()">Reset Default</button>
                 <span id="cfgSaveMsg" style="font-weight:bold;color:#15803d;font-size:12px;"></span>
               </div>
@@ -4116,7 +4470,7 @@
                 </div>
                 <div style="font-size:11.5px;color:#475569;">
                   ✅ PC Chrome/Edge mein aik baar file set kar dein — rozana usi file mein sara data copy ho kar update hota rahega.<br/>
-                  🔐 <strong>Restore (.json), 6-Month Unused, Master Delete &amp; 1-Year Data Clean</strong> hifazat ke liye alag <strong>Key-Protected Admin Vault (<code>recovery.html</code>)</strong> mein shift kar diye gaye hain.
+                  🔐 <strong>Restore (.json), 6-Month Unused Items &amp; Parties, &amp; 1-Year Data Clean</strong> hifazat ke liye alag <strong>Key-Protected Admin Vault (<code>recovery.html</code>)</strong> mein shift kar diye gaye hain.
                 </div>
               </div>
 
@@ -4197,7 +4551,7 @@
               </div>
               <div class="arch-box">
                 <div style="font-size:12px;line-height:1.5;">
-                  🔒 <strong>Data Safety Active:</strong> Is main software se <strong>Backup Restore</strong>, <strong>6-Month Unused Zero/Delete</strong>, <strong>Used Item Delete</strong> aur <strong>1-Year Old Data Clear</strong> ke tamam buttons hifazat ke liye hata diye gaye hain.<br/>
+                  🔒 <strong>Data Safety Active:</strong> Is main software se <strong>Backup Restore</strong>, <strong>6-Month Unused Zero/Delete</strong>, <strong>6-Month Unused Customer/Supplier Delete</strong> aur <strong>1-Year Old Data Clear</strong> ke tamam buttons hifazat ke liye hata diye gaye hain.<br/>
                   ✅ Yeh tamam admin kaam sirf alag <strong>Admin Recovery Page (<code>recovery.html</code>)</strong> + aap ki <strong>Key File (<code>qadri-master-key.json</code>)</strong> + <strong>6-Char Master Code</strong> se hi ho sakte hain.
                 </div>
               </div>
@@ -5005,6 +5359,125 @@ service cloud.firestore {
     </div>
   </div>
 
+
+  <!-- INTERACTIVE RECEIPT PREVIEW & THERMAL PRINTER STUDIO MODAL (V53) -->
+  <div class="modal-backdrop" id="receiptStudioModal">
+    <div class="rs-modal-box">
+      <div class="rs-hdr">
+        <strong id="rsModalTitle" style="font-size:14.5px;">🖨️ Thermal Receipt Preview &amp; Printer Settings Studio (80mm)</strong>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" class="mini-btn" style="background:#16a34a;" onclick="saveReceiptStudioAndPrint()">🖨️ Print Now</button>
+          <button type="button" class="mini-btn" style="background:#b91c1c;" onclick="closeReceiptStudio()">Close</button>
+        </div>
+      </div>
+      <div class="rs-body">
+        <!-- LEFT SIDE: 12 SCROLLABLE TEMPLATES + SLIDERS + CHECKBOXES -->
+        <div class="rs-left">
+          <div class="rs-sec">
+            <div class="rs-sec-title">
+              <span>🎨 1. Scrollable Receipt Templates (12 Styles — Click kar ke Live Preview dekhein)</span>
+              <span id="rsActiveTplLbl" style="color:#6d28d9;font-size:11px;">Classic Bold</span>
+            </div>
+            <div class="rs-tpl-strip" id="rsTplStrip"></div>
+          </div>
+
+          <div class="rs-sec">
+            <div class="rs-sec-title">
+              <span>📏 2. Size, Spacing &amp; Position (چھوٹا بڑا / اپ ڈاؤن / چوڑائی)</span>
+              <button type="button" class="mini-btn" style="height:20px;font-size:10.5px;background:#64748b;" onclick="resetReceiptStudioDefaults()">↺ Default</button>
+            </div>
+            <div class="rs-ctrl-grid">
+              <div class="rs-slider-row">
+                <div class="rs-slider-top"><span>Item Text Size (آئٹم سائز)</span><span id="rsValItemFs">9.0px</span></div>
+                <div class="rs-step-wrap">
+                  <button type="button" class="rs-step-btn" onclick="stepRsSlider('rsItemFs',-0.5)">−</button>
+                  <input type="range" id="rsItemFs" min="7.5" max="12.5" step="0.5" value="9" oninput="onRsControlChange()" />
+                  <button type="button" class="rs-step-btn" onclick="stepRsSlider('rsItemFs',0.5)">+</button>
+                </div>
+              </div>
+              <div class="rs-slider-row">
+                <div class="rs-slider-top"><span>Shop Header Size (نام سائز)</span><span id="rsValHdrFs">22px</span></div>
+                <div class="rs-step-wrap">
+                  <button type="button" class="rs-step-btn" onclick="stepRsSlider('rsHdrFs',-1)">−</button>
+                  <input type="range" id="rsHdrFs" min="16" max="26" step="1" value="22" oninput="onRsControlChange()" />
+                  <button type="button" class="rs-step-btn" onclick="stepRsSlider('rsHdrFs',1)">+</button>
+                </div>
+              </div>
+              <div class="rs-slider-row">
+                <div class="rs-slider-top"><span>Row Padding (لائن فاصلہ)</span><span id="rsValRowPad">2.5px</span></div>
+                <div class="rs-step-wrap">
+                  <button type="button" class="rs-step-btn" onclick="stepRsSlider('rsRowPad',-0.5)">−</button>
+                  <input type="range" id="rsRowPad" min="1" max="5.5" step="0.5" value="2.5" oninput="onRsControlChange()" />
+                  <button type="button" class="rs-step-btn" onclick="stepRsSlider('rsRowPad',0.5)">+</button>
+                </div>
+              </div>
+              <div class="rs-slider-row">
+                <div class="rs-slider-top"><span>Top Shift (اوپر / نیچے)</span><span id="rsValTopMm">1.5mm</span></div>
+                <div class="rs-step-wrap">
+                  <button type="button" class="rs-step-btn" onclick="stepRsSlider('rsTopMm',-0.5)">▲</button>
+                  <input type="range" id="rsTopMm" min="0" max="12" step="0.5" value="1.5" oninput="onRsControlChange()" />
+                  <button type="button" class="rs-step-btn" onclick="stepRsSlider('rsTopMm',0.5)">▼</button>
+                </div>
+              </div>
+              <div class="rs-slider-row">
+                <div class="rs-slider-top"><span>Paper Print Width (چوڑائی)</span><span id="rsValWidthMm">72mm</span></div>
+                <select id="rsWidthMm" style="height:26px;font-size:12px;" onchange="onRsControlChange()">
+                  <option value="68">68mm (Narrow Safe)</option>
+                  <option value="70">70mm (Safe Margin)</option>
+                  <option value="72" selected>72mm (Standard 80mm)</option>
+                  <option value="74">74mm (Wide)</option>
+                  <option value="76">76mm (Edge-to-Edge)</option>
+                </select>
+              </div>
+              <div class="rs-slider-row">
+                <div class="rs-slider-top"><span>Table Border Style</span><span></span></div>
+                <select id="rsTblStyle" style="height:26px;font-size:12px;" onchange="onRsControlChange()">
+                  <option value="dashed">Clean Dashed (Classic)</option>
+                  <option value="boxed">Boxed Grid (Excel Lines)</option>
+                  <option value="minimal">Minimal Open Header</option>
+                  <option value="double">Double Executive Lines</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="rs-sec">
+            <div class="rs-sec-title"><span>☑️ 3. Show / Hide Bill Options (جو ٹک ہوگا وہی پرنٹ ہوگا)</span></div>
+            <div class="rs-chk-grid">
+              <label class="inv-cfg-chk"><input type="checkbox" id="rsDirectPrint" onchange="onRsControlChange()" /> ⚡ Direct Print (بغیر پری ویو)</label>
+              <label class="inv-cfg-chk"><input type="checkbox" id="rsShowLogo" onchange="onRsControlChange()" /> 🖼️ Show Shop Logo</label>
+              <label class="inv-cfg-chk"><input type="checkbox" id="rsShowDiscCol" onchange="onRsControlChange()" /> 🏷️ Show Item Disc (Rs)</label>
+              <label class="inv-cfg-chk"><input type="checkbox" id="rsShowDiscPct" onchange="onRsControlChange()" /> % Show Discount % (پرسنٹیج)</label>
+              <label class="inv-cfg-chk"><input type="checkbox" id="rsShowBillDisc" onchange="onRsControlChange()" /> ➖ Show Bill Discount (نیچے)</label>
+              <label class="inv-cfg-chk"><input type="checkbox" id="rsShowCash" onchange="onRsControlChange()" /> 💵 Show Cash Recv / Paid</label>
+              <label class="inv-cfg-chk"><input type="checkbox" id="rsShowBillBal" onchange="onRsControlChange()" /> ⚖️ Show Bill Balance</label>
+              <label class="inv-cfg-chk"><input type="checkbox" id="rsShowPartyBal" onchange="onRsControlChange()" /> 📒 Show Prev / Curr Baqaya</label>
+              <label class="inv-cfg-chk"><input type="checkbox" id="rsShowPcs" onchange="onRsControlChange()" /> 📦 Show Total Pcs</label>
+              <label class="inv-cfg-chk"><input type="checkbox" id="rsShowExtraNote" onchange="onRsControlChange()" /> 📝 Show Urdu / Policy Note</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE: EXACT LIVE 80MM THERMAL RECEIPT PREVIEW -->
+        <div class="rs-right">
+          <div style="font-size:11.5px;font-weight:bold;color:#0f172a;display:flex;justify-content:space-between;width:100%;max-width:76mm;">
+            <span>👁️ Live 80mm Bill Preview</span>
+            <span id="rsPreviewModeBadge" style="color:#5b21b6;">Sale Invoice</span>
+          </div>
+          <div id="receiptStudioPaper"></div>
+        </div>
+      </div>
+      <div class="rs-foot">
+        <span style="font-size:12px;color:#334155;font-weight:bold;">✅ Direct Print ٹک ہو تو Save &amp; Print پر سیدھا پرنٹ، بغیر ٹک پہلے یہ پری ویو کھلے گا۔</span>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button type="button" class="btn" onclick="closeReceiptStudio()">Cancel</button>
+          <button type="button" class="btn btn-update" onclick="saveReceiptStudioOnly()">💾 OK / Save Settings</button>
+          <button type="button" class="btn btn-save" onclick="saveReceiptStudioAndPrint()">🖨️ Save &amp; Print Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="barcode-toast" id="barcodeToast"></div>
   <div class="save-status-banner" id="saveStatusBanner" aria-live="polite"></div>
   <div id="thermalReceipt"></div>
@@ -5076,8 +5549,21 @@ service cloud.firestore {
       printFontSize: 'normal',
       printWidthMm: '72',
       printShowDiscCol: true,
+      printShowDiscPct: false,
       printShowBillDisc: true,
       printShowPartyBal: true,
+      printShowLogo: true,
+      printShowCash: true,
+      printShowBillBal: true,
+      printShowPcs: true,
+      printShowExtraNote: true,
+      printDirect: true,
+      printTemplate: 'classic_bold',
+      printItemFs: 9,
+      printHdrFs: 22,
+      printRowPad: 2.5,
+      printTopMm: 1.5,
+      printTblStyle: 'dashed',
       logoSrc: '242629_2.png'
     };
 
@@ -5608,6 +6094,7 @@ service cloud.firestore {
       const cur = getShopCfg();
       const typedLogo = document.getElementById('cfgLogoSrc').value.trim();
       const next = {
+        ...cur,
         name: document.getElementById('cfgName').value.trim() || DEFAULT_CFG.name,
         addr: document.getElementById('cfgAddr').value.trim() || DEFAULT_CFG.addr,
         phone: document.getElementById('cfgPhone').value.trim() || DEFAULT_CFG.phone,
@@ -6008,11 +6495,64 @@ service cloud.firestore {
     });
     window.addEventListener('focus', () => { warmReceiptLogo(false); });
 
-    function renderReceiptHeader(badgeText) {
-      const cfg = getShopCfg();
+    const RECEIPT_TEMPLATES = [
+      { id: 'classic_bold', name: '1. Classic Bold', desc: 'Logo + Black Bar + Full', patch: { printShowLogo: true, printItemFs: 9, printHdrFs: 22, printRowPad: 2.5, printTopMm: 1.5, printWidthMm: '72', printTblStyle: 'dashed', printShowDiscCol: true, printShowDiscPct: false, printShowBillDisc: true, printShowCash: true, printShowBillBal: true, printShowPartyBal: true, printShowPcs: true } },
+      { id: 'compact_saver', name: '2. Compact Saver', desc: 'Paper Bachao (Tight)', patch: { printShowLogo: false, printItemFs: 8, printHdrFs: 18, printRowPad: 1, printTopMm: 0.5, printWidthMm: '72', printTblStyle: 'dashed', printShowDiscCol: false, printShowDiscPct: false, printShowBillDisc: true, printShowCash: true, printShowBillBal: true, printShowPartyBal: true, printShowPcs: true } },
+      { id: 'large_clear', name: '3. Big Clear Text', desc: 'Bada Saaf Item Text', patch: { printShowLogo: true, printItemFs: 11, printHdrFs: 24, printRowPad: 3.5, printTopMm: 2, printWidthMm: '74', printTblStyle: 'dashed', printShowDiscCol: false, printShowDiscPct: false, printShowBillDisc: true, printShowCash: true, printShowBillBal: true, printShowPartyBal: true, printShowPcs: true } },
+      { id: 'clean_no_logo', name: '4. Fast No-Logo', desc: 'Fast Print Bina Logo', patch: { printShowLogo: false, printItemFs: 9.5, printHdrFs: 23, printRowPad: 2.5, printTopMm: 1, printWidthMm: '72', printTblStyle: 'minimal', printShowDiscCol: true, printShowDiscPct: false, printShowBillDisc: true, printShowCash: true, printShowBillBal: true, printShowPartyBal: true, printShowPcs: true } },
+      { id: 'disc_percent_pro', name: '5. Discount % Pro', desc: 'Line % + Total % Save', patch: { printShowLogo: true, printItemFs: 8.5, printHdrFs: 21, printRowPad: 2.5, printTopMm: 1.5, printWidthMm: '74', printTblStyle: 'dashed', printShowDiscCol: true, printShowDiscPct: true, printShowBillDisc: true, printShowCash: true, printShowBillBal: true, printShowPartyBal: true, printShowPcs: true } },
+      { id: 'khata_baqaya', name: '6. Khata Baqaya', desc: 'Bold Prev & Curr Bal', patch: { printShowLogo: true, printItemFs: 9.5, printHdrFs: 22, printRowPad: 3, printTopMm: 1.5, printWidthMm: '72', printTblStyle: 'double', printShowDiscCol: true, printShowDiscPct: false, printShowBillDisc: true, printShowCash: true, printShowBillBal: true, printShowPartyBal: true, printShowPcs: true } },
+      { id: 'cash_counter', name: '7. Cash Counter', desc: 'Cash Focus (No Khata)', patch: { printShowLogo: true, printItemFs: 9.5, printHdrFs: 22, printRowPad: 2.5, printTopMm: 1.5, printWidthMm: '72', printTblStyle: 'dashed', printShowDiscCol: true, printShowDiscPct: false, printShowBillDisc: true, printShowCash: true, printShowBillBal: true, printShowPartyBal: false, printShowPcs: true } },
+      { id: 'boxed_grid', name: '8. Boxed Grid', desc: 'Full Table Borders', patch: { printShowLogo: true, printItemFs: 8.5, printHdrFs: 21, printRowPad: 2.5, printTopMm: 1.5, printWidthMm: '72', printTblStyle: 'boxed', printShowDiscCol: true, printShowDiscPct: false, printShowBillDisc: true, printShowCash: true, printShowBillBal: true, printShowPartyBal: true, printShowPcs: true } },
+      { id: 'double_exec', name: '9. Double Line', desc: 'Executive Double Bar', patch: { printShowLogo: true, printItemFs: 9.5, printHdrFs: 23, printRowPad: 3, printTopMm: 2, printWidthMm: '72', printTblStyle: 'double', printShowDiscCol: true, printShowDiscPct: true, printShowBillDisc: true, printShowCash: true, printShowBillBal: true, printShowPartyBal: true, printShowPcs: true } },
+      { id: 'urdu_policy', name: '10. Urdu Policy', desc: 'Urdu Note Highlight', patch: { printShowLogo: true, printItemFs: 9.5, printHdrFs: 22, printRowPad: 3, printTopMm: 2, printWidthMm: '72', printTblStyle: 'dashed', printShowDiscCol: true, printShowDiscPct: false, printShowBillDisc: true, printShowCash: true, printShowBillBal: true, printShowPartyBal: true, printShowPcs: true, printShowExtraNote: true } },
+      { id: 'narrow_68mm', name: '11. Narrow 68mm', desc: 'Extra Side Margin', patch: { printShowLogo: true, printItemFs: 8, printHdrFs: 19, printRowPad: 2, printTopMm: 1.5, printWidthMm: '68', printTblStyle: 'dashed', printShowDiscCol: false, printShowDiscPct: false, printShowBillDisc: true, printShowCash: true, printShowBillBal: true, printShowPartyBal: true, printShowPcs: true } },
+      { id: 'wide_76mm', name: '12. Wide 76mm', desc: 'Edge-to-Edge Long Name', patch: { printShowLogo: true, printItemFs: 9.5, printHdrFs: 24, printRowPad: 2.5, printTopMm: 1, printWidthMm: '76', printTblStyle: 'boxed', printShowDiscCol: true, printShowDiscPct: true, printShowBillDisc: true, printShowCash: true, printShowBillBal: true, printShowPartyBal: true, printShowPcs: true } }
+    ];
+
+    let receiptStudioState = { open: false, mode: 'sale', payload: null, draftCfg: null, fromSaveAndPrint: false };
+
+    function syncDirectPrintCheckboxes() {
+      const isDirect = getShopCfg().printDirect !== false;
+      document.querySelectorAll('.direct-print-chk').forEach(el => { el.checked = isDirect; });
+      const rsChk = document.getElementById('rsDirectPrint');
+      if (rsChk) rsChk.checked = isDirect;
+    }
+
+    function toggleDirectPrintFromBar(checked) {
+      const cur = getShopCfg();
+      cur.printDirect = !!checked;
+      try { localStorage.setItem(K_CFG, JSON.stringify(cur)); } catch (e) {}
+      idbPutValue('kv', K_CFG, cur);
+      syncDirectPrintCheckboxes();
+      showBarcodeToast(cur.printDirect ? '⚡ Direct Print ON — Save & Print par foran print hoga!' : '👁️ Bill Preview ON — Print se pehle bill show hoga!');
+    }
+
+    function applyReceiptCssVars(targetEl, cfg) {
+      if (!targetEl) return;
+      const wMm = Math.min(76, Math.max(66, parseInt(cfg.printWidthMm || '72', 10) || 72));
+      const itemFs = Math.min(12.5, Math.max(7.5, parseFloat(cfg.printItemFs || (cfg.printFontSize === 'small' ? 8 : (cfg.printFontSize === 'large' ? 10 : 9))) || 9));
+      const hdrFs = Math.min(26, Math.max(16, parseFloat(cfg.printHdrFs || 22) || 22));
+      const rowPad = Math.min(6, Math.max(1, parseFloat(cfg.printRowPad || 2.5) || 2.5));
+      const topMm = Math.min(12, Math.max(0, parseFloat(cfg.printTopMm ?? 1.5) || 0));
+      targetEl.style.setProperty('width', wMm + 'mm', 'important');
+      targetEl.style.setProperty('max-width', wMm + 'mm', 'important');
+      targetEl.style.setProperty('--rcpt-width-mm', wMm + 'mm');
+      targetEl.style.setProperty('--rcpt-item-fs', itemFs + 'px');
+      targetEl.style.setProperty('--rcpt-hdr-fs', hdrFs + 'px');
+      targetEl.style.setProperty('--rcpt-row-pad', rowPad + 'px');
+      targetEl.style.setProperty('--rcpt-top-mm', topMm + 'mm');
+      const tblCls = cfg.printTblStyle === 'boxed' ? 'tr-tbl-boxed' : (cfg.printTblStyle === 'minimal' ? 'tr-tbl-minimal' : (cfg.printTblStyle === 'double' ? 'tr-tbl-double' : ''));
+      const fsCls = itemFs <= 8 ? 'tr-fs-small' : (itemFs >= 10.5 ? 'tr-fs-large' : '');
+      targetEl.className = [fsCls, tblCls].filter(Boolean).join(' ');
+    }
+
+    function renderReceiptHeader(badgeText, cfgOverride = null) {
+      const cfg = cfgOverride || getShopCfg();
+      const showLogo = cfg.printShowLogo !== false;
       const rawSrc = (cfg.logoSrc || '').trim();
       const effSrc = (rawSrc && cachedLogoSrcKey === rawSrc && cachedLogoDataUrl) ? cachedLogoDataUrl : rawSrc;
-      const logoHtml = effSrc
+      const logoHtml = (showLogo && effSrc)
         ? `<img src="${effSrc}" alt="Logo" class="tr-logo-landscape" loading="eager" decoding="sync" onerror="this.style.display='none'" />`
         : '';
       const hasJazz = String(cfg.phone || '').toLowerCase().includes('jazzcash');
@@ -6029,36 +6569,63 @@ service cloud.firestore {
       `;
     }
 
-    function build80mmReceipt(mode = 'sale') {
-      const cfg = getShopCfg();
+    function fmtDiscCell(grossAmt, discAmt, showPct) {
+      const d = Number(discAmt || 0);
+      if (!showPct) return fmtNum(d);
+      if (d <= 0.0001 || grossAmt <= 0.0001) return '0%';
+      const pct = (d / grossAmt) * 100;
+      const pTxt = Number.isInteger(pct) ? `${pct}%` : `${pct.toFixed(1)}%`;
+      return `${fmtNum(d)} (${pTxt})`;
+    }
+
+    function build80mmReceipt(mode = 'sale', snapArg = null, targetElOverride = null, cfgOverride = null) {
+      const cfg = cfgOverride || getShopCfg();
       const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      const el = document.getElementById('thermalReceipt');
-      const wMm = Math.min(76, Math.max(66, parseInt(cfg.printWidthMm || '72', 10) || 72));
-      el.style.setProperty('width', wMm + 'mm', 'important');
-      el.style.setProperty('max-width', wMm + 'mm', 'important');
-      el.className = cfg.printFontSize === 'small' ? 'tr-fs-small' : (cfg.printFontSize === 'large' ? 'tr-fs-large' : '');
+      const el = targetElOverride || document.getElementById('thermalReceipt');
+      if (!el) return;
+      applyReceiptCssVars(el, cfg);
+
       const showDiscCol = cfg.printShowDiscCol !== false;
+      const showDiscPct = !!cfg.printShowDiscPct;
+      const showAnyDiscCol = showDiscCol || showDiscPct;
       const showBillDisc = cfg.printShowBillDisc !== false;
+      const showCash = cfg.printShowCash !== false;
+      const showBillBal = cfg.printShowBillBal !== false;
       const showPartyBal = cfg.printShowPartyBal !== false;
-      const extraNoteHtml = (cfg.extraNote && cfg.extraNote.trim())
+      const showPcs = cfg.printShowPcs !== false;
+      const showExtraNote = cfg.printShowExtraNote !== false;
+      const extraNoteHtml = (showExtraNote && cfg.extraNote && cfg.extraNote.trim())
         ? `<div class="tr-extra-note">${cfg.extraNote.trim().replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>`
         : '';
 
       if (mode === 'sale') {
-        const snap = arguments[1] || null;
+        const snap = snapArg || null;
         const s = slots[curSlot];
-        const lines = snap ? (snap.lines || []) : getActiveSaleLines(s);
-        const billNo = snap ? (snap.billNo || '') : (document.getElementById('invNo').value || '');
+        let lines = snap ? (snap.lines || []) : getActiveSaleLines(s);
+        let isSamplePreview = false;
+        if (!lines.length && targetElOverride) {
+          isSamplePreview = true;
+          lines = [
+            { name: 'SHAN SEEKH KABAB 50G', q1: 2, q2: 2, u1: 'PIECE', u2: 'PIECE', fact: 1, sell: 140, disc: 20, tot: 260 },
+            { name: 'SUGAR / CHINI FINE', q1: 2.5, q2: 2500, u1: 'KG', u2: 'GRAM', fact: 1000, sell: 160, disc: 0, tot: 400 },
+            { name: 'SENSODYNE PASTE 30G', q1: 1, q2: 1, u1: 'PIECE', u2: 'PIECE', fact: 1, sell: 165, disc: 15, tot: 150 }
+          ];
+        }
+        const billNo = snap ? (snap.billNo || '') : (document.getElementById('invNo').value || 'PC1-SAMPLE');
         const dateVal = snap ? (snap.dateVal || getLocalTodayIso()) : (document.getElementById('invDate').value || getLocalTodayIso());
         const rawCust = snap ? String(snap.rawCust || '').trim() : (document.getElementById('custName').value || '').trim();
-        const counter = isCounterSale(rawCust);
-        const custLabel = counter ? 'Cash / Counter Sale' : rawCust;
+        const counter = isSamplePreview ? false : isCounterSale(rawCust);
+        const custLabel = isSamplePreview ? 'Sample Customer (Preview)' : (counter ? 'Cash / Counter Sale' : rawCust);
         const subTotal = lines.reduce((a, b) => a + Number(b.tot || 0), 0);
-        const billDisc = snap ? Number(snap.billDisc || 0) : (parseFloat(document.getElementById('discRs').value) || 0);
+        const grossBeforeLineDisc = lines.reduce((a, b) => a + Number(b.tot || 0) + Number(b.disc || 0), 0);
+        const lineDiscSum = lines.reduce((a, b) => a + Number(b.disc || 0), 0);
+        const billDisc = isSamplePreview ? 10 : (snap ? Number(snap.billDisc || 0) : (parseFloat(document.getElementById('discRs').value) || 0));
         const netTotal = Math.max(0, subTotal - billDisc);
-        const cashRecv = snap ? Number(snap.cashRecv || 0) : (parseFloat(document.getElementById('cashRecv').value) || 0);
+        const totalAllDisc = lineDiscSum + billDisc;
+        const totalDiscPct = grossBeforeLineDisc > 0 ? ((totalAllDisc / grossBeforeLineDisc) * 100) : 0;
+        const cashRecv = isSamplePreview ? 500 : (snap ? Number(snap.cashRecv || 0) : (parseFloat(document.getElementById('cashRecv').value) || 0));
         const salePType = (snap && snap.partyType) ? snap.partyType : (s.partyType || detectPartyTypeByName(rawCust, 'Customer'));
-        const prevBal = snap ? Number(snap.prevBal || 0) : (counter ? 0 : getPartyStats(salePType, rawCust, s.viewIdx).baqaya);
+        const prevBal = isSamplePreview ? 1200 : (snap ? Number(snap.prevBal || 0) : (counter ? 0 : getPartyStats(salePType, rawCust, s.viewIdx).baqaya));
         const curBal = counter ? Math.max(0, netTotal - cashRecv) : (salePType === 'Supplier' ? (prevBal - netTotal + cashRecv) : (prevBal + netTotal - cashRecv));
         const billBal = Math.max(0, netTotal - cashRecv);
 
@@ -6066,20 +6633,32 @@ service cloud.firestore {
         const rowsHtml = lines.map((l, idx) => {
           const prd = getReceiptLinePrintData(l);
           const uTag = prd.isSub && l.u2 ? ` ${l.u2}` : '';
+          const lineGross = Number(l.tot || 0) + Number(l.disc || 0);
+          let discTxt = fmtNum(l.disc || 0);
+          if (showDiscPct && showDiscCol) discTxt = fmtDiscCell(lineGross, l.disc || 0, true);
+          else if (showDiscPct && !showDiscCol) {
+            const p = lineGross > 0 ? ((Number(l.disc || 0) / lineGross) * 100) : 0;
+            discTxt = p > 0 ? `${p.toFixed(0)}%` : '0%';
+          }
           return `
           <tr>
             <td class="tr-c">${idx + 1}</td>
             <td class="tr-item-col">${l.name}</td>
             <td class="tr-c tr-num-big">${fmtNum(prd.qty)}${uTag}</td>
             <td class="tr-r tr-num-big">${fmtNum(prd.rate)}</td>
-            ${showDiscCol ? `<td class="tr-r tr-num-big">${fmtNum(l.disc)}</td>` : ''}
+            ${showAnyDiscCol ? `<td class="tr-r tr-num-big">${discTxt}</td>` : ''}
             <td class="tr-r tr-num-big">${fmtNum(l.tot)}</td>
           </tr>
         `;
         }).join('');
 
+        const discHdrLbl = (showDiscPct && !showDiscCol) ? 'DIS%' : 'DIS';
+        const discW = (showDiscPct && showDiscCol) ? '15%' : '11%';
+        const itemW = showAnyDiscCol ? ((showDiscPct && showDiscCol) ? '34%' : '38%') : '48%';
+        const billDiscPctStr = (showDiscPct && subTotal > 0 && billDisc > 0) ? ` (${((billDisc / subTotal) * 100).toFixed(1)}%)` : '';
+
         el.innerHTML = `
-          ${renderReceiptHeader('INVOICE')}
+          ${renderReceiptHeader('INVOICE', cfg)}
           <div class="tr-line"></div>
           <div class="tr-meta-group">
             <div class="tr-meta-row"><span><strong>Bill #:</strong> ${billNo}</span><span><strong>Date:</strong> ${fmtDateDMY(dateVal)}</span></div>
@@ -6089,25 +6668,27 @@ service cloud.firestore {
             <thead>
               <tr>
                 <th class="tr-c" style="width:6%;">#</th>
-                <th style="width:${showDiscCol ? '38%' : '48%'};">ITEM</th>
-                <th class="tr-c" style="width:${showDiscCol ? '10%' : '11%'};">QTY</th>
+                <th style="width:${itemW};">ITEM</th>
+                <th class="tr-c" style="width:${showAnyDiscCol ? '10%' : '11%'};">QTY</th>
                 <th class="tr-r" style="width:15%;">RATE</th>
-                ${showDiscCol ? '<th class="tr-r" style="width:11%;">DIS</th>' : ''}
+                ${showAnyDiscCol ? `<th class="tr-r" style="width:${discW};">${discHdrLbl}</th>` : ''}
                 <th class="tr-r" style="width:20%;">AMT</th>
               </tr>
             </thead>
-            <tbody>${rowsHtml || `<tr><td colspan="${showDiscCol ? 6 : 5}" class="tr-c">No Items</td></tr>`}</tbody>
+            <tbody>${rowsHtml || `<tr><td colspan="${showAnyDiscCol ? 6 : 5}" class="tr-c">No Items</td></tr>`}</tbody>
           </table>
           <div class="tr-black-bar"></div>
-          <div class="tr-sum-row"><span>Total</span><span class="tr-pcs-inline">Pcs: ${fmtNum(totalPcs)}</span><span>${fmtNum(subTotal)}</span></div>
-          ${showBillDisc ? `<div class="tr-sum-row"><span>Bill Discount</span><span>${fmtNum(billDisc)}</span></div>` : ''}
+          <div class="tr-sum-row"><span>Total</span>${showPcs ? `<span class="tr-pcs-inline">Pcs: ${fmtNum(totalPcs)}</span>` : '<span></span>'}<span>${fmtNum(subTotal)}</span></div>
+          ${showBillDisc ? `<div class="tr-sum-row"><span>Bill Discount${billDiscPctStr}</span><span>${fmtNum(billDisc)}</span></div>` : ''}
+          ${showDiscPct && totalAllDisc > 0 ? `<div class="tr-sum-row"><span>Total Saving (${totalDiscPct.toFixed(1)}%)</span><span>${fmtNum(totalAllDisc)}</span></div>` : ''}
           <div class="tr-sum-row bold"><span>Net Total</span><span>${fmtNum(netTotal)}</span></div>
-          <div class="tr-sum-row"><span>Cash Received</span><span>${fmtNum(cashRecv)}</span></div>
-          <div class="tr-sum-row"><span>Balance</span><span>${fmtNum(billBal)}</span></div>
+          ${showCash ? `<div class="tr-sum-row"><span>Cash Received</span><span>${fmtNum(cashRecv)}</span></div>` : ''}
+          ${showBillBal ? `<div class="tr-sum-row"><span>Balance</span><span>${fmtNum(billBal)}</span></div>` : ''}
           ${!counter && showPartyBal ? `
-            <div class="tr-line"></div>
-            <div class="tr-sum-row"><span>Previous Balance</span><span>${fmtNum(prevBal)}</span></div>
-            <div class="tr-sum-row bold"><span>Current Balance</span><span>${fmtNum(curBal)}</span></div>
+            <div class="tr-baqaya-box">
+              <div class="tr-sum-row"><span>Previous Balance</span><span>${fmtNum(prevBal)}</span></div>
+              <div class="tr-sum-row bold" style="border-bottom:none;margin-bottom:0;"><span>Current Balance</span><span>${fmtNum(curBal)}</span></div>
+            </div>
           ` : ''}
           <div class="tr-thanks-bw">${cfg.thanks}</div>
           ${extraNoteHtml}
@@ -6116,61 +6697,72 @@ service cloud.firestore {
       }
 
       if (mode === 'pur') {
-        const snap = arguments[1] || null;
+        const snap = snapArg || null;
         const ps = purSlots[curPurSlot];
-        const lines = snap ? (snap.lines || []) : getActivePurLines(ps);
-        const billNo = snap ? (snap.billNo || '') : (document.getElementById('purNo').value || '');
+        let lines = snap ? (snap.lines || []) : getActivePurLines(ps);
+        let isSamplePreview = false;
+        if (!lines.length && targetElOverride) {
+          isSamplePreview = true;
+          lines = [
+            { name: 'SUGAR BAG 50 KG', q1: 2, bonusQ2: 0, purRate: 7500, disc: 100, tot: 14900 },
+            { name: 'TAPAL DANEDAR 900G', q1: 5, bonusQ2: 1, purRate: 1350, disc: 0, tot: 6750 }
+          ];
+        }
+        const billNo = snap ? (snap.billNo || '') : (document.getElementById('purNo').value || 'PC1-P1');
         const dateVal = snap ? (snap.dateVal || getLocalTodayIso()) : (document.getElementById('purDate').value || getLocalTodayIso());
         const rawSupp = snap ? String(snap.supp || '').trim() : (document.getElementById('purSupp').value || '').trim();
-        const isCashPur = isGeneralSupplier(rawSupp);
-        const supp = isCashPur ? 'General Supplier' : rawSupp;
+        const isCashPur = isSamplePreview ? false : isGeneralSupplier(rawSupp);
+        const supp = isSamplePreview ? 'Sample Supplier' : (isCashPur ? 'General Supplier' : rawSupp);
         const purPType = (snap && snap.partyType) ? snap.partyType : (ps.partyType || detectPartyTypeByName(rawSupp, 'Supplier'));
         const subTotal = lines.reduce((a, b) => a + Number(b.tot || 0), 0);
-        const billDisc = snap ? Number(snap.billDisc || 0) : (getModeDiscFlags('pur').discTotal ? (parseFloat(document.getElementById('purDiscRs')?.value) || 0) : 0);
+        const billDisc = isSamplePreview ? 50 : (snap ? Number(snap.billDisc || 0) : (getModeDiscFlags('pur').discTotal ? (parseFloat(document.getElementById('purDiscRs')?.value) || 0) : 0));
         const purNtnTax = snap ? Number(snap.ntnTax || 0) : Math.max(0, parseFloat(document.getElementById('purNtnTax')?.value) || 0);
         const netTotal = Math.max(0, subTotal - billDisc + purNtnTax);
-        const paid = snap ? Number(snap.paid || 0) : (parseFloat(document.getElementById('purPaid').value) || 0);
+        const paid = isSamplePreview ? 15000 : (snap ? Number(snap.paid || 0) : (parseFloat(document.getElementById('purPaid').value) || 0));
         const billBal = netTotal - paid;
-        const prevBal = (snap && snap.prevBal !== undefined) ? Number(snap.prevBal || 0) : (isCashPur ? 0 : getPartyStats(purPType, rawSupp, -1, ps.viewIdx).baqaya);
+        const prevBal = isSamplePreview ? 5000 : ((snap && snap.prevBal !== undefined) ? Number(snap.prevBal || 0) : (isCashPur ? 0 : getPartyStats(purPType, rawSupp, -1, ps.viewIdx).baqaya));
         const curBal = isCashPur ? billBal : (purPType === 'Customer' ? (prevBal - netTotal + paid) : (prevBal + netTotal - paid));
         const purTotalPcs = lines.reduce((a, b) => a + Number(b.q1 || 0), 0);
         const rowsHtml = lines.map((l, idx) => {
           const bQ2 = Number(l.bonusQ2 || 0);
           const bLegacy = (l.bonusQ2 === undefined) ? Number(l.bonusQty || 0) : 0;
           const bTag = bQ2 > 0 ? `+${fmtNum(bQ2)}B` : (bLegacy > 0 ? `+${fmtNum(bLegacy)}B` : '');
+          const lineGross = Number(l.tot || 0) + Number(l.disc || 0);
+          const discTxt = showDiscPct ? fmtDiscCell(lineGross, l.disc || 0, true) : fmtNum(l.disc || 0);
           return `
           <tr>
             <td class="tr-c">${idx + 1}</td>
             <td class="tr-item-col">${l.name}</td>
             <td class="tr-c tr-num-big">${fmtNum(l.q1)}${bTag}</td>
             <td class="tr-r tr-num-big">${fmtNum(l.purRate)}</td>
-            ${showDiscCol ? `<td class="tr-r tr-num-big">${fmtNum(l.disc || 0)}</td>` : ''}
+            ${showAnyDiscCol ? `<td class="tr-r tr-num-big">${discTxt}</td>` : ''}
             <td class="tr-r tr-num-big">${fmtNum(l.tot)}</td>
           </tr>
         `;
         }).join('');
         el.innerHTML = `
-          ${renderReceiptHeader('PURCHASE BILL')}
+          ${renderReceiptHeader('PURCHASE BILL', cfg)}
           <div class="tr-line"></div>
           <div class="tr-meta-group">
             <div class="tr-meta-row"><span><strong>Bill #:</strong> ${billNo}</span><span><strong>Date:</strong> ${fmtDateDMY(dateVal)}</span></div>
             <div class="tr-meta-row"><span><strong>${purPType}:</strong> ${supp}</span><span><strong>Time:</strong> ${nowTime}</span></div>
           </div>
           <table class="tr-table">
-            <thead><tr><th class="tr-c" style="width:6%;">#</th><th style="width:${showDiscCol ? '38%' : '48%'};">ITEM</th><th class="tr-c" style="width:${showDiscCol ? '10%' : '11%'};">QTY</th><th class="tr-r" style="width:15%;">RATE</th>${showDiscCol ? '<th class="tr-r" style="width:11%;">DIS</th>' : ''}<th class="tr-r" style="width:20%;">AMT</th></tr></thead>
+            <thead><tr><th class="tr-c" style="width:6%;">#</th><th style="width:${showAnyDiscCol ? '38%' : '48%'};">ITEM</th><th class="tr-c" style="width:${showAnyDiscCol ? '10%' : '11%'};">QTY</th><th class="tr-r" style="width:15%;">RATE</th>${showAnyDiscCol ? '<th class="tr-r" style="width:11%;">DIS</th>' : ''}<th class="tr-r" style="width:20%;">AMT</th></tr></thead>
             <tbody>${rowsHtml}</tbody>
           </table>
           <div class="tr-black-bar"></div>
-          <div class="tr-sum-row"><span>Total</span><span class="tr-pcs-inline">Pcs: ${fmtNum(purTotalPcs)}</span><span>${fmtNum(subTotal)}</span></div>
+          <div class="tr-sum-row"><span>Total</span>${showPcs ? `<span class="tr-pcs-inline">Pcs: ${fmtNum(purTotalPcs)}</span>` : '<span></span>'}<span>${fmtNum(subTotal)}</span></div>
           ${showBillDisc && billDisc > 0 ? `<div class="tr-sum-row"><span>Bill Discount</span><span>${fmtNum(billDisc)}</span></div>` : ''}
-          ${(snap && Number(snap.ntnTax || 0) > 0) || (!snap && (parseFloat(document.getElementById('purNtnTax')?.value) || 0) > 0) ? `<div class="tr-sum-row"><span>NTN Tax</span><span>${fmtNum(snap ? Number(snap.ntnTax || 0) : (parseFloat(document.getElementById('purNtnTax')?.value) || 0))}</span></div>` : ''}
+          ${purNtnTax > 0 ? `<div class="tr-sum-row"><span>NTN Tax</span><span>${fmtNum(purNtnTax)}</span></div>` : ''}
           <div class="tr-sum-row bold"><span>Net Total</span><span>${fmtNum(netTotal)}</span></div>
-          <div class="tr-sum-row"><span>Cash Paid</span><span>${fmtNum(paid)}</span></div>
-          <div class="tr-sum-row"><span>Balance</span><span>${fmtNum(billBal)}</span></div>
+          ${showCash ? `<div class="tr-sum-row"><span>Cash Paid</span><span>${fmtNum(paid)}</span></div>` : ''}
+          ${showBillBal ? `<div class="tr-sum-row"><span>Balance</span><span>${fmtNum(billBal)}</span></div>` : ''}
           ${!isCashPur && showPartyBal ? `
-            <div class="tr-line"></div>
-            <div class="tr-sum-row"><span>Previous Balance</span><span>${fmtNum(prevBal)}</span></div>
-            <div class="tr-sum-row bold"><span>Current Balance</span><span>${fmtNum(curBal)}</span></div>
+            <div class="tr-baqaya-box">
+              <div class="tr-sum-row"><span>Previous Balance</span><span>${fmtNum(prevBal)}</span></div>
+              <div class="tr-sum-row bold" style="border-bottom:none;margin-bottom:0;"><span>Current Balance</span><span>${fmtNum(curBal)}</span></div>
+            </div>
           ` : ''}
           <div class="tr-thanks-bw">${cfg.thanks}</div>
           ${extraNoteHtml}
@@ -6179,21 +6771,24 @@ service cloud.firestore {
       }
 
       if (mode === 'ret') {
-        const snap = arguments[1] || null;
-        const lines = snap ? (snap.lines || []) : retLines;
-        const billNo = snap ? (snap.billNo || '') : (document.getElementById('retNo').value || '');
+        const snap = snapArg || null;
+        let lines = snap ? (snap.lines || []) : retLines;
+        let isSamplePreview = false;
+        if (!lines.length && targetElOverride) {
+          isSamplePreview = true;
+          lines = [{ name: 'SAMPLE RETURN ITEM', q1: 1, sell: 200, disc: 0, tot: 200 }];
+        }
+        const billNo = snap ? (snap.billNo || '') : (document.getElementById('retNo').value || 'PC1-R1');
         const dateVal = snap ? (snap.dateVal || getLocalTodayIso()) : (document.getElementById('retDate').value || getLocalTodayIso());
         const rawCust = snap ? String(snap.rawCust || '').trim() : (document.getElementById('retCust').value || '').trim();
-        const counter = isCounterSale(rawCust);
-        const custLabel = counter ? 'Cash / Counter Sale' : rawCust;
+        const counter = isSamplePreview ? false : isCounterSale(rawCust);
+        const custLabel = isSamplePreview ? 'Sample Customer' : (counter ? 'Cash / Counter Sale' : rawCust);
         const retPType = (snap && snap.partyType) ? snap.partyType : (retPartyType || detectPartyTypeByName(rawCust, 'Customer'));
         const subTotal = lines.reduce((a, b) => a + Number(b.tot || 0), 0);
         const billDisc = snap ? Number(snap.billDisc || 0) : (getModeDiscFlags('ret').discTotal ? (parseFloat(document.getElementById('retDiscRs')?.value) || 0) : 0);
         const netRet = Math.max(0, subTotal - billDisc);
         const retTotalPcs = lines.reduce((a, b) => a + Number(b.q1 || 0), 0);
-        const prevBal = (snap && snap.prevBal !== undefined)
-          ? Number(snap.prevBal || 0)
-          : (counter ? 0 : getPartyStats(retPType, rawCust, -1, -1, retViewIdx).baqaya);
+        const prevBal = isSamplePreview ? 800 : ((snap && snap.prevBal !== undefined) ? Number(snap.prevBal || 0) : (counter ? 0 : getPartyStats(retPType, rawCust, -1, -1, retViewIdx).baqaya));
         const curBal = prevBal - netRet;
         const rowsHtml = lines.map((l, idx) => `
           <tr>
@@ -6201,28 +6796,29 @@ service cloud.firestore {
             <td class="tr-item-col">${l.name}</td>
             <td class="tr-c tr-num-big">${fmtNum(l.q1)}</td>
             <td class="tr-r tr-num-big">${fmtNum(l.sell)}</td>
-            ${showDiscCol ? `<td class="tr-r tr-num-big">${fmtNum(l.disc)}</td>` : ''}
+            ${showAnyDiscCol ? `<td class="tr-r tr-num-big">${fmtNum(l.disc)}</td>` : ''}
             <td class="tr-r tr-num-big">${fmtNum(l.tot)}</td>
           </tr>
         `).join('');
         el.innerHTML = `
-          ${renderReceiptHeader('SALE RETURN')}
+          ${renderReceiptHeader('SALE RETURN', cfg)}
           <div class="tr-line"></div>
           <div class="tr-meta-group">
             <div class="tr-meta-row"><span><strong>Ret #:</strong> ${billNo}</span><span><strong>Date:</strong> ${fmtDateDMY(dateVal)}</span></div>
             <div class="tr-meta-row"><span><strong>Customer:</strong> ${custLabel}</span><span><strong>Time:</strong> ${nowTime}</span></div>
           </div>
           <table class="tr-table">
-            <thead><tr><th class="tr-c" style="width:6%;">#</th><th style="width:${showDiscCol ? '38%' : '48%'};">ITEM</th><th class="tr-c" style="width:${showDiscCol ? '10%' : '11%'};">QTY</th><th class="tr-r" style="width:15%;">RATE</th>${showDiscCol ? '<th class="tr-r" style="width:11%;">DIS</th>' : ''}<th class="tr-r" style="width:20%;">AMT</th></tr></thead>
+            <thead><tr><th class="tr-c" style="width:6%;">#</th><th style="width:${showAnyDiscCol ? '38%' : '48%'};">ITEM</th><th class="tr-c" style="width:${showAnyDiscCol ? '10%' : '11%'};">QTY</th><th class="tr-r" style="width:15%;">RATE</th>${showAnyDiscCol ? '<th class="tr-r" style="width:11%;">DIS</th>' : ''}<th class="tr-r" style="width:20%;">AMT</th></tr></thead>
             <tbody>${rowsHtml}</tbody>
           </table>
           <div class="tr-black-bar"></div>
           ${showBillDisc && billDisc > 0 ? `<div class="tr-sum-row"><span>Sub Total</span><span>${fmtNum(subTotal)}</span></div><div class="tr-sum-row"><span>Bill Discount</span><span>${fmtNum(billDisc)}</span></div>` : ''}
-          <div class="tr-sum-row bold"><span>Total Return</span><span class="tr-pcs-inline">Pcs: ${fmtNum(retTotalPcs)}</span><span>${fmtNum(netRet)}</span></div>
+          <div class="tr-sum-row bold"><span>Total Return</span>${showPcs ? `<span class="tr-pcs-inline">Pcs: ${fmtNum(retTotalPcs)}</span>` : '<span></span>'}<span>${fmtNum(netRet)}</span></div>
           ${!counter && showPartyBal ? `
-            <div class="tr-line"></div>
-            <div class="tr-sum-row"><span>Previous Balance</span><span>${fmtNum(prevBal)}</span></div>
-            <div class="tr-sum-row bold"><span>Current Balance</span><span>${fmtNum(curBal)}</span></div>
+            <div class="tr-baqaya-box">
+              <div class="tr-sum-row"><span>Previous Balance</span><span>${fmtNum(prevBal)}</span></div>
+              <div class="tr-sum-row bold" style="border-bottom:none;margin-bottom:0;"><span>Current Balance</span><span>${fmtNum(curBal)}</span></div>
+            </div>
           ` : ''}
           <div class="tr-thanks-bw">${cfg.thanks}</div>
           ${extraNoteHtml}
@@ -6231,7 +6827,7 @@ service cloud.firestore {
       }
 
       if (mode === 'cashflow') {
-        const cf = arguments[1] || getCurrentCfPreviewObj();
+        const cf = snapArg || getCurrentCfPreviewObj();
         if (!cf) return;
         const isRecv = normalizeCfAction(cf.action) === 'Cash Receive';
         const badgeTxt = isRecv ? 'CASH RECEIVE' : 'CASH PAY';
@@ -6245,7 +6841,7 @@ service cloud.firestore {
           curBal = isRecv ? (stBefore.baqaya + amtNum) : (stBefore.baqaya - amtNum);
         }
         el.innerHTML = `
-          ${renderReceiptHeader(badgeTxt)}
+          ${renderReceiptHeader(badgeTxt, cfg)}
           <div class="tr-line"></div>
           <div class="tr-meta-group">
             <div class="tr-meta-row"><span><strong>Voucher #:</strong> ${cf.cfNo || '-'}</span><span><strong>Date:</strong> ${fmtDateDMY(cf.date || getLocalTodayIso())}</span></div>
@@ -6265,10 +6861,9 @@ service cloud.firestore {
       }
 
       if (mode === 'ledger') {
-        const d = arguments[1] || lastLedgerPrintData;
+        const d = snapArg || lastLedgerPrintData;
         if (!d) return;
         const rangeLbl = (d.fromD || d.toD) ? `${d.fromD ? fmtDateDMY(d.fromD) : 'Start'} to ${d.toD ? fmtDateDMY(d.toD) : 'End'}` : 'All Dates';
-        let bodyHtml = '';
         let tableHtml = '';
 
         if (d.layout === 'slip') {
@@ -6283,15 +6878,7 @@ service cloud.firestore {
           `).join('');
           tableHtml = `
             <table class="tr-table">
-              <thead>
-                <tr>
-                  <th style="width:15%;">DATE</th>
-                  <th style="width:31%;">REF</th>
-                  <th class="tr-r" style="width:18%;">BILL</th>
-                  <th class="tr-r" style="width:17%;">PAID</th>
-                  <th class="tr-r" style="width:19%;">BAL</th>
-                </tr>
-              </thead>
+              <thead><tr><th style="width:15%;">DATE</th><th style="width:31%;">REF</th><th class="tr-r" style="width:18%;">BILL</th><th class="tr-r" style="width:17%;">PAID</th><th class="tr-r" style="width:19%;">BAL</th></tr></thead>
               <tbody>${rHtml || '<tr><td colspan="5" class="tr-c">No Entries</td></tr>'}</tbody>
             </table>
             <div class="tr-black-bar"></div>
@@ -6312,15 +6899,7 @@ service cloud.firestore {
           `).join('');
           tableHtml = `
             <table class="tr-table">
-              <thead>
-                <tr>
-                  <th style="width:11%;">#</th>
-                  <th style="width:35%;">NAME</th>
-                  <th class="tr-r" style="width:18%;">${d.colALbl || 'LENE'}</th>
-                  <th class="tr-r" style="width:17%;">${d.colBLbl || 'DENE'}</th>
-                  <th class="tr-r" style="width:19%;">NET</th>
-                </tr>
-              </thead>
+              <thead><tr><th style="width:11%;">#</th><th style="width:35%;">NAME</th><th class="tr-r" style="width:18%;">${d.colALbl || 'LENE'}</th><th class="tr-r" style="width:17%;">${d.colBLbl || 'DENE'}</th><th class="tr-r" style="width:19%;">NET</th></tr></thead>
               <tbody>${rHtml || '<tr><td colspan="5" class="tr-c">No Entries</td></tr>'}</tbody>
             </table>
             <div class="tr-black-bar"></div>
@@ -6339,14 +6918,7 @@ service cloud.firestore {
           `).join('');
           tableHtml = `
             <table class="tr-table">
-              <thead>
-                <tr>
-                  <th style="width:30%;">CUSTOMER</th>
-                  <th style="width:36%;">ITEM</th>
-                  <th class="tr-c" style="width:13%;">QTY</th>
-                  <th class="tr-r" style="width:21%;">AMT</th>
-                </tr>
-              </thead>
+              <thead><tr><th style="width:30%;">CUSTOMER</th><th style="width:36%;">ITEM</th><th class="tr-c" style="width:13%;">QTY</th><th class="tr-r" style="width:21%;">AMT</th></tr></thead>
               <tbody>${rHtml || '<tr><td colspan="4" class="tr-c">No Entries</td></tr>'}</tbody>
             </table>
             <div class="tr-black-bar"></div>
@@ -6365,15 +6937,7 @@ service cloud.firestore {
           `).join('');
           tableHtml = `
             <table class="tr-table">
-              <thead>
-                <tr>
-                  <th style="width:15%;">DATE</th>
-                  <th style="width:37%;">ITEM</th>
-                  <th class="tr-c" style="width:11%;">QTY</th>
-                  <th class="tr-r" style="width:16%;">RATE</th>
-                  <th class="tr-r" style="width:21%;">AMT</th>
-                </tr>
-              </thead>
+              <thead><tr><th style="width:15%;">DATE</th><th style="width:37%;">ITEM</th><th class="tr-c" style="width:11%;">QTY</th><th class="tr-r" style="width:16%;">RATE</th><th class="tr-r" style="width:21%;">AMT</th></tr></thead>
               <tbody>${rHtml || '<tr><td colspan="5" class="tr-c">No Entries</td></tr>'}</tbody>
             </table>
             <div class="tr-black-bar"></div>
@@ -6385,7 +6949,7 @@ service cloud.firestore {
         }
 
         el.innerHTML = `
-          ${renderReceiptHeader(d.title || 'ACCOUNT LEDGER')}
+          ${renderReceiptHeader(d.title || 'ACCOUNT LEDGER', cfg)}
           <div class="tr-line"></div>
           <div class="tr-meta-group">
             <div class="tr-meta-row"><span><strong>${d.partyLabel || 'Account'}:</strong> ${d.partyName || 'All'}</span><span><strong>View:</strong> ${d.viewLabel || ''}</span></div>
@@ -6395,6 +6959,167 @@ service cloud.firestore {
           <div class="tr-thanks-bw">${cfg.thanks}</div>
         `;
       }
+    }
+
+    function renderReceiptTemplatesGallery() {
+      const strip = document.getElementById('rsTplStrip');
+      if (!strip || !receiptStudioState.draftCfg) return;
+      const curId = receiptStudioState.draftCfg.printTemplate || 'classic_bold';
+      strip.innerHTML = RECEIPT_TEMPLATES.map(t => {
+        const p = t.patch;
+        const rCls = p.printTblStyle === 'boxed' ? 'grid' : (p.printItemFs >= 10.5 ? 'bold' : '');
+        const act = t.id === curId ? ' active' : '';
+        return `<div class="rs-tpl-card${act}" onclick="selectReceiptTemplate('${t.id}')">
+          <div class="rs-tpl-thumb" style="${p.printWidthMm === '68' ? 'padding:4px 8px;' : ''}">
+            ${p.printShowLogo ? '<div class="rs-th-logo"></div>' : ''}
+            <div class="rs-th-title">${p.printShowDiscPct ? 'QSM • DISC %' : 'QADRI MART'}</div>
+            <div class="rs-th-hdr" style="${p.printTblStyle === 'minimal' ? 'background:transparent;border-top:1px solid #000;border-bottom:1px solid #000;height:4px;' : ''}"></div>
+            <div class="rs-th-rows">
+              <div class="rs-th-r ${rCls}"></div>
+              <div class="rs-th-r ${rCls}"></div>
+              <div class="rs-th-r ${rCls}"></div>
+            </div>
+            <div class="rs-th-foot">${p.printShowPartyBal ? 'NET + BAQAYA' : 'CASH TOTAL'}</div>
+          </div>
+          <div class="rs-tpl-name">${t.name}</div>
+        </div>`;
+      }).join('');
+      const found = RECEIPT_TEMPLATES.find(x => x.id === curId);
+      const lbl = document.getElementById('rsActiveTplLbl');
+      if (lbl) lbl.innerText = found ? `${found.name} (${found.desc})` : 'Custom Layout';
+    }
+
+    function selectReceiptTemplate(tplId) {
+      const t = RECEIPT_TEMPLATES.find(x => x.id === tplId);
+      if (!t || !receiptStudioState.draftCfg) return;
+      receiptStudioState.draftCfg = { ...receiptStudioState.draftCfg, ...t.patch, printTemplate: t.id };
+      populateRsControlsFromDraft();
+      renderReceiptTemplatesGallery();
+      renderReceiptStudioPreview();
+    }
+
+    function populateRsControlsFromDraft() {
+      const c = receiptStudioState.draftCfg;
+      if (!c) return;
+      const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
+      const setC = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
+      const iFs = parseFloat(c.printItemFs || 9);
+      const hFs = parseFloat(c.printHdrFs || 22);
+      const rPad = parseFloat(c.printRowPad || 2.5);
+      const tMm = parseFloat(c.printTopMm ?? 1.5);
+      setV('rsItemFs', iFs); setT('rsValItemFs', iFs.toFixed(1) + 'px');
+      setV('rsHdrFs', hFs); setT('rsValHdrFs', Math.round(hFs) + 'px');
+      setV('rsRowPad', rPad); setT('rsValRowPad', rPad.toFixed(1) + 'px');
+      setV('rsTopMm', tMm); setT('rsValTopMm', tMm.toFixed(1) + 'mm');
+      setV('rsWidthMm', String(c.printWidthMm || '72')); setT('rsValWidthMm', (c.printWidthMm || '72') + 'mm');
+      setV('rsTblStyle', c.printTblStyle || 'dashed');
+      setC('rsDirectPrint', c.printDirect !== false);
+      setC('rsShowLogo', c.printShowLogo !== false);
+      setC('rsShowDiscCol', c.printShowDiscCol !== false);
+      setC('rsShowDiscPct', !!c.printShowDiscPct);
+      setC('rsShowBillDisc', c.printShowBillDisc !== false);
+      setC('rsShowCash', c.printShowCash !== false);
+      setC('rsShowBillBal', c.printShowBillBal !== false);
+      setC('rsShowPartyBal', c.printShowPartyBal !== false);
+      setC('rsShowPcs', c.printShowPcs !== false);
+      setC('rsShowExtraNote', c.printShowExtraNote !== false);
+    }
+
+    function onRsControlChange() {
+      if (!receiptStudioState.draftCfg) return;
+      const c = receiptStudioState.draftCfg;
+      const getF = (id, d) => parseFloat(document.getElementById(id)?.value) ?? d;
+      const getC = (id, d) => { const el = document.getElementById(id); return el ? !!el.checked : d; };
+      c.printItemFs = getF('rsItemFs', 9);
+      c.printHdrFs = getF('rsHdrFs', 22);
+      c.printRowPad = getF('rsRowPad', 2.5);
+      c.printTopMm = getF('rsTopMm', 1.5);
+      c.printWidthMm = document.getElementById('rsWidthMm')?.value || '72';
+      c.printTblStyle = document.getElementById('rsTblStyle')?.value || 'dashed';
+      c.printFontSize = c.printItemFs <= 8 ? 'small' : (c.printItemFs >= 10.5 ? 'large' : 'normal');
+      c.printDirect = getC('rsDirectPrint', true);
+      c.printShowLogo = getC('rsShowLogo', true);
+      c.printShowDiscCol = getC('rsShowDiscCol', true);
+      c.printShowDiscPct = getC('rsShowDiscPct', false);
+      c.printShowBillDisc = getC('rsShowBillDisc', true);
+      c.printShowCash = getC('rsShowCash', true);
+      c.printShowBillBal = getC('rsShowBillBal', true);
+      c.printShowPartyBal = getC('rsShowPartyBal', true);
+      c.printShowPcs = getC('rsShowPcs', true);
+      c.printShowExtraNote = getC('rsShowExtraNote', true);
+      populateRsControlsFromDraft();
+      renderReceiptStudioPreview();
+    }
+
+    function stepRsSlider(id, delta) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const mn = parseFloat(el.min), mx = parseFloat(el.max);
+      const next = Math.min(mx, Math.max(mn, (parseFloat(el.value) || 0) + delta));
+      el.value = String(next);
+      onRsControlChange();
+    }
+
+    function resetReceiptStudioDefaults() {
+      selectReceiptTemplate('classic_bold');
+    }
+
+    function renderReceiptStudioPreview() {
+      const paper = document.getElementById('receiptStudioPaper');
+      if (!paper || !receiptStudioState.draftCfg) return;
+      build80mmReceipt(receiptStudioState.mode || 'sale', receiptStudioState.payload || null, paper, receiptStudioState.draftCfg);
+    }
+
+    function openReceiptStudio(mode = 'sale', payload = null, fromSaveAndPrint = false) {
+      receiptStudioState = {
+        open: true,
+        mode: mode || 'sale',
+        payload: payload || null,
+        draftCfg: { ...getShopCfg() },
+        fromSaveAndPrint: !!fromSaveAndPrint
+      };
+      const modeLbls = { sale: 'Sale Invoice', pur: 'Purchase Bill', ret: 'Sale Return', cashflow: 'Cash Voucher', ledger: 'Ledger Statement' };
+      const bEl = document.getElementById('rsPreviewModeBadge');
+      if (bEl) bEl.innerText = modeLbls[mode] || 'Receipt';
+      const tEl = document.getElementById('rsModalTitle');
+      if (tEl) tEl.innerText = fromSaveAndPrint ? '🖨️ Bill Preview Ready — Settings Check Karein aur Print Dabayein' : '🖨️ Thermal Receipt Preview & Printer Settings Studio (80mm)';
+      populateRsControlsFromDraft();
+      renderReceiptTemplatesGallery();
+      renderReceiptStudioPreview();
+      document.getElementById('receiptStudioModal')?.classList.add('open');
+    }
+
+    function closeReceiptStudio() {
+      receiptStudioState.open = false;
+      document.getElementById('receiptStudioModal')?.classList.remove('open');
+      if (receiptStudioState.fromSaveAndPrint) {
+        const m = receiptStudioState.mode;
+        if (m === 'sale' || m === 'pur' || m === 'ret') focusNewBillBarcode(m);
+      }
+    }
+
+    function persistReceiptStudioCfg() {
+      if (!receiptStudioState.draftCfg) return;
+      const next = { ...getShopCfg(), ...receiptStudioState.draftCfg };
+      try { localStorage.setItem(K_CFG, JSON.stringify(next)); } catch (e) {}
+      idbPutValue('kv', K_CFG, next);
+      syncDirectPrintCheckboxes();
+    }
+
+    function saveReceiptStudioOnly() {
+      persistReceiptStudioCfg();
+      closeReceiptStudio();
+      showSaveBanner('✅ Printer Settings Saved!', 'save');
+    }
+
+    function saveReceiptStudioAndPrint() {
+      persistReceiptStudioCfg();
+      const mode = receiptStudioState.mode || 'sale';
+      const payload = receiptStudioState.payload || null;
+      receiptStudioState.open = false;
+      document.getElementById('receiptStudioModal')?.classList.remove('open');
+      executeDirect80mmPrint(mode, payload);
     }
 
     window._qsmPrintingPrepared = false;
@@ -6416,7 +7141,7 @@ service cloud.firestore {
       else if (pid === 'cashFlowPage') focusNewBillBarcode('cf');
     });
 
-    function trigger80mmPrint(mode, payload) {
+    function executeDirect80mmPrint(mode, payload) {
       window._qsmPrintingPrepared = true;
       build80mmReceipt(mode, payload);
       const el = document.getElementById('thermalReceipt');
@@ -6451,6 +7176,16 @@ service cloud.firestore {
         img.addEventListener('load', done, { once: true });
         img.addEventListener('error', done, { once: true });
       }
+    }
+
+    function trigger80mmPrint(mode, payload) {
+      const cfg = getShopCfg();
+      // If Direct Print is UNTICKED on Sale / Purchase / Return -> show live Preview Studio FIRST, then user clicks Print!
+      if (cfg.printDirect === false && (mode === 'sale' || mode === 'pur' || mode === 'ret')) {
+        openReceiptStudio(mode, payload, true);
+        return;
+      }
+      executeDirect80mmPrint(mode, payload);
     }
 
     function applyAppTheme(themeName) {
@@ -7072,7 +7807,7 @@ service cloud.firestore {
       storageDump[K_USERS] = JSON.stringify(getAppUsers());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v52-fast-autosave-banner',
+        version: 'v53-receipt-studio-6mparty',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -10455,7 +11190,7 @@ Kya aap waqai Restore karna chahte hain?`);
           const paid = counterMode ? (s.editManualCash ? recv : grand) : recv; const udhaar = Math.max(0, grand - paid);
           if (!counterMode) ensureParty(salePType, cust, phone, '', 0);
           const savedLines = JSON.parse(JSON.stringify(activeLines));
-          invs[s.viewIdx] = { ...curOld, date: dateVal, cust, partyType: salePType, phone, mode, store: storeVal, dRs, lines: savedLines, grand, cost, profit: grand - cost, paid, udhaar };
+          invs[s.viewIdx] = { ...curOld, updatedTs: Date.now(), date: dateVal, cust, partyType: salePType, phone, mode, store: storeVal, dRs, lines: savedLines, grand, cost, profit: grand - cost, paid, udhaar };
           const snap = { billNo: curOld.invNo, dateVal, rawCust: cust, partyType: salePType, lines: savedLines, billDisc: dRs, cashRecv: paid, prevBal };
           slots[curSlot] = blankSlot(); draftSearch.sale = { bar: '', name: '', searchMode: 'name', activeIdx: 0, open: false, anchorEl: null, editRowIdx: -1 };
           saveAll(); loadSlot(); closeSearch('sale');
@@ -11043,7 +11778,7 @@ Kya aap waqai Restore karna chahte hain?`);
           applyPurchaseLinesToStock(curOld.lines || [], Number(curOld.ntnTax || 0), true);
           applyPurchaseLinesToStock(lines, ntnTax, false);
           const savedLines = JSON.parse(JSON.stringify(lines));
-          purs[ps.viewIdx] = { ...curOld, date: dateVal, supp, partyType: purPType, phone, mode, store, dRs, ntnTax, lines: savedLines, grand, paid: paidFinal, udhaar: udhaarFinal };
+          purs[ps.viewIdx] = { ...curOld, updatedTs: Date.now(), date: dateVal, supp, partyType: purPType, phone, mode, store, dRs, ntnTax, lines: savedLines, grand, paid: paidFinal, udhaar: udhaarFinal };
           const snap = { billNo: curOld.purNo, dateVal, supp, partyType: purPType, lines: savedLines, billDisc: dRs, ntnTax, paid: paidFinal, prevBal };
           purSlots[curPurSlot] = blankPurSlot();
           draftSearch.pur = { bar: '', name: '', searchMode: 'name', activeIdx: 0, open: false, anchorEl: null, editRowIdx: -1, barQtyJumpRow: -1 };
@@ -11353,7 +12088,7 @@ Kya aap waqai Restore karna chahte hain?`);
           const grand = Math.max(0, sub - dRs);
           const prevBal = isCounterSale(cust) ? 0 : getPartyStats(pType, cust, -1, -1, retViewIdx).baqaya;
           const savedLines = JSON.parse(JSON.stringify(retLines));
-          saleRets[retViewIdx] = { ...curOld, date, cust, partyType: pType, phone, mode, store, dRs, lines: savedLines, grand, cost, profitMinus: grand - cost };
+          saleRets[retViewIdx] = { ...curOld, updatedTs: Date.now(), date, cust, partyType: pType, phone, mode, store, dRs, lines: savedLines, grand, cost, profitMinus: grand - cost };
           const snap = { billNo: curOld.retNo, dateVal: date, rawCust: cust, partyType: pType, billDisc: dRs, lines: savedLines, prevBal };
           saveAll(); refreshSaleReturn();
           if (printAfter) {
@@ -11806,7 +12541,7 @@ Kya aap waqai Restore karna chahte hain?`);
           return;
         }
         requirePin(() => {
-          const updated = { ...kTxns[cfViewIdx], ...obj };
+          const updated = { ...kTxns[cfViewIdx], ...obj, updatedTs: Date.now() };
           kTxns[cfViewIdx] = updated;
           saveAll();
           refreshCashFlow();
@@ -11958,7 +12693,7 @@ Kya aap waqai Restore karna chahte hain?`);
       if (type === 'Customer' && isCounterSale(name)) return;
       if (!parties.some(p => p.type === type && p.name.toLowerCase() === name.toLowerCase())) {
         const accNo = (customAccNo && !isNaN(parseInt(customAccNo, 10))) ? parseInt(customAccNo, 10) : getNextPartyAccNo();
-        parties.push({ accNo, type, name, phone: phone || '', addr: addr || '', detail: detail || '', openBal: Number(openBal || 0), settled: 0 });
+        parties.push({ accNo, type, name, phone: phone || '', addr: addr || '', detail: detail || '', openBal: Number(openBal || 0), settled: 0, createdTs: Date.now(), lastModifiedTs: Date.now() });
       }
     }
     function addKhataParty() {
@@ -12112,7 +12847,7 @@ Kya aap waqai Restore karna chahte hain?`);
         errEl.innerText = `${type} "${newName}" pehle se maujood hai!`; return;
       }
 
-      parties[idx] = { ...parties[idx], accNo: newAccNo, name: newName, phone: newPhone, addr: newAddr, detail: newDetail, openBal: newOpenBal };
+      parties[idx] = { ...parties[idx], accNo: newAccNo, name: newName, phone: newPhone, addr: newAddr, detail: newDetail, openBal: newOpenBal, lastModifiedTs: Date.now() };
 
       // Cascade name change across all invoices, returns, purchases, cash flow & held slots so history/balance stays intact!
       const oldLow = oldName.toLowerCase();
@@ -14687,6 +15422,7 @@ Kya aap waqai Restore karna chahte hain?`);
         if (!isSalesEd) ex.name = name;
         ex.shortName = shortName;
         ex.stk = parseFloat(stk.toFixed(4));
+        ex.lastModifiedTs = Date.now();
         if (oldStk <= 0 || ex.stk <= 0 || !Number(ex.avg || 0)) ex.avg = pur;
       } else {
         items.push({ serialNo: getNextAvailableItemSerial(), createdTs: Date.now(), barcode, extraBarcodes: cleanedExtras, name, shortName, company, group, category, pur, avg: pur, sell, useSubSale, sell2: useSubSale ? sell2 : 0, mainQtyDisc, u1, u2, fact, stk: parseFloat(stk.toFixed(4)) });
@@ -16675,6 +17411,7 @@ Kya aap waqai Restore karna chahte hain?`);
       it.useSubSale = newUseSub;
       it.sell2 = parseFloat(newSell2.toFixed(4));
       it.mainQtyDisc = parseFloat(newMainDisc.toFixed(4));
+      it.lastModifiedTs = Date.now();
       delete it.subQtyDisc;
 
       saveAll();
@@ -16812,6 +17549,7 @@ Kya aap waqai Restore karna chahte hain?`);
       it.useSubSale = useSubSale;
       it.sell2 = parseFloat(sell2.toFixed(4));
       it.mainQtyDisc = parseFloat(mainQtyDisc.toFixed(4));
+      it.lastModifiedTs = Date.now();
       delete it.subQtyDisc;
 
       saveAll();
@@ -17426,6 +18164,7 @@ Kya aap waqai Restore karna chahte hain?`);
     ensureItemSerialNos();
     ensureExpenseVoucherNos();
     applyActiveUserRoleUi();
+    syncDirectPrintCheckboxes();
     initPwaSystem();
     const tickClock = () => { document.getElementById('clockTxt').innerText = fmtDateDMY(getLocalTodayIso()) + '  ' + new Date().toLocaleTimeString(); };
     tickClock();
