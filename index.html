@@ -1524,31 +1524,32 @@
       -moz-appearance: textfield;
     }
 
-    /* Desktop Search Popup columns: Barcode (13%), Item Name (30%), Short Name (15%), Comp (9%), Grp (6%), Cat (8%), Pur (6%), Sale (7%), Stock (6%) */
+    /* Desktop Search Popup columns: wider Stock (13.5%) so full dual stock (e.g. 37 KG 200 G / 1 PKT 10 PC) NEVER clips! */
     @media screen and (min-width: 901px) {
-      .s-list th:nth-child(1), .s-list td:nth-child(1) { width: 13% !important; font-size: 11px !important; }
-      .s-list th:nth-child(2), .s-list td:nth-child(2) { width: 30% !important; }
-      .s-list th.s-col-short, .s-list td.s-col-short { width: 15% !important; color: #0f766e; font-size: 11.5px; font-weight: bold; }
-      .s-list th.s-col-comp, .s-list td.s-col-comp { width: 9% !important; max-width: none !important; }
-      .s-list th.s-col-grp, .s-list td.s-col-grp { width: 6% !important; font-size: 11px !important; }
-      .s-list th.s-col-cat, .s-list td.s-col-cat { width: 8% !important; max-width: none !important; }
-      .s-list th:nth-child(7), .s-list td:nth-child(7) { width: 6% !important; }
+      .search-popup { width: 920px; }
+      .s-list th:nth-child(1), .s-list td:nth-child(1) { width: 11.5% !important; font-size: 11px !important; }
+      .s-list th:nth-child(2), .s-list td:nth-child(2) { width: 27.5% !important; }
+      .s-list th.s-col-short, .s-list td.s-col-short { width: 13% !important; color: #0f766e; font-size: 11.5px; font-weight: bold; }
+      .s-list th.s-col-comp, .s-list td.s-col-comp { width: 8% !important; max-width: none !important; }
+      .s-list th.s-col-grp, .s-list td.s-col-grp { width: 5.5% !important; font-size: 11px !important; }
+      .s-list th.s-col-cat, .s-list td.s-col-cat { width: 7.5% !important; max-width: none !important; }
+      .s-list th:nth-child(7), .s-list td:nth-child(7) { width: 6.5% !important; }
       .s-list th:nth-child(8), .s-list td:nth-child(8) { width: 7% !important; }
-      .s-list th:nth-child(9), .s-list td:nth-child(9) { width: 6% !important; }
+      .s-list th:nth-child(9), .s-list td:nth-child(9) { width: 13.5% !important; overflow: visible !important; text-overflow: clip !important; }
       body[data-theme="dark"] .s-list td.s-col-short { color: #5eead4 !important; }
 
-      /* Desktop Item Add Table with Sr # + Short Name column (12 columns total, 100% single-screen fit) */
+      /* Desktop Item Add Table with Sr # + Short Name + Full Dual Stock (12 columns total, 100% single-screen fit) */
       #itemAddView .grid-wrap th:nth-child(1), #itemAddView .grid-wrap td:nth-child(1) { width: 4.5% !important; text-align: center; font-family: monospace; font-weight: bold; color: #1e3a8a; }
-      #itemAddView .grid-wrap th:nth-child(2), #itemAddView .grid-wrap td:nth-child(2) { width: 11% !important; white-space: normal; word-break: break-all; font-size: calc(var(--pc-item-font) - 1px) !important; }
-      #itemAddView .grid-wrap th:nth-child(3), #itemAddView .grid-wrap td:nth-child(3) { width: 19.5% !important; white-space: normal; word-break: break-word; line-height: 1.22; }
-      #itemAddView .grid-wrap th:nth-child(4), #itemAddView .grid-wrap td:nth-child(4) { width: 10% !important; white-space: normal; word-break: break-word; color: #0f766e; font-weight: bold; font-size: calc(var(--pc-item-font) - 0.5px) !important; }
-      #itemAddView .grid-wrap th:nth-child(5), #itemAddView .grid-wrap td:nth-child(5) { width: 8% !important; white-space: normal; word-break: break-word; }
-      #itemAddView .grid-wrap th:nth-child(6), #itemAddView .grid-wrap td:nth-child(6) { width: 5% !important; }
-      #itemAddView .grid-wrap th:nth-child(7), #itemAddView .grid-wrap td:nth-child(7) { width: 8% !important; white-space: normal; word-break: break-word; }
-      #itemAddView .grid-wrap th:nth-child(8), #itemAddView .grid-wrap td:nth-child(8) { width: 6% !important; }
-      #itemAddView .grid-wrap th:nth-child(9), #itemAddView .grid-wrap td:nth-child(9) { width: 6% !important; }
-      #itemAddView .grid-wrap th:nth-child(10), #itemAddView .grid-wrap td:nth-child(10) { width: 6.5% !important; }
-      #itemAddView .grid-wrap th:nth-child(11), #itemAddView .grid-wrap td:nth-child(11) { width: 6.5% !important; }
+      #itemAddView .grid-wrap th:nth-child(2), #itemAddView .grid-wrap td:nth-child(2) { width: 10.5% !important; white-space: normal; word-break: break-all; font-size: calc(var(--pc-item-font) - 1px) !important; }
+      #itemAddView .grid-wrap th:nth-child(3), #itemAddView .grid-wrap td:nth-child(3) { width: 18% !important; white-space: normal; word-break: break-word; line-height: 1.22; }
+      #itemAddView .grid-wrap th:nth-child(4), #itemAddView .grid-wrap td:nth-child(4) { width: 9.5% !important; white-space: normal; word-break: break-word; color: #0f766e; font-weight: bold; font-size: calc(var(--pc-item-font) - 0.5px) !important; }
+      #itemAddView .grid-wrap th:nth-child(5), #itemAddView .grid-wrap td:nth-child(5) { width: 7.5% !important; white-space: normal; word-break: break-word; }
+      #itemAddView .grid-wrap th:nth-child(6), #itemAddView .grid-wrap td:nth-child(6) { width: 4.5% !important; }
+      #itemAddView .grid-wrap th:nth-child(7), #itemAddView .grid-wrap td:nth-child(7) { width: 7.5% !important; white-space: normal; word-break: break-word; }
+      #itemAddView .grid-wrap th:nth-child(8), #itemAddView .grid-wrap td:nth-child(8) { width: 5.8% !important; }
+      #itemAddView .grid-wrap th:nth-child(9), #itemAddView .grid-wrap td:nth-child(9) { width: 5.8% !important; }
+      #itemAddView .grid-wrap th:nth-child(10), #itemAddView .grid-wrap td:nth-child(10) { width: 6% !important; }
+      #itemAddView .grid-wrap th:nth-child(11), #itemAddView .grid-wrap td:nth-child(11) { width: 11.4% !important; overflow: visible !important; text-overflow: clip !important; }
       #itemAddView .grid-wrap th:nth-child(12), #itemAddView .grid-wrap td:nth-child(12) { width: 9% !important; overflow: visible; }
       body[data-theme="dark"] #itemAddView .grid-wrap td:nth-child(1) { color: #93c5fd !important; }
       body[data-theme="dark"] #itemAddView .grid-wrap td:nth-child(4) { color: #5eead4 !important; }
@@ -1694,11 +1695,11 @@
       .search-popup .s-list {
         max-height: 205px !important;
       }
-      .search-popup .s-list th:nth-child(1), .search-popup .s-list td:nth-child(1) { width: 20% !important; font-size: 11px !important; }
-      .search-popup .s-list th:nth-child(2), .search-popup .s-list td:nth-child(2) { width: 42% !important; font-size: 13.5px !important; }
-      .search-popup .s-list th:nth-child(7), .search-popup .s-list td:nth-child(7) { width: 13% !important; font-size: 12px !important; }
-      .search-popup .s-list th:nth-child(8), .search-popup .s-list td:nth-child(8) { width: 13% !important; font-size: 12.5px !important; }
-      .search-popup .s-list th:nth-child(9), .search-popup .s-list td:nth-child(9) { width: 12% !important; font-size: 12.5px !important; }
+      .search-popup .s-list th:nth-child(1), .search-popup .s-list td:nth-child(1) { width: 17% !important; font-size: 10.5px !important; }
+      .search-popup .s-list th:nth-child(2), .search-popup .s-list td:nth-child(2) { width: 35% !important; font-size: 13px !important; }
+      .search-popup .s-list th:nth-child(7), .search-popup .s-list td:nth-child(7) { width: 12% !important; font-size: 11.5px !important; }
+      .search-popup .s-list th:nth-child(8), .search-popup .s-list td:nth-child(8) { width: 13% !important; font-size: 12px !important; }
+      .search-popup .s-list th:nth-child(9), .search-popup .s-list td:nth-child(9) { width: 23% !important; font-size: 11.5px !important; overflow: visible !important; text-overflow: clip !important; }
     }
 
     /* Desktop hides mobile-only profit mirror */
@@ -2483,14 +2484,15 @@
       #priceListPage .grid-wrap th, #priceListPage .grid-wrap td {
         padding: 3px 4px !important; font-size: 12px !important; overflow: hidden; text-overflow: ellipsis;
       }
-      #priceListPage .grid-wrap th:nth-child(1), #priceListPage .grid-wrap td:nth-child(1) { width: 15%; }
-      #priceListPage .grid-wrap th:nth-child(2), #priceListPage .grid-wrap td:nth-child(2) { width: 24%; }
-      #priceListPage .grid-wrap th:nth-child(3), #priceListPage .grid-wrap td:nth-child(3) { width: 14%; }
-      #priceListPage .grid-wrap th:nth-child(4), #priceListPage .grid-wrap td:nth-child(4) { width: 9%; }
-      #priceListPage .grid-wrap th:nth-child(5), #priceListPage .grid-wrap td:nth-child(5) { width: 9.5%; }
-      #priceListPage .grid-wrap th:nth-child(6), #priceListPage .grid-wrap td:nth-child(6) { width: 11.5%; }
-      #priceListPage .grid-wrap th:nth-child(7), #priceListPage .grid-wrap td:nth-child(7) { width: 8%; }
-      #priceListPage .grid-wrap th:nth-child(8), #priceListPage .grid-wrap td:nth-child(8) { width: 9%; overflow: visible; }
+      #priceListPage .grid-wrap th:nth-child(1), #priceListPage .grid-wrap td:nth-child(1) { width: 13.5%; }
+      #priceListPage .grid-wrap th:nth-child(2), #priceListPage .grid-wrap td:nth-child(2) { width: 21%; }
+      #priceListPage .grid-wrap th:nth-child(3), #priceListPage .grid-wrap td:nth-child(3) { width: 11.5%; }
+      #priceListPage .grid-wrap th:nth-child(4), #priceListPage .grid-wrap td:nth-child(4) { width: 11%; overflow: visible; text-overflow: clip; }
+      #priceListPage .grid-wrap th:nth-child(5), #priceListPage .grid-wrap td:nth-child(5) { width: 8%; }
+      #priceListPage .grid-wrap th:nth-child(6), #priceListPage .grid-wrap td:nth-child(6) { width: 8.5%; }
+      #priceListPage .grid-wrap th:nth-child(7), #priceListPage .grid-wrap td:nth-child(7) { width: 10.5%; }
+      #priceListPage .grid-wrap th:nth-child(8), #priceListPage .grid-wrap td:nth-child(8) { width: 7.5%; }
+      #priceListPage .grid-wrap th:nth-child(9), #priceListPage .grid-wrap td:nth-child(9) { width: 8.5%; overflow: visible; }
     }
     @media screen and (max-width: 900px) {
       #priceListPage .grid-wrap { max-height: calc(100vh - 180px) !important; min-height: 55vh !important; }
@@ -2613,6 +2615,61 @@
     body[data-theme="dark"] .u6m-tot-pill { background: #0f172a !important; border-color: #f59e0b !important; }
     body[data-theme="dark"] .u6m-tot-pill span { color: #fde68a !important; }
     body[data-theme="dark"] .u6m-tot-pill strong { color: #fbbf24 !important; }
+
+
+    /* ===================== V49: DUAL-UNIT STOCK DISPLAY & EXPENSE VOUCHER MODAL ===================== */
+    .dstk-cell {
+      white-space: nowrap !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      min-width: 96px;
+      padding-left: 5px !important;
+      padding-right: 5px !important;
+    }
+    .dstk-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      white-space: nowrap;
+      font-family: monospace;
+      font-weight: bold;
+      line-height: 1.15;
+    }
+    .dstk-main { white-space: nowrap; }
+    .dstk-sub {
+      display: inline-block;
+      white-space: nowrap;
+      font-size: 0.92em;
+      padding: 0px 4px;
+      border-radius: 3px;
+      background: rgba(15, 118, 110, 0.13);
+      color: #0f766e;
+      border: 1px solid rgba(15, 118, 110, 0.25);
+    }
+    .s-list tr.active-row .dstk-sub,
+    .s-list tr:hover .dstk-sub {
+      background: rgba(255, 255, 255, 0.22) !important;
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.45) !important;
+    }
+    body[data-theme="dark"] .dstk-sub {
+      background: rgba(20, 184, 166, 0.20) !important;
+      color: #5eead4 !important;
+      border-color: rgba(94, 234, 212, 0.35) !important;
+    }
+    #purPage .dstk-cell { min-width: 92px; font-size: 11.5px !important; }
+    #salePage .dstk-cell, #saleRetPage .dstk-cell { min-width: 108px; }
+    .exp-v-hdr-bar {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      background: #fff7ed; border: 1px solid #fdba74; border-radius: 5px;
+      padding: 6px 8px;
+    }
+    .exp-sr-pill {
+      display: inline-block; padding: 2px 8px; border-radius: 4px;
+      background: #1e3a8a; color: #ffffff; font-family: monospace; font-size: 12px; font-weight: bold;
+    }
+    body[data-theme="dark"] .exp-v-hdr-bar { background: #1e293b !important; border-color: #f97316 !important; }
 
     @media print {
       @page { size: 80mm auto; margin: 0mm; }
@@ -3426,9 +3483,9 @@
   <!-- INCOME & EXPENSE PAGE -->
   <div id="incomeExpPage" class="page">
     <div class="stmt-box" style="grid-template-columns: repeat(3, 1fr);">
-      <div class="s-card"><span>Total Income (Net Profit)</span><strong id="ieGrossProf" style="color:#15803d;">🔒 Locked</strong></div>
-      <div class="s-card"><span>Total Expense</span><strong id="ieTotalExp" style="color:#b91c1c;">🔒 Locked</strong></div>
-      <div class="s-card"><span>Total Profit (Net Income)</span><strong id="ieNetInc" style="color:#16324f;">🔒 Locked</strong></div>
+      <div class="s-card"><span>Total Income (Net Profit)</span><strong id="ieGrossProf" style="color:#15803d;">0.00</strong></div>
+      <div class="s-card"><span>Total Expense</span><strong id="ieTotalExp" style="color:#b91c1c;">0.00</strong></div>
+      <div class="s-card"><span>Total Profit (Net Income)</span><strong id="ieNetInc" style="color:#16324f;">0.00</strong></div>
     </div>
     <div class="set-form">
       <div class="view-toggle-group">
@@ -3439,22 +3496,20 @@
       <label><strong>From:</strong></label><input type="date" id="ieFromDate" onchange="drawIncomeExp()" />
       <label><strong>To:</strong></label><input type="date" id="ieToDate" onchange="drawIncomeExp()" />
       <button type="button" class="mini-btn" onclick="drawIncomeExp()">Apply</button>
-      <button type="button" class="mini-btn" style="background:#0f766e;" onclick="setIncomeExpToday()">Today</button>
-      <button type="button" class="mini-btn" style="background:#555;" onclick="document.getElementById('ieFromDate').value='';document.getElementById('ieToDate').value='';drawIncomeExp();">All Dates</button>
+      <button type="button" class="mini-btn" style="background:#0369a1;" onclick="setIncomeExpPreset('7days')">7 Days</button>
+      <button type="button" class="mini-btn" style="background:#0f766e;" title="1st of Current Month se Aaj tak" onclick="setIncomeExpPreset('this_month')">This Month</button>
+      <button type="button" class="mini-btn" style="background:#6d28d9;" title="Last 1 Month (30 Days)" onclick="setIncomeExpPreset('1month')">1 Month</button>
       <span style="border-left:1px solid #94a3b8;height:20px;margin:0 4px;"></span>
-      <input type="date" id="expDate" />
-      <input type="text" id="expTitle" placeholder="Expense (e.g. Kiraya, Bijli)" style="width:155px;" />
-      <input type="number" id="expAmt" placeholder="Amount" step="0.01" style="width:95px;" />
-      <button type="button" class="btn btn-save" onclick="addExpense()">+ Add Expense</button>
+      <button type="button" class="btn btn-save" style="background:linear-gradient(180deg,#d97706 0%,#b45309 100%);border-color:#92400e;" onclick="openExpenseVoucherModal(-1)">🧾 Expense Voucher</button>
       <span style="margin-left:auto;display:flex;align-items:center;gap:5px;">
-        <strong id="ieLockBadge" style="color:#b91c1c;font-size:12px;">Status: Locked</strong>
+        <strong id="ieLockBadge" style="color:#15803d;font-size:12px;">Status: Unlocked</strong>
         <input type="password" id="iePinInput" placeholder="Enter Password" autocomplete="off" style="width:110px;" onkeydown="if(event.key==='Enter'){event.preventDefault();unlockIncomeExpPage();}" />
         <button type="button" class="mini-btn" style="background:#15803d;" onclick="unlockIncomeExpPage()">Unlock</button>
         <button type="button" class="mini-btn" style="background:#475569;" onclick="lockIncomeExpPage()">Lock</button>
       </span>
     </div>
     <div class="grid-wrap">
-      <table><thead id="expHead"><tr><th>Date</th><th>Expense</th><th class="r">Amount</th><th>Del</th></tr></thead><tbody id="expBody"></tbody></table>
+      <table><thead id="expHead"><tr><th>Sr #</th><th>Voucher #</th><th>Date</th><th>Expense</th><th>Note</th><th class="r">Amount</th><th>Voucher</th></tr></thead><tbody id="expBody"></tbody></table>
     </div>
   </div>
 
@@ -3700,6 +3755,7 @@
             <th>Barcode (+ Add)</th>
             <th>Item Name</th>
             <th>Short Name</th>
+            <th class="r" title="Current Stock (Main Unit + 2nd Unit)">Stock</th>
             <th class="r" title="Purchase Price (Salesman Locked)">Purchase Price</th>
             <th class="r" title="Main Unit Sale Price">Main Unit Sale</th>
             <th class="r" title="Tick lagayein to 1 se kam par 2nd Unit Sale ON hoga">☑ 2nd Unit Sale</th>
@@ -4819,6 +4875,52 @@ service cloud.firestore {
     </div>
   </div>
 
+  <!-- EXPENSE VOUCHER MODAL (SLIP-WISE EXPENSE ENTRY, NAVIGATION & 5-DIGIT MASTER PIN DELETE) -->
+  <div class="modal-backdrop" id="expVoucherModal" style="z-index:2500;">
+    <div class="pin-modal-box" style="max-width:480px;border-color:#b45309;">
+      <div class="modal-hdr" style="background:linear-gradient(90deg,#78350f 0%,#b45309 100%);">
+        <span id="evModalTitle">🧾 Expense Voucher</span>
+        <button type="button" class="mini-btn" style="background:#1e293b;" onclick="closeExpenseVoucherModal()">Close</button>
+      </div>
+      <div class="pin-modal-body" style="gap:10px;">
+        <div class="exp-v-hdr-bar">
+          <strong style="font-size:12px;">Voucher #:</strong>
+          <button type="button" class="mini-btn" onclick="moveExpVoucher(-1)">◀</button>
+          <input type="text" id="evNo" readonly style="width:105px;height:26px;text-align:center;font-weight:bold;letter-spacing:0;font-size:13px;background:#fffbe6;border:1px solid #94a3b8;" />
+          <button type="button" class="mini-btn" onclick="moveExpVoucher(1)">▶</button>
+          <span id="evSrBadge" class="exp-sr-pill">Sr #1</span>
+          <span id="evDevBadge" class="dev-tag dev-pc">PC1</span>
+        </div>
+        <div class="qmodal-grid">
+          <div class="cfg-row">
+            <label for="evDate">Voucher Date</label>
+            <input type="date" id="evDate" />
+          </div>
+          <div class="cfg-row">
+            <label for="evAmt">Amount (Rs) *</label>
+            <input type="number" id="evAmt" step="0.01" placeholder="0.00" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('evNote')?.focus();}" />
+          </div>
+          <div class="cfg-row qmodal-full">
+            <label for="evTitle">Expense Title / Mad *</label>
+            <input type="text" id="evTitle" placeholder="e.g. Kiraya, Bijli Bill, Chai, Mazdoori..." autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('evAmt')?.focus();}" />
+          </div>
+          <div class="cfg-row qmodal-full">
+            <label for="evNote">Detail / Remarks (Optional)</label>
+            <input type="text" id="evNote" placeholder="Koi izafi tafseel..." autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();saveExpenseVoucher();}" />
+          </div>
+        </div>
+        <div id="evErr" style="color:#b91c1c;font-size:12px;font-weight:bold;min-height:15px;"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;align-items:center;">
+          <button type="button" id="evDelBtn" class="btn btn-del" style="display:none;" onclick="deleteCurrentExpenseVoucher()">🔒 Delete Voucher</button>
+          <div style="display:flex;gap:6px;margin-left:auto;">
+            <button type="button" class="btn btn-refresh" onclick="newExpenseVoucher()">New / Clear</button>
+            <button type="button" id="evSaveBtn" class="btn btn-save" onclick="saveExpenseVoucher()">💾 Save Voucher [F1]</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="barcode-toast" id="barcodeToast"></div>
   <div id="thermalReceipt"></div>
 
@@ -5027,6 +5129,84 @@ service cloud.firestore {
       if (ta && tb && ta !== tb) return ta - tb;
       if (a.seq !== undefined && b.seq !== undefined && a.seq !== b.seq) return a.seq - b.seq;
       return (a.ord || 0) - (b.ord || 0);
+    }
+
+
+    /* ===================== V49: UNIFIED DUAL-UNIT STOCK FORMATTER ===================== */
+    function getShortUnitTag(u) {
+      const s = String(u || 'PIECE').trim().toUpperCase();
+      if (s === 'KG' || s === 'KILO' || s === 'KILOGRAM') return 'KG';
+      if (s === 'GRAM' || s === 'GM' || s === 'G') return 'G';
+      if (s === 'LTR' || s === 'LITER' || s === 'LITRE' || s === 'L') return 'L';
+      if (s === 'ML') return 'ML';
+      if (s === 'PIECE' || s === 'PCS' || s === 'PC') return 'PC';
+      if (s === 'PACKET' || s === 'PACK' || s === 'PKT') return 'PKT';
+      if (s === 'DABBA' || s === 'DAB') return 'DAB';
+      if (s === 'BOX') return 'BOX';
+      if (s === 'CARTON' || s === 'CTN') return 'CTN';
+      if (s === 'BORI') return 'BORI';
+      if (s === 'BAG') return 'BAG';
+      if (s === 'PRICE' || s === 'RS') return 'RS';
+      return s.slice(0, 4);
+    }
+
+    function fmtCleanStockNum(v) {
+      const n = Number(v || 0);
+      if (!isFinite(n) || Math.abs(n) < 1e-9) return '0';
+      const r = Math.round(n * 100) / 100;
+      return Number.isInteger(r) ? String(r) : String(parseFloat(r.toFixed(2)));
+    }
+
+    function computeDualStockParts(stkVal, u1, u2, factVal) {
+      const stk = Number(stkVal || 0);
+      const u1Raw = String(u1 || 'PIECE').trim().toUpperCase();
+      const u2Raw = String(u2 || u1Raw || 'PIECE').trim().toUpperCase();
+      const fact = Math.max(1, Number(factVal || 1));
+      const u1s = getShortUnitTag(u1Raw);
+      const u2s = getShortUnitTag(u2Raw);
+
+      if (fact > 1 && u1Raw !== u2Raw && u2Raw !== 'PRICE') {
+        const sign = stk < -1e-9 ? '-' : '';
+        const absStk = Math.abs(stk);
+        let whole = Math.floor(absStk + 1e-9);
+        const remMain = Math.max(0, absStk - whole);
+        let subQty = remMain * fact;
+        if (u2Raw === 'GRAM' || u2Raw === 'GM' || u2Raw === 'G' || u2Raw === 'ML') {
+          subQty = Math.round(subQty);
+        } else {
+          subQty = Math.round(subQty * 100) / 100;
+          if (Math.abs(subQty - Math.round(subQty)) < 0.015) subQty = Math.round(subQty);
+        }
+        if (subQty >= fact - 1e-6) {
+          whole += 1;
+          subQty = 0;
+        }
+        if (whole > 0 && subQty > 0) {
+          return { mainTxt: `${sign}${whole} ${u1s}`, subTxt: `${fmtCleanStockNum(subQty)} ${u2s}` };
+        }
+        if (whole > 0) {
+          return { mainTxt: `${sign}${whole} ${u1s}`, subTxt: '' };
+        }
+        if (subQty > 0) {
+          return { mainTxt: `${sign}${fmtCleanStockNum(subQty)} ${u2s}`, subTxt: '' };
+        }
+        return { mainTxt: `0 ${u1s}`, subTxt: '' };
+      }
+
+      return { mainTxt: `${fmtCleanStockNum(stk)} ${u1s}`, subTxt: '' };
+    }
+
+    function formatDualStockText(stkVal, u1, u2, factVal) {
+      const p = computeDualStockParts(stkVal, u1, u2, factVal);
+      return p.subTxt ? `${p.mainTxt} ${p.subTxt}` : p.mainTxt;
+    }
+
+    function formatDualStockHtml(stkVal, u1, u2, factVal) {
+      const p = computeDualStockParts(stkVal, u1, u2, factVal);
+      if (p.subTxt) {
+        return `<span class="dstk-wrap"><span class="dstk-main">${p.mainTxt}</span><span class="dstk-sub">${p.subTxt}</span></span>`;
+      }
+      return `<span class="dstk-wrap"><span class="dstk-main">${p.mainTxt}</span></span>`;
     }
 
     function fmtNum(v) {
@@ -5338,6 +5518,7 @@ service cloud.firestore {
       if (docType === 'sale') return `${d}-`;
       if (docType === 'pur') return `${d}-P`;
       if (docType === 'ret') return `${d}-R`;
+      if (docType === 'exp') return `${d}-E`;
       return `${d}-CF`;
     }
 
@@ -5353,8 +5534,8 @@ service cloud.firestore {
       const d = String(dev || getDeviceId()).toUpperCase();
       const prefix = getDocPrefix(docType, d);
       let maxN = Number((seqCounters[docType] && seqCounters[docType][d]) || 0);
-      const arr = docType === 'sale' ? invs : (docType === 'pur' ? purs : (docType === 'ret' ? saleRets : kTxns));
-      const field = docType === 'sale' ? 'invNo' : (docType === 'pur' ? 'purNo' : (docType === 'ret' ? 'retNo' : 'cfNo'));
+      const arr = docType === 'sale' ? invs : (docType === 'pur' ? purs : (docType === 'ret' ? saleRets : (docType === 'exp' ? exps : kTxns)));
+      const field = docType === 'sale' ? 'invNo' : (docType === 'pur' ? 'purNo' : (docType === 'ret' ? 'retNo' : (docType === 'exp' ? 'expNo' : 'cfNo')));
       arr.forEach(rec => {
         const n = extractSeqForPrefix(rec[field], prefix);
         if (n > maxN) maxN = n;
@@ -5391,9 +5572,9 @@ service cloud.firestore {
     let purs = safeLoad(K_PURS, []);
     let saleRets = safeLoad(K_RETS, []);
     let parties = safeLoad(K_PARTIES, []).filter(p => { const n = String(p.name || '').trim().toLowerCase(); return !(p.type === 'Customer' && (!n || n === '1 * counter sale' || n === 'counter sale' || n === 'cash')); });
-    let seqCounters = safeLoad(K_SEQ, { sale: {}, pur: {}, ret: {}, cf: {} });
-    if (!seqCounters || typeof seqCounters !== 'object') seqCounters = { sale: {}, pur: {}, ret: {}, cf: {} };
-    ['sale', 'pur', 'ret', 'cf'].forEach(k => { if (!seqCounters[k] || typeof seqCounters[k] !== 'object') seqCounters[k] = {}; });
+    let seqCounters = safeLoad(K_SEQ, { sale: {}, pur: {}, ret: {}, cf: {}, exp: {} });
+    if (!seqCounters || typeof seqCounters !== 'object') seqCounters = { sale: {}, pur: {}, ret: {}, cf: {}, exp: {} };
+    ['sale', 'pur', 'ret', 'cf', 'exp'].forEach(k => { if (!seqCounters[k] || typeof seqCounters[k] !== 'object') seqCounters[k] = {}; });
     let kTxns = safeLoad(K_KTXNS, []);
     let exps = safeLoad(K_EXPS, []);
     let archivedMonthly = safeLoad(K_ARCH_PROF, {});
@@ -6664,7 +6845,7 @@ service cloud.firestore {
       storageDump[K_USERS] = JSON.stringify(getAppUsers());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v48-serial-unused-ledger',
+        version: 'v49-expvoucher-dualstk',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -6883,6 +7064,7 @@ Kya aap waqai Restore karna chahte hain?`);
             ensureItemSerialNos();
             ensurePartyAccNos();
             ensureCashFlowNumbers();
+            ensureExpenseVoucherNos();
             await openErpIndexedDb();
             saveAll();
             flushIndexedDbWrite();
@@ -7128,7 +7310,7 @@ Kya aap waqai Restore karna chahte hain?`);
       if (id !== 'profitPage') profitUnlocked = false;
       if (id !== 'incomeExpPage') incomeExpUnlocked = false;
       if (id === 'profitPage') { if (isPinProtectionDisabled()) profitUnlocked = true; document.getElementById('tProfit').classList.add('active'); resetProfitToToday(); drawProfit(); }
-      if (id === 'incomeExpPage') { if (isPinProtectionDisabled()) incomeExpUnlocked = true; document.getElementById('tIncomeExp').classList.add('active'); resetIncomeExpToToday(); drawIncomeExp(); }
+      if (id === 'incomeExpPage') { incomeExpUnlocked = true; document.getElementById('tIncomeExp').classList.add('active'); resetIncomeExpToToday(); drawIncomeExp(); }
       if (id === 'setPage') { document.getElementById('tSet').classList.add('active'); closeStockView(); }
       if (id === 'priceListPage') { document.getElementById('tPriceList').classList.add('active'); initPriceListPage(); }
       if (id === 'shopCfgPage') { document.getElementById('tShopCfg').classList.add('active'); loadShopCfgForm(); }
@@ -7654,13 +7836,7 @@ Kya aap waqai Restore karna chahte hain?`);
         const isExactPartyFocus = !!uniSearchState.showAllOnFocus && q && parties.some(p => allowedTypes.includes(p.type) && String(p.name || '').trim().toLowerCase() === q);
         const mq = (isExactPartyFocus || q === '1 * counter sale' || q === '1 * local purchase' || q === 'general supplier') ? '' : q;
 
-        // Shortcut "1": Purchase -> 1 * LOCAL PURCHASE | Sale Return -> 1 * COUNTER SALE
-        if (kind === 'party_supp_pur' && (!mq || mq === '1' || 'local purchase'.includes(mq))) {
-          rows.push({
-            cells: `<td><strong>#1</strong></td><td><strong>1 * LOCAL PURCHASE</strong></td><td>-</td><td>CASH</td><td class="r" style="color:#15803d;font-weight:bold;">0.00</td>`,
-            apply: () => { setCashPurchaseSupplier(); }
-          });
-        }
+        // Sale Return shortcut "1" -> 1 * COUNTER SALE (Purchase khali rakhne par khud General Supplier save hota hai)
         if (kind === 'party_cust_ret' && (!mq || mq === '1' || 'counter sale'.includes(mq))) {
           rows.push({
             cells: `<td><strong>#1</strong></td><td><strong>1 * COUNTER SALE</strong></td><td>-</td><td>CASH</td><td class="r" style="color:#15803d;font-weight:bold;">0.00</td>`,
@@ -7720,7 +7896,7 @@ Kya aap waqai Restore karna chahte hain?`);
           rankAndFilterItems(mq, items)
             .slice(0, 60).forEach(i => {
               rows.push({
-                cells: `<td><strong>${i.barcode}</strong></td><td><strong>${i.name}</strong></td><td>${i.company || 'LOCAL'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r"><strong>${i.stk}</strong></td>`,
+                cells: `<td><strong>${i.barcode}</strong></td><td><strong>${i.name}</strong></td><td>${i.company || 'LOCAL'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r">${formatDualStockText(i.stk, i.u1, i.u2, i.fact)}</td>`,
                 apply: () => { anchorEl.value = i.name; drawLedger(); }
               });
             });
@@ -7791,7 +7967,7 @@ Kya aap waqai Restore karna chahte hain?`);
         headHtml = '<tr><th>Barcode</th><th>Item Name</th><th>Short Name</th><th>Company</th><th class="r">Sale</th><th class="r">Stock</th></tr>';
         rankAndFilterItems(q, items)
           .slice(0, 35).forEach(i => rows.push({
-            cells: `<td><strong>${i.barcode}</strong></td><td><strong>${i.name}</strong></td><td style="color:#0f766e;">${i.shortName || '-'}</td><td>${i.company || 'LOCAL'}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r"><strong>${i.stk}</strong></td>`,
+            cells: `<td><strong>${i.barcode}</strong></td><td><strong>${i.name}</strong></td><td style="color:#0f766e;">${i.shortName || '-'}</td><td>${i.company || 'LOCAL'}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r">${formatDualStockText(i.stk, i.u1, i.u2, i.fact)}</td>`,
             apply: () => { anchorEl.value = i.name; if (uniSearchState.onSelectCb) uniSearchState.onSelectCb(); }
           }));
       } else if (kind === 'meta_comp' || kind === 'meta_grp' || kind === 'meta_cat') {
@@ -9551,7 +9727,7 @@ Kya aap waqai Restore karna chahte hain?`);
         const cls = idx === draftSearch[mode].activeIdx ? 'active-row' : stkClass(stkNum);
         const exCnt = Array.isArray(i.extraBarcodes) ? i.extraBarcodes.length : 0;
         const shName = i.shortName ? i.shortName : '-';
-        return `<tr class="${cls}" onmousedown="event.preventDefault()" onclick="event.stopPropagation(); ${clickFn}('${escJs(i.barcode)}')"><td><strong>${i.barcode}</strong>${exCnt ? ` <span style="font-size:10px;opacity:0.85;">(+${exCnt})</span>` : ''}</td><td class="s-item-name">${i.name}${i.shortName ? `<span class="s-mob-short-tag">${i.shortName}</span>` : ''}</td><td class="s-col-short">${shName}</td><td class="s-comp s-col-comp">${i.company || 'LOCAL'}</td><td class="s-col-grp">${i.group || 'NONE'}</td><td class="s-cat s-col-cat">${i.category || 'GENERAL'}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r"><strong>${Number(i.sell || 0).toFixed(2)}</strong></td><td class="r"><strong>${stkNum}</strong></td></tr>`;
+        return `<tr class="${cls}" onmousedown="event.preventDefault()" onclick="event.stopPropagation(); ${clickFn}('${escJs(i.barcode)}')"><td><strong>${i.barcode}</strong>${exCnt ? ` <span style="font-size:10px;opacity:0.85;">(+${exCnt})</span>` : ''}</td><td class="s-item-name">${i.name}${i.shortName ? `<span class="s-mob-short-tag">${i.shortName}</span>` : ''}</td><td class="s-col-short">${shName}</td><td class="s-comp s-col-comp">${i.company || 'LOCAL'}</td><td class="s-col-grp">${i.group || 'NONE'}</td><td class="s-cat s-col-cat">${i.category || 'GENERAL'}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r"><strong>${Number(i.sell || 0).toFixed(2)}</strong></td><td class="r dstk-cell">${formatDualStockHtml(stkNum, i.u1, i.u2, i.fact)}</td></tr>`;
       }).join('') : '<tr><td colspan="9" style="text-align:center;color:#b91c1c;font-weight:bold;padding:8px;">کوئی محفوظ آئٹم نہیں ملا — صرف سیو آئٹم سلیکٹ ہو سکتا ہے</td></tr>';
 
       positionSearchPopup(mode);
@@ -9791,7 +9967,7 @@ Kya aap waqai Restore karna chahte hain?`);
         const dLineVal = Number(l.disc || 0);
         const tdDiscPc = df.discPc ? `<td class="r"><input id="sale_discPc_${i}" class="g-in" type="number" step="0.01" value="${dPcVal}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'discPc',this.value)" onkeydown="handleCellKey(event,'sale','discPc',${i})" /></td>` : '';
         const tdDiscLine = df.discLine ? `<td class="r"><input id="sale_disc_${i}" class="g-in" type="number" step="0.01" value="${dLineVal}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'disc',this.value)" onkeydown="handleCellKey(event,'sale','disc',${i})" /></td>` : '';
-        return `<tr onclick="setActiveSaleRow(${i})"><td class="col-sr">${i + 1}</td><td><input id="sale_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" onfocus="setActiveSaleRow(${i})" oninput="onEditRowBarcode('sale',${i},this.value,this)" onblur="onRowInputBlur('sale','bar',${i},this)" onkeydown="handleCellKey(event,'sale','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="sale_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" onfocus="setActiveSaleRow(${i})" oninput="onEditRowItemName('sale',${i},this.value,this)" onblur="onRowInputBlur('sale','name',${i},this)" onkeydown="handleCellKey(event,'sale','name',${i})" /><button type="button" tabindex="-1" class="item-dd-btn" data-mode="sale" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('sale',${i})">⇅</button></div></td><td class="r ${cls}">${l.stk} ${l.u1}</td><td class="r"><input id="sale_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'sale','q1',${i})" /> ${l.u1}</td><td class="r"><input id="sale_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'sale','q2',${i})" /> ${l.u2}</td><td class="r"><input id="sale_sell_${i}" class="g-in" type="number" step="0.01" value="${getLineDisplayRate(l)}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'sale','sell',${i})" /></td>${tdDiscPc}${tdDiscLine}<td class="r"><input id="sale_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'sale','tot',${i})" /></td><td class="col-del"><button id="sale_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onfocus="setActiveSaleRow(${i})" onclick="delLine(${i})" onkeydown="handleCellKey(event,'sale','del',${i})">X</button></td></tr>`;
+        return `<tr onclick="setActiveSaleRow(${i})"><td class="col-sr">${i + 1}</td><td><input id="sale_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" onfocus="setActiveSaleRow(${i})" oninput="onEditRowBarcode('sale',${i},this.value,this)" onblur="onRowInputBlur('sale','bar',${i},this)" onkeydown="handleCellKey(event,'sale','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="sale_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" onfocus="setActiveSaleRow(${i})" oninput="onEditRowItemName('sale',${i},this.value,this)" onblur="onRowInputBlur('sale','name',${i},this)" onkeydown="handleCellKey(event,'sale','name',${i})" /><button type="button" tabindex="-1" class="item-dd-btn" data-mode="sale" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('sale',${i})">⇅</button></div></td><td class="r dstk-cell ${cls}">${formatDualStockHtml(l.stk, l.u1, l.u2, l.fact)}</td><td class="r"><input id="sale_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'sale','q1',${i})" /> ${l.u1}</td><td class="r"><input id="sale_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'sale','q2',${i})" /> ${l.u2}</td><td class="r"><input id="sale_sell_${i}" class="g-in" type="number" step="0.01" value="${getLineDisplayRate(l)}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'sale','sell',${i})" /></td>${tdDiscPc}${tdDiscLine}<td class="r"><input id="sale_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onfocus="setActiveSaleRow(${i})" onchange="editLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'sale','tot',${i})" /></td><td class="col-del"><button id="sale_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onfocus="setActiveSaleRow(${i})" onclick="delLine(${i})" onkeydown="handleCellKey(event,'sale','del',${i})">X</button></td></tr>`;
       }).join('');
       const entryIdx = lines.length;
       html += `<tr style="background:#f8fbff;"><td class="col-sr">►</td><td><input id="sale_bar_${entryIdx}" type="text" class="cell-in" placeholder="Exact Barcode + Enter" value="${draftSearch.sale.bar}" onfocus="openAndFilter('sale','bar',this.value, document.getElementById('sale_name_${entryIdx}'), -1)" oninput="openAndFilter('sale','bar',this.value, document.getElementById('sale_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'sale','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="sale_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Item Name likhein..." value="${draftSearch.sale.name}" onfocus="openAndFilter('sale','name',this.value, this, -1, true)" oninput="openAndFilter('sale','name',this.value, this, -1)" onkeydown="handleCellKey(event,'sale','name',${entryIdx})" /><button type="button" tabindex="-1" class="item-dd-btn" data-mode="sale" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('sale','name','',document.getElementById('sale_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="${6 + extraCols}" style="font-size:12px;color:#334155;">${isViewing ? 'Purani invoice mein naya item add karein aur Update Bill [F1] dabayein' : 'Exact Barcode + Enter (ya khali Enter se Item Name)'}</td></tr>`;
@@ -10128,8 +10304,9 @@ Kya aap waqai Restore karna chahte hain?`);
 
     function setCashPurchaseSupplier() {
       const ps = purSlots[curPurSlot];
-      document.getElementById('purSupp').value = '1 * LOCAL PURCHASE';
+      document.getElementById('purSupp').value = '';
       document.getElementById('purPhone').value = '';
+      ps.supp = '';
       ps.partyType = 'Supplier';
       if (ps.viewIdx >= 0) ps.editManualPaid = false; else ps.manualPaid = false;
       closeUniSearch();
@@ -10427,7 +10604,7 @@ Kya aap waqai Restore karna chahte hain?`);
         const effMainDisc = l.mainQtyDisc !== undefined ? Number(l.mainQtyDisc || 0) : Number(mIt?.mainQtyDisc || 0);
         const effBonusQ2 = l.bonusQ2 !== undefined ? Number(l.bonusQ2 || 0) : parseFloat((Number(l.bonusQty || 0) * fact).toFixed(2));
         const tdDiscPc = df.discPc ? `<td class="r"><input id="pur_discPc_${i}" class="g-in" type="number" step="0.01" value="${Number(l.discPc || 0)}" onchange="editPurLine(${i},'discPc',this.value)" onkeydown="handleCellKey(event,'pur','discPc',${i})" /></td>` : '';
-        return `<tr class="${stkClass(l.stk)}"><td class="col-sr">${i + 1}</td><td><input id="pur_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" oninput="onEditRowBarcode('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','bar',${i},this)" onkeydown="handleCellKey(event,'pur','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="pur_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" oninput="onEditRowItemName('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','name',${i},this)" onkeydown="handleCellKey(event,'pur','name',${i})" /><button type="button" tabindex="-1" class="item-dd-btn" data-mode="pur" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('pur',${i})">⇅</button></div></td><td class="r">${l.stk}<span class="pur-u-lbl"> ${l.u1}</span></td><td class="r"><input id="pur_q1_${i}" class="g-in pur-qty-in" type="number" step="1" value="${l.q1}" onchange="editPurLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'pur','q1',${i})" /><span class="pur-u-lbl">${l.u1}</span></td><td class="r"><input id="pur_q2_${i}" class="g-in pur-qty-in" type="number" step="1" value="${l.q2}" onchange="editPurLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'pur','q2',${i})" /><span class="pur-u-lbl">${l.u2}</span></td><td class="r"><input id="pur_bonusQ2_${i}" class="g-in pur-qty-in pur-bonus-in" type="number" step="1" value="${effBonusQ2}" title="2nd Qty Bonus (${l.u2}) — Stock mein add, Cost 0" onchange="editPurLine(${i},'bonusQ2',this.value)" onkeydown="handleCellKey(event,'pur','bonusQ2',${i})" /><span class="pur-u-lbl">${l.u2}</span></td><td class="r"><input id="pur_purRate_${i}" class="g-in" type="number" step="0.01" value="${l.purRate}" onchange="editPurLine(${i},'purRate',this.value)" onkeydown="handleCellKey(event,'pur','purRate',${i})" /></td>${tdDiscPc}<td class="r"><input id="pur_sell_${i}" class="g-in" type="number" step="0.01" value="${effSell}" title="Main Unit Sale (${l.u1})" onchange="editPurLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'pur','sell',${i})" /></td><td class="r"><div class="sub-sale-wrap"><input type="checkbox" tabindex="-1" class="sub-sale-chk" ${effUseSub ? 'checked' : ''} title="Tick lagayein to 2nd Unit Sale ON hoga" onchange="togglePurLineSubSale(${i},this.checked)" /><input id="pur_sell2_${i}" class="g-in${effUseSub ? '' : ' sub-off'}" type="number" step="0.01" value="${effSell2}" ${effUseSub ? '' : 'disabled'} title="2nd Unit Sale (Per ${l.u2})" onchange="editPurLine(${i},'sell2',this.value)" onkeydown="handleCellKey(event,'pur','sell2',${i})" /></div></td><td class="r"><input id="pur_mainQtyDisc_${i}" class="g-in" type="number" step="0.01" value="${effMainDisc}" title="Main Unit Disc (Rs per ${l.u1})" onchange="editPurLine(${i},'mainQtyDisc',this.value)" onkeydown="handleCellKey(event,'pur','mainQtyDisc',${i})" /></td><td class="r"><input id="pur_disc_${i}" class="g-in" type="number" step="0.01" value="${Number(l.disc || 0)}" title="Item Total Purchase Discount (Rs)" onchange="editPurLine(${i},'disc',this.value)" onkeydown="handleCellKey(event,'pur','disc',${i})" /></td><td class="r"><input id="pur_tot_${i}" class="g-in pur-tot-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editPurLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'pur','tot',${i})" /></td><td class="col-del"><button id="pur_del_${i}" type="button" tabindex="-1" class="mini-btn" style="background:#b91c1c;" onclick="delPurLine(${i})" onkeydown="handleCellKey(event,'pur','del',${i})">X</button></td></tr>`;
+        return `<tr class="${stkClass(l.stk)}"><td class="col-sr">${i + 1}</td><td><input id="pur_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" oninput="onEditRowBarcode('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','bar',${i},this)" onkeydown="handleCellKey(event,'pur','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="pur_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" oninput="onEditRowItemName('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','name',${i},this)" onkeydown="handleCellKey(event,'pur','name',${i})" /><button type="button" tabindex="-1" class="item-dd-btn" data-mode="pur" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('pur',${i})">⇅</button></div></td><td class="r dstk-cell">${formatDualStockHtml(l.stk, l.u1, l.u2, l.fact)}</td><td class="r"><input id="pur_q1_${i}" class="g-in pur-qty-in" type="number" step="1" value="${l.q1}" onchange="editPurLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'pur','q1',${i})" /><span class="pur-u-lbl">${l.u1}</span></td><td class="r"><input id="pur_q2_${i}" class="g-in pur-qty-in" type="number" step="1" value="${l.q2}" onchange="editPurLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'pur','q2',${i})" /><span class="pur-u-lbl">${l.u2}</span></td><td class="r"><input id="pur_bonusQ2_${i}" class="g-in pur-qty-in pur-bonus-in" type="number" step="1" value="${effBonusQ2}" title="2nd Qty Bonus (${l.u2}) — Stock mein add, Cost 0" onchange="editPurLine(${i},'bonusQ2',this.value)" onkeydown="handleCellKey(event,'pur','bonusQ2',${i})" /><span class="pur-u-lbl">${l.u2}</span></td><td class="r"><input id="pur_purRate_${i}" class="g-in" type="number" step="0.01" value="${l.purRate}" onchange="editPurLine(${i},'purRate',this.value)" onkeydown="handleCellKey(event,'pur','purRate',${i})" /></td>${tdDiscPc}<td class="r"><input id="pur_sell_${i}" class="g-in" type="number" step="0.01" value="${effSell}" title="Main Unit Sale (${l.u1})" onchange="editPurLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'pur','sell',${i})" /></td><td class="r"><div class="sub-sale-wrap"><input type="checkbox" tabindex="-1" class="sub-sale-chk" ${effUseSub ? 'checked' : ''} title="Tick lagayein to 2nd Unit Sale ON hoga" onchange="togglePurLineSubSale(${i},this.checked)" /><input id="pur_sell2_${i}" class="g-in${effUseSub ? '' : ' sub-off'}" type="number" step="0.01" value="${effSell2}" ${effUseSub ? '' : 'disabled'} title="2nd Unit Sale (Per ${l.u2})" onchange="editPurLine(${i},'sell2',this.value)" onkeydown="handleCellKey(event,'pur','sell2',${i})" /></div></td><td class="r"><input id="pur_mainQtyDisc_${i}" class="g-in" type="number" step="0.01" value="${effMainDisc}" title="Main Unit Disc (Rs per ${l.u1})" onchange="editPurLine(${i},'mainQtyDisc',this.value)" onkeydown="handleCellKey(event,'pur','mainQtyDisc',${i})" /></td><td class="r"><input id="pur_disc_${i}" class="g-in" type="number" step="0.01" value="${Number(l.disc || 0)}" title="Item Total Purchase Discount (Rs)" onchange="editPurLine(${i},'disc',this.value)" onkeydown="handleCellKey(event,'pur','disc',${i})" /></td><td class="r"><input id="pur_tot_${i}" class="g-in pur-tot-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editPurLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'pur','tot',${i})" /></td><td class="col-del"><button id="pur_del_${i}" type="button" tabindex="-1" class="mini-btn" style="background:#b91c1c;" onclick="delPurLine(${i})" onkeydown="handleCellKey(event,'pur','del',${i})">X</button></td></tr>`;
       }).join('');
       const entryIdx = lines.length;
       html += `<tr style="background:#f8fbff;"><td class="col-sr">►</td><td><input id="pur_bar_${entryIdx}" type="text" class="cell-in" placeholder="Barcode + Enter" value="${draftSearch.pur.bar}" onfocus="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'), -1)" oninput="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'pur','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="pur_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Item Name / Barcode..." value="${draftSearch.pur.name}" onfocus="openAndFilter('pur','name',this.value, this, -1, true)" oninput="openAndFilter('pur','name',this.value, this, -1)" onkeydown="handleCellKey(event,'pur','name',${entryIdx})" /><button type="button" tabindex="-1" class="item-dd-btn" data-mode="pur" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('pur','name','',document.getElementById('pur_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="${11 + extraCols}" style="font-size:12px;color:#334155;">${isViewing ? 'Purani purchase mein tabdeeli kar ke Update Purchase [F1] dabayein' : 'Barcode ya Item Name likhein • Tab / Enter se aage jayein'}</td></tr>`;
@@ -10849,7 +11026,7 @@ Kya aap waqai Restore karna chahte hain?`);
         const safeBar = String(l.bar || '').replace(/"/g, '&quot;');
         const tdDiscPc = df.discPc ? `<td class="r"><input id="ret_discPc_${i}" class="g-in" type="number" step="0.01" value="${Number(l.discPc || 0)}" onchange="editRetLine(${i},'discPc',this.value)" onkeydown="handleCellKey(event,'ret','discPc',${i})" /></td>` : '';
         const tdDiscLine = df.discLine ? `<td class="r"><input id="ret_disc_${i}" class="g-in" type="number" step="0.01" value="${Number(l.disc || 0)}" onchange="editRetLine(${i},'disc',this.value)" onkeydown="handleCellKey(event,'ret','disc',${i})" /></td>` : '';
-        return `<tr><td class="col-sr">${i + 1}</td><td><input id="ret_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" oninput="onEditRowBarcode('ret',${i},this.value,this)" onblur="onRowInputBlur('ret','bar',${i},this)" onkeydown="handleCellKey(event,'ret','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="ret_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" oninput="onEditRowItemName('ret',${i},this.value,this)" onblur="onRowInputBlur('ret','name',${i},this)" onkeydown="handleCellKey(event,'ret','name',${i})" /><button type="button" tabindex="-1" class="item-dd-btn" data-mode="ret" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('ret',${i})">⇅</button></div></td><td class="r ${stkClass(l.stk)}">${l.stk} ${l.u1}</td><td class="r"><input id="ret_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onchange="editRetLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'ret','q1',${i})" /> ${l.u1}</td><td class="r"><input id="ret_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onchange="editRetLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'ret','q2',${i})" /> ${l.u2}</td><td class="r"><input id="ret_sell_${i}" class="g-in" type="number" step="0.01" value="${l.sell}" onchange="editRetLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'ret','sell',${i})" /></td>${tdDiscPc}${tdDiscLine}<td class="r"><input id="ret_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editRetLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'ret','tot',${i})" /></td><td class="col-del"><button id="ret_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onclick="delRetLine(${i})" onkeydown="handleCellKey(event,'ret','del',${i})">X</button></td></tr>`;
+        return `<tr><td class="col-sr">${i + 1}</td><td><input id="ret_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" oninput="onEditRowBarcode('ret',${i},this.value,this)" onblur="onRowInputBlur('ret','bar',${i},this)" onkeydown="handleCellKey(event,'ret','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="ret_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" oninput="onEditRowItemName('ret',${i},this.value,this)" onblur="onRowInputBlur('ret','name',${i},this)" onkeydown="handleCellKey(event,'ret','name',${i})" /><button type="button" tabindex="-1" class="item-dd-btn" data-mode="ret" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('ret',${i})">⇅</button></div></td><td class="r dstk-cell ${stkClass(l.stk)}">${formatDualStockHtml(l.stk, l.u1, l.u2, l.fact)}</td><td class="r"><input id="ret_q1_${i}" class="g-in" type="number" step="1" value="${l.q1}" onchange="editRetLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'ret','q1',${i})" /> ${l.u1}</td><td class="r"><input id="ret_q2_${i}" class="g-in" type="number" step="1" value="${l.q2}" onchange="editRetLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'ret','q2',${i})" /> ${l.u2}</td><td class="r"><input id="ret_sell_${i}" class="g-in" type="number" step="0.01" value="${l.sell}" onchange="editRetLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'ret','sell',${i})" /></td>${tdDiscPc}${tdDiscLine}<td class="r"><input id="ret_tot_${i}" class="g-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editRetLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'ret','tot',${i})" /></td><td class="col-del"><button id="ret_del_${i}" type="button" class="mini-btn" style="background:#b91c1c;" onclick="delRetLine(${i})" onkeydown="handleCellKey(event,'ret','del',${i})">X</button></td></tr>`;
       }).join('');
       const entryIdx = retLines.length;
       html += `<tr style="background:#f8fbff;"><td class="col-sr">►</td><td><input id="ret_bar_${entryIdx}" type="text" class="cell-in" placeholder="Exact Barcode + Enter" value="${draftSearch.ret.bar}" onfocus="openAndFilter('ret','bar',this.value, document.getElementById('ret_name_${entryIdx}'), -1)" oninput="openAndFilter('ret','bar',this.value, document.getElementById('ret_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'ret','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="ret_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Return Item Name likhein..." value="${draftSearch.ret.name}" onfocus="openAndFilter('ret','name',this.value, this, -1, true)" oninput="openAndFilter('ret','name',this.value, this, -1)" onkeydown="handleCellKey(event,'ret','name',${entryIdx})" /><button type="button" tabindex="-1" class="item-dd-btn" data-mode="ret" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('ret','name','',document.getElementById('ret_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="${6 + extraCols}" style="font-size:12px;color:#334155;">${isViewing ? 'Purane sale return mein tabdeeli kar ke Update Return [F1] dabayein' : 'Exact Barcode + Enter (ya khali Enter se Item Name)'}</td></tr>`;
@@ -12928,27 +13105,42 @@ Kya aap waqai Restore karna chahte hain?`);
       if (mode === 'category') document.getElementById('pFilterCat').value = val;
       setProfitMode('item');
     }
+    function getThisMonthStartIso() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
+    }
+
     function resetIncomeExpToToday() {
       ieViewMode = 'expenses';
       const today = getLocalTodayIso();
       const f = document.getElementById('ieFromDate');
       const t = document.getElementById('ieToDate');
-      const e = document.getElementById('expDate');
       if (f) f.value = today;
       if (t) t.value = today;
-      if (e) e.value = today;
       const btnMap = { expenses: 'ieBtnExp', monthly: 'ieBtnMonthly', yearly: 'ieBtnYearly' };
       Object.keys(btnMap).forEach(k => document.getElementById(btnMap[k])?.classList.toggle('active', k === 'expenses'));
     }
-    function setIncomeExpToday() {
+
+    function setIncomeExpPreset(preset) {
       const today = getLocalTodayIso();
       const f = document.getElementById('ieFromDate');
       const t = document.getElementById('ieToDate');
-      if (f) f.value = today;
       if (t) t.value = today;
+      if (f) {
+        if (preset === '7days') f.value = getDaysAgoIso(6);
+        else if (preset === 'this_month') f.value = getThisMonthStartIso();
+        else f.value = getOneMonthAgoIso();
+      }
       drawIncomeExp();
     }
-    function initIncomeExpDates() { const today = getLocalTodayIso(); if (!document.getElementById('ieFromDate').value) document.getElementById('ieFromDate').value = today; if (!document.getElementById('ieToDate').value) document.getElementById('ieToDate').value = today; if (!document.getElementById('expDate').value) document.getElementById('expDate').value = today; }
+
+    function initIncomeExpDates() {
+      const today = getLocalTodayIso();
+      const f = document.getElementById('ieFromDate');
+      const t = document.getElementById('ieToDate');
+      if (f && !f.value) f.value = today;
+      if (t && !t.value) t.value = today;
+    }
     function isDateInRange(d, fromD, toD) { if (!d) return false; if (fromD && d < fromD) return false; if (toD && d > toD) return false; return true; }
     function getNetProfitByPredicate(predFn) { return invs.filter(predFn).reduce((a, b) => a + getInvFinancials(b).profit, 0) - saleRets.filter(predFn).reduce((a, b) => a + getRetFinancials(b).profitMinus, 0); }
     function unlockProfitPage() {
@@ -12969,12 +13161,181 @@ Kya aap waqai Restore karna chahte hain?`);
     }
     function lockIncomeExpPage() { incomeExpUnlocked = false; drawIncomeExp(); }
 
-    function addExpense() {
-      const date = document.getElementById('expDate').value || getLocalTodayIso(); const title = document.getElementById('expTitle').value.trim(); const amt = parseFloat(document.getElementById('expAmt').value);
-      if (!title || isNaN(amt) || amt <= 0) return alert('Expense aur amount likhein.');
-      exps.unshift({ id: Date.now(), date, title, amt }); document.getElementById('expTitle').value = ''; document.getElementById('expAmt').value = ''; saveAll(); drawIncomeExp();
+    /* ===================== V49: SLIP-WISE EXPENSE VOUCHER SYSTEM (SERIAL # + VOUCHER # + 5-DIGIT MASTER PIN DELETE) ===================== */
+    let expVoucherIdx = -1;
+
+    function ensureExpenseVoucherNos() {
+      let changed = false;
+      const usedSr = new Set();
+      for (let i = exps.length - 1; i >= 0; i--) {
+        const sr = parseInt(exps[i].serialNo, 10);
+        if (!isNaN(sr) && sr > 0 && !usedSr.has(sr)) {
+          exps[i].serialNo = sr;
+          usedSr.add(sr);
+        } else {
+          exps[i].serialNo = 0;
+        }
+      }
+      let nextSr = 1;
+      for (let i = exps.length - 1; i >= 0; i--) {
+        if (!exps[i].serialNo) {
+          while (usedSr.has(nextSr)) nextSr++;
+          exps[i].serialNo = nextSr;
+          usedSr.add(nextSr);
+          nextSr++;
+          changed = true;
+        }
+        if (!exps[i].expNo) {
+          exps[i].expNo = allocateNextDocNo('exp');
+          exps[i].device = exps[i].device || getDeviceId();
+          changed = true;
+        }
+        if (exps[i].note === undefined) exps[i].note = '';
+      }
+      return changed;
     }
-    function delExpense(id) { requirePin(() => { exps = exps.filter(e => e.id !== id); saveAll(); drawIncomeExp(); }); }
+
+    function getNextExpSerialNo() {
+      ensureExpenseVoucherNos();
+      let maxSr = 0;
+      for (let i = 0; i < exps.length; i++) {
+        const sr = parseInt(exps[i].serialNo, 10);
+        if (!isNaN(sr) && sr > maxSr) maxSr = sr;
+      }
+      return maxSr + 1;
+    }
+
+    function renderExpenseVoucherModal() {
+      ensureExpenseVoucherNos();
+      const errEl = document.getElementById('evErr');
+      if (errEl) errEl.innerText = '';
+      const delBtn = document.getElementById('evDelBtn');
+      const saveBtn = document.getElementById('evSaveBtn');
+      const titleHdr = document.getElementById('evModalTitle');
+
+      if (expVoucherIdx >= 0 && exps[expVoucherIdx]) {
+        const e = exps[expVoucherIdx];
+        document.getElementById('evNo').value = e.expNo || '';
+        document.getElementById('evSrBadge').innerText = `Sr #${e.serialNo || '-'}`;
+        applyDeviceBadge('evDevBadge', e.device || 'PC1');
+        document.getElementById('evDate').value = e.date || getLocalTodayIso();
+        document.getElementById('evTitle').value = e.title || '';
+        document.getElementById('evAmt').value = Number(e.amt || 0);
+        document.getElementById('evNote').value = e.note || '';
+        if (titleHdr) titleHdr.innerText = `🧾 Expense Voucher — ${e.expNo} (Sr #${e.serialNo})`;
+        if (delBtn) delBtn.style.display = 'inline-block';
+        if (saveBtn) { saveBtn.innerText = '💾 Update Voucher [F1]'; saveBtn.classList.remove('btn-save'); saveBtn.classList.add('btn-update'); }
+      } else {
+        expVoucherIdx = -1;
+        const nextNo = peekNextDocNo('exp');
+        const nextSr = getNextExpSerialNo();
+        document.getElementById('evNo').value = nextNo;
+        document.getElementById('evSrBadge').innerText = `Sr #${nextSr}`;
+        applyDeviceBadge('evDevBadge', getDeviceId());
+        document.getElementById('evDate').value = getLocalTodayIso();
+        document.getElementById('evTitle').value = '';
+        document.getElementById('evAmt').value = '';
+        document.getElementById('evNote').value = '';
+        if (titleHdr) titleHdr.innerText = `🧾 New Expense Voucher — ${nextNo}`;
+        if (delBtn) delBtn.style.display = 'none';
+        if (saveBtn) { saveBtn.innerText = '💾 Save Voucher [F1]'; saveBtn.classList.remove('btn-update'); saveBtn.classList.add('btn-save'); }
+      }
+    }
+
+    function openExpenseVoucherModal(idx = -1) {
+      if (typeof isSalesmanRole === 'function' && isSalesmanRole()) return;
+      ensureExpenseVoucherNos();
+      expVoucherIdx = (typeof idx === 'number' && idx >= 0 && exps[idx]) ? idx : -1;
+      renderExpenseVoucherModal();
+      document.getElementById('expVoucherModal')?.classList.add('open');
+      setTimeout(() => document.getElementById('evTitle')?.focus(), 30);
+    }
+
+    function openExpenseVoucherById(id) {
+      ensureExpenseVoucherNos();
+      const idx = exps.findIndex(e => String(e.id) === String(id));
+      openExpenseVoucherModal(idx);
+    }
+
+    function closeExpenseVoucherModal() {
+      document.getElementById('expVoucherModal')?.classList.remove('open');
+    }
+
+    function newExpenseVoucher() {
+      expVoucherIdx = -1;
+      renderExpenseVoucherModal();
+      setTimeout(() => document.getElementById('evTitle')?.focus(), 20);
+    }
+
+    function moveExpVoucher(d) {
+      ensureExpenseVoucherNos();
+      if (!exps.length) return showBarcodeToast('Abhi koi saved Expense Voucher nahi hai.');
+      if (d === -1) expVoucherIdx = expVoucherIdx < 0 ? 0 : Math.min(exps.length - 1, expVoucherIdx + 1);
+      else expVoucherIdx = expVoucherIdx <= 0 ? -1 : expVoucherIdx - 1;
+      renderExpenseVoucherModal();
+    }
+
+    function saveExpenseVoucher() {
+      const errEl = document.getElementById('evErr');
+      const date = (document.getElementById('evDate')?.value || '').trim() || getLocalTodayIso();
+      const title = (document.getElementById('evTitle')?.value || '').trim();
+      const amt = parseFloat(document.getElementById('evAmt')?.value);
+      const note = (document.getElementById('evNote')?.value || '').trim();
+      if (!title || isNaN(amt) || amt <= 0) {
+        if (errEl) errEl.innerText = 'Expense ka naam aur sahi Amount (0 se zyada) darj karein!';
+        return;
+      }
+
+      if (expVoucherIdx >= 0 && exps[expVoucherIdx]) {
+        const curIdx = expVoucherIdx;
+        requirePin(() => {
+          if (!exps[curIdx]) return;
+          exps[curIdx] = { ...exps[curIdx], date, title, amt: parseFloat(amt.toFixed(2)), note };
+          saveAll();
+          drawIncomeExp();
+          showBarcodeToast(`✅ Expense Voucher ${exps[curIdx].expNo} update ho gaya!`);
+          newExpenseVoucher();
+        }, true);
+        return;
+      }
+
+      const expNo = allocateNextDocNo('exp');
+      const serialNo = getNextExpSerialNo();
+      const dev = getDeviceId();
+      exps.unshift({
+        id: Date.now(),
+        serialNo,
+        expNo,
+        device: dev,
+        date,
+        title,
+        note,
+        amt: parseFloat(amt.toFixed(2)),
+        ts: Date.now()
+      });
+      saveAll();
+      drawIncomeExp();
+      showBarcodeToast(`✅ Expense Voucher ${expNo} (Sr #${serialNo}) Save ho gaya!`);
+      newExpenseVoucher();
+    }
+
+    function deleteCurrentExpenseVoucher() {
+      if (expVoucherIdx < 0 || !exps[expVoucherIdx]) return;
+      const target = exps[expVoucherIdx];
+      const targetId = target.id;
+      // ALWAYS require 5-digit PC Master Password before deleting an Expense Voucher!
+      requirePin(() => {
+        const idx = exps.findIndex(e => String(e.id) === String(targetId));
+        if (idx === -1) return;
+        const e = exps[idx];
+        if (!confirm(`Kya aap Expense Voucher ${e.expNo} (Sr #${e.serialNo} — ${e.title} Rs ${Number(e.amt || 0).toFixed(2)}) delete karna chahte hain?`)) return;
+        exps.splice(idx, 1);
+        saveAll();
+        drawIncomeExp();
+        showBarcodeToast(`🗑️ Expense Voucher ${e.expNo} delete ho gaya!`);
+        newExpenseVoucher();
+      }, true);
+    }
 
     function getItemMeta(bar, nameHint = '', lineObj = null) {
       const bStr = String(bar || '').trim().toLowerCase();
@@ -13427,9 +13788,15 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     function drawIncomeExp() {
-      if (!document.getElementById('expDate').value) document.getElementById('expDate').value = getLocalTodayIso();
-      let fromD = document.getElementById('ieFromDate').value || '';
-      let toD = document.getElementById('ieToDate').value || '';
+      ensureExpenseVoucherNos();
+      const fEl = document.getElementById('ieFromDate');
+      const tEl = document.getElementById('ieToDate');
+      if (ieViewMode === 'expenses') {
+        if (fEl && !fEl.value) fEl.value = getLocalTodayIso();
+        if (tEl && !tEl.value) tEl.value = getLocalTodayIso();
+      }
+      let fromD = fEl?.value || '';
+      let toD = tEl?.value || '';
       if (fromD && toD && fromD > toD) { const t = fromD; fromD = toD; toD = t; }
       const hasRange = !!(fromD || toD);
       const badge = document.getElementById('ieLockBadge');
@@ -13440,8 +13807,8 @@ Kya aap waqai Restore karna chahte hain?`);
         document.getElementById('ieTotalExp').innerText = '🔒 Locked';
         const netEl = document.getElementById('ieNetInc');
         netEl.innerText = '🔒 Locked'; netEl.style.color = '#16324f';
-        if (headEl) headEl.innerHTML = '<tr><th>Date</th><th>Expense</th><th class="r">Amount</th><th>Del</th></tr>';
-        document.getElementById('expBody').innerHTML = '<tr><td colspan="4" style="text-align:center;color:#64748b;font-weight:bold;">🔒 Locked — Password darj kar ke Unlock karein</td></tr>';
+        if (headEl) headEl.innerHTML = '<tr><th>Sr #</th><th>Voucher #</th><th>Date</th><th>Expense</th><th>Note</th><th class="r">Amount</th><th>Voucher</th></tr>';
+        document.getElementById('expBody').innerHTML = '<tr><td colspan="7" style="text-align:center;color:#64748b;font-weight:bold;">🔒 Locked — Password darj kar ke Unlock karein</td></tr>';
         return;
       }
       badge.innerText = 'Status: Unlocked'; badge.style.color = '#15803d';
@@ -13490,10 +13857,10 @@ Kya aap waqai Restore karna chahte hain?`);
         return;
       }
 
-      if (headEl) headEl.innerHTML = '<tr><th>Date</th><th>Expense</th><th class="r">Amount</th><th>Del</th></tr>';
+      if (headEl) headEl.innerHTML = '<tr><th>Sr #</th><th>Voucher #</th><th>Date</th><th>Expense</th><th>Note</th><th class="r">Amount</th><th>Voucher</th></tr>';
       document.getElementById('expBody').innerHTML = filteredExps.length
-        ? filteredExps.map(e => `<tr><td>${fmtDateDMY(e.date)}</td><td>${e.title}</td><td class="r" style="color:#b91c1c;">${Number(e.amt).toFixed(2)}</td><td><button type="button" class="mini-btn" style="background:#b91c1c;" onclick="delExpense(${e.id})">X</button></td></tr>`).join('')
-        : '<tr><td colspan="4" style="text-align:center;">Is date range mein koi expense record nahi</td></tr>';
+        ? filteredExps.map(e => `<tr style="cursor:pointer;" onclick="openExpenseVoucherById('${e.id}')"><td><strong>#${e.serialNo || '-'}</strong></td><td><strong>${e.expNo || '-'}</strong></td><td>${fmtDateDMY(e.date)}</td><td><strong>${e.title}</strong></td><td>${e.note || '-'}</td><td class="r" style="color:#b91c1c;font-weight:bold;">${Number(e.amt).toFixed(2)}</td><td><button type="button" class="mini-btn" style="background:#1d4ed8;" onclick="event.stopPropagation();openExpenseVoucherById('${e.id}')">Open Slip</button></td></tr>`).join('')
+        : '<tr><td colspan="7" style="text-align:center;">Is date range mein koi expense voucher nahi</td></tr>';
     }
 
     const MASTER_FIELD_ORDER = ['mBar','mName','mShortName','mComp','mGrp','mCat','mUnit1','mUnit2','mFact','mPur','mSell','mSell2','mMainDisc','mStk'];
@@ -14371,7 +14738,7 @@ Kya aap waqai Restore karna chahte hain?`);
         const delBtn = isSales ? '' : (!isZeroStk
           ? `<button type="button" class="mini-btn btn-del-locked" title="Sirf 0 stock wala item delete ho sakta hai (+ ya - stock locked hai)" onclick="deleteMasterRow('${escJs(i.barcode)}')">🔒</button>`
           : `<button type="button" class="mini-btn" style="background:#b91c1c;" title="0 stock item delete karein (Slips mein naam mehfooz rahega)" onclick="deleteMasterRow('${escJs(i.barcode)}')">Del</button>`);
-        return `<tr><td><strong>#${i.serialNo || '-'}</strong></td><td><strong>${i.barcode}</strong>${badgeHtml}</td><td class="m-col-name"><strong>${i.name}</strong></td><td>${i.shortName || '-'}</td><td>${i.company || 'LOCAL'}</td><td>${i.group || 'NONE'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r">${Number(i.avg || 0).toFixed(2)}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r ${stkClass(i.stk)}">${i.stk}</td><td><div class="m-act-cell"><button type="button" class="mini-btn" onclick="editMasterRow('${escJs(i.barcode)}')">Edit</button>${delBtn}</div></td></tr>`;
+        return `<tr><td><strong>#${i.serialNo || '-'}</strong></td><td><strong>${i.barcode}</strong>${badgeHtml}</td><td class="m-col-name"><strong>${i.name}</strong></td><td>${i.shortName || '-'}</td><td>${i.company || 'LOCAL'}</td><td>${i.group || 'NONE'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r">${Number(i.avg || 0).toFixed(2)}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r dstk-cell ${stkClass(i.stk)}">${formatDualStockHtml(i.stk, i.u1, i.u2, i.fact)}</td><td><div class="m-act-cell"><button type="button" class="mini-btn" onclick="editMasterRow('${escJs(i.barcode)}')">Edit</button>${delBtn}</div></td></tr>`;
       }).join('');
 
       if (filtered.length > slice.length) {
@@ -14826,6 +15193,7 @@ Kya aap waqai Restore karna chahte hain?`);
     document.addEventListener('keydown', (e) => {
       const pageId = getActivePageId();
       if (e.key === 'F1') {
+        if (document.getElementById('expVoucherModal')?.classList.contains('open')) { e.preventDefault(); saveExpenseVoucher(); return; }
         if (document.getElementById('extraBarModal')?.classList.contains('open')) { e.preventDefault(); doneExtraBarcodesModal(); return; }
         if (document.getElementById('quickPartyModal')?.classList.contains('open')) { e.preventDefault(); saveQuickPartyModal(); return; }
         if (document.getElementById('quickItemModal')?.classList.contains('open')) { e.preventDefault(); saveQuickItemModal(); return; }
@@ -16199,6 +16567,7 @@ Kya aap waqai Restore karna chahte hain?`);
           </td>
           <td><input id="pl_name_${idx}" class="pl-in${lockCls}" style="font-weight:bold;" type="text" value="${safeName}" ${lockAttr} title="${isSales ? 'Locked for Salesman' : 'Item Name'}" onchange="savePriceListRow(${idx},'${jsBar}',true)" onkeydown="handlePlKey(event,${idx},'name','${jsBar}')" /></td>
           <td><input id="pl_short_${idx}" class="pl-in" type="text" value="${safeShort}" placeholder="Short Name" onchange="savePriceListRow(${idx},'${jsBar}',true)" onkeydown="handlePlKey(event,${idx},'short','${jsBar}')" /></td>
+          <td class="r dstk-cell ${stkClass(it.stk)}" title="Current Stock">${formatDualStockHtml(it.stk, it.u1, it.u2, it.fact)}</td>
           <td><input id="pl_pur_${idx}" class="pl-in r${lockCls}" type="number" step="0.01" value="${purVal}" ${lockAttr} title="${isSales ? 'Locked for Salesman' : 'Purchase Price'}" onchange="savePriceListRow(${idx},'${jsBar}',true)" onkeydown="handlePlKey(event,${idx},'pur','${jsBar}')" /></td>
           <td><input id="pl_sell_${idx}" class="pl-in r" type="number" step="0.01" value="${sellVal}" title="Main Unit Sale (${it.u1 || 'PIECE'})" onchange="savePriceListRow(${idx},'${jsBar}',true)" onkeydown="handlePlKey(event,${idx},'sell','${jsBar}')" /></td>
           <td>
@@ -16219,10 +16588,10 @@ Kya aap waqai Restore karna chahte hain?`);
 
       if (filtered.length > slice.length) {
         const rem = filtered.length - slice.length;
-        rowsHtml += `<tr class="load-more-row"><td colspan="8">Showing ${slice.length} of ${filtered.length} items &nbsp; <button type="button" class="mini-btn" style="background:#1d4ed8;" onclick="loadMorePriceListRows(false)">Load +200 More</button> <button type="button" class="mini-btn" style="background:#475569;" onclick="loadMorePriceListRows(true)">Show All (${rem} more)</button></td></tr>`;
+        rowsHtml += `<tr class="load-more-row"><td colspan="9">Showing ${slice.length} of ${filtered.length} items &nbsp; <button type="button" class="mini-btn" style="background:#1d4ed8;" onclick="loadMorePriceListRows(false)">Load +200 More</button> <button type="button" class="mini-btn" style="background:#475569;" onclick="loadMorePriceListRows(true)">Show All (${rem} more)</button></td></tr>`;
       }
 
-      bodyEl.innerHTML = rowsHtml || '<tr><td colspan="8" style="text-align:center;color:#b91c1c;font-weight:bold;padding:12px;">Koi item nahi mila</td></tr>';
+      bodyEl.innerHTML = rowsHtml || '<tr><td colspan="9" style="text-align:center;color:#b91c1c;font-weight:bold;padding:12px;">Koi item nahi mila</td></tr>';
     }
 
 
@@ -16760,6 +17129,7 @@ Kya aap waqai Restore karna chahte hain?`);
     }
 
     ensureItemSerialNos();
+    ensureExpenseVoucherNos();
     applyActiveUserRoleUi();
     initPwaSystem();
     const tickClock = () => { document.getElementById('clockTxt').innerText = fmtDateDMY(getLocalTodayIso()) + '  ' + new Date().toLocaleTimeString(); };
