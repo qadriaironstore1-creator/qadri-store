@@ -2346,16 +2346,63 @@
     body[data-theme="dark"] .login-field label { color: #e2e8f0 !important; }
     body[data-theme="dark"] .login-hint { background: #1e293b !important; border-color: #334155 !important; color: #cbd5e1 !important; }
 
-    /* Compact numeric cells in Purchase Invoice so all columns fit cleanly on PC desktop */
-    #purPage .g-in { width: 56px; padding: 2px 3px; font-size: 12px; }
-    #purPage .g-in.pur-qty-in { width: 48px; }
-    #purPage .g-in.pur-tot-in { width: 64px; }
-    #purPage .col-item-name { width: 205px; min-width: 165px; }
-    #purPage .pur-u-lbl { font-size: 10.5px; color: #475569; margin-left: 1px; }
-    #purPage td, #purPage th { padding: 3px 4px; font-size: 12px; }
+    /* V50: Purchase Invoice 100% Single-Screen Desktop Fit — ZERO Wasted Whitespace, Generous Item Name */
+    #purPage .pur-u-lbl { font-size: 10px; font-weight: bold; color: #475569; margin-left: 2px; flex-shrink: 0; }
+    #purPage .pur-qwrap { display: inline-flex; align-items: center; gap: 1px; width: 100%; justify-content: flex-end; }
+    #purPage .pur-qwrap .g-in { flex: 1 1 auto; width: 100%; min-width: 0; }
     #purPage .pur-bonus-in { background: #ecfdf5 !important; border-color: #10b981 !important; color: #065f46 !important; font-weight: bold; }
     body[data-theme="dark"] #purPage .pur-u-lbl { color: #94a3b8 !important; }
     body[data-theme="dark"] #purPage .pur-bonus-in { background: #064e3b !important; color: #a7f3d0 !important; border-color: #34d399 !important; }
+
+    @media screen and (min-width: 901px) {
+      #purPage #purGridWrap { overflow-x: hidden !important; overflow-y: auto !important; }
+      #purPage #purGridWrap table { width: 100% !important; table-layout: fixed !important; }
+      #purPage #purGridWrap th {
+        white-space: normal !important;
+        line-height: 1.12 !important;
+        padding: 3px 2px !important;
+        font-size: 11px !important;
+        text-align: center !important;
+        vertical-align: middle !important;
+      }
+      #purPage #purGridWrap td {
+        padding: 2px 2px !important;
+        font-size: 11.5px !important;
+        overflow: hidden;
+      }
+      #purPage .g-in {
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 24px !important;
+        padding: 1px 3px !important;
+        font-size: 12px !important;
+        box-sizing: border-box !important;
+      }
+      #purPage .cell-in { width: 100% !important; min-width: 0 !important; padding: 1px 4px !important; font-size: 12px !important; }
+      #purPage .item-name-in { font-size: var(--pc-sale-item-font) !important; height: 26px !important; }
+      #purPage .sub-sale-wrap { gap: 2px !important; width: 100% !important; }
+      #purPage .sub-sale-wrap .g-in { flex: 1 1 auto !important; width: 100% !important; min-width: 0 !important; }
+      #purPage .dstk-cell { min-width: 0 !important; font-size: 11px !important; padding: 2px 3px !important; overflow: hidden !important; }
+      #purPage .dstk-wrap { gap: 2px !important; justify-content: flex-end !important; width: 100% !important; }
+      #purPage .dstk-sub { padding: 0 2px !important; font-size: 10px !important; }
+
+      /* Exact percentage column widths (Sum = 100% — Item Name extra wide at 22.8%!) */
+      #purPage .pur-c-sr   { width: 2.4% !important; }
+      #purPage .pur-c-bar  { width: 7.4% !important; }
+      #purPage .pur-c-name { width: 22.8% !important; min-width: 0 !important; }
+      #purPage .pur-c-stk  { width: 8.6% !important; }
+      #purPage .pur-c-q1   { width: 6.2% !important; }
+      #purPage .pur-c-q2   { width: 6.2% !important; }
+      #purPage .pur-c-bon  { width: 5.8% !important; }
+      #purPage .pur-c-pur  { width: 6.1% !important; }
+      #purPage .pur-c-dpc  { width: 5.2% !important; }
+      #purPage .pur-c-s1   { width: 6.1% !important; }
+      #purPage .pur-c-s2   { width: 7.4% !important; }
+      #purPage .pur-c-md   { width: 5.4% !important; }
+      #purPage .pur-c-td   { width: 5.4% !important; }
+      #purPage .pur-c-tot  { width: 7.4% !important; }
+      #purPage .pur-c-del  { width: 2.8% !important; }
+    }
 
     /* STRICT SALESMAN ROLE VISIBILITY RULES */
     body.role-salesman #tLedger,
@@ -2810,6 +2857,7 @@
       <button type="button" id="topUserBadge" class="top-user-btn top-user-admin" title="Active Account (Click to Switch User / Logout)" onclick="openUserSwitchModal()">👑 Admin</button>
       <button type="button" id="topInstallAppBtn" class="top-bkp-btn top-inst-btn" style="display:none;" title="Mobile Home Screen ya PC Desktop par alag App Icon install karein" onclick="triggerPwaInstall()">📲 Install App</button>
       <button type="button" id="topCloudPill" class="top-bkp-btn top-cloud-local" title="Firebase Cloud Sync (PC ↔ Mobile) Settings kholein" onclick="openSettingsFolder('cloud')">☁️ Local</button>
+      <button type="button" id="topRefreshBtn" class="top-bkp-btn" style="background:#0ea5e9;color:#ffffff;border-color:#7dd3fc;" title="App Refresh / GitHub se Latest Update Check Karein" onclick="checkPwaUpdateNow()">🔄</button>
       <button type="button" id="topBackupBtn" class="top-bkp-btn top-bkp-ok" title="PC Backup File mein data copy/save karein (Shop band karne se pehle click karein)" onclick="runPcBackupNow(true)">💾 Backup</button>
       <span id="topDevBadge" class="top-dev-pill" title="Device / Terminal ID (Click to change in Settings)" onclick="openSettingsFolder('shop')">PC1</span>
       <span id="clockTxt"></span>
@@ -3030,16 +3078,21 @@
       <table>
         <thead>
           <tr>
-            <th class="col-sr">Sr</th><th style="width:100px;">Barcode</th><th class="col-item-name">Item Name</th>
-            <th class="r">Stock</th><th class="r">Main Unit</th><th class="r">2nd Unit</th>
-            <th class="r" title="2nd Unit Free Bonus Pieces (Stock mein jama, Cost 0)">2nd Unit Bonus</th>
-            <th class="r" id="purPriceTh">Purchase Price</th>
-            <th class="r" id="purDiscPcTh" style="display:none;">Disc/Pc</th>
-            <th class="r" title="Main Unit Sale Price">Main Unit Sale</th>
-            <th class="r" title="Tick lagayein to 1 se kam par 2nd Unit Sale ON hoga">☑ 2nd Unit Sale</th>
-            <th class="r" title="Main Unit Sale Discount (Rs)">Main Unit Disc</th>
-            <th class="r" id="purDiscTh" title="Item Total Purchase Discount (Rs)">Total Disc</th>
-            <th class="r" id="purNetTh">Total Cost</th><th class="col-del">Del</th>
+            <th class="col-sr pur-c-sr">Sr</th>
+            <th class="pur-c-bar">Barcode</th>
+            <th class="col-item-name pur-c-name">Item Name</th>
+            <th class="r pur-c-stk">Stock</th>
+            <th class="r pur-c-q1">Main<br>Unit</th>
+            <th class="r pur-c-q2">2nd<br>Unit</th>
+            <th class="r pur-c-bon" title="2nd Unit Free Bonus Pieces (Stock mein jama, Cost 0)">2nd Unit<br>Bonus</th>
+            <th class="r pur-c-pur" id="purPriceTh">Purchase<br>Price</th>
+            <th class="r pur-c-dpc" id="purDiscPcTh" style="display:none;">Disc/<br>Pc</th>
+            <th class="r pur-c-s1" title="Main Unit Sale Price">Main Unit<br>Sale</th>
+            <th class="r pur-c-s2" title="Tick lagayein to 1 se kam par 2nd Unit Sale ON hoga">☑ 2nd Unit<br>Sale</th>
+            <th class="r pur-c-md" title="Main Unit Sale Discount (Rs)">Main Unit<br>Disc</th>
+            <th class="r pur-c-td" id="purDiscTh" title="Item Total Purchase Discount (Rs)">Total<br>Disc</th>
+            <th class="r pur-c-tot" id="purNetTh">Total<br>Cost</th>
+            <th class="col-del pur-c-del">Del</th>
           </tr>
         </thead>
         <tbody id="purGridBody"></tbody>
@@ -3642,7 +3695,6 @@
           <button type="button" id="mSaveBtn" class="btn btn-save" onclick="saveItem()">Save Item</button>
           <button type="button" id="mClearBtn" class="btn" style="display:none;" onclick="resetMasterForm()">Cancel Edit</button>
           <button type="button" id="btnOpenStockRpt" class="btn btn-update" onclick="openStockView()">🔒 Stock Report</button>
-          <button type="button" id="btnOpenUnused6m" class="btn btn-del" style="background:linear-gradient(180deg,#c2410c 0%,#9a3412 100%);border-color:#7c2d12;" title="Sirf Admin + Extra 6-Char Mix Master Password — 6 Mahine se Unused Items" onclick="openUnused6mGate()">🧹 6m Unused</button>
         </div>
       </div>
       <div class="m-speed-bar">
@@ -3996,15 +4048,15 @@
       <div class="cfg-folder" id="cfgFldVault">
         <button type="button" class="cfg-folder-btn" onclick="toggleSettingsFolder('vault')">
           <div>
-            <span>🔐 Password, PC Backup & Clear Data Vault (پاسورڈ، بیک اپ اور ڈیٹا کلین)</span>
-            <span class="cfg-folder-sub">PC Master Password, PC Auto-Backup & Restore (.json), Clear 1-Year+ Old Data & Codes, Storage Health & Error Log</span>
+            <span>🔐 Password, PC Backup & Security Vault (پاسورڈ اور بیک اپ)</span>
+            <span class="cfg-folder-sub">PC Auto-Backup, Login Accounts, PC Master Password, 6-Char Admin Key Code, Storage Health & Error Log</span>
           </div>
           <span class="cfg-folder-arrow">▼</span>
         </button>
         <div class="cfg-folder-body">
           <div class="cfg-folder-cols">
             <div>
-              <h3 style="margin-bottom:8px;color:#15803d;">💾 PC Daily Auto-Backup File & Restore (بیک اپ لوکیشن)</h3>
+              <h3 style="margin-bottom:8px;color:#15803d;">💾 PC Daily Auto-Backup File (بیک اپ لوکیشن)</h3>
               <div class="bkp-panel-box">
                 <div class="bkp-status-strip" id="pcBackupStatusTxt">
                   PC Backup File: <strong>Abhi koi location set nahi</strong> — "Set PC Backup Location" daba kar apni file/folder muntakhib karein.
@@ -4017,12 +4069,10 @@
                   <button type="button" class="btn btn-update" onclick="pickPcBackupFileLocation()">📁 Set PC Backup Location</button>
                   <button type="button" class="btn btn-save" onclick="runPcBackupNow(true)">💾 Save Backup Now (Shop Close)</button>
                   <button type="button" class="btn" onclick="downloadManualJsonBackup()">⬇️ Download Copy (.json)</button>
-                  <button type="button" class="btn btn-refresh" onclick="document.getElementById('restoreJsonInput').click()">📂 Restore (.json)</button>
-                  <input type="file" id="restoreJsonInput" accept=".json,application/json" style="display:none;" onchange="handleInlineRestoreFile(event)" />
                 </div>
-                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;font-size:11.5px;color:#475569;">
-                  <span>PC Chrome/Edge mein aik baar file set kar dein — phir rozana usi file mein sara data copy ho kar update hota rahega.</span>
-                  <a href="qadri-backup.html" style="color:#1d4ed8;font-weight:bold;">Backup Utility ↗</a>
+                <div style="font-size:11.5px;color:#475569;">
+                  ✅ PC Chrome/Edge mein aik baar file set kar dein — rozana usi file mein sara data copy ho kar update hota rahega.<br/>
+                  🔐 <strong>Restore (.json), 6-Month Unused, Master Delete &amp; 1-Year Data Clean</strong> hifazat ke liye alag <strong>Key-Protected Admin Vault (<code>recovery.html</code>)</strong> mein shift kar diye gaye hain.
                 </div>
               </div>
 
@@ -4098,30 +4148,14 @@
 
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-                <h3 style="color:#c2410c;">🗄️ Clear 1 Year+ Old Data (Safe Archive)</h3>
+                <h3 style="color:#c2410c;">🔑 Admin Recovery Vault (Key File Protected)</h3>
                 <span class="code-hint-pill">Default 6-Char Code: QSM786</span>
               </div>
               <div class="arch-box">
-                <div style="font-size:12px;line-height:1.45;margin-bottom:8px;">
-                  <strong>Rules:</strong> Sirf <strong>1 saal (12 mahine) se purana</strong> data hi clear ho sakta hai (6 ya 8 mahine purana data koi nahi chhed sakta).<br/>
-                  ✅ <strong>Items & Stock:</strong> 100% mehfooz rahenge.<br/>
-                  ✅ <strong>Customer / Supplier Khata & Ledger:</strong> Purana hisab auto <strong>Opening Balance</strong> ban jayega (0 farq).<br/>
-                  ✅ <strong>Profit & Income Statement:</strong> Har mahine aur har saal ka total Profit / Income save rahega.
+                <div style="font-size:12px;line-height:1.5;">
+                  🔒 <strong>Data Safety Active:</strong> Is main software se <strong>Backup Restore</strong>, <strong>6-Month Unused Zero/Delete</strong>, <strong>Used Item Delete</strong> aur <strong>1-Year Old Data Clear</strong> ke tamam buttons hifazat ke liye hata diye gaye hain.<br/>
+                  ✅ Yeh tamam admin kaam sirf alag <strong>Admin Recovery Page (<code>recovery.html</code>)</strong> + aap ki <strong>Key File (<code>qadri-master-key.json</code>)</strong> + <strong>6-Char Master Code</strong> se hi ho sakte hain.
                 </div>
-                <div class="cfg-row" style="margin-bottom:8px;">
-                  <label>Clear Data Older Than Date (Max Allowed: <strong id="archMaxDateLbl">-</strong>):</label>
-                  <input type="date" id="archCutoffDate" onchange="updateArchivePreview()" />
-                </div>
-                <div id="archPreviewInfo" style="font-size:12px;font-weight:bold;margin-bottom:8px;padding:6px 8px;background:#fff;border:1px solid #fdba74;border-radius:4px;"></div>
-                <div class="cfg-row" style="margin-bottom:8px;">
-                  <label>6-Character 1-Year Clear Code darj karein:</label>
-                  <input type="password" id="archClearPinInp" maxlength="6" placeholder="6-Char Code (e.g. QSM786)" autocomplete="off" />
-                </div>
-                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                  <button type="button" class="btn btn-del" onclick="executeOneYearArchive()">Clear 1 Year+ Old Data</button>
-                  <span id="archActionMsg" style="font-weight:bold;font-size:12px;"></span>
-                </div>
-                <div id="archHistoryNote" style="font-size:11.5px;color:#475569;margin-top:6px;"></div>
               </div>
 
               <hr class="cfg-divider" />
@@ -6845,7 +6879,7 @@ service cloud.firestore {
       storageDump[K_USERS] = JSON.stringify(getAppUsers());
       return {
         app: 'Qadri Super Mart POS & ERP',
-        version: 'v49-expvoucher-dualstk',
+        version: 'v50-purfit-vault',
         exportedAt: new Date().toISOString(),
         exportedDate: fmtDateDMY(getLocalTodayIso()),
         device: getDeviceId(),
@@ -9944,7 +9978,29 @@ Kya aap waqai Restore karna chahte hain?`);
         l.discPc = l.q1 > 0 ? parseFloat((v / l.q1).toFixed(2)) : 0;
         l.tot = parseFloat(Math.max(0, (l.q1 * l.sell) - l.disc).toFixed(2));
       } else if (f === 'tot') {
+        if (v === 0) { removeLineAndFocusBarcode('sale', idx); return; }
         l.tot = v;
+        const need = v + Number(l.disc || 0);
+        if (useSub && fact > 1 && subRate > 0 && mainRate > 0 && (need / mainRate) < (1 - 1e-9)) {
+          // Less than 1 Main Unit with 2nd Unit Sale ON => compute 2nd Unit & Main Unit without changing price
+          l.q2 = parseFloat((v / subRate).toFixed(2));
+          l.q1 = parseFloat((l.q2 / fact).toFixed(4));
+          l.sell2 = subRate;
+          l.sell = parseFloat((subRate * fact).toFixed(4));
+          l.disc = 0; l.discPc = 0;
+        } else {
+          // Main Unit Sale rate stays fixed; update Main Unit (q1) & 2nd Unit (q2)
+          const effRate = mainRate > 0 ? mainRate : Number(l.sell || 0);
+          if (effRate > 0) {
+            l.q1 = parseFloat((need / effRate).toFixed(4));
+            l.q2 = parseFloat((l.q1 * fact).toFixed(2));
+            l.sell = effRate;
+            if (autoDiscPerMain > 0) {
+              l.discPc = 0;
+              l.disc = parseFloat((Math.floor(l.q1 + 1e-9) * autoDiscPerMain).toFixed(2));
+            }
+          }
+        }
       }
       saveAll(); drawGrid();
     }
@@ -10555,8 +10611,14 @@ Kya aap waqai Restore karna chahte hain?`);
       else if (f === 'tot') {
         l.tot = v;
         const need = v + Number(l.disc || 0);
-        if (l.purRate > 0) { l.q1 = parseFloat((need / l.purRate).toFixed(4)); l.q2 = parseFloat((l.q1 * fact).toFixed(2)); }
-        else if (l.q1 > 0) { l.purRate = parseFloat((need / l.q1).toFixed(4)); }
+        const q1Num = Number(l.q1 || 0);
+        if (q1Num > 0) {
+          l.purRate = parseFloat((need / q1Num).toFixed(2));
+        } else if (Number(l.q2 || 0) > 0 && fact > 0) {
+          const effQ1 = Number(l.q2) / fact;
+          l.q1 = parseFloat(effQ1.toFixed(4));
+          l.purRate = parseFloat((need / effQ1).toFixed(2));
+        }
       }
       saveAll(); drawPurGrid();
     }
@@ -10603,11 +10665,13 @@ Kya aap waqai Restore karna chahte hain?`);
           : Number(l.sell2 || mIt?.sell2 || 0);
         const effMainDisc = l.mainQtyDisc !== undefined ? Number(l.mainQtyDisc || 0) : Number(mIt?.mainQtyDisc || 0);
         const effBonusQ2 = l.bonusQ2 !== undefined ? Number(l.bonusQ2 || 0) : parseFloat((Number(l.bonusQty || 0) * fact).toFixed(2));
-        const tdDiscPc = df.discPc ? `<td class="r"><input id="pur_discPc_${i}" class="g-in" type="number" step="0.01" value="${Number(l.discPc || 0)}" onchange="editPurLine(${i},'discPc',this.value)" onkeydown="handleCellKey(event,'pur','discPc',${i})" /></td>` : '';
-        return `<tr class="${stkClass(l.stk)}"><td class="col-sr">${i + 1}</td><td><input id="pur_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" oninput="onEditRowBarcode('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','bar',${i},this)" onkeydown="handleCellKey(event,'pur','bar',${i})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="pur_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" oninput="onEditRowItemName('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','name',${i},this)" onkeydown="handleCellKey(event,'pur','name',${i})" /><button type="button" tabindex="-1" class="item-dd-btn" data-mode="pur" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('pur',${i})">⇅</button></div></td><td class="r dstk-cell">${formatDualStockHtml(l.stk, l.u1, l.u2, l.fact)}</td><td class="r"><input id="pur_q1_${i}" class="g-in pur-qty-in" type="number" step="1" value="${l.q1}" onchange="editPurLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'pur','q1',${i})" /><span class="pur-u-lbl">${l.u1}</span></td><td class="r"><input id="pur_q2_${i}" class="g-in pur-qty-in" type="number" step="1" value="${l.q2}" onchange="editPurLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'pur','q2',${i})" /><span class="pur-u-lbl">${l.u2}</span></td><td class="r"><input id="pur_bonusQ2_${i}" class="g-in pur-qty-in pur-bonus-in" type="number" step="1" value="${effBonusQ2}" title="2nd Qty Bonus (${l.u2}) — Stock mein add, Cost 0" onchange="editPurLine(${i},'bonusQ2',this.value)" onkeydown="handleCellKey(event,'pur','bonusQ2',${i})" /><span class="pur-u-lbl">${l.u2}</span></td><td class="r"><input id="pur_purRate_${i}" class="g-in" type="number" step="0.01" value="${l.purRate}" onchange="editPurLine(${i},'purRate',this.value)" onkeydown="handleCellKey(event,'pur','purRate',${i})" /></td>${tdDiscPc}<td class="r"><input id="pur_sell_${i}" class="g-in" type="number" step="0.01" value="${effSell}" title="Main Unit Sale (${l.u1})" onchange="editPurLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'pur','sell',${i})" /></td><td class="r"><div class="sub-sale-wrap"><input type="checkbox" tabindex="-1" class="sub-sale-chk" ${effUseSub ? 'checked' : ''} title="Tick lagayein to 2nd Unit Sale ON hoga" onchange="togglePurLineSubSale(${i},this.checked)" /><input id="pur_sell2_${i}" class="g-in${effUseSub ? '' : ' sub-off'}" type="number" step="0.01" value="${effSell2}" ${effUseSub ? '' : 'disabled'} title="2nd Unit Sale (Per ${l.u2})" onchange="editPurLine(${i},'sell2',this.value)" onkeydown="handleCellKey(event,'pur','sell2',${i})" /></div></td><td class="r"><input id="pur_mainQtyDisc_${i}" class="g-in" type="number" step="0.01" value="${effMainDisc}" title="Main Unit Disc (Rs per ${l.u1})" onchange="editPurLine(${i},'mainQtyDisc',this.value)" onkeydown="handleCellKey(event,'pur','mainQtyDisc',${i})" /></td><td class="r"><input id="pur_disc_${i}" class="g-in" type="number" step="0.01" value="${Number(l.disc || 0)}" title="Item Total Purchase Discount (Rs)" onchange="editPurLine(${i},'disc',this.value)" onkeydown="handleCellKey(event,'pur','disc',${i})" /></td><td class="r"><input id="pur_tot_${i}" class="g-in pur-tot-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editPurLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'pur','tot',${i})" /></td><td class="col-del"><button id="pur_del_${i}" type="button" tabindex="-1" class="mini-btn" style="background:#b91c1c;" onclick="delPurLine(${i})" onkeydown="handleCellKey(event,'pur','del',${i})">X</button></td></tr>`;
+        const u1Short = getShortUnitTag(l.u1);
+        const u2Short = getShortUnitTag(l.u2);
+        const tdDiscPc = df.discPc ? `<td class="r pur-c-dpc"><input id="pur_discPc_${i}" class="g-in" type="number" step="0.01" value="${Number(l.discPc || 0)}" onchange="editPurLine(${i},'discPc',this.value)" onkeydown="handleCellKey(event,'pur','discPc',${i})" /></td>` : '';
+        return `<tr class="${stkClass(l.stk)}"><td class="col-sr pur-c-sr">${i + 1}</td><td class="pur-c-bar"><input id="pur_bar_${i}" class="cell-in" style="border-color:#94a3b8;font-weight:normal;" type="text" value="${safeBar}" oninput="onEditRowBarcode('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','bar',${i},this)" onkeydown="handleCellKey(event,'pur','bar',${i})" /></td><td class="col-item-name pur-c-name"><div class="item-cell-wrap"><input id="pur_name_${i}" class="cell-in item-name-in" style="border-color:#94a3b8;" type="text" value="${safeName}" oninput="onEditRowItemName('pur',${i},this.value,this)" onblur="onRowInputBlur('pur','name',${i},this)" onkeydown="handleCellKey(event,'pur','name',${i})" /><button type="button" tabindex="-1" class="item-dd-btn" data-mode="pur" title="Search / Change Item" onmousedown="event.preventDefault()" onclick="toggleRowSearch('pur',${i})">⇅</button></div></td><td class="r dstk-cell pur-c-stk">${formatDualStockHtml(l.stk, l.u1, l.u2, l.fact)}</td><td class="r pur-c-q1"><div class="pur-qwrap"><input id="pur_q1_${i}" class="g-in pur-qty-in" type="number" step="1" value="${l.q1}" onchange="editPurLine(${i},'q1',this.value)" onkeydown="handleCellKey(event,'pur','q1',${i})" /><span class="pur-u-lbl">${u1Short}</span></div></td><td class="r pur-c-q2"><div class="pur-qwrap"><input id="pur_q2_${i}" class="g-in pur-qty-in" type="number" step="1" value="${l.q2}" onchange="editPurLine(${i},'q2',this.value)" onkeydown="handleCellKey(event,'pur','q2',${i})" /><span class="pur-u-lbl">${u2Short}</span></div></td><td class="r pur-c-bon"><div class="pur-qwrap"><input id="pur_bonusQ2_${i}" class="g-in pur-qty-in pur-bonus-in" type="number" step="1" value="${effBonusQ2}" title="2nd Unit Bonus (${l.u2}) — Stock mein add, Cost 0" onchange="editPurLine(${i},'bonusQ2',this.value)" onkeydown="handleCellKey(event,'pur','bonusQ2',${i})" /><span class="pur-u-lbl">${u2Short}</span></div></td><td class="r pur-c-pur"><input id="pur_purRate_${i}" class="g-in" type="number" step="0.01" value="${l.purRate}" onchange="editPurLine(${i},'purRate',this.value)" onkeydown="handleCellKey(event,'pur','purRate',${i})" /></td>${tdDiscPc}<td class="r pur-c-s1"><input id="pur_sell_${i}" class="g-in" type="number" step="0.01" value="${effSell}" title="Main Unit Sale (${l.u1})" onchange="editPurLine(${i},'sell',this.value)" onkeydown="handleCellKey(event,'pur','sell',${i})" /></td><td class="r pur-c-s2"><div class="sub-sale-wrap"><input type="checkbox" tabindex="-1" class="sub-sale-chk" ${effUseSub ? 'checked' : ''} title="Tick lagayein to 2nd Unit Sale ON hoga" onchange="togglePurLineSubSale(${i},this.checked)" /><input id="pur_sell2_${i}" class="g-in${effUseSub ? '' : ' sub-off'}" type="number" step="0.01" value="${effSell2}" ${effUseSub ? '' : 'disabled'} title="2nd Unit Sale (Per ${l.u2})" onchange="editPurLine(${i},'sell2',this.value)" onkeydown="handleCellKey(event,'pur','sell2',${i})" /></div></td><td class="r pur-c-md"><input id="pur_mainQtyDisc_${i}" class="g-in" type="number" step="0.01" value="${effMainDisc}" title="Main Unit Disc (Rs per ${l.u1})" onchange="editPurLine(${i},'mainQtyDisc',this.value)" onkeydown="handleCellKey(event,'pur','mainQtyDisc',${i})" /></td><td class="r pur-c-td"><input id="pur_disc_${i}" class="g-in" type="number" step="0.01" value="${Number(l.disc || 0)}" title="Item Total Purchase Discount (Rs)" onchange="editPurLine(${i},'disc',this.value)" onkeydown="handleCellKey(event,'pur','disc',${i})" /></td><td class="r pur-c-tot"><input id="pur_tot_${i}" class="g-in pur-tot-in" style="background:#fffbe8;" type="number" step="0.01" value="${l.tot}" onchange="editPurLine(${i},'tot',this.value)" onkeydown="handleCellKey(event,'pur','tot',${i})" /></td><td class="col-del pur-c-del"><button id="pur_del_${i}" type="button" tabindex="-1" class="mini-btn" style="background:#b91c1c;padding:0 4px;" onclick="delPurLine(${i})" onkeydown="handleCellKey(event,'pur','del',${i})">X</button></td></tr>`;
       }).join('');
       const entryIdx = lines.length;
-      html += `<tr style="background:#f8fbff;"><td class="col-sr">►</td><td><input id="pur_bar_${entryIdx}" type="text" class="cell-in" placeholder="Barcode + Enter" value="${draftSearch.pur.bar}" onfocus="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'), -1)" oninput="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'pur','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="pur_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Item Name / Barcode..." value="${draftSearch.pur.name}" onfocus="openAndFilter('pur','name',this.value, this, -1, true)" oninput="openAndFilter('pur','name',this.value, this, -1)" onkeydown="handleCellKey(event,'pur','name',${entryIdx})" /><button type="button" tabindex="-1" class="item-dd-btn" data-mode="pur" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('pur','name','',document.getElementById('pur_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="${11 + extraCols}" style="font-size:12px;color:#334155;">${isViewing ? 'Purani purchase mein tabdeeli kar ke Update Purchase [F1] dabayein' : 'Barcode ya Item Name likhein • Tab / Enter se aage jayein'}</td></tr>`;
+      html += `<tr style="background:#f8fbff;"><td class="col-sr pur-c-sr">►</td><td class="pur-c-bar"><input id="pur_bar_${entryIdx}" type="text" class="cell-in" placeholder="Barcode + Enter" value="${draftSearch.pur.bar}" onfocus="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'), -1)" oninput="openAndFilter('pur','bar',this.value, document.getElementById('pur_name_${entryIdx}'), -1)" onkeydown="handleCellKey(event,'pur','bar',${entryIdx})" /></td><td class="col-item-name"><div class="item-cell-wrap"><input id="pur_name_${entryIdx}" type="text" class="cell-in item-name-in" placeholder="Item Name / Barcode..." value="${draftSearch.pur.name}" onfocus="openAndFilter('pur','name',this.value, this, -1, true)" oninput="openAndFilter('pur','name',this.value, this, -1)" onkeydown="handleCellKey(event,'pur','name',${entryIdx})" /><button type="button" tabindex="-1" class="item-dd-btn" data-mode="pur" title="Item List" onmousedown="event.preventDefault()" onclick="openAndFilter('pur','name','',document.getElementById('pur_name_${entryIdx}'),-1)">⇅</button></div></td><td colspan="${11 + extraCols}" style="font-size:12px;color:#334155;">${isViewing ? 'Purani purchase mein tabdeeli kar ke Update Purchase [F1] dabayein' : 'Barcode ya Item Name likhein • Tab / Enter se aage jayein'}</td></tr>`;
       document.getElementById('purGridBody').innerHTML = html; calcPurFoot(); if (draftSearch.pur.open) positionSearchPopup('pur');
     }
 
@@ -14450,7 +14514,19 @@ Kya aap waqai Restore karna chahte hain?`);
       const it = items[idx];
       const stkNum = Number(it.stk || 0);
       if (Math.abs(stkNum) >= 1e-9) {
-        const msg = `⛔ "${it.name}" ka Stock ${stkNum} hai! Sirf 0 (Zero) stock wala item hi delete ho sakta hai (+ ya - stock delete nahi ho sakta).`;
+        const msg = `⛔ "${it.name}" ka Stock ${stkNum} hai! Yahan se sirf 0 (Zero) stock aur Unused item hi delete ho sakta hai.`;
+        showBarcodeToast(msg);
+        alert(msg);
+        return;
+      }
+      const u = getItemLinkUsage(it);
+      if (u.total > 0) {
+        const parts = [];
+        if (u.sale) parts.push(`Sale (${u.sale})`);
+        if (u.pur) parts.push(`Purchase (${u.pur})`);
+        if (u.ret) parts.push(`Return (${u.ret})`);
+        if (u.hold) parts.push(`Hold Bill (${u.hold})`);
+        const msg = `🔒 "${it.name}" pehle ${parts.join(', ')} mein istemal ho chuka hai! Yahan se sirf bilkul Unused (0 Stock) item hi delete ho sakta hai — Used item delete karne ke liye Admin Recovery File (Key File) istemal karein.`;
         showBarcodeToast(msg);
         alert(msg);
         return;
@@ -14459,22 +14535,14 @@ Kya aap waqai Restore karna chahte hain?`);
         const curIdx = items.findIndex(i => String(i.barcode || '') === String(bar || ''));
         if (curIdx === -1) return;
         const curIt = items[curIdx];
-        if (Math.abs(Number(curIt.stk || 0)) >= 1e-9) {
-          return alert('Sirf 0 stock wala item hi delete ho sakta hai!');
-        }
-        const ok = confirm(
-          `Item #${curIt.serialNo || '-'} "${curIt.name}" (${curIt.barcode}) ka Stock 0 hai.\n\n` +
-          `✅ Purani Sale, Purchase, Return slips aur Khata/Profit mein is ka Naam, Company, Group aur Category mehfooz rahenge.\n` +
-          `✅ Ye sirf aage ki Item List se delete hoga aur Serial #${curIt.serialNo || '-'} naye item ke liye khali ho jayega.\n\n` +
-          `Kya aap delete karna chahte hain?`
-        );
-        if (!ok) return;
-        snapshotItemIntoHistory(curIt);
+        if (Math.abs(Number(curIt.stk || 0)) >= 1e-9) return alert('Sirf 0 stock wala item hi delete ho sakta hai!');
+        if (getItemLinkUsage(curIt).total > 0) return alert('Used item sirf Admin Recovery File (Key File) se delete ho sakta hai!');
+        if (!confirm(`Kya aap Unused & 0-Stock item #${curIt.serialNo || '-'} "${curIt.name}" (${curIt.barcode}) ko delete karna chahte hain?`)) return;
         items.splice(curIdx, 1);
         if (editingMasterOrigBar === curIt.barcode) resetMasterForm();
         saveAll();
         drawMaster();
-        showBarcodeToast(`Item #${curIt.serialNo || ''} "${curIt.name}" delete ho gaya (Slips mehfooz hain)!`);
+        showBarcodeToast(`Item #${curIt.serialNo || ''} "${curIt.name}" delete ho gaya!`);
       });
     }
 
@@ -14733,11 +14801,14 @@ Kya aap waqai Restore karna chahte hain?`);
         const badgeHtml = exCnt > 0
           ? `<span class="bar-badge" title="View/Add Extra Barcodes (${i.extraBarcodes.join(', ')})" onclick="openItemBarcodesDirect('${escJs(i.barcode)}')">+${exCnt}</span>`
           : `<span class="bar-badge" style="background:#64748b;" title="Add Extra Barcode" onclick="openItemBarcodesDirect('${escJs(i.barcode)}')">+</span>`;
+        const allBars = getItemAllBarcodes(i);
+        const isUsed = allBars.some(b => linkedSets.bars.has(b.toLowerCase())) || linkedSets.names.has(String(i.name || '').trim().toLowerCase());
         const isZeroStk = Math.abs(Number(i.stk || 0)) < 1e-9;
+        const canDelFront = isZeroStk && !isUsed;
         const isSales = typeof isSalesmanRole === 'function' && isSalesmanRole();
-        const delBtn = isSales ? '' : (!isZeroStk
-          ? `<button type="button" class="mini-btn btn-del-locked" title="Sirf 0 stock wala item delete ho sakta hai (+ ya - stock locked hai)" onclick="deleteMasterRow('${escJs(i.barcode)}')">🔒</button>`
-          : `<button type="button" class="mini-btn" style="background:#b91c1c;" title="0 stock item delete karein (Slips mein naam mehfooz rahega)" onclick="deleteMasterRow('${escJs(i.barcode)}')">Del</button>`);
+        const delBtn = isSales ? '' : (!canDelFront
+          ? `<button type="button" class="mini-btn btn-del-locked" title="${!isZeroStk ? 'Stock 0 nahi — locked hai' : 'Invoice mein use ho chuka — sirf Admin Recovery File (Key) se delete hoga'}" onclick="deleteMasterRow('${escJs(i.barcode)}')">🔒</button>`
+          : `<button type="button" class="mini-btn" style="background:#b91c1c;" title="Unused & 0-Stock item delete karein" onclick="deleteMasterRow('${escJs(i.barcode)}')">Del</button>`);
         return `<tr><td><strong>#${i.serialNo || '-'}</strong></td><td><strong>${i.barcode}</strong>${badgeHtml}</td><td class="m-col-name"><strong>${i.name}</strong></td><td>${i.shortName || '-'}</td><td>${i.company || 'LOCAL'}</td><td>${i.group || 'NONE'}</td><td>${i.category || 'GENERAL'}</td><td class="r">${Number(i.pur || 0).toFixed(2)}</td><td class="r">${Number(i.avg || 0).toFixed(2)}</td><td class="r">${Number(i.sell || 0).toFixed(2)}</td><td class="r dstk-cell ${stkClass(i.stk)}">${formatDualStockHtml(i.stk, i.u1, i.u2, i.fact)}</td><td><div class="m-act-cell"><button type="button" class="mini-btn" onclick="editMasterRow('${escJs(i.barcode)}')">Edit</button>${delBtn}</div></td></tr>`;
       }).join('');
 

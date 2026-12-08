@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qadri Super Mart — Admin Vault &amp; Recovery</title>
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; margin: 0; padding: 0; }
+    body { background: #0f172a; color: #0f172a; min-height: 100vh; font-size: 13px; }
+    .lock-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #7c2d12 100%);
+    }
+    .lock-card {
+      width: 100%; max-width: 450px; background: #ffffff; border-radius: 10px;
+      border: 2px solid #f59e0b; box-shadow: 0 20px 50px rgba(0,0,0,0.45); overflow: hidden;
+    }
+    .lock-hdr {
+      background: linear-gradient(90deg, #7c2d12 0%, #c2410c 100%);
+      color: #ffffff; padding: 14px 16px; text-align: center;
+    }
+    .lock-hdr h1 { font-size: 17px; margin-bottom: 3px; }
+    .lock-hdr p { font-size: 12px; opacity: 0.92; }
+    .lock-body { padding: 16px; display: flex; flex-direction: column; gap: 11px; }
+    .fld label { display: block; font-size: 12px; font-weight: bold; color: #1e293b; margin-bottom: 4px; }
+    .fld input[type="password"], .fld input[type="text"], .fld input[type="date"], .fld input[type="file"] {
+      width: 100%; padding: 7px 10px; border: 1.5px solid #94a3b8; border-radius: 5px; font-size: 13.5px; background: #f8fafc;
+    }
+    .key-drop {
+      border: 2px dashed #d97706; background: #fffbeb; border-radius: 6px; padding: 10px;
+      text-align: center; cursor: pointer;
+    }
+    .key-drop.ok { border-color: #16a34a; background: #f0fdf4; color: #14532d; }
+    .err-msg { color: #b91c1c; font-weight: bold; font-size: 12.5px; min-height: 16px; }
+    .ok-msg { color: #15803d; font-weight: bold; font-size: 12.5px; min-height: 16px; }
+
+    #vaultApp { display: none; min-height: 100vh; background: #f1f5f9; flex-direction: column; }
+    #vaultApp.open { display: flex; }
+    .topbar {
+      background: linear-gradient(90deg, #16324f 0%, #9a3412 100%);
+      color: #fff; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .tabs {
+      background: #e2e8f0; padding: 7px 12px; display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 2px solid #cbd5e1;
+    }
+    .tab-btn {
+      padding: 7px 13px; border: 1.5px solid #94a3b8; border-radius: 6px; background: #ffffff;
+      color: #1e293b; font-weight: bold; font-size: 13px; cursor: pointer;
+    }
+    .tab-btn.active { background: #16324f; color: #ffffff; border-color: #0f172a; }
+    .tab-pane { display: none; padding: 12px; flex: 1; max-width: 1320px; width: 100%; margin: 0 auto; }
+    .tab-pane.active { display: block; }
+
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+    .card {
+      background: #ffffff; border: 1px solid #cbd5e1; border-left: 4px solid #1d4ed8;
+      border-radius: 6px; padding: 9px 11px;
+    }
+    .card span { display: block; font-size: 11.5px; color: #475569; font-weight: bold; }
+    .card strong { display: block; font-size: 18px; font-family: monospace; margin-top: 2px; color: #0f172a; }
+
+    .panel {
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 7px; padding: 12px; margin-bottom: 10px;
+    }
+    .panel h3 { font-size: 14.5px; color: #16324f; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 7px; align-items: center; justify-content: space-between;
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px; padding: 8px; margin-bottom: 8px;
+    }
+    .toolbar input[type="text"], .toolbar input[type="date"], .toolbar select {
+      height: 30px; padding: 3px 8px; border: 1px solid #94a3b8; border-radius: 4px; font-size: 12.5px;
+    }
+    .btn {
+      padding: 7px 12px; border: 1px solid #64748b; border-radius: 5px; font-weight: bold;
+      font-size: 12.5px; cursor: pointer; background: #ffffff; color: #0f172a;
+    }
+    .btn:hover { filter: brightness(1.06); }
+    .btn-green { background: #15803d; color: #fff; border-color: #14532d; }
+    .btn-blue { background: #1d4ed8; color: #fff; border-color: #1e3a8a; }
+    .btn-amber { background: #d97706; color: #fff; border-color: #b45309; }
+    .btn-red { background: #b91c1c; color: #fff; border-color: #7f1d1d; }
+    .mini { padding: 3px 8px; font-size: 11.5px; }
+
+    .tbl-wrap {
+      background: #ffffff; border: 1px solid #94a3b8; border-radius: 5px;
+      max-height: 54vh; overflow: auto;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      background: #e2ecf7; border: 1px solid #cbd5e1; padding: 5px 7px;
+      position: sticky; top: 0; z-index: 2; text-align: left; font-size: 12px; white-space: nowrap;
+    }
+    td { border: 1px solid #e2e8f0; padding: 4px 7px; font-size: 12.5px; }
+    .r { text-align: right; font-family: monospace; }
+    .c { text-align: center; }
+    .stk-pos { background: #dcfce7; color: #14532d; font-weight: bold; }
+    .stk-neg { background: #fee2e2; color: #b91c1c; font-weight: bold; }
+    .stk-zero { background: #ffffff; color: #334155; }
+    .pill-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      background: #fef3c7; border: 1.5px solid #f59e0b; border-radius: 6px; padding: 8px 12px; margin-top: 8px;
+    }
+    .pill {
+      background: #ffffff; border: 1px solid #f59e0b; border-radius: 4px; padding: 4px 10px;
+      display: inline-flex; flex-direction: column;
+    }
+    .pill span { font-size: 10.5px; color: #78350f; font-weight: bold; }
+    .pill strong { font-size: 14px; font-family: monospace; color: #9a3412; }
+    .note-box {
+      background: #eff6ff; border: 1px solid #93c5fd; border-left: 4px solid #1d4ed8;
+      border-radius: 5px; padding: 8px 10px; font-size: 12px; line-height: 1.5; margin-bottom: 10px;
+    }
+    .warn-box {
+      background: #fff7ed; border: 1px solid #fdba74; border-left: 4px solid #ea580c;
+      border-radius: 5px; padding: 8px 10px; font-size: 12px; line-height: 1.5; margin-bottom: 10px;
+    }
+    .sub-tabs { display: inline-flex; border: 1px solid #16324f; border-radius: 4px; overflow: hidden; }
+    .sub-btn { padding: 5px 10px; border: none; background: #fff; color: #16324f; font-weight: bold; font-size: 12px; cursor: pointer; }
+    .sub-btn.active { background: #16324f; color: #fff; }
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 999;
+      align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: #fff; border: 2px solid #16324f; border-radius: 7px; width: 100%; max-width: 720px;
+      max-height: 85vh; display: flex; flex-direction: column; overflow: hidden;
+    }
+    @media (max-width: 780px) {
+      .cards { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STEP 1: PHYSICAL KEY FILE + 6-CHAR MASTER CODE GATE -->
+  <div id="lockScreen" class="lock-wrap">
+    <div class="lock-card">
+      <div class="lock-hdr">
+        <h1>🔐 Qadri Super Mart — Admin Vault</h1>
+        <p>Restore • 6-Month Unused • Master Delete • 1-Year Clean • Archive Viewer</p>
+      </div>
+      <div class="lock-body">
+        <div class="note-box" style="margin-bottom:0;">
+          <strong>2-Step Owner Security:</strong><br/>
+          1. Apni Master Key File (<code>qadri-master-key.json</code>) select karein.<br/>
+          2. Apna 6-Char Master Code (Default: <code>QSM786</code>) darj karein.
+        </div>
+        <div class="fld">
+          <label>Step 1: Select Master Key File (<code>qadri-master-key.json</code>)</label>
+          <div id="keyDropZone" class="key-drop" onclick="document.getElementById('keyFileInp').click()">
+            🔑 Click kar ke <strong>qadri-master-key.json</strong> file choose karein
+          </div>
+          <input type="file" id="keyFileInp" accept=".key,.json,.txt" style="display:none;" onchange="handleKeyFilePick(event)" />
+        </div>
+        <div class="fld">
+          <label for="vaultPinInp">Step 2: 6-Character Master Code</label>
+          <input type="password" id="vaultPinInp" maxlength="6" placeholder="6-Char Code (e.g. QSM786)" autocomplete="off"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();unlockVault();}" />
+        </div>
+        <div id="lockErr" class="err-msg"></div>
+        <button type="button" class="btn btn-green" style="height:40px;font-size:14px;" onclick="unlockVault()">🔓 Unlock Admin Vault</button>
+        <div style="text-align:center;font-size:11.5px;color:#64748b;">
+          Kaam khatam hone par <strong>Lock &amp; Close</strong> dabayein aur PC se <code>qadri-master-key.json</code> delete kar dein.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: UNIFIED ADMIN VAULT APPLICATION (5 TABS IN 1 SINGLE FILE) -->
+  <div id="vaultApp">
+    <div class="topbar">
+      <div>
+        <strong style="font-size:15px;">🔐 Qadri Super Mart — Unified Admin Vault</strong>
+        <span id="liveDbBadge" style="margin-left:10px;background:#15803d;padding:2px 8px;border-radius:10px;font-size:11.5px;">Connected to Live POS DB</span>
+      </div>
+      <div style="display:flex;gap:7px;align-items:center;">
+        <button type="button" class="btn btn-blue mini" onclick="reloadLiveDb(true)">🔄 Reload Live Data</button>
+        <button type="button" class="btn btn-red mini" onclick="lockAndExit()">🔒 Lock Vault</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tbRestore" onclick="switchTab('restore')">📂 Backup &amp; Restore</button>
+      <button type="button" class="tab-btn" id="tbUnused6m" onclick="switchTab('unused6m')">🧹 6-Month Unused Items</button>
+      <button type="button" class="tab-btn" id="tbMasterDel" onclick="switchTab('masterdel')">🗑️ Master Item Delete</button>
+      <button type="button" class="tab-btn" id="tbArchive1y" onclick="switchTab('archive1y')">🗄️ Clear 1-Year+ Old Data</button>
+      <button type="button" class="tab-btn" id="tbViewer" onclick="switchTab('viewer')">👁️ Old Archive Viewer (Read-Only)</button>
+    </div>
+
+    <!-- TAB 1: BACKUP & RESTORE -->
+    <div id="pane_restore" class="tab-pane active">
+      <div class="cards" id="liveSummaryCards"></div>
+      <div class="panel">
+        <h3>💾 Live POS Database Backup (Download Safe Copy)</h3>
+        <div class="note-box">
+          Kisi bhi bade kaam (Restore, Delete ya 1-Year Clean) se pehle hamesha aik fresh backup copy download kar lein.
+        </div>
+        <button type="button" class="btn btn-green" onclick="downloadLiveBackup()">⬇️ Download Complete Live Backup (.json)</button>
+      </div>
+
+      <div class="panel" style="border-color:#f97316;">
+        <h3 style="color:#9a3412;">📂 Restore Backup (.json) into Live POS Database</h3>
+        <div class="warn-box">
+          ⚠️ <strong>Dhyan Dein:</strong> Restore karne se is browser ka maujooda Live POS data (<code>IndexedDB</code> + <code>localStorage</code>) upload ki gayi backup file ke data se replace ho jayega. File select karne par pehle aapko preview dikhaya jayega.
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input type="file" id="restoreFileInp" accept=".json,application/json" onchange="previewRestoreFile(event)" />
+          <button type="button" id="btnDoRestore" class="btn btn-red" style="display:none;" onclick="confirmAndExecuteRestore()">⚡ Confirm &amp; Restore Now</button>
+        </div>
+        <div id="restorePreviewBox" style="margin-top:10px;font-size:12.5px;"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: 6-MONTH UNUSED ITEMS -->
+    <div id="pane_unused6m" class="tab-pane">
+      <div class="toolbar">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <input type="text" id="u6Search" placeholder="🔍 Sr # / Barcode / Name / Comp / Cat..." style="width:240px;" oninput="renderU6Table()" />
+          <div class="sub-tabs">
+            <button type="button" class="sub-btn active" id="u6All" onclick="setU6Filter('all')">All 6m Unused</button>
+            <button type="button" class="sub-btn" id="u6Zero" onclick="setU6Filter('zero')">Zero Stock (Delete Ready)</button>
+            <button type="button" class="sub-btn" id="u6NonZero" onclick="setU6Filter('nonzero')">Non-Zero Stock (Zero Ready)</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <strong id="u6CutoffInfo" style="color:#9a3412;"></strong>
+          <button type="button" class="btn btn-blue mini" onclick="u6SelectAll(true)">☑ Select All</button>
+          <button type="button" class="btn mini" onclick="u6SelectAll(false)">☐ Clear</button>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="c" style="width:32px;"><input type="checkbox" id="u6ChkAll" onchange="u6SelectAll(this.checked)" /></th>
+              <th class="c" style="width:54px;">Sr #</th>
+              <th>Barcode</th>
+              <th>Item Name (Comp • Grp • Cat)</th>
+              <th>Last Used</th>
+              <th class="r">Stock</th>
+              <th class="r">Pur Price</th>
+              <th class="r">Pur Value</th>
+              <th class="r">Sale Value</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="u6Body"></tbody>
+        </table>
+      </div>
+      <div class="pill-bar">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <div class="pill"><span>Selected Items</span><strong id="u6SelCnt">0</strong></div>
+          <div class="pill"><span>Zero hone wala Stock Qty</span><strong id="u6ZeroQty">0</strong></div>
+          <div class="pill" style="border-color:#dc2626;"><span>Zero hone wali Total Purchase Price</span><strong id="u6ZeroPur" style="color:#b91c1c;">Rs 0.00</strong></div>
+          <div class="pill" style="border-color:#0f766e;"><span>Zero hone wali Total Sale Price</span><strong id="u6ZeroSale" style="color:#0f766e;">Rs 0.00</strong></div>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-amber" onclick="u6BulkZero()">0️⃣ Selected Stock Zero Karein</button>
+          <button type="button" class="btn btn-red" onclick="u6BulkDeleteZero()">🗑️ Selected Zero-Stock Delete Karein</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: MASTER ITEM DELETE (ANY ZERO-STOCK ITEM — INCLUDING USED ITEMS WITH SNAPSHOT) -->
+    <div id="pane_masterdel" class="tab-pane">
+      <div class="note-box">
+        ✅ Yahan se aap kisi bhi <strong>0-Stock Item</strong> ko delete kar sakte hain — chahe woh purani Sale/Purchase slips mein use ho chuka ho.<br/>
+        ✅ Delete hone se pehle is item ka <strong>Naam, Company, Group aur Category</strong> tamam purani slips mein mehfooz (Snapshot) kar diya jata hai, aur is ka <strong>Serial #</strong> naye item ke liye khali ho jata hai.
+      </div>
+      <div class="toolbar">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <input type="text" id="mdSearch" placeholder="🔍 Sr # / Barcode / Item Name / Short Name / Comp..." style="width:290px;" oninput="renderMasterDelTable()" />
+          <select id="mdFilter" onchange="renderMasterDelTable()">
+            <option value="all">All Items</option>
+            <option value="zero">Only Zero Stock (0)</option>
+            <option value="nonzero">Non-Zero Stock (+ / -)</option>
+          </select>
+        </div>
+        <strong id="mdCountLbl" style="color:#1e3a8a;">0 items</strong>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="c" style="width:54px;">Sr #</th>
+              <th>Barcode</th>
+              <th>Item Name (Short • Comp • Cat)</th>
+              <th class="r">Stock</th>
+              <th class="r">Pur Price</th>
+              <th class="r">Pur Value</th>
+              <th>Used In Slips</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="mdBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: CLEAR 1-YEAR+ OLD DATA (SAFE ARCHIVE) -->
+    <div id="pane_archive1y" class="tab-pane">
+      <div class="panel" style="border-color:#ea580c;">
+        <h3 style="color:#9a3412;">🗄️ Clear 1 Year+ Old Data (Safe Auto-Archive)</h3>
+        <div class="warn-box">
+          <strong>Strict Rules:</strong><br/>
+          1. Sirf <strong>1 saal (12 mahine) se purana</strong> data hi clear ho sakta hai (Max allowed cutoff: <strong id="a1MaxDateLbl">-</strong>).<br/>
+          2. Clear karne se pehle purane data ki <strong>Archive JSON file khudkar download</strong> ho jayegi (jise aap Tab 5 <em>Old Archive Viewer</em> mein kabhi bhi dekh sakte hain).<br/>
+          3. <strong>Items &amp; Stock</strong> 100% mehfooz rahenge.<br/>
+          4. <strong>Customer / Supplier Khata Balance</strong> mein 0 farq aayega (purana net hisab unke <strong>Opening Balance</strong> mein jama ho jayega).<br/>
+          5. <strong>Monthly &amp; Yearly Profit / Income</strong> summary mehfooz rahega.
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+          <label><strong>Clear Data Older Than Date:</strong></label>
+          <input type="date" id="a1Cutoff" style="height:32px;padding:3px 8px;border:1px solid #94a3b8;border-radius:4px;" onchange="renderArchive1yPreview()" />
+          <button type="button" class="btn btn-red" onclick="runArchive1y()">🗄️ Download Archive &amp; Clear Old Data</button>
+        </div>
+        <div id="a1Preview" class="note-box" style="margin-bottom:6px;"></div>
+        <div id="a1Msg" class="ok-msg"></div>
+      </div>
+    </div>
+
+    <!-- TAB 5: OLD ARCHIVE VIEWER (100% READ-ONLY — NEVER TOUCHES LIVE DATA) -->
+    <div id="pane_viewer" class="tab-pane">
+      <div class="panel">
+        <h3>👁️ Old Archive &amp; Backup Viewer (100% Read-Only — Live Data Par Koi Asar Nahi)</h3>
+        <div class="toolbar">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input type="file" id="viewerFileInp" accept=".json,application/json" onchange="loadArchiveViewerFile(event)" />
+            <span id="viewerFileMeta" style="font-weight:bold;color:#0f766e;">Koi archive/backup .json file select karein...</span>
+          </div>
+          <div class="sub-tabs" id="viewerSubTabs" style="display:none;">
+            <button type="button" class="sub-btn active" id="vwTabSale" onclick="setViewerTab('sale')">Sale Bills</button>
+            <button type="button" class="sub-btn" id="vwTabPur" onclick="setViewerTab('pur')">Purchase Bills</button>
+            <button type="button" class="sub-btn" id="vwTabRet" onclick="setViewerTab('ret')">Sale Returns</button>
+            <button type="button" class="sub-btn" id="vwTabCf" onclick="setViewerTab('cf')">Cash Flow</button>
+            <button type="button" class="sub-btn" id="vwTabExp" onclick="setViewerTab('exp')">Expenses</button>
+            <button type="button" class="sub-btn" id="vwTabParty" onclick="setViewerTab('party')">Parties / Khata</button>
+          </div>
+        </div>
+        <div id="viewerFilterBar" class="toolbar" style="display:none;">
+          <input type="text" id="vwSearch" placeholder="🔍 Inv # / Party / Item / Note..." style="width:250px;" oninput="renderViewerTable()" />
+          <div style="display:flex;gap:6px;align-items:center;">
+            <label><strong>From:</strong></label><input type="date" id="vwFrom" onchange="renderViewerTable()" />
+            <label><strong>To:</strong></label><input type="date" id="vwTo" onchange="renderViewerTable()" />
+            <button type="button" class="btn mini" onclick="document.getElementById('vwSearch').value='';document.getElementById('vwFrom').value='';document.getElementById('vwTo').value='';renderViewerTable();">Reset</button>
+          </div>
+          <strong id="vwTotLbl" style="color:#1e3a8a;"></strong>
+        </div>
+        <div class="tbl-wrap" id="viewerTblWrap" style="display:none;">
+          <table>
+            <thead id="vwHead"></thead>
+            <tbody id="vwBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIP DETAIL PREVIEW MODAL (FOR ARCHIVE VIEWER) -->
+  <div class="modal-bg" id="slipModal">
+    <div class="modal-card">
+      <div class="topbar" style="padding:7px 12px;">
+        <strong id="slipModalTitle">Slip Details</strong>
+        <button type="button" class="btn btn-red mini" onclick="document.getElementById('slipModal').classList.remove('open')">Close</button>
+      </div>
+      <div id="slipModalBody" style="padding:12px;overflow:auto;"></div>
+    </div>
+  </div>
+
+<script>
+  const EXPECTED_KEY_HASH = "731f585358c70bf82480992fd11b78552847d1b261d7893f3b9e94a18188b0ae";
+  const IDB_NAME = 'qsm_erp_db_v1';
+  const IDB_VER  = 1;
+  const K_ITEMS   = 'qsm_data_items_fixed';
+  const K_INVS    = 'qsm_data_invs_fixed';
+  const K_PURS    = 'qsm_data_purs_fixed';
+  const K_RETS    = 'qsm_data_rets_fixed';
+  const K_SLOTS   = 'qsm_data_slots_fixed';
+  const K_PUR_SLOTS = 'qsm_data_purslots_fixed';
+  const K_PARTIES = 'qsm_data_parties_fixed';
+  const K_KTXNS   = 'qsm_data_ktxns_fixed';
+  const K_EXPS    = 'qsm_data_exps_fixed';
+  const K_CFG     = 'qsm_config_fixed';
+  const K_DEV     = 'qsm_device_id_fixed';
+  const K_SEQ     = 'qsm_seq_counters_fixed';
+  const K_META    = 'qsm_saved_meta_fixed';
+  const K_INV_CFG = 'qsm_inv_settings_fixed';
+  const K_ARCH_PIN = 'qsm_archive_pin_fixed';
+  const K_ARCH_PROF = 'qsm_archived_monthly_fixed';
+  const K_ARCH_LOG  = 'qsm_archive_log_fixed';
+  const K_PIN     = 'qsm_pin_fixed';
+  const K_PIN_OFF = 'qsm_pin_disabled_fixed';
+  const K_THEME   = 'qsm_theme_fixed';
+  const K_USERS   = 'qsm_users_auth_fixed';
+
+  let keyVerified = false;
+  let idbConn = null;
+  let liveKv = {};
+  let items = [], invs = [], purs = [], saleRets = [], parties = [], kTxns = [], exps = [], slots = [], purSlots = [];
+  let archivedMonthly = {}, archiveLog = [];
+  let pendingRestoreObj = null;
+  let u6Mode = 'all', u6Selected = new Set(), u6Rows = [];
+  let vwData = null, vwTab = 'sale';
+
+  // Pure JS SHA-256 (works identically on https://, localhost, and file://)
+  function sha256Hex(ascii) {
+    function rightRotate(v, amt) { return (v >>> amt) | (v << (32 - amt)); }
+    const mathPow = Math.pow, maxWord = mathPow(2, 32);
+    let result = '';
+    const words = [], asciiBitLength = ascii.length * 8;
+    const hash = [], k = [];
+    let primeCounter = 0;
+    const isComposite = {};
+    for (let candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+        k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += '\x80';
+    while ((ascii.length % 64) - 56) ascii += '\x00';
+    for (let i = 0; i < ascii.length; i++) {
+      const j = ascii.charCodeAt(i);
+      words[i >> 2] |= j << ((3 - i) % 4) * 8;
+    }
+    words[words.length] = ((asciiBitLength / maxWord) | 0);
+    words[words.length] = (asciiBitLength);
+    for (let j = 0; j < words.length;) {
+      const w = words.slice(j, j += 16);
+      const oldHash = hash.slice(0);
+      for (let i = 0; i < 64; i++) {
+        const w15 = w[i - 15], w2 = w[i - 2];
+        const a = hash[0], e = hash[4];
+        const temp1 = hash[7]
+          + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+          + ((e & hash[5]) ^ ((~e) & hash[6]))
+          + k[i]
+          + (w[i] = (i < 16) ? w[i] : (
+            w[i - 16]
+            + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+            + w[i - 7]
+            + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+          ) | 0);
+        const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+          + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash.unshift((temp1 + temp2) | 0);
+        hash[4] = (hash[4] + temp1) | 0;
+        hash.pop();
+      }
+      for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (let i = 0; i < 8; i++) {
+      for (let j = 3; j + 1; j--) {
+        const b = (hash[i] >> (j * 8)) & 255;
+        result += ((b < 16) ? '0' : '') + b.toString(16);
+      }
+    }
+    return result;
+  }
+
+  function fmtDateDMY(iso) {
+    const s = String(iso || '').trim();
+    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? `${m[3]}-${m[2]}-${m[1]}` : (s || '-');
+  }
+  function getTodayIso() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  function getMonthsAgoIso(m) {
+    const d = new Date();
+    d.setMonth(d.getMonth() - m);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  function escJs(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
+  function getShortUnitTag(u) {
+    const s = String(u || 'PIECE').trim().toUpperCase();
+    if (s === 'KG' || s === 'KILO') return 'KG';
+    if (s === 'GRAM' || s === 'GM' || s === 'G') return 'G';
+    if (s === 'LTR' || s === 'L') return 'L';
+    if (s === 'ML') return 'ML';
+    if (s === 'PIECE' || s === 'PCS' || s === 'PC') return 'PC';
+    if (s === 'PACKET' || s === 'PACK' || s === 'PKT') return 'PKT';
+    if (s === 'CARTON' || s === 'CTN') return 'CTN';
+    return s.slice(0, 4);
+  }
+  function fmtCleanNum(v) {
+    const n = Number(v || 0);
+    if (!isFinite(n) || Math.abs(n) < 1e-9) return '0';
+    const r = Math.round(n * 100) / 100;
+    return Number.isInteger(r) ? String(r) : String(parseFloat(r.toFixed(2)));
+  }
+  function fmtDualStock(stkVal, u1, u2, factVal) {
+    const stk = Number(stkVal || 0);
+    const u1Raw = String(u1 || 'PIECE').trim().toUpperCase();
+    const u2Raw = String(u2 || u1Raw).trim().toUpperCase();
+    const fact = Math.max(1, Number(factVal || 1));
+    const u1s = getShortUnitTag(u1Raw), u2s = getShortUnitTag(u2Raw);
+    if (fact > 1 && u1Raw !== u2Raw && u2Raw !== 'PRICE') {
+      const sign = stk < -1e-9 ? '-' : '';
+      const absStk = Math.abs(stk);
+      let whole = Math.floor(absStk + 1e-9);
+      let sub = Math.max(0, absStk - whole) * fact;
+      sub = (u2Raw === 'GRAM' || u2Raw === 'ML' || u2Raw === 'G') ? Math.round(sub) : Math.round(sub * 100) / 100;
+      if (sub >= fact - 1e-6) { whole += 1; sub = 0; }
+      if (whole > 0 && sub > 0) return `${sign}${whole} ${u1s} ${fmtCleanNum(sub)} ${u2s}`;
+      if (whole > 0) return `${sign}${whole} ${u1s}`;
+      if (sub > 0) return `${sign}${fmtCleanNum(sub)} ${u2s}`;
+      return `0 ${u1s}`;
+    }
+    return `${fmtCleanNum(stk)} ${u1s}`;
+  }
+  function getItemAllBarcodes(it) {
+    const out = [];
+    if (it && it.barcode) out.push(String(it.barcode).trim());
+    if (it && Array.isArray(it.extraBarcodes)) {
+      it.extraBarcodes.forEach(b => { const c = String(b || '').trim(); if (c && !out.includes(c)) out.push(c); });
+    }
+    return out;
+  }
+
+  function openIdb() {
+    return new Promise((resolve) => {
+      if (!('indexedDB' in window)) return resolve(null);
+      if (idbConn) return resolve(idbConn);
+      const req = indexedDB.open(IDB_NAME, IDB_VER);
+      req.onupgradeneeded = (ev) => {
+        const db = ev.target.result;
+        if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+        if (!db.objectStoreNames.contains('handles')) db.createObjectStore('handles');
+      };
+      req.onsuccess = (ev) => { idbConn = ev.target.result; resolve(idbConn); };
+      req.onerror = () => resolve(null);
+    });
+  }
+
+  function idbGetAll() {
+    return new Promise(async (resolve) => {
+      const db = await openIdb();
+      if (!db) return resolve({});
+      const out = {};
+      try {
+        const tx = db.transaction('kv', 'readonly');
+        const cur = tx.objectStore('kv').openCursor();
+        cur.onsuccess = (ev) => {
+          const c = ev.target.result;
+          if (c) { out[c.key] = c.value; c.continue(); }
+          else resolve(out);
+        };
+        cur.onerror = () => resolve(out);
+      } catch (e) { resolve(out); }
+    });
+  }
+
+  function safeLs(k, fb) {
+    try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; }
+  }
+
+  async function loadLiveDb() {
+    liveKv = await idbGetAll();
+    const pickArr = (k) => Array.isArray(liveKv[k]) ? liveKv[k] : (Array.isArray(safeLs(k, null)) ? safeLs(k, []) : []);
+    const pickObj = (k) => (liveKv[k] && typeof liveKv[k] === 'object' && !Array.isArray(liveKv[k])) ? liveKv[k] : (safeLs(k, {}) || {});
+    items = pickArr(K_ITEMS);
+    invs = pickArr(K_INVS);
+    purs = pickArr(K_PURS);
+    saleRets = pickArr(K_RETS);
+    parties = pickArr(K_PARTIES);
+    kTxns = pickArr(K_KTXNS);
+    exps = pickArr(K_EXPS);
+    slots = pickArr(K_SLOTS);
+    purSlots = pickArr(K_PUR_SLOTS);
+    archivedMonthly = pickObj(K_ARCH_PROF);
+    archiveLog = pickArr(K_ARCH_LOG);
+  }
+
+  function getStoredMasterCode() {
+    const fromIdb = typeof liveKv[K_ARCH_PIN] === 'string' ? liveKv[K_ARCH_PIN].trim() : '';
+    if (fromIdb) return fromIdb;
+    try {
+      const ls = (localStorage.getItem(K_ARCH_PIN) || '').trim();
+      if (ls) return ls;
+    } catch (e) {}
+    return 'QSM786';
+  }
+
+  async function saveLiveChanges(msg) {
+    const map = {
+      [K_ITEMS]: items, [K_INVS]: invs, [K_PURS]: purs, [K_RETS]: saleRets,
+      [K_PARTIES]: parties, [K_KTXNS]: kTxns, [K_EXPS]: exps,
+      [K_SLOTS]: slots, [K_PUR_SLOTS]: purSlots,
+      [K_ARCH_PROF]: archivedMonthly, [K_ARCH_LOG]: archiveLog
+    };
+    Object.keys(map).forEach(k => {
+      liveKv[k] = map[k];
+      try { localStorage.setItem(k, JSON.stringify(map[k])); } catch (e) {}
+    });
+    const db = await openIdb();
+    if (db) {
+      await new Promise((resolve) => {
+        const tx = db.transaction('kv', 'readwrite');
+        const st = tx.objectStore('kv');
+        Object.keys(map).forEach(k => st.put(map[k], k));
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    }
+    renderAllVaultViews();
+    if (msg) alert(msg);
+  }
+
+  // KEY FILE HANDLER
+  function handleKeyFilePick(ev) {
+    const file = ev.target.files[0];
+    const drop = document.getElementById('keyDropZone');
+    const err = document.getElementById('lockErr');
+    err.innerText = '';
+    keyVerified = false;
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || '').trim());
+        const sec = String(parsed.secret || '');
+        if (sha256Hex(sec) === EXPECTED_KEY_HASH) {
+          keyVerified = true;
+          drop.classList.add('ok');
+          drop.innerHTML = `✅ Key Verified: <strong>${file.name}</strong> (${parsed.keyId || 'OK'})`;
+          document.getElementById('vaultPinInp')?.focus();
+        } else {
+          drop.classList.remove('ok');
+          drop.innerHTML = '❌ Galat Key File! Sahi qadri-master-key.json select karein.';
+          err.innerText = '❌ Yeh valid Qadri Super Mart Master Key file nahi hai!';
+        }
+      } catch (e) {
+        drop.classList.remove('ok');
+        drop.innerHTML = '❌ Invalid Key File Format!';
+        err.innerText = '❌ Key file corrupt ya galat hai!';
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  async function unlockVault() {
+    const err = document.getElementById('lockErr');
+    err.innerText = '';
+    if (!keyVerified) {
+      err.innerText = '❌ Pehle apni qadri-master-key.json file select karein!';
+      return;
+    }
+    await loadLiveDb();
+    const entered = (document.getElementById('vaultPinInp')?.value || '').trim();
+    const expected = getStoredMasterCode();
+    if (entered !== expected) {
+      err.innerText = '❌ Galat 6-Char Master Code!';
+      document.getElementById('vaultPinInp').value = '';
+      document.getElementById('vaultPinInp').focus();
+      return;
+    }
+    document.getElementById('lockScreen').style.display = 'none';
+    document.getElementById('vaultApp').classList.add('open');
+    renderAllVaultViews();
+  }
+
+  function lockAndExit() {
+    keyVerified = false;
+    document.getElementById('vaultPinInp').value = '';
+    document.getElementById('keyFileInp').value = '';
+    const drop = document.getElementById('keyDropZone');
+    drop.classList.remove('ok');
+    drop.innerHTML = '🔑 Click kar ke <strong>qadri-master-key.json</strong> file choose karein';
+    document.getElementById('vaultApp').classList.remove('open');
+    document.getElementById('lockScreen').style.display = 'flex';
+  }
+
+  async function reloadLiveDb(notify) {
+    await loadLiveDb();
+    renderAllVaultViews();
+    if (notify) alert('✅ Live POS Database refresh ho gaya!');
+  }
+
+  function switchTab(name) {
+    const map = { restore: 'tbRestore', unused6m: 'tbUnused6m', masterdel: 'tbMasterDel', archive1y: 'tbArchive1y', viewer: 'tbViewer' };
+    Object.keys(map).forEach(k => {
+      document.getElementById(map[k])?.classList.toggle('active', k === name);
+      document.getElementById('pane_' + k)?.classList.toggle('active', k === name);
+    });
+    if (name === 'unused6m') renderU6Table(true);
+    if (name === 'masterdel') renderMasterDelTable();
+    if (name === 'archive1y') initArchive1yUi();
+  }
+
+  function renderAllVaultViews() {
+    renderLiveSummary();
+    renderU6Table(true);
+    renderMasterDelTable();
+    initArchive1yUi();
+  }
+
+  // TAB 1: LIVE SUMMARY + BACKUP & RESTORE
+  function renderLiveSummary() {
+    const approxKb = Math.round(JSON.stringify({ items, invs, purs, saleRets, parties, kTxns, exps }).length / 1024);
+    const el = document.getElementById('liveSummaryCards');
+    if (!el) return;
+    el.innerHTML = `
+      <div class="card"><span>Total Items</span><strong>${items.length}</strong></div>
+      <div class="card" style="border-left-color:#15803d;"><span>Sale / Pur / Return</span><strong>${invs.length} / ${purs.length} / ${saleRets.length}</strong></div>
+      <div class="card" style="border-left-color:#7c3aed;"><span>Khata / Cash / Exp</span><strong>${parties.length} / ${kTxns.length} / ${exps.length}</strong></div>
+      <div class="card" style="border-left-color:#d97706;"><span>Live Data Size</span><strong>${approxKb} KB</strong></div>
+    `;
+  }
+
+  function downloadJsonObj(obj, filename) {
+    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  function downloadLiveBackup() {
+    const dump = {};
+    const allKeys = [K_ITEMS, K_INVS, K_PURS, K_RETS, K_SLOTS, K_PUR_SLOTS, K_PARTIES, K_KTXNS, K_EXPS, K_SEQ, K_ARCH_PROF, K_ARCH_LOG, K_META, K_CFG, K_INV_CFG, K_USERS];
+    allKeys.forEach(k => {
+      const v = liveKv[k] !== undefined ? liveKv[k] : safeLs(k, null);
+      if (v !== null && v !== undefined) dump[k] = typeof v === 'string' ? v : JSON.stringify(v);
+    });
+    [K_DEV, K_PIN, K_ARCH_PIN, K_PIN_OFF, K_THEME].forEach(k => {
+      const v = liveKv[k] !== undefined ? liveKv[k] : localStorage.getItem(k);
+      if (v !== null && v !== undefined) dump[k] = String(v);
+    });
+    const payload = {
+      app: 'Qadri Super Mart POS & ERP',
+      version: 'v50-vault-backup',
+      exportedAt: new Date().toISOString(),
+      exportedDate: fmtDateDMY(getTodayIso()),
+      counts: { items: items.length, invs: invs.length, purs: purs.length, saleRets: saleRets.length, parties: parties.length, kTxns: kTxns.length, exps: exps.length },
+      data: dump
+    };
+    downloadJsonObj(payload, `qadri-vault-backup-${fmtDateDMY(getTodayIso())}.json`);
+  }
+
+  function parseAnyBackupData(parsed) {
+    const rawMap = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
+    const decode = (k, fb) => {
+      const v = rawMap[k];
+      if (v === undefined || v === null) return fb;
+      if (typeof v === 'string') { try { return JSON.parse(v); } catch (e) { return v; } }
+      return v;
+    };
+    return { rawMap, decode };
+  }
+
+  function previewRestoreFile(ev) {
+    const file = ev.target.files[0];
+    const box = document.getElementById('restorePreviewBox');
+    const btn = document.getElementById('btnDoRestore');
+    pendingRestoreObj = null;
+    btn.style.display = 'none';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ''));
+        const { rawMap, decode } = parseAnyBackupData(parsed);
+        const pItems = decode(K_ITEMS, []);
+        const pInvs = decode(K_INVS, []);
+        const pPurs = decode(K_PURS, []);
+        const pParties = decode(K_PARTIES, []);
+        if (!Array.isArray(pItems)) throw new Error('Backup mein valid items list nahi mili.');
+        pendingRestoreObj = { rawMap, fileName: file.name, counts: { items: pItems.length, invs: pInvs.length, purs: pPurs.length, parties: pParties.length } };
+        box.innerHTML = `<div class="note-box"><strong>File Ready:</strong> ${file.name}<br/>📦 Items: <strong>${pItems.length}</strong> | 🧾 Sale Bills: <strong>${pInvs.length}</strong> | 📥 Purchase Bills: <strong>${pPurs.length}</strong> | 👥 Khata Accounts: <strong>${pParties.length}</strong></div>`;
+        btn.style.display = 'inline-block';
+      } catch (err) {
+        box.innerHTML = `<div class="err-msg">❌ Invalid Backup JSON: ${err.message}</div>`;
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  async function confirmAndExecuteRestore() {
+    if (!pendingRestoreObj) return;
+    const c = pendingRestoreObj.counts;
+    const ok = confirm(
+      `⚠️ Kya aap "${pendingRestoreObj.fileName}" ko Live POS mein RESTORE karna chahte hain?\n\n` +
+      `• Items: ${c.items} | Sale Bills: ${c.invs} | Purchase: ${c.purs} | Khata: ${c.parties}\n\n` +
+      `Maujooda browser data is backup se replace ho jayega!`
+    );
+    if (!ok) return;
+    const rawMap = pendingRestoreObj.rawMap;
+    const db = await openIdb();
+    const keys = Object.keys(rawMap);
+    const decodedForIdb = {};
+    keys.forEach(k => {
+      const v = rawMap[k];
+      const strVal = typeof v === 'string' ? v : JSON.stringify(v);
+      try { localStorage.setItem(k, strVal); } catch (e) {}
+      try { decodedForIdb[k] = typeof v === 'string' ? JSON.parse(v) : v; } catch (e) { decodedForIdb[k] = v; }
+    });
+    if (db) {
+      await new Promise((resolve) => {
+        const tx = db.transaction('kv', 'readwrite');
+        const st = tx.objectStore('kv');
+        Object.keys(decodedForIdb).forEach(k => st.put(decodedForIdb[k], k));
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    }
+    pendingRestoreObj = null;
+    document.getElementById('btnDoRestore').style.display = 'none';
+    document.getElementById('restoreFileInp').value = '';
+    document.getElementById('restorePreviewBox').innerHTML = '<div class="ok-msg">✅ Backup kamyabi se Restore ho gaya! Ab Main POS page ko Refresh kar lein.</div>';
+    await loadLiveDb();
+    renderAllVaultViews();
+  }
+
+  // SNAPSHOT HELPER BEFORE ITEM DELETE (PRESERVES NAME, COMPANY, GROUP, CATEGORY ON ALL SLIPS)
+  function snapshotItemIntoHistory(it) {
+    if (!it) return;
+    const allBars = new Set(getItemAllBarcodes(it).map(b => b.toLowerCase()));
+    const nLow = String(it.name || '').trim().toLowerCase();
+    const comp = String(it.company || 'LOCAL').trim().toUpperCase() || 'LOCAL';
+    const grp = String(it.group || 'NONE').trim().toUpperCase() || 'NONE';
+    const cat = String(it.category || 'GENERAL').trim().toUpperCase() || 'GENERAL';
+    const stamp = (arr) => {
+      if (!Array.isArray(arr)) return;
+      arr.forEach(l => {
+        if (!l) return;
+        const lb = String(l.bar || '').trim().toLowerCase();
+        const ln = String(l.name || '').trim().toLowerCase();
+        if ((lb && allBars.has(lb)) || (nLow && ln === nLow)) {
+          if (!l.name) l.name = it.name;
+          if (!l.company) l.company = comp;
+          if (!l.group) l.group = grp;
+          if (!l.category) l.category = cat;
+          l.archivedItem = true;
+        }
+      });
+    };
+    invs.forEach(iv => stamp(iv.lines));
+    purs.forEach(pr => stamp(pr.lines));
+    saleRets.forEach(rt => stamp(rt.lines));
+    slots.forEach(sl => { stamp(sl.lines); stamp(sl.editLines); });
+    purSlots.forEach(ps => { stamp(ps.lines); stamp(ps.editLines); });
+  }
+
+  // TAB 2: 6-MONTH UNUSED ITEMS
+  function buildU6Data() {
+    const cutoff = getMonthsAgoIso(6);
+    const byBar = new Map(), byName = new Map();
+    const touch = (bar, name, d) => {
+      if (!d) return;
+      const b = String(bar || '').trim().toLowerCase();
+      const n = String(name || '').trim().toLowerCase();
+      if (b && (!byBar.has(b) || d > byBar.get(b))) byBar.set(b, d);
+      if (n && (!byName.has(n) || d > byName.get(n))) byName.set(n, d);
+    };
+    invs.forEach(iv => (iv.lines || []).forEach(l => touch(l.bar, l.name, iv.date)));
+    purs.forEach(pr => (pr.lines || []).forEach(l => touch(l.bar, l.name, pr.date)));
+    saleRets.forEach(rt => (rt.lines || []).forEach(l => touch(l.bar, l.name, rt.date)));
+
+    const list = [];
+    items.forEach((it, idx) => {
+      let lastD = '';
+      getItemAllBarcodes(it).forEach(b => {
+        const d = byBar.get(b.toLowerCase()) || '';
+        if (d && (!lastD || d > lastD)) lastD = d;
+      });
+      const dn = byName.get(String(it.name || '').trim().toLowerCase()) || '';
+      if (dn && (!lastD || dn > lastD)) lastD = dn;
+      if (!lastD || lastD <= cutoff) {
+        const stk = Number(it.stk || 0), pur = Number(it.pur || 0), sell = Number(it.sell || 0);
+        list.push({ it, serialNo: it.serialNo || (idx + 1), barcode: it.barcode, name: it.name, lastD, stk, pur, sell, purVal: stk * pur, saleVal: stk * sell });
+      }
+    });
+    list.sort((a, b) => Number(b.serialNo) - Number(a.serialNo));
+    return { cutoff, list };
+  }
+
+  function setU6Filter(m) {
+    u6Mode = m;
+    document.getElementById('u6All')?.classList.toggle('active', m === 'all');
+    document.getElementById('u6Zero')?.classList.toggle('active', m === 'zero');
+    document.getElementById('u6NonZero')?.classList.toggle('active', m === 'nonzero');
+    renderU6Table(false);
+  }
+
+  function getVisibleU6Rows() {
+    const q = (document.getElementById('u6Search')?.value || '').trim().toLowerCase();
+    return u6Rows.filter(r => {
+      const isZ = Math.abs(r.stk) < 1e-9;
+      if (u6Mode === 'zero' && !isZ) return false;
+      if (u6Mode === 'nonzero' && isZ) return false;
+      if (!q) return true;
+      return `${r.serialNo} ${r.barcode} ${r.name} ${r.it.shortName || ''} ${r.it.company || ''} ${r.it.category || ''}`.toLowerCase().includes(q);
+    });
+  }
+
+  function updateU6Totals() {
+    const vis = getVisibleU6Rows();
+    let sel = 0, zReady = 0, nz = 0, qty = 0, pVal = 0, sVal = 0;
+    vis.forEach(r => {
+      if (!u6Selected.has(r.barcode)) return;
+      sel++;
+      if (Math.abs(r.stk) < 1e-9) zReady++;
+      else { nz++; qty += r.stk; pVal += r.purVal; sVal += r.saleVal; }
+    });
+    document.getElementById('u6SelCnt').innerText = `${sel} (0-Stk: ${zReady} | Stock: ${nz})`;
+    document.getElementById('u6ZeroQty').innerText = fmtCleanNum(qty);
+    document.getElementById('u6ZeroPur').innerText = `Rs ${pVal.toFixed(2)}`;
+    document.getElementById('u6ZeroSale').innerText = `Rs ${sVal.toFixed(2)}`;
+    const chk = document.getElementById('u6ChkAll');
+    if (chk) chk.checked = vis.length > 0 && vis.every(r => u6Selected.has(r.barcode));
+  }
+
+  function u6Toggle(bar, ck) {
+    if (ck) u6Selected.add(bar); else u6Selected.delete(bar);
+    updateU6Totals();
+  }
+
+  function u6SelectAll(ck) {
+    getVisibleU6Rows().forEach(r => { if (ck) u6Selected.add(r.barcode); else u6Selected.delete(r.barcode); });
+    renderU6Table(false);
+  }
+
+  function renderU6Table(recompute = false) {
+    if (recompute) {
+      const res = buildU6Data();
+      u6Rows = res.list;
+      const lbl = document.getElementById('u6CutoffInfo');
+      if (lbl) lbl.innerText = `Unused since ${fmtDateDMY(res.cutoff)} (${res.list.length} items)`;
+      const validSet = new Set(u6Rows.map(r => r.barcode));
+      Array.from(u6Selected).forEach(b => { if (!validSet.has(b)) u6Selected.delete(b); });
+    }
+    const vis = getVisibleU6Rows();
+    const tb = document.getElementById('u6Body');
+    if (!tb) return;
+    tb.innerHTML = vis.length ? vis.map(r => {
+      const isZ = Math.abs(r.stk) < 1e-9;
+      const jb = escJs(r.barcode);
+      const sCls = r.stk > 0 ? 'stk-pos' : (r.stk < 0 ? 'stk-neg' : 'stk-zero');
+      const act = isZ
+        ? `<button type="button" class="btn btn-red mini" onclick="u6DelOne('${jb}')">Del</button>`
+        : `<button type="button" class="btn btn-amber mini" onclick="u6ZeroOne('${jb}')">Set 0</button>`;
+      return `<tr>
+        <td class="c"><input type="checkbox" ${u6Selected.has(r.barcode) ? 'checked' : ''} onchange="u6Toggle('${jb}',this.checked)" /></td>
+        <td class="c" style="font-family:monospace;font-weight:bold;">#${r.serialNo}</td>
+        <td><strong>${r.barcode}</strong></td>
+        <td><strong>${r.name}</strong><div style="font-size:10.5px;color:#64748b;">${r.it.company || 'LOCAL'} • ${r.it.group || 'NONE'} • ${r.it.category || 'GENERAL'}</div></td>
+        <td>${r.lastD ? fmtDateDMY(r.lastD) : '<strong style="color:#9a3412;">Never Used</strong>'}</td>
+        <td class="r ${sCls}">${fmtDualStock(r.stk, r.it.u1, r.it.u2, r.it.fact)}</td>
+        <td class="r">${r.pur.toFixed(2)}</td>
+        <td class="r" style="color:#b91c1c;font-weight:bold;">${r.purVal.toFixed(2)}</td>
+        <td class="r" style="color:#0f766e;">${r.saleVal.toFixed(2)}</td>
+        <td>${act}</td>
+      </tr>`;
+    }).join('') : '<tr><td colspan="10" class="c" style="padding:16px;color:#15803d;font-weight:bold;">✅ Is filter mein koi 6-month unused item nahi mila.</td></tr>';
+    updateU6Totals();
+  }
+
+  async function u6ZeroOne(bar) {
+    const it = items.find(x => String(x.barcode) === String(bar));
+    if (!it) return;
+    const stk = Number(it.stk || 0);
+    if (Math.abs(stk) < 1e-9) return;
+    const pv = (stk * Number(it.pur || 0)).toFixed(2), sv = (stk * Number(it.sell || 0)).toFixed(2);
+    if (!confirm(`Item "${it.name}" ka stock (${fmtDualStock(stk, it.u1, it.u2, it.fact)}) ZERO kar rahe hain:\n• Purchase Value: Rs ${pv}\n• Sale Value: Rs ${sv}\n\nConfirm karein?`)) return;
+    it.stk = 0;
+    await saveLiveChanges(`✅ "${it.name}" ka stock 0 ho gaya (Pur Val: Rs ${pv}).`);
+  }
+
+  async function u6BulkZero() {
+    const targets = getVisibleU6Rows().filter(r => u6Selected.has(r.barcode) && Math.abs(r.stk) >= 1e-9);
+    if (!targets.length) return alert('Pehle non-zero stock wale items tick karein!');
+    const qty = targets.reduce((a, r) => a + r.stk, 0);
+    const pv = targets.reduce((a, r) => a + r.purVal, 0);
+    const sv = targets.reduce((a, r) => a + r.saleVal, 0);
+    if (!confirm(`${targets.length} items ka stock ZERO kar rahe hain:\n• Total Qty: ${fmtCleanNum(qty)}\n• Total Purchase Price: Rs ${pv.toFixed(2)}\n• Total Sale Price: Rs ${sv.toFixed(2)}\n\nConfirm karein?`)) return;
+    targets.forEach(r => { r.it.stk = 0; });
+    await saveLiveChanges(`✅ ${targets.length} items ka stock 0 ho gaya (Total Purchase Cost: Rs ${pv.toFixed(2)}).`);
+  }
+
+  async function u6DelOne(bar) {
+    const idx = items.findIndex(x => String(x.barcode) === String(bar));
+    if (idx === -1) return;
+    const it = items[idx];
+    if (Math.abs(Number(it.stk || 0)) >= 1e-9) return alert('Sirf 0 stock wala item delete ho sakta hai!');
+    if (!confirm(`Item #${it.serialNo || '-'} "${it.name}" ko delete karein?\n(Purani slips mein naam, company, group aur category mehfooz rahenge)`)) return;
+    snapshotItemIntoHistory(it);
+    items.splice(idx, 1);
+    u6Selected.delete(bar);
+    await saveLiveChanges(`🗑️ "${it.name}" safely delete ho gaya!`);
+  }
+
+  async function u6BulkDeleteZero() {
+    const targets = getVisibleU6Rows().filter(r => u6Selected.has(r.barcode) && Math.abs(r.stk) < 1e-9);
+    if (!targets.length) return alert('Sirf 0-stock wale selected items delete ho sakte hain! Pehle non-zero items ko Set 0 karein.');
+    if (!confirm(`${targets.length} Zero-Stock unused items delete karein?\n(Purani slips & Khata 100% mehfooz rahenge)`)) return;
+    const bSet = new Set(targets.map(r => r.barcode));
+    let cnt = 0;
+    for (let i = items.length - 1; i >= 0; i--) {
+      if (bSet.has(items[i].barcode) && Math.abs(Number(items[i].stk || 0)) < 1e-9) {
+        snapshotItemIntoHistory(items[i]);
+        u6Selected.delete(items[i].barcode);
+        items.splice(i, 1);
+        cnt++;
+      }
+    }
+    await saveLiveChanges(`🗑️ ${cnt} Zero-Stock unused items safely delete ho gaye!`);
+  }
+
+  // TAB 3: MASTER ITEM DELETE (ALL ITEMS)
+  function buildUsageMap() {
+    const barCnt = new Map(), nameCnt = new Map();
+    const add = (l) => {
+      const b = String(l.bar || '').trim().toLowerCase();
+      const n = String(l.name || '').trim().toLowerCase();
+      if (b) barCnt.set(b, (barCnt.get(b) || 0) + 1);
+      if (n) nameCnt.set(n, (nameCnt.get(n) || 0) + 1);
+    };
+    invs.forEach(iv => (iv.lines || []).forEach(add));
+    purs.forEach(pr => (pr.lines || []).forEach(add));
+    saleRets.forEach(rt => (rt.lines || []).forEach(add));
+    return { barCnt, nameCnt };
+  }
+
+  function renderMasterDelTable() {
+    const tb = document.getElementById('mdBody');
+    if (!tb) return;
+    const q = (document.getElementById('mdSearch')?.value || '').trim().toLowerCase();
+    const flt = document.getElementById('mdFilter')?.value || 'all';
+    const { barCnt, nameCnt } = buildUsageMap();
+    const filtered = items.filter((it, idx) => {
+      const isZ = Math.abs(Number(it.stk || 0)) < 1e-9;
+      if (flt === 'zero' && !isZ) return false;
+      if (flt === 'nonzero' && isZ) return false;
+      if (!q) return true;
+      return `#${it.serialNo || (idx + 1)} ${it.barcode} ${it.name} ${it.shortName || ''} ${it.company || ''} ${it.category || ''}`.toLowerCase().includes(q);
+    });
+    const slice = filtered.slice(0, 200);
+    document.getElementById('mdCountLbl').innerText = `Showing ${slice.length} of ${filtered.length} (Total: ${items.length})`;
+    tb.innerHTML = slice.length ? slice.map((it, idx) => {
+      const stk = Number(it.stk || 0), isZ = Math.abs(stk) < 1e-9;
+      const pv = stk * Number(it.pur || 0);
+      let u = 0;
+      getItemAllBarcodes(it).forEach(b => { u = Math.max(u, barCnt.get(b.toLowerCase()) || 0); });
+      u = Math.max(u, nameCnt.get(String(it.name || '').trim().toLowerCase()) || 0);
+      const jb = escJs(it.barcode);
+      const sCls = stk > 0 ? 'stk-pos' : (stk < 0 ? 'stk-neg' : 'stk-zero');
+      const act = isZ
+        ? `<button type="button" class="btn btn-red mini" onclick="mdDeleteItem('${jb}')">Delete</button>`
+        : `<button type="button" class="btn btn-amber mini" onclick="mdZeroItem('${jb}')">Set 0</button>`;
+      return `<tr>
+        <td class="c" style="font-family:monospace;font-weight:bold;">#${it.serialNo || (idx + 1)}</td>
+        <td><strong>${it.barcode}</strong></td>
+        <td><strong>${it.name}</strong><div style="font-size:10.5px;color:#64748b;">${it.shortName ? it.shortName + ' • ' : ''}${it.company || 'LOCAL'} • ${it.category || 'GENERAL'}</div></td>
+        <td class="r ${sCls}">${fmtDualStock(stk, it.u1, it.u2, it.fact)}</td>
+        <td class="r">${Number(it.pur || 0).toFixed(2)}</td>
+        <td class="r">${pv.toFixed(2)}</td>
+        <td>${u > 0 ? `<span style="color:#9a3412;font-weight:bold;">Used (${u} lines)</span>` : '<span style="color:#15803d;">Unused</span>'}</td>
+        <td>${act}</td>
+      </tr>`;
+    }).join('') : '<tr><td colspan="8" class="c" style="padding:14px;">Koi item nahi mila.</td></tr>';
+  }
+
+  async function mdZeroItem(bar) { await u6ZeroOne(bar); }
+  async function mdDeleteItem(bar) { await u6DelOne(bar); }
+
+  // TAB 4: CLEAR 1-YEAR+ OLD DATA (SAFE AUTO-ARCHIVE)
+  function initArchive1yUi() {
+    const maxD = getMonthsAgoIso(12);
+    const lbl = document.getElementById('a1MaxDateLbl');
+    const inp = document.getElementById('a1Cutoff');
+    if (lbl) lbl.innerText = fmtDateDMY(maxD);
+    if (inp) {
+      inp.max = maxD;
+      if (!inp.value || inp.value > maxD) inp.value = maxD;
+    }
+    renderArchive1yPreview();
+  }
+
+  function renderArchive1yPreview() {
+    const maxD = getMonthsAgoIso(12);
+    const inp = document.getElementById('a1Cutoff');
+    const box = document.getElementById('a1Preview');
+    if (!inp || !box) return;
+    let c = inp.value || maxD;
+    if (c > maxD) { c = maxD; inp.value = maxD; }
+    const nInv = invs.filter(x => x.date && x.date < c).length;
+    const nPur = purs.filter(x => x.date && x.date < c).length;
+    const nRet = saleRets.filter(x => x.date && x.date < c).length;
+    const nCf  = kTxns.filter(x => x.date && x.date < c).length;
+    const nExp = exps.filter(x => x.date && x.date < c).length;
+    const tot = nInv + nPur + nRet + nCf + nExp;
+    box.innerHTML = tot > 0
+      ? `<strong>${fmtDateDMY(c)}</strong> se purane records ready to archive: Sale (<strong>${nInv}</strong>), Purchase (<strong>${nPur}</strong>), Return (<strong>${nRet}</strong>), Cash Flow (<strong>${nCf}</strong>), Expenses (<strong>${nExp}</strong>)`
+      : `✅ <strong>${fmtDateDMY(c)}</strong> se purana koi record live database mein maujood nahi hai.`;
+  }
+
+  function isCounter(n) {
+    const s = String(n || '').trim().toLowerCase();
+    return !s || s === '1 * counter sale' || s === 'counter sale' || s === 'cash';
+  }
+
+  async function runArchive1y() {
+    const maxD = getMonthsAgoIso(12);
+    const inp = document.getElementById('a1Cutoff');
+    const msg = document.getElementById('a1Msg');
+    let cutoff = (inp?.value || maxD).trim();
+    if (cutoff > maxD) { cutoff = maxD; inp.value = maxD; return alert('Sirf 12 mahine se purana data hi clear ho sakta hai!'); }
+
+    const oldInvs = invs.filter(x => x.date && x.date < cutoff);
+    const oldPurs = purs.filter(x => x.date && x.date < cutoff);
+    const oldRets = saleRets.filter(x => x.date && x.date < cutoff);
+    const oldCf   = kTxns.filter(x => x.date && x.date < cutoff);
+    const oldExps = exps.filter(x => x.date && x.date < cutoff);
+    const total = oldInvs.length + oldPurs.length + oldRets.length + oldCf.length + oldExps.length;
+    if (!total) return alert('Is date se purana koi record nahi mila.');
+
+    if (!confirm(`${fmtDateDMY(cutoff)} se purane ${total} records archive & clear karein?\n\n• Pehle Archive JSON file download hogi\n• Party Khata balance Opening Balance mein shift hoga (0 farq)\n• Monthly/Yearly Profit & Income mehfooz rahenge`)) return;
+
+    // 1. Auto-download Archive file FIRST!
+    downloadJsonObj({
+      app: 'Qadri Super Mart 1-Year Archive',
+      archivedOn: getTodayIso(),
+      cutoffDate: cutoff,
+      data: {
+        [K_INVS]: JSON.stringify(oldInvs),
+        [K_PURS]: JSON.stringify(oldPurs),
+        [K_RETS]: JSON.stringify(oldRets),
+        [K_KTXNS]: JSON.stringify(oldCf),
+        [K_EXPS]: JSON.stringify(oldExps),
+        [K_PARTIES]: JSON.stringify(parties)
+      }
+    }, `Qadri_Archive_Before_${fmtDateDMY(cutoff)}.json`);
+
+    // 2. Roll net balances into Opening Balance
+    parties.forEach(p => {
+      const pLow = String(p.name || '').trim().toLowerCase();
+      let delta = 0;
+      if (p.type === 'Customer') {
+        oldInvs.forEach(iv => { if (String(iv.cust || '').trim().toLowerCase() === pLow) delta += (Number(iv.grand || 0) - Number(iv.paid || 0)); });
+        oldRets.forEach(rt => { if (String(rt.cust || '').trim().toLowerCase() === pLow) delta -= Number(rt.grand || 0); });
+        oldCf.forEach(t => {
+          if (t.type === 'Customer' && String(t.name || '').trim().toLowerCase() === pLow) {
+            const isRecv = String(t.action || '').toLowerCase().includes('receive') || String(t.action || '').toLowerCase().includes('wasool');
+            delta += (isRecv ? -Number(t.amt || 0) : Number(t.amt || 0));
+          }
+        });
+      } else {
+        oldPurs.forEach(pr => { if (String(pr.supp || '').trim().toLowerCase() === pLow) delta += (Number(pr.grand || 0) - Number(pr.paid || 0)); });
+        oldCf.forEach(t => {
+          if (t.type === 'Supplier' && String(t.name || '').trim().toLowerCase() === pLow) {
+            const isPay = String(t.action || '').toLowerCase().includes('pay') || String(t.action || '').toLowerCase().includes('ada');
+            delta += (isPay ? -Number(t.amt || 0) : Number(t.amt || 0));
+          }
+        });
+      }
+      if (Math.abs(delta) > 0.0001) p.openBal = parseFloat((Number(p.openBal || 0) + delta).toFixed(2));
+    });
+
+    // 3. Preserve Monthly Profit & Income
+    const getB = (ym) => {
+      if (!archivedMonthly[ym]) archivedMonthly[ym] = { month: ym, year: ym.slice(0, 4), saleAmt: 0, costAmt: 0, purAmt: 0, retAmt: 0, retCost: 0, netProfit: 0, expAmt: 0, netIncome: 0, invCount: 0, purCount: 0, retCount: 0 };
+      return archivedMonthly[ym];
+    };
+    oldInvs.forEach(iv => {
+      const b = getB(String(iv.date).slice(0, 7));
+      const g = Number(iv.grand || 0), c = Number(iv.cost || 0);
+      b.saleAmt += g; b.costAmt += c; b.netProfit += (g - c); b.invCount++;
+    });
+    oldRets.forEach(rt => {
+      const b = getB(String(rt.date).slice(0, 7));
+      const g = Number(rt.grand || 0), c = Number(rt.cost || 0);
+      b.retAmt += g; b.retCost += c; b.netProfit -= (g - c); b.retCount++;
+    });
+    oldPurs.forEach(pr => { const b = getB(String(pr.date).slice(0, 7)); b.purAmt += Number(pr.grand || 0); b.purCount++; });
+    oldExps.forEach(e => { const b = getB(String(e.date).slice(0, 7)); b.expAmt += Number(e.amt || 0); });
+    Object.values(archivedMonthly).forEach(b => { b.netIncome = b.netProfit - b.expAmt; });
+
+    // 4. Filter live arrays
+    invs = invs.filter(x => !(x.date && x.date < cutoff));
+    purs = purs.filter(x => !(x.date && x.date < cutoff));
+    saleRets = saleRets.filter(x => !(x.date && x.date < cutoff));
+    kTxns = kTxns.filter(x => !(x.date && x.date < cutoff));
+    exps = exps.filter(x => !(x.date && x.date < cutoff));
+    archiveLog.unshift({ archivedOn: getTodayIso(), cutoffDate: cutoff, invsCleared: oldInvs.length, pursCleared: oldPurs.length, retsCleared: oldRets.length, cfCleared: oldCf.length, expsCleared: oldExps.length });
+
+    await saveLiveChanges();
+    msg.innerText = `✅ ${total} purane records safely archive & clear ho gaye! Archive JSON download ho chuki hai.`;
+  }
+
+  // TAB 5: OLD ARCHIVE VIEWER (100% READ-ONLY)
+  function loadArchiveViewerFile(ev) {
+    const file = ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ''));
+        const { decode } = parseAnyBackupData(parsed);
+        vwData = {
+          invs: decode(K_INVS, []),
+          purs: decode(K_PURS, []),
+          rets: decode(K_RETS, []),
+          cfs: decode(K_KTXNS, []),
+          exps: decode(K_EXPS, []),
+          parties: decode(K_PARTIES, [])
+        };
+        document.getElementById('viewerFileMeta').innerText = `✅ Loaded (Read-Only): ${file.name} — Sale(${vwData.invs.length}) Pur(${vwData.purs.length}) Ret(${vwData.rets.length}) Cash(${vwData.cfs.length}) Exp(${vwData.exps.length})`;
+        document.getElementById('viewerSubTabs').style.display = 'inline-flex';
+        document.getElementById('viewerFilterBar').style.display = 'flex';
+        document.getElementById('viewerTblWrap').style.display = 'block';
+        setViewerTab('sale');
+      } catch (e) {
+        alert('❌ File read nahi ho saki: ' + e.message);
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function setViewerTab(t) {
+    vwTab = t;
+    const map = { sale: 'vwTabSale', pur: 'vwTabPur', ret: 'vwTabRet', cf: 'vwTabCf', exp: 'vwTabExp', party: 'vwTabParty' };
+    Object.keys(map).forEach(k => document.getElementById(map[k])?.classList.toggle('active', k === t));
+    renderViewerTable();
+  }
+
+  function openViewerSlip(kind, idx) {
+    const arr = kind === 'sale' ? vwData.invs : (kind === 'pur' ? vwData.purs : vwData.rets);
+    const rec = arr[idx];
+    if (!rec) return;
+    const no = rec.invNo || rec.purNo || rec.retNo || '-';
+    const party = rec.cust || rec.supp || '-';
+    document.getElementById('slipModalTitle').innerText = `${kind.toUpperCase()} Slip #${no} — ${party} (${fmtDateDMY(rec.date)})`;
+    const rows = (rec.lines || []).map((l, i) => `<tr><td class="c">${i + 1}</td><td>${l.bar || '-'}</td><td><strong>${l.name || '-'}</strong></td><td class="r">${l.q1 || 0} ${l.u1 || ''}</td><td class="r">${Number(l.sell || l.purRate || 0).toFixed(2)}</td><td class="r"><strong>${Number(l.tot || 0).toFixed(2)}</strong></td></tr>`).join('');
+    document.getElementById('slipModalBody').innerHTML = `
+      <div style="margin-bottom:8px;font-weight:bold;">Party: ${party} | Date: ${fmtDateDMY(rec.date)} | Grand Total: Rs ${Number(rec.grand || 0).toFixed(2)} | Paid: Rs ${Number(rec.paid || 0).toFixed(2)}</div>
+      <table><thead><tr><th class="c">#</th><th>Barcode</th><th>Item</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Total</th></tr></thead><tbody>${rows || '<tr><td colspan="6" class="c">No Items</td></tr>'}</tbody></table>
+    `;
+    document.getElementById('slipModal').classList.add('open');
+  }
+
+  function renderViewerTable() {
+    if (!vwData) return;
+    const q = (document.getElementById('vwSearch')?.value || '').trim().toLowerCase();
+    const fD = document.getElementById('vwFrom')?.value || '';
+    const tD = document.getElementById('vwTo')?.value || '';
+    const inRange = (d) => (!fD || (d && d >= fD)) && (!tD || (d && d <= tD));
+    const head = document.getElementById('vwHead'), body = document.getElementById('vwBody'), totEl = document.getElementById('vwTotLbl');
+
+    if (vwTab === 'sale' || vwTab === 'pur' || vwTab === 'ret') {
+      const src = vwTab === 'sale' ? vwData.invs : (vwTab === 'pur' ? vwData.purs : vwData.rets);
+      const list = src.map((r, origIdx) => ({ r, origIdx })).filter(({ r }) => {
+        if (!inRange(r.date)) return false;
+        if (!q) return true;
+        const itemsStr = (r.lines || []).map(l => `${l.bar} ${l.name}`).join(' ');
+        return `${r.invNo || r.purNo || r.retNo} ${r.cust || r.supp} ${itemsStr}`.toLowerCase().includes(q);
+      });
+      const sum = list.reduce((a, x) => a + Number(x.r.grand || 0), 0);
+      totEl.innerText = `Count: ${list.length} | Total: Rs ${sum.toFixed(2)}`;
+      head.innerHTML = '<tr><th>Bill #</th><th>Date</th><th>Party</th><th>Mode</th><th class="r">Items</th><th class="r">Grand Total</th><th class="r">Paid</th><th>View</th></tr>';
+      body.innerHTML = list.slice(0, 300).map(({ r, origIdx }) => `<tr><td><strong>${r.invNo || r.purNo || r.retNo || '-'}</strong></td><td>${fmtDateDMY(r.date)}</td><td>${r.cust || r.supp || '-'}</td><td>${r.mode || '-'}</td><td class="r">${(r.lines || []).length}</td><td class="r"><strong>${Number(r.grand || 0).toFixed(2)}</strong></td><td class="r">${Number(r.paid || 0).toFixed(2)}</td><td><button type="button" class="btn btn-blue mini" onclick="openViewerSlip('${vwTab}',${origIdx})">View Slip</button></td></tr>`).join('') || '<tr><td colspan="8" class="c">No records</td></tr>';
+    } else if (vwTab === 'cf') {
+      const list = vwData.cfs.filter(t => inRange(t.date) && (!q || `${t.cfNo} ${t.name} ${t.action} ${t.note}`.toLowerCase().includes(q)));
+      const sum = list.reduce((a, x) => a + Number(x.amt || 0), 0);
+      totEl.innerText = `Count: ${list.length} | Total: Rs ${sum.toFixed(2)}`;
+      head.innerHTML = '<tr><th>Voucher #</th><th>Date</th><th>Type</th><th>Party</th><th>Action</th><th>Note</th><th class="r">Amount</th></tr>';
+      body.innerHTML = list.slice(0, 300).map(t => `<tr><td><strong>${t.cfNo || '-'}</strong></td><td>${fmtDateDMY(t.date)}</td><td>${t.type || '-'}</td><td>${t.name || '-'}</td><td>${t.action || '-'}</td><td>${t.note || '-'}</td><td class="r"><strong>${Number(t.amt || 0).toFixed(2)}</strong></td></tr>`).join('') || '<tr><td colspan="7" class="c">No records</td></tr>';
+    } else if (vwTab === 'exp') {
+      const list = vwData.exps.filter(e => inRange(e.date) && (!q || `${e.expNo || ''} ${e.title} ${e.note || ''}`.toLowerCase().includes(q)));
+      const sum = list.reduce((a, x) => a + Number(x.amt || 0), 0);
+      totEl.innerText = `Count: ${list.length} | Total: Rs ${sum.toFixed(2)}`;
+      head.innerHTML = '<tr><th>Sr #</th><th>Voucher #</th><th>Date</th><th>Expense</th><th>Note</th><th class="r">Amount</th></tr>';
+      body.innerHTML = list.slice(0, 300).map(e => `<tr><td>#${e.serialNo || '-'}</td><td><strong>${e.expNo || '-'}</strong></td><td>${fmtDateDMY(e.date)}</td><td><strong>${e.title || '-'}</strong></td><td>${e.note || '-'}</td><td class="r" style="color:#b91c1c;"><strong>${Number(e.amt || 0).toFixed(2)}</strong></td></tr>`).join('') || '<tr><td colspan="6" class="c">No records</td></tr>';
+    } else {
+      const list = vwData.parties.filter(p => !q || `${p.accNo} ${p.name} ${p.phone} ${p.addr} ${p.detail || ''}`.toLowerCase().includes(q));
+      totEl.innerText = `Accounts: ${list.length}`;
+      head.innerHTML = '<tr><th>Acc #</th><th>Type</th><th>Name</th><th>Mobile</th><th>Address / Detail</th><th class="r">Opening Bal</th></tr>';
+      body.innerHTML = list.slice(0, 300).map(p => `<tr><td>#${p.accNo || '-'}</td><td>${p.type || '-'}</td><td><strong>${p.name || '-'}</strong></td><td>${p.phone || '-'}</td><td>${p.addr || '-'}${p.detail ? ' — ' + p.detail : ''}</td><td class="r"><strong>${Number(p.openBal || 0).toFixed(2)}</strong></td></tr>`).join('') || '<tr><td colspan="6" class="c">No accounts</td></tr>';
+    }
+  }
+</script>
+</body>
+</html>

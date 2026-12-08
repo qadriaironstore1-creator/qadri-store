@@ -1,4 +1,4 @@
-const QSM_CACHE = 'qsm-pos-shell-v49';
+const QSM_CACHE = 'qsm-pos-shell-v50';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -39,6 +39,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
 
   // Never intercept Firestore/Auth live API endpoints — Firebase SDK handles its own IndexedDB offline cache!
+  if (url.pathname.endsWith('/recovery.html')) return;
   if (
     url.hostname.includes('firestore.googleapis.com') ||
     url.hostname.includes('identitytoolkit.googleapis.com') ||
