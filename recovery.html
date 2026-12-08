@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Qadri Super Mart — Admin Vault &amp; Recovery</title>
+  <title>Qadri Super Mart — Unified Backup &amp; Recovery Vault</title>
   <style>
     * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; margin: 0; padding: 0; }
     body { background: #0f172a; color: #0f172a; min-height: 100vh; font-size: 13px; }
@@ -123,6 +123,35 @@
       max-height: 92px; overflow-y: auto; background: #ffffff; border: 1px solid #bbf7d0;
       border-radius: 4px; padding: 5px 8px; font-size: 11.5px; color: #1e293b; line-height: 1.45;
     }
+    .bkp-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .bkp-status-box {
+      background: #f0fdf4; border: 1.5px solid #16a34a; border-radius: 6px; padding: 8px 10px;
+      font-size: 12px; color: #14532d; line-height: 1.45; margin-bottom: 9px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .url-strip {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
+      background: #e0f2fe; border: 1px solid #7dd3fc; border-radius: 6px; padding: 6px 10px;
+      margin-bottom: 10px; font-size: 12px; color: #0c4a6e;
+    }
+    .url-code {
+      font-family: monospace; background: #ffffff; border: 1px solid #93c5fd;
+      padding: 3px 8px; border-radius: 4px; color: #0f172a; font-weight: bold;
+      word-break: break-all; flex: 1 1 280px;
+    }
+    .health-strip {
+      display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px;
+      padding: 7px 10px; font-size: 12px; color: #334155; margin-top: 8px;
+    }
+    .chk-lbl {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px;
+      font-weight: bold; color: #1e293b; cursor: pointer; user-select: none;
+    }
+    .chk-lbl input { width: 15px; height: 15px; accent-color: #15803d; cursor: pointer; }
+    @media (max-width: 820px) {
+      .bkp-grid-2 { grid-template-columns: 1fr; }
+    }
     .note-box {
       background: #eff6ff; border: 1px solid #93c5fd; border-left: 4px solid #1d4ed8;
       border-radius: 5px; padding: 8px 10px; font-size: 12px; line-height: 1.5; margin-bottom: 10px;
@@ -154,8 +183,8 @@
   <div id="lockScreen" class="lock-wrap">
     <div class="lock-card">
       <div class="lock-hdr">
-        <h1>🔐 Qadri Super Mart — Admin Vault</h1>
-        <p>Restore • 6-Month Unused • Master Delete • 1-Year Clean • Archive Viewer</p>
+        <h1>🔐 Qadri Super Mart — Backup &amp; Recovery Vault</h1>
+        <p>PC Auto-Backup • JSON/CSV Export • Restore • 6m Unused • Master Delete • 1-Year Clean • Archive Viewer</p>
       </div>
       <div class="lock-body">
         <div class="note-box" style="margin-bottom:0;">
@@ -188,38 +217,83 @@
   <div id="vaultApp">
     <div class="topbar">
       <div>
-        <strong style="font-size:15px;">🔐 Qadri Super Mart — Unified Admin Vault</strong>
+        <strong style="font-size:15px;">🔐 Qadri Super Mart — Unified Backup &amp; Recovery Vault</strong>
         <span id="liveDbBadge" style="margin-left:10px;background:#15803d;padding:2px 8px;border-radius:10px;font-size:11.5px;">Connected to Live POS DB</span>
       </div>
-      <div style="display:flex;gap:7px;align-items:center;">
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <button type="button" id="btnTopCopyUrl" class="btn mini" style="background:#0ea5e9;color:#fff;border-color:#7dd3fc;" onclick="copyVaultUrl()">📋 Copy URL</button>
+        <a href="./index.html" class="btn btn-green mini" style="text-decoration:none;">🏪 Open POS</a>
         <button type="button" class="btn btn-blue mini" onclick="reloadLiveDb(true)">🔄 Reload Live Data</button>
         <button type="button" class="btn btn-red mini" onclick="lockAndExit()">🔒 Lock Vault</button>
       </div>
     </div>
 
     <div class="tabs">
-      <button type="button" class="tab-btn active" id="tbRestore" onclick="switchTab('restore')">📂 Backup &amp; Restore</button>
+      <button type="button" class="tab-btn active" id="tbRestore" onclick="switchTab('restore')">💾 Backup, PC File &amp; Restore</button>
       <button type="button" class="tab-btn" id="tbUnused6m" onclick="switchTab('unused6m')">🧹 6-Month Unused Items</button>
       <button type="button" class="tab-btn" id="tbMasterDel" onclick="switchTab('masterdel')">🗑️ Master Item Delete</button>
       <button type="button" class="tab-btn" id="tbArchive1y" onclick="switchTab('archive1y')">🗄️ Clear 1-Year+ Old Data</button>
       <button type="button" class="tab-btn" id="tbViewer" onclick="switchTab('viewer')">👁️ Old Archive Viewer (Read-Only)</button>
     </div>
 
-    <!-- TAB 1: BACKUP & RESTORE -->
+    <!-- TAB 1: UNIFIED BACKUP (PC FILE + JSON + CSV) & RESTORE -->
     <div id="pane_restore" class="tab-pane active">
-      <div class="cards" id="liveSummaryCards"></div>
-      <div class="panel">
-        <h3>💾 Live POS Database Backup (Download Safe Copy)</h3>
-        <div class="note-box">
-          Kisi bhi bade kaam (Restore, Delete ya 1-Year Clean) se pehle hamesha aik fresh backup copy download kar lein.
-        </div>
-        <button type="button" class="btn btn-green" onclick="downloadLiveBackup()">⬇️ Download Complete Live Backup (.json)</button>
+      <div class="url-strip">
+        <strong>🔗 Is Unified Backup &amp; Recovery Page ka Link:</strong>
+        <span class="url-code" id="vaultUrlTxt">https://qadriaironstore1-creator.github.io/qadri-store/recovery.html</span>
+        <button type="button" id="btnCopyUrlBar" class="btn btn-blue mini" onclick="copyVaultUrl()">📋 Copy Link</button>
       </div>
 
+      <div class="cards" id="liveSummaryCards"></div>
+
+      <div class="bkp-grid-2">
+        <!-- LEFT: PC DAILY AUTO-BACKUP LOCATION & MANUAL JSON BACKUP (FROM qadri-backup.html) -->
+        <div class="panel" style="margin-bottom:0;border-color:#16a34a;">
+          <h3 style="color:#15803d;">💾 PC File Auto-Backup &amp; Complete JSON Backup</h3>
+          <div class="bkp-status-box" id="vaultPcBkpStatus">
+            PC Backup File: <strong>Checking...</strong>
+          </div>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button type="button" class="btn btn-blue" onclick="vaultPickPcBackupLocation()">📁 Set PC Backup Location</button>
+            <button type="button" class="btn btn-green" onclick="vaultSaveToPcFileNow()">💾 Save to PC File Now</button>
+            <button type="button" class="btn btn-amber" onclick="downloadLiveBackup()">⬇️ Download Copy (.json)</button>
+          </div>
+          <div style="font-size:11.5px;color:#475569;line-height:1.45;">
+            ✅ Yeh wahi PC Backup File lock istemal karta hai jo Main POS mein chalti hai. Aik baar location set kar dein to har baar usi file mein fresh data update ho jayega.
+          </div>
+        </div>
+
+        <!-- RIGHT: EXCEL / CSV EXPORTS & STORAGE HEALTH -->
+        <div class="panel" style="margin-bottom:0;border-color:#2563eb;">
+          <h3 style="color:#1e3a8a;">📊 Excel / CSV Exports &amp; Storage Health</h3>
+          <div style="font-size:12px;color:#334155;margin-bottom:8px;">
+            Alag Excel sheet mein kholne ke liye neeche se kisi bhi hisse ka CSV export kar sakte hain:
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn mini" onclick="exportVaultCsv('items')">📦 Items (.csv)</button>
+            <button type="button" class="btn mini" onclick="exportVaultCsv('parties')">👥 Khata / Parties (.csv)</button>
+            <button type="button" class="btn mini" onclick="exportVaultCsv('invs')">🧾 Sale Bills (.csv)</button>
+            <button type="button" class="btn mini" onclick="exportVaultCsv('purs')">📥 Purchase Bills (.csv)</button>
+          </div>
+          <div class="health-strip" id="vaultHealthStrip">
+            <span><strong>Engine:</strong> IndexedDB</span>
+            <span><strong>Persistence:</strong> Checking...</span>
+            <span><strong>Archived Months:</strong> 0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESTORE PANEL -->
       <div class="panel" style="border-color:#f97316;">
         <h3 style="color:#9a3412;">📂 Restore Backup (.json) into Live POS Database</h3>
         <div class="warn-box">
-          ⚠️ <strong>Dhyan Dein:</strong> Restore karne se is browser ka maujooda Live POS data (<code>IndexedDB</code> + <code>localStorage</code>) upload ki gayi backup file ke data se replace ho jayega. File select karne par pehle aapko preview dikhaya jayega.
+          ⚠️ <strong>Dhyan Dein:</strong> Restore karne se is browser ka maujooda Live POS data (<code>IndexedDB</code> + <code>localStorage</code>) upload ki gayi backup file ke data se replace ho jayega. File select karne par pehle aapko poora preview dikhaya jayega.
+        </div>
+        <div style="margin-bottom:8px;">
+          <label class="chk-lbl">
+            <input type="checkbox" id="chkAutoPreBackup" checked />
+            <span>Restore karne se pehle maujooda data ka safety backup (.json) khudkar download karein (Recommended)</span>
+          </label>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <input type="file" id="restoreFileInp" accept=".json,application/json" onchange="previewRestoreFile(event)" />
@@ -430,6 +504,7 @@
   const K_PIN_OFF = 'qsm_pin_disabled_fixed';
   const K_THEME   = 'qsm_theme_fixed';
   const K_USERS   = 'qsm_users_auth_fixed';
+  const K_BKP_PREF = 'qsm_pc_backup_pref_fixed';
 
   let keyVerified = false;
   let idbConn = null;
@@ -817,17 +892,195 @@
     initArchive1yUi();
   }
 
-  // TAB 1: LIVE SUMMARY + BACKUP & RESTORE
+  // TAB 1: UNIFIED BACKUP (PC FILE + JSON + CSV) & RESTORE
+  let vaultPcHandle = null;
+
+  function getVaultShareUrl() {
+    if (location.protocol === 'http:' || location.protocol === 'https:') {
+      return location.origin + location.pathname;
+    }
+    return 'https://qadriaironstore1-creator.github.io/qadri-store/recovery.html';
+  }
+
+  function copyVaultUrl() {
+    const url = getVaultShareUrl();
+    const done = () => {
+      const b1 = document.getElementById('btnTopCopyUrl');
+      const b2 = document.getElementById('btnCopyUrlBar');
+      if (b1) b1.innerText = '✅ Copied!';
+      if (b2) b2.innerText = '✅ Link Copied!';
+      setTimeout(() => {
+        if (b1) b1.innerText = '📋 Copy URL';
+        if (b2) b2.innerText = '📋 Copy Link';
+      }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(() => { prompt('Yeh URL copy kar lein:', url); });
+    } else {
+      prompt('Yeh URL copy kar lein:', url);
+    }
+  }
+
+  function idbGetStoreVal(storeName, key) {
+    return new Promise(async (resolve) => {
+      const db = await openIdb();
+      if (!db || !db.objectStoreNames.contains(storeName)) return resolve(null);
+      try {
+        const tx = db.transaction(storeName, 'readonly');
+        const req = tx.objectStore(storeName).get(key);
+        req.onsuccess = () => resolve(req.result ?? null);
+        req.onerror = () => resolve(null);
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  function idbPutStoreVal(storeName, key, val) {
+    return new Promise(async (resolve) => {
+      const db = await openIdb();
+      if (!db || !db.objectStoreNames.contains(storeName)) return resolve(false);
+      try {
+        const tx = db.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).put(val, key);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch (e) { resolve(false); }
+    });
+  }
+
+  function getVaultBkpPrefs() {
+    const def = { autoCopy: true, warnOnClose: true, fileName: '', lastBackupIso: '', lastBackupText: '' };
+    const fromIdb = liveKv[K_BKP_PREF];
+    if (fromIdb && typeof fromIdb === 'object') return { ...def, ...fromIdb };
+    return { ...def, ...safeLs(K_BKP_PREF, def) };
+  }
+
+  async function saveVaultBkpPrefs(patch) {
+    const next = { ...getVaultBkpPrefs(), ...patch };
+    liveKv[K_BKP_PREF] = next;
+    try { localStorage.setItem(K_BKP_PREF, JSON.stringify(next)); } catch (e) {}
+    await idbPutStoreVal('kv', K_BKP_PREF, next);
+    refreshVaultPcBkpUi();
+    return next;
+  }
+
+  async function refreshVaultPcBkpUi() {
+    const urlEl = document.getElementById('vaultUrlTxt');
+    if (urlEl) urlEl.innerText = getVaultShareUrl();
+    if (!vaultPcHandle) {
+      vaultPcHandle = await idbGetStoreVal('handles', 'pc_backup_handle');
+    }
+    const prefs = getVaultBkpPrefs();
+    const st = document.getElementById('vaultPcBkpStatus');
+    if (st) {
+      const fName = (vaultPcHandle && vaultPcHandle.name) || prefs.fileName || '';
+      const lastTxt = prefs.lastBackupText || 'Abhi koi backup save nahi hua';
+      if (fName) {
+        st.innerHTML = `PC Backup File: <strong>${fName}</strong><br/>Last Saved: <strong>${lastTxt}</strong>`;
+      } else {
+        st.innerHTML = `PC Backup File: <strong>Abhi koi location set nahi</strong> — "Set PC Backup Location" daba kar file muntakhib karein.<br/>Last Saved: <strong>${lastTxt}</strong>`;
+      }
+    }
+    const hEl = document.getElementById('vaultHealthStrip');
+    if (hEl) {
+      let persTxt = 'Standard';
+      try {
+        if (navigator.storage && navigator.storage.persisted) {
+          persTxt = (await navigator.storage.persisted()) ? 'Protected (Persistent)' : 'Standard';
+        }
+      } catch (e) {}
+      const archCnt = Object.keys(archivedMonthly || {}).length;
+      hEl.innerHTML = `<span><strong>Engine:</strong> ${idbConn ? 'IndexedDB (Active)' : 'localStorage'}</span><span><strong>Protection:</strong> ${persTxt}</span><span><strong>Archived Months:</strong> ${archCnt}</span>`;
+    }
+  }
+
+  function buildFullLiveBackupPayload() {
+    const dump = {};
+    const allKeys = [K_ITEMS, K_INVS, K_PURS, K_RETS, K_SLOTS, K_PUR_SLOTS, K_PARTIES, K_KTXNS, K_EXPS, K_SEQ, K_ARCH_PROF, K_ARCH_LOG, K_META, K_CFG, K_INV_CFG, K_BKP_PREF, K_USERS];
+    allKeys.forEach(k => {
+      const v = liveKv[k] !== undefined ? liveKv[k] : safeLs(k, null);
+      if (v !== null && v !== undefined) dump[k] = typeof v === 'string' ? v : JSON.stringify(v);
+    });
+    [K_DEV, K_PIN, K_ARCH_PIN, K_PIN_OFF, K_THEME].forEach(k => {
+      const v = liveKv[k] !== undefined ? liveKv[k] : localStorage.getItem(k);
+      if (v !== null && v !== undefined) dump[k] = String(v);
+    });
+    return {
+      app: 'Qadri Super Mart POS & ERP',
+      version: 'v52-unified-vault-backup',
+      exportedAt: new Date().toISOString(),
+      exportedDate: fmtDateDMY(getTodayIso()),
+      device: String(dump[K_DEV] || 'PC1'),
+      counts: { items: items.length, invs: invs.length, purs: purs.length, saleRets: saleRets.length, parties: parties.length, kTxns: kTxns.length, exps: exps.length },
+      data: dump
+    };
+  }
+
+  async function writeVaultBackupToHandle(handle) {
+    try {
+      let perm = await handle.queryPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') perm = await handle.requestPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') return false;
+      const w = await handle.createWritable();
+      await w.write(JSON.stringify(buildFullLiveBackupPayload(), null, 2));
+      await w.close();
+      const nowLbl = fmtDateDMY(getTodayIso()) + ' ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      await saveVaultBkpPrefs({ fileName: handle.name || 'qadri-super-mart-daily-backup.json', lastBackupIso: new Date().toISOString(), lastBackupText: nowLbl });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  async function vaultPickPcBackupLocation() {
+    if (typeof window.showSaveFilePicker !== 'function') {
+      alert('Yeh browser direct PC file lock support nahi karta (Chrome/Edge PC par chalta hai). Manual .json copy download ki ja rahi hai.');
+      downloadLiveBackup();
+      return;
+    }
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: 'qadri-super-mart-daily-backup.json',
+        types: [{ description: 'Qadri POS Backup JSON', accept: { 'application/json': ['.json'] } }]
+      });
+      vaultPcHandle = handle;
+      await idbPutStoreVal('handles', 'pc_backup_handle', handle);
+      const ok = await writeVaultBackupToHandle(handle);
+      if (ok) alert(`✅ PC Backup Location set & save ho gayi!\nFile: ${handle.name}`);
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+      alert('Location select karne mein masla aaya: ' + (e?.message || 'Error'));
+    }
+  }
+
+  async function vaultSaveToPcFileNow() {
+    if (!vaultPcHandle) vaultPcHandle = await idbGetStoreVal('handles', 'pc_backup_handle');
+    if (vaultPcHandle) {
+      const ok = await writeVaultBackupToHandle(vaultPcHandle);
+      if (ok) {
+        alert(`✅ Fresh Backup "${vaultPcHandle.name}" mein save ho gaya!`);
+        return;
+      }
+      if (confirm('Saved PC file ki ijazat nahi mili ya file move ho gayi hai. Kya nayi PC Backup Location select karein?')) {
+        await vaultPickPcBackupLocation();
+      }
+      return;
+    }
+    if (typeof window.showSaveFilePicker === 'function') await vaultPickPcBackupLocation();
+    else downloadLiveBackup();
+  }
+
   function renderLiveSummary() {
     const approxKb = Math.round(JSON.stringify({ items, invs, purs, saleRets, parties, kTxns, exps }).length / 1024);
+    const sizeTxt = approxKb >= 1024 ? `${(approxKb / 1024).toFixed(2)} MB` : `${approxKb} KB`;
     const el = document.getElementById('liveSummaryCards');
     if (!el) return;
     el.innerHTML = `
       <div class="card"><span>Total Items</span><strong>${items.length}</strong></div>
       <div class="card" style="border-left-color:#15803d;"><span>Sale / Pur / Return</span><strong>${invs.length} / ${purs.length} / ${saleRets.length}</strong></div>
       <div class="card" style="border-left-color:#7c3aed;"><span>Khata / Cash / Exp</span><strong>${parties.length} / ${kTxns.length} / ${exps.length}</strong></div>
-      <div class="card" style="border-left-color:#d97706;"><span>Live Data Size</span><strong>${approxKb} KB</strong></div>
+      <div class="card" style="border-left-color:#d97706;"><span>Live Data Size</span><strong>${sizeTxt}</strong></div>
     `;
+    refreshVaultPcBkpUi();
   }
 
   function downloadJsonObj(obj, filename) {
@@ -839,26 +1092,49 @@
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
-  function downloadLiveBackup() {
-    const dump = {};
-    const allKeys = [K_ITEMS, K_INVS, K_PURS, K_RETS, K_SLOTS, K_PUR_SLOTS, K_PARTIES, K_KTXNS, K_EXPS, K_SEQ, K_ARCH_PROF, K_ARCH_LOG, K_META, K_CFG, K_INV_CFG, K_USERS];
-    allKeys.forEach(k => {
-      const v = liveKv[k] !== undefined ? liveKv[k] : safeLs(k, null);
-      if (v !== null && v !== undefined) dump[k] = typeof v === 'string' ? v : JSON.stringify(v);
-    });
-    [K_DEV, K_PIN, K_ARCH_PIN, K_PIN_OFF, K_THEME].forEach(k => {
-      const v = liveKv[k] !== undefined ? liveKv[k] : localStorage.getItem(k);
-      if (v !== null && v !== undefined) dump[k] = String(v);
-    });
-    const payload = {
-      app: 'Qadri Super Mart POS & ERP',
-      version: 'v50-vault-backup',
-      exportedAt: new Date().toISOString(),
-      exportedDate: fmtDateDMY(getTodayIso()),
-      counts: { items: items.length, invs: invs.length, purs: purs.length, saleRets: saleRets.length, parties: parties.length, kTxns: kTxns.length, exps: exps.length },
-      data: dump
-    };
-    downloadJsonObj(payload, `qadri-vault-backup-${fmtDateDMY(getTodayIso())}.json`);
+  function downloadLiveBackup(customPrefix = 'qadri-backup') {
+    const payload = buildFullLiveBackupPayload();
+    downloadJsonObj(payload, `${customPrefix}-${fmtDateDMY(getTodayIso())}.json`);
+    const nowLbl = fmtDateDMY(getTodayIso()) + ' ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    saveVaultBkpPrefs({ lastBackupIso: new Date().toISOString(), lastBackupText: nowLbl + ' (Download)' });
+  }
+
+  function csvCell(v) {
+    const s = String(v ?? '').replace(/"/g, '""');
+    return /[",\n\r]/.test(s) ? `"${s}"` : s;
+  }
+
+  function exportVaultCsv(kind) {
+    let rows = [];
+    let fname = `qadri-${kind}-${fmtDateDMY(getTodayIso())}.csv`;
+    if (kind === 'items') {
+      rows.push(['Sr #', 'Barcode', 'Item Name', 'Short Name', 'Company', 'Group', 'Category', 'Main Unit', '2nd Unit', 'Factor', 'Purchase', 'Avg Pur', 'Main Sale', '2nd Sale', 'Main Disc', 'Stock Qty', 'Stock Text']);
+      items.forEach((it, idx) => {
+        rows.push([it.serialNo || (idx + 1), it.barcode, it.name, it.shortName || '', it.company || 'LOCAL', it.group || 'NONE', it.category || 'GENERAL', it.u1 || 'PIECE', it.u2 || 'PIECE', it.fact || 1, Number(it.pur || 0).toFixed(2), Number(it.avg || it.pur || 0).toFixed(2), Number(it.sell || 0).toFixed(2), Number(it.sell2 || 0).toFixed(2), Number(it.mainQtyDisc || 0).toFixed(2), Number(it.stk || 0), fmtDualStock(it.stk, it.u1, it.u2, it.fact)]);
+      });
+    } else if (kind === 'parties') {
+      rows.push(['Acc #', 'Type', 'Name', 'Mobile', 'Address', 'Detail', 'Opening Bal']);
+      parties.forEach(p => {
+        rows.push([p.accNo || '', p.type || '', p.name || '', p.phone || '', p.addr || '', p.detail || '', Number(p.openBal || 0).toFixed(2)]);
+      });
+    } else if (kind === 'invs') {
+      rows.push(['Inv #', 'Date', 'Device', 'Customer', 'Mobile', 'Mode', 'Items Count', 'Discount', 'Grand Total', 'Paid', 'Udhaar', 'Cost', 'Profit']);
+      invs.forEach(iv => {
+        rows.push([iv.invNo || '', fmtDateDMY(iv.date), iv.device || '', iv.cust || '', iv.phone || '', iv.mode || '', (iv.lines || []).length, Number(iv.dRs || 0).toFixed(2), Number(iv.grand || 0).toFixed(2), Number(iv.paid || 0).toFixed(2), Number(iv.udhaar || 0).toFixed(2), Number(iv.cost || 0).toFixed(2), Number(iv.profit || 0).toFixed(2)]);
+      });
+    } else {
+      rows.push(['Pur #', 'Date', 'Device', 'Supplier', 'Mobile', 'Mode', 'Items Count', 'Discount', 'NTN Tax', 'Grand Total', 'Paid', 'Udhaar']);
+      purs.forEach(pr => {
+        rows.push([pr.purNo || '', fmtDateDMY(pr.date), pr.device || '', pr.supp || '', pr.phone || '', pr.mode || '', (pr.lines || []).length, Number(pr.dRs || 0).toFixed(2), Number(pr.ntnTax || 0).toFixed(2), Number(pr.grand || 0).toFixed(2), Number(pr.paid || 0).toFixed(2), Number(pr.udhaar || 0).toFixed(2)]);
+      });
+    }
+    const csvStr = '\uFEFF' + rows.map(r => r.map(csvCell).join(',')).join('\r\n');
+    const blob = new Blob([csvStr], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = fname;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
   function parseAnyBackupData(parsed) {
@@ -887,10 +1163,17 @@
         const pItems = decode(K_ITEMS, []);
         const pInvs = decode(K_INVS, []);
         const pPurs = decode(K_PURS, []);
+        const pRets = decode(K_RETS, []);
         const pParties = decode(K_PARTIES, []);
+        const pCfs = decode(K_KTXNS, []);
+        const pExps = decode(K_EXPS, []);
         if (!Array.isArray(pItems)) throw new Error('Backup mein valid items list nahi mili.');
-        pendingRestoreObj = { rawMap, fileName: file.name, counts: { items: pItems.length, invs: pInvs.length, purs: pPurs.length, parties: pParties.length } };
-        box.innerHTML = `<div class="note-box"><strong>File Ready:</strong> ${file.name}<br/>📦 Items: <strong>${pItems.length}</strong> | 🧾 Sale Bills: <strong>${pInvs.length}</strong> | 📥 Purchase Bills: <strong>${pPurs.length}</strong> | 👥 Khata Accounts: <strong>${pParties.length}</strong></div>`;
+        pendingRestoreObj = {
+          rawMap, fileName: file.name,
+          exportedDate: parsed.exportedDate || '',
+          counts: { items: pItems.length, invs: pInvs.length, purs: pPurs.length, rets: pRets.length, parties: pParties.length, cfs: pCfs.length, exps: pExps.length }
+        };
+        box.innerHTML = `<div class="note-box"><strong>File Ready:</strong> ${file.name}${parsed.exportedDate ? ` (Backup Date: <strong>${parsed.exportedDate}</strong>)` : ''}<br/>📦 Items: <strong>${pItems.length}</strong> | 🧾 Sale: <strong>${pInvs.length}</strong> | 📥 Purchase: <strong>${pPurs.length}</strong> | ↩️ Return: <strong>${pRets.length}</strong> | 👥 Khata: <strong>${pParties.length}</strong> | 💵 CashFlow: <strong>${pCfs.length}</strong> | 💸 Exp: <strong>${pExps.length}</strong></div>`;
         btn.style.display = 'inline-block';
       } catch (err) {
         box.innerHTML = `<div class="err-msg">❌ Invalid Backup JSON: ${err.message}</div>`;
@@ -904,10 +1187,14 @@
     const c = pendingRestoreObj.counts;
     const ok = confirm(
       `⚠️ Kya aap "${pendingRestoreObj.fileName}" ko Live POS mein RESTORE karna chahte hain?\n\n` +
-      `• Items: ${c.items} | Sale Bills: ${c.invs} | Purchase: ${c.purs} | Khata: ${c.parties}\n\n` +
+      `• Items: ${c.items} | Sale: ${c.invs} | Purchase: ${c.purs} | Return: ${c.rets}\n` +
+      `• Khata: ${c.parties} | CashFlow: ${c.cfs} | Expenses: ${c.exps}\n\n` +
       `Maujooda browser data is backup se replace ho jayega!`
     );
     if (!ok) return;
+    if (document.getElementById('chkAutoPreBackup')?.checked && (items.length || invs.length || purs.length)) {
+      downloadLiveBackup('qadri-pre-restore-safety');
+    }
     const rawMap = pendingRestoreObj.rawMap;
     const db = await openIdb();
     const keys = Object.keys(rawMap);
@@ -930,7 +1217,7 @@
     pendingRestoreObj = null;
     document.getElementById('btnDoRestore').style.display = 'none';
     document.getElementById('restoreFileInp').value = '';
-    document.getElementById('restorePreviewBox').innerHTML = '<div class="ok-msg">✅ Backup kamyabi se Restore ho gaya! Ab Main POS page ko Refresh kar lein.</div>';
+    document.getElementById('restorePreviewBox').innerHTML = '<div class="ok-msg">✅ Backup kamyabi se Restore ho gaya! Ab "🏪 Open POS" dabayein ya Main POS par 🔄 Refresh kar lein.</div>';
     await loadLiveDb();
     renderAllVaultViews();
   }
